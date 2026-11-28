@@ -1,0 +1,10 @@
+services:
+  bukovina-1910:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/geospatialorg/harta-bucovina-nistor-1910:latest
+    container_name: harta-bucovina-nistor-1910
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"

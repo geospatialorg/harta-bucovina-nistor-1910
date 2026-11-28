@@ -1,0 +1,261 @@
+/**
+ * Browser-native GeoParquet 1.1 reader using `hyparquet` + IEEE-754 WKB geometry parser.
+ * Loads `data/localities.parquet`, `data/districts.parquet`, and `data/frame-metadata.json`.
+ */
+
+import { parquetReadObjects } from 'hyparquet';
+
+/**
+ * Minimal spec-compliant WKB Point decoder (supports little-endian & big-endian 2D WKB Point).
+ */
+function parseWkbPoint(bytes) {
+  if (!bytes || !(bytes instanceof Uint8Array) || bytes.byteLength < 21) return null;
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const le = dv.getUint8(0) === 1;
+  const geomType = dv.getUint32(1, le) & 0xff;
+  if (geomType !== 1) return null;
+  const x = dv.getFloat64(5, le);
+  const y = dv.getFloat64(13, le);
+  return [x, y];
+}
+
+function toNum(v) {
+  if (v === null || v === undefined) return 0;
+  if (typeof v === 'bigint') return Number(v);
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+export async function loadAppDatasets() {
+  const [locBuf, distBuf, frameMeta] = await Promise.all([
+    fetch('./data/localities.parquet').then((r) => {
+      if (!r.ok) throw new Error(`Failed loading localities.parquet: ${r.status}`);
+      return r.arrayBuffer();
+    }),
+    fetch('./data/districts.parquet').then((r) => {
+      if (!r.ok) throw new Error(`Failed loading districts.parquet: ${r.status}`);
+      return r.arrayBuffer();
+    }),
+    fetch('./data/frame-metadata.json').then((r) => r.json()),
+  ]);
+
+  const rawLocs = await parquetReadObjects({ file: locBuf });
+  const rawDists = await parquetReadObjects({ file: distBuf });
+
+  const localities = rawLocs.map((row) => {
+    const wkbCoords = parseWkbPoint(row.geometry);
+    const lon = wkbCoords ? wkbCoords[0] : Number(row.lon);
+    const lat = wkbCoords ? wkbCoords[1] : Number(row.lat);
+
+    const cathAll = toNum(row.rel1900_catholic_all);
+    const gk1900 = toNum(row.rel1900_greek_catholic);
+    const orth1900 = toNum(row.rel1900_orthodox);
+    const jew1900 = toNum(row.evrei_1900);
+    const tot1900 = toNum(row.total_1900);
+    const romCathOnly = Math.max(0, cathAll - gk1900);
+    const otherRel1900 = Math.max(0, tot1900 - (orth1900 + gk1900 + romCathOnly + jew1900));
+
+    let metro1910 = null;
+    let metro1900 = null;
+    if (row.cernauti_metro_breakdown_1910) {
+      try {
+        metro1910 = typeof row.cernauti_metro_breakdown_1910 === 'string'
+          ? JSON.parse(row.cernauti_metro_breakdown_1910)
+          : row.cernauti_metro_breakdown_1910;
+      } catch { metro1910 = null; }
+    }
+    if (row.cernauti_metro_breakdown_1900) {
+      try {
+        metro1900 = typeof row.cernauti_metro_breakdown_1900 === 'string'
+          ? JSON.parse(row.cernauti_metro_breakdown_1900)
+          : row.cernauti_metro_breakdown_1900;
+      } catch { metro1900 = null; }
+    }
+
+    return {
+      id: row.id,
+      district_code: row.district_code,
+      district_ro: row.district_ro,
+      district_de: row.district_de,
+      nr: toNum(row.nr),
+      name_1910_ro: row.name_1910_ro,
+      name_1910_de: row.name_1910_de,
+      name_modern_ro: row.name_modern_ro,
+      name_modern_uk: row.name_modern_uk || '',
+      name_1900_trilingual: row.name_1900_trilingual || '',
+      status: row.status,
+      nistor_sym_class: row.nistor_sym_class,
+      country_today: row.country_today,
+      country_today_ro: row.country_today_ro,
+      country_today_de: row.country_today_de,
+      admin_today_ro: row.admin_today_ro,
+      admin_today_de: row.admin_today_de,
+      lon,
+      lat,
+      area_ha: toNum(row.area_ha),
+      houses_1900: toNum(row.houses_1900),
+      density_1910_km2: row.density_1910_km2 !== null && row.density_1910_km2 !== undefined ? Number(row.density_1910_km2) : null,
+
+      total_1910: toNum(row.total_1910),
+      romani_1910: toNum(row.romani_1910),
+      ruteni_1910: toNum(row.ruteni_1910),
+      hutani_1910: toNum(row.hutani_1910),
+      evrei_1910: toNum(row.evrei_1910),
+      germani_1910: toNum(row.germani_1910),
+      poloni_1910: toNum(row.poloni_1910),
+      maghiari_1910: toNum(row.maghiari_1910),
+      lipoveni_1910: toNum(row.lipoveni_1910),
+      altii_1910: toNum(row.altii_1910),
+      dominant_1910: row.dominant_1910,
+      dominant_1910_pct: Number(row.dominant_1910_pct || 0),
+
+      lang1910_romanian: toNum(row.lang1910_romanian),
+      lang1910_ruthenian: toNum(row.lang1910_ruthenian),
+      lang1910_german: toNum(row.lang1910_german),
+      lang1910_polish: toNum(row.lang1910_polish),
+      lang1910_bms: toNum(row.lang1910_bms),
+      lang1910_magyar: toNum(row.lang1910_magyar),
+      lang1910_other: toNum(row.lang1910_other),
+
+      total_1900: tot1900,
+      romani_1900: toNum(row.romani_1900),
+      ruteni_1900: toNum(row.ruteni_1900),
+      hutani_1900: toNum(row.hutani_1900),
+      evrei_1900: jew1900,
+      germani_1900: toNum(row.germani_1900),
+      poloni_1900: toNum(row.poloni_1900),
+      maghiari_1900: toNum(row.maghiari_1900),
+      lipoveni_1900: toNum(row.lipoveni_1900),
+      altii_1900: toNum(row.altii_1900),
+      dominant_1900: row.dominant_1900,
+
+      rel1900_orthodox: orth1900,
+      rel1900_greek_catholic: gk1900,
+      rel1900_rom_cath_only: romCathOnly,
+      rel1900_other_est: otherRel1900,
+
+      pop_diff_1900_1910: toNum(row.pop_diff_1900_1910),
+      pop_pct_change_1900_1910: Number(row.pop_pct_change_1900_1910 || 0),
+
+      cernauti_metro_1910: toNum(row.cernauti_metro_1910),
+      cernauti_metro_1900: toNum(row.cernauti_metro_1900),
+      cernauti_metro_breakdown_1910: metro1910,
+      cernauti_metro_breakdown_1900: metro1900,
+
+      wikidata_id: row.wikidata_id || '',
+      wikipedia_url: row.wikipedia_url || '',
+      history_ro: row.history_ro || '',
+    };
+  });
+
+  const districts = rawDists.map((d) => ({
+    district_key: d.district_key,
+    name_ro: d.name_ro,
+    name_de: d.name_de,
+    localities_count: toNum(d.localities_count),
+    total_1910: toNum(d.total_1910),
+    total_1900: toNum(d.total_1900),
+    romani_1910: toNum(d.romani_1910),
+    ruteni_1910: toNum(d.ruteni_1910),
+    hutani_1910: toNum(d.hutani_1910),
+    evrei_1910: toNum(d.evrei_1910),
+    germani_1910: toNum(d.germani_1910),
+    poloni_1910: toNum(d.poloni_1910),
+    maghiari_1910: toNum(d.maghiari_1910),
+    lipoveni_1910: toNum(d.lipoveni_1910),
+  }));
+
+  return { localities, districts, frameMeta };
+}
+
+/**
+ * Builds the GeoJSON FeatureCollection for MapLibre rendering, optionally aggregating
+ * Cernăuți's 5 suburbs into the single Nistor "Cernăuți cu 85.000 locuitori" symbol.
+ */
+export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang = 'ro' } = {}) {
+  const DISTRICT_CAPITALS = new Set([
+    'cernauti_urban_00', 'cotman_00', 'vascauti_00', 'vijnita_00', 'storojinet_00',
+    'siret_00', 'radauti_00', 'suceava_00', 'gura_humorului_00', 'campulung_00', 'campulung_27',
+  ]);
+  const SUBDISTRICT_CAPITALS = new Set([
+    'zastavna_00', 'cernauti_rural_33', 'cernauti_rural_02', 'vascauti_13',
+    'storojinet_09', 'radauti_20', 'gura_humorului_27', 'campulung_24',
+  ]);
+
+  const CLASSIC_DE_CAPITALS = {
+    cernauti_urban_00: 'CZERNOWITZ',
+    cotman_00: 'KOTZMAN',
+    vascauti_00: 'WASCHKOUTZ',
+    vijnita_00: 'WIZNITZ',
+    storojinet_00: 'STOROJINET',
+    siret_00: 'SERETH',
+    radauti_00: 'RADAUTZ',
+    suceava_00: 'SUCZAWA',
+    gura_humorului_00: 'GURAHUMORA',
+    campulung_00: 'KIMPOLUNG',
+    campulung_27: 'DORNA-WATRA',
+    cernauti_rural_33: 'SADAGURA',
+    zastavna_00: 'ZASTAVNA',
+    cernauti_rural_02: 'BOIAN',
+    radauti_20: 'SELETIN',
+    gura_humorului_27: 'SOLCA',
+    campulung_24: 'STULPICANI',
+    storojinet_09: 'CIUDEIU',
+  };
+
+  const CLASSIC_RO_CAPITALS = {
+    cernauti_urban_00: 'CERNĂUȚI',
+    cotman_00: 'COTMAN',
+    vascauti_00: 'VAȘCĂUȚI',
+    vijnita_00: 'VIJNIȚA',
+    storojinet_00: 'STOROJINEȚ',
+    siret_00: 'SIRET',
+    radauti_00: 'RĂDĂUȚI',
+    suceava_00: 'SUCEAVA',
+    gura_humorului_00: 'GURA-HOMORULUI',
+    campulung_00: 'CÂMPULUNG',
+    campulung_27: 'VATRA DORNEI',
+    cernauti_rural_33: 'SADAGURA',
+    zastavna_00: 'ZASTAVNA',
+    cernauti_rural_02: 'BOIAN',
+    radauti_20: 'SELETIN',
+    gura_humorului_27: 'SOLCA',
+    campulung_24: 'STULPICANI',
+    storojinet_09: 'CIUDEIU',
+  };
+
+  const features = [];
+  // Sort smaller populations LAST or FIRST? In MapLibre symbol-sort-key, larger cities rendered underneath or with priority!
+  // Let's set sort_key = -total_1910 so larger cities get label priority, while pie icons all show (icon-allow-overlap: true)
+  const sorted = [...localities].sort((a, b) => a.total_1910 - b.total_1910);
+
+  for (const loc of sorted) {
+    if (!expandSuburbs && loc.status === 'suburbie') continue;
+
+    const isCap = DISTRICT_CAPITALS.has(loc.id);
+    const isSubCap = SUBDISTRICT_CAPITALS.has(loc.id);
+    let label = lang === 'de'
+      ? (CLASSIC_DE_CAPITALS[loc.id] || loc.name_1910_ro.replace(/\s*\([^)]*\)/g, ''))
+      : (CLASSIC_RO_CAPITALS[loc.id] || loc.name_1910_ro.replace(/\s*\([^)]*\)/g, ''));
+
+    const effTotal1910 = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_1910)
+      ? loc.cernauti_metro_1910
+      : loc.total_1910;
+
+    features.push({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [loc.lon, loc.lat] },
+      properties: {
+        id: loc.id,
+        sprite_id: `pie_${loc.id}`,
+        label,
+        cap_rank: isCap ? 2 : (isSubCap ? 1 : 0),
+        sort_key: -effTotal1910,
+        pop_1910: effTotal1910,
+        country_today: loc.country_today,
+      },
+    });
+  }
+
+  return { type: 'FeatureCollection', features };
+}

@@ -1,0 +1,198 @@
+name: CI/CD — Build, GHCR Container & Deploy
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Verify geospatial assets & Vite production bundle on every push/PR
+  # ---------------------------------------------------------------------------
+  build-and-verify:
+    name: Build & Verify Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify required spatial & statistical open data files
+        run: |
+          for f in \
+            public/data/bukovina-1910.pmtiles \
+            public/data/localities.parquet \
+            public/data/districts.parquet \
+            public/data/borders.parquet \
+            public/data/bukovina-1900-1910-unificat.csv \
+            public/data/bukovina-1910-recensamant.csv \
+            public/data/bukovina-1900-recensamant.csv \
+            public/assets/stema-ro.svg \
+            public/assets/stema-de.svg \
+            public/favicon.svg
+          do
+            test -s "$f" || (echo "Missing required file: $f" && exit 1)
+          done
+
+      - name: Build production web app
+        env:
+          VITE_BASE: ${{ vars.VITE_BASE_PATH || './' }}
+        run: pnpm build --base="$VITE_BASE"
+
+      - name: Upload static build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # 2. Build & publish multi-platform Docker image to GitHub Container Registry
+  #    Works out-of-the-box with built-in GITHUB_TOKEN (zero secrets needed!)
+  # ---------------------------------------------------------------------------
+  publish-container:
+    name: Build & Push Docker Image (GHCR)
+    needs: build-and-verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU & Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry (ghcr.io)
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata (tags & OCI labels)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-
+            type=semver,pattern={{version}}
+
+      - name: Build and push container image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            VITE_BASE_PATH=${{ vars.VITE_BASE_PATH || './' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
+  # 3. Optional: Deploy to GitHub Pages when repository variable ENABLE_GH_PAGES == 'true'
+  # ---------------------------------------------------------------------------
+  deploy-github-pages:
+    name: Deploy to GitHub Pages (Optional)
+    needs: build-and-verify
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_GH_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # ---------------------------------------------------------------------------
+  # 4. Optional: Production Deploy to geo-spatial.org Server (Webhook or SSH)
+  # ---------------------------------------------------------------------------
+  deploy-production:
+    name: Deploy Container to Production Server
+    needs: publish-container
+    if: github.ref == 'refs/heads/main' && (vars.ENABLE_SERVER_DEPLOY == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Deployment Webhook (Coolify / Portainer / Watchtower)
+        if: env.WEBHOOK_URL != ''
+        env:
+          WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
+          WEBHOOK_TOKEN: ${{ secrets.DEPLOY_WEBHOOK_TOKEN }}
+        run: |
+          if [ -n "$WEBHOOK_TOKEN" ]; then
+            curl -fsSL -X POST -H "Authorization: Bearer $WEBHOOK_TOKEN" "$WEBHOOK_URL"
+          else
+            curl -fsSL -X POST "$WEBHOOK_URL"
+          fi
+
+      - name: Deploy via SSH + Docker Compose on target host
+        if: env.SSH_HOST != ''
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_SERVER_PATH || '/opt/harta-bucovina-nistor-1910' }}
+          DEPLOY_CONTAINER_PORT: ${{ vars.DEPLOY_CONTAINER_PORT || '8080' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts
+          ssh -p "${SSH_PORT:-22}" "${SSH_USER}@${SSH_HOST}" "
+            set -e
+            mkdir -p '${DEPLOY_PATH}'
+            cd '${DEPLOY_PATH}'
+            docker pull ghcr.io/${IMAGE_NAME}:latest
+            docker stop harta-bucovina-nistor-1910 2>/dev/null || true
+            docker rm harta-bucovina-nistor-1910 2>/dev/null || true
+            docker run -d --name harta-bucovina-nistor-1910 --restart unless-stopped \
+              -p ${DEPLOY_CONTAINER_PORT}:80 \
+              ghcr.io/${IMAGE_NAME}:latest
+            docker image prune -f
+          "

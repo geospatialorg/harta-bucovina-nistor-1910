@@ -1,0 +1,692 @@
+#!/usr/bin/env python3
+"""
+Complete spatialization, modern RO/UA border classification, and Wikipedia/Wikidata
+historical enrichment for all 341 localities of the 1910 & 1900 Bukovina censuses.
+
+Outputs:
+  - data/bukovina-localities-enriched.geojson
+  - data/bukovina-localities-enriched.parquet (GeoParquet 1.1)
+"""
+
+import concurrent.futures
+import csv
+import difflib
+import json
+import math
+import os
+import re
+import unicodedata
+import urllib.parse
+import urllib.request
+
+import geopandas as gpd
+from shapely.geometry import Point, LineString, Polygon
+from shapely.ops import polygonize, unary_union
+
+SCRATCH = "/Users/vasilecraciunescu/.gemini/antigravity/brain/c8d666d7-12a7-4192-b21c-c5937c036ec7/scratch"
+
+DISTRICT_BBOX = {
+    "cernauti_urban": (48.23, 48.35, 25.86, 26.03),
+    "cernauti_rural": (48.07, 48.52, 25.75, 26.36),
+    "campulung":      (47.22, 47.78, 24.95, 25.85),
+    "cotman":         (48.31, 48.56, 25.47, 25.92),
+    "gura_humorului": (47.44, 47.76, 25.70, 26.15),
+    "radauti":        (47.66, 47.99, 25.08, 26.06),
+    "siret":          (47.87, 48.14, 25.80, 26.22),
+    "storojinet":     (47.95, 48.29, 25.35, 25.88),
+    "suceava":        (47.46, 47.83, 25.95, 26.50),
+    "vascauti":       (48.22, 48.44, 25.32, 25.76),
+    "vijnita":        (47.72, 48.35, 24.90, 25.55),
+    "zastavna":       (48.42, 48.70, 25.55, 26.16),
+}
+
+# Verified exact coordinates & modern names/Wikidata IDs for all disambiguated/renamed settlements
+KNOWN_COORDS_OVERRIDE = {
+    # Czernowitz & its 5 historical suburbs
+    "cernauti_urban_00": (48.2917, 25.9352, "UA", "Cernăuți", "Чернівці", "Q157725"),
+    "cernauti_urban_01": (48.2989, 25.9936, "UA", "Horecea (Cernăuți)", "Гореча", "Q12096921"),
+    "cernauti_urban_02": (48.2889, 25.9694, "UA", "Caliceanca (Cernăuți)", "Калічанка", "Q12107960"),
+    "cernauti_urban_03": (48.3056, 25.9153, "UA", "Clocucica (Cernăuți)", "Клокучка", "Q12110668"),
+    "cernauti_urban_04": (48.2731, 25.9325, "UA", "Mănăsterisca (Cernăuți)", "Монастириська", "Q157725"),
+    "cernauti_urban_05": (48.2683, 25.8967, "UA", "Roșa (Cernăuți)", "Роша", "Q12149080"),
+
+    # Cernăuți rural disambiguations
+    "cernauti_rural_09": (48.1653, 26.0408, "UA", "Cotul Bainschi", "Кут-Баїнський", "Q4249431"),
+    "cernauti_rural_14": (48.3543, 25.9738, "UA", "Jucica Nouă (Cernăuți)", "Нова Жучка", "Q12133915"),
+    "cernauti_rural_15": (48.3193, 25.9640, "UA", "Jucica Veche (Cernăuți)", "Стара Жучка", "Q12157416"),
+    "cernauti_rural_17": (48.3285, 25.8875, "UA", "Lencăuți-Privat (Cernăuți)", "Ленківці", "Q12117464"),
+    "cernauti_rural_18": (48.3220, 25.9010, "UA", "Lencăuți-Cameral (Cernăuți)", "Ленківці", "Q12117464"),
+    "cernauti_rural_19": (48.2895, 26.0125, "UA", "Ludihorecea", "Людигореча", "Q12096921"),
+    "cernauti_rural_25": (48.2486, 25.8644, "UA", "Mihalcea", "Михальча", "Q4297994"),
+    "cernauti_rural_32": (48.3408, 25.9486, "UA", "Rohozna (Cernăuți)", "Рогізна", "Q12148358"),
+    "cernauti_rural_33": (48.3586, 25.9731, "UA", "Sadagura", "Садгора", "Q1026853"),
+    "cernauti_rural_34": (48.3744, 25.9756, "UA", "Șerăuții de Jos", "Долішні Шерівці", "Q4165079"),
+    "cernauti_rural_35": (48.3942, 25.9483, "UA", "Șerăuții de Sus", "Горішні Шерівці", "Q4144238"),
+    "cernauti_rural_37": (48.3256, 25.8294, "UA", "Strilețchi Cut (Cotul Vânătorilor)", "Стрілецький Кут", "Q4443922"),
+    "cernauti_rural_41": (48.1929, 25.9346, "UA", "Voloca pe Derelui", "Волока", "Q2091615"),
+
+    # Câmpulung disambiguations
+    "campulung_00": (47.5308, 25.5514, "RO", "Câmpulung Moldovenesc", "Кимпулунг-Молдовенеск", "Q211829"),
+    "campulung_01": (47.7619, 25.4684, "RO", "Argel", "Арджел", "Q8273826"),
+    "campulung_03": (47.5405, 25.8216, "RO", "Bucșoaia", "Букшоая", "Q12085547"),
+    "campulung_07": (47.5608, 25.6669, "RO", "Deia", "Дея", "Q12726548"),
+    "campulung_09": (47.4686, 25.7369, "RO", "Doroteia", "Доротея", "Q12726965"),
+    "campulung_11": (47.6119, 25.6508, "RO", "Frumosu", "Фрумосу", "Q2680066"),
+    "campulung_13": (47.4297, 25.6761, "RO", "Gemenea", "Джеменя", "Q12728955"),
+    "campulung_16": (47.3967, 25.7546, "RO", "Ostra", "Остра", "Q281545"),
+    "campulung_19": (47.5356, 25.6303, "RO", "Prisaca Dornei (Eisenau)", "Прісака-Дорней", "Q12738547"),
+    "campulung_20": (47.6897, 25.5150, "RO", "Moldovița (Rușii Moldoviței)", "Молдовіца", "Q16903152"),
+    "campulung_21": (47.6247, 25.4483, "RO", "Paltinu (Rușii pe Boul)", "Палтіну", "Q12737502"),
+    "campulung_27": (47.3461, 25.3553, "RO", "Vatra Dornei", "Ватра-Дорней", "Q365378"),
+    "campulung_28": (47.6531, 25.5725, "RO", "Vatra Moldoviței", "Ватра-Молдовіцей", "Q2680054"),
+
+    # Coțman disambiguations
+    "cotman_00": (48.4425, 25.7592, "UA", "Coțmani", "Кіцмань", "Q149159"),
+    "cotman_01": (48.3742, 25.6383, "UA", "Berhomet pe Prut", "Берегомет", "Q4084274"),
+    "cotman_02": (48.4689, 25.6033, "UA", "Clivești", "Хлівище", "Q4498126"),
+    "cotman_04": (48.4856, 25.6328, "UA", "Davidești", "Давидівці", "Q4153644"),
+    "cotman_05": (48.3611, 25.6917, "UA", "Dubăuți", "Дубівці", "Q4169310"),
+    "cotman_06": (48.4581, 25.6386, "UA", "Havrilești", "Гаврилівці", "Q4131259"),
+    "cotman_08": (48.4521, 25.6723, "UA", "Ivancăuți", "Іванківці", "Q4195856"),
+    "cotman_13": (48.4144, 25.6331, "UA", "Orășeni", "Оршівці", "Q4337282"),
+    "cotman_15": (48.3833, 25.6167, "UA", "Piedecăuți", "П'ядиківці", "Q4385478"),
+    "cotman_16": (48.3772, 25.6675, "UA", "Revăcăuți", "Реваківці", "Q4391620"),
+
+    # Gura Humorului disambiguations
+    "gura_humorului_00": (47.5539, 25.8886, "RO", "Gura Humorului", "Гура-Гуморулуй", "Q568621"),
+    "gura_humorului_02": (47.4856, 26.0289, "RO", "Băișești", "Беїшешть", "Q12723154"),
+    "gura_humorului_04": (47.5280, 25.8810, "RO", "Bori (Boureni, Gura Humorului)", "Борі", "Q568621"),
+    "gura_humorului_14": (47.7439, 25.8058, "RO", "Dealu Ederii (Lichtenberg)", "Дялу-Едерій", "Q12726525"),
+    "gura_humorului_18": (47.5403, 26.1103, "RO", "Vornicenii Mari (Ioseffalva)", "Ворніченій-Марь", "Q12743683"),
+    "gura_humorului_26": (47.6863, 25.8937, "RO", "Poieni-Solca", "Поєнь-Солка", "Q2720390"),
+    "gura_humorului_29": (47.5472, 26.0681, "RO", "Ciprian Porumbescu (Stupca)", "Чипріан-Порумбеску", "Q2680098"),
+    "gura_humorului_30": (47.4608, 25.9739, "RO", "Valea Seacă (Valea-Sacă)", "Валя-Сяке", "Q12743154"),
+
+    # Rădăuți disambiguations & twin colonies
+    "radauti_00": (47.8425, 25.9192, "RO", "Rădăuți", "Редеуць", "Q335834"),
+    "radauti_01": (47.8825, 25.9322, "RO", "Măneuți (Andreasfalva)", "Манеуць", "Q12736025"),
+    "radauti_02": (47.8075, 25.9735, "RO", "Bădeuți (Badeuț român)", "Бадеуць", "Q12723121"),
+    "radauti_03": (47.8012, 25.9665, "RO", "Bădeuți (Badeuț nemțesc)", "Німецькі Бадеуць", "Q12723121"),
+    "radauti_06": (47.8936, 25.6897, "RO", "Gura Putnei (Carlsberg)", "Гура-Путней", "Q12729699"),
+    "radauti_09": (47.9050, 25.8855, "RO", "Frătăuții Vechi (românești)", "Старі Фратівці", "Q2680015"),
+    "radauti_10": (47.9110, 25.8695, "RO", "Frătăuții Vechi (nemțești)", "Німецькі Старі Фратівці", "Q2680015"),
+    "radauti_11": (47.7989, 25.7364, "RO", "Voievodeasa (Fürstenthal)", "Воєводяса", "Q12743635"),
+    "radauti_18": (47.8260, 25.9860, "RO", "Satu Mare (român)", "Сату-Маре", "Q2680005"),
+    "radauti_19": (47.8345, 25.9790, "RO", "Satu Mare (nemțesc)", "Німецьке Сату-Маре", "Q2680005"),
+    "radauti_20": (47.8736, 25.2117, "UA", "Seletin", "Селятин", "Q2028212"),
+    "radauti_23": (47.7942, 25.2106, "RO", "Izvoarele Sucevei (Șipotul Cameral)", "Ізвоареле-Сучевей", "Q16892989"),
+
+    # Siret disambiguations & twin colonies
+    "siret_00": (47.9531, 26.0669, "RO", "Siret", "Сірет", "Q749231"),
+    "siret_05": (47.9219, 26.1069, "RO", "Botoșanița Mare", "Ботошаніца-Маре", "Q12722603"),
+    "siret_08": (47.9358, 26.1786, "RO", "Cândești", "Киндешть", "Q2680157"),
+    "siret_10": (47.9439, 25.9325, "RO", "Climăuți", "Клімеуць", "Q12724529"),
+    "siret_12": (47.9711, 25.8814, "UA", "Fântâna Albă", "Біла Криниця", "Q860260"),
+    "siret_15": (47.9495, 26.1030, "RO", "Gropeni (Gropana)", "Гропень", "Q12729534"),
+    "siret_16": (47.8719, 26.0261, "RO", "Dornești (Hadicfalva)", "Дорнешть", "Q2680034"),
+    "siret_17": (48.0897, 25.9292, "UA", "Adâncata (Hliboca)", "Глибока", "Q1020031"),
+    "siret_21": (47.9597, 26.0486, "RO", "Mănăstioara (Sf. Onufrei)", "Менестіоара", "Q12736064"),
+    "siret_23": (48.0489, 26.1006, "UA", "Poieni-Bucovina (Bukivka)", "Буківка", "Q4098620"),
+    "siret_26": (47.9794, 26.1353, "RO", "Sinăuții de Jos", "Нижні Синівці", "Q12740821"),
+    "siret_27": (47.9978, 26.1264, "UA", "Sinăuții de Sus", "Верхні Синівці", "Q4108596"),
+    "siret_28": (48.0344, 26.1097, "UA", "Slobozia Berlincei", "Слобідка", "Q4423523"),
+    "siret_29": (48.0788, 26.0658, "UA", "Stăneștii de Jos (Siret)", "Станівці", "Q4439512"),
+    "siret_30": (48.0915, 26.0585, "UA", "Stăneștii de Sus (Siret)", "Станівці", "Q4439512"),
+    "siret_34": (48.0065, 26.0595, "UA", "Tereblecea (română)", "Тереблече", "Q4455586"),
+    "siret_35": (48.0155, 26.0520, "UA", "Tereblecea (nemțească)", "Німецьке Тереблече", "Q4455586"),
+    "siret_36": (47.7889, 26.0125, "RO", "Țibeni (Istensegits)", "Цибень", "Q12744181"),
+    "siret_37": (47.9917, 26.0408, "RO", "Vășcăuți (Mușenița)", "Вашківці", "Q12743519"),
+
+    # Storojineț disambiguations
+    "storojinet_00": (48.1636, 25.7161, "UA", "Storojineț", "Сторожинець", "Q149166"),
+    "storojinet_01": (48.0750, 25.5250, "UA", "Augustendorf (Bănila pe Siret)", "Банилів-Підгірний", "Q2576268"),
+    "storojinet_02": (48.0932, 25.4937, "UA", "Bănila pe Siret (Bănila Moldovenească)", "Банилів-Підгірний", "Q2576268"),
+    "storojinet_07": (48.0841, 25.8384, "UA", "Carapciu pe Siret", "Карапчів", "Q4214165"),
+    "storojinet_09": (48.0506, 25.6194, "UA", "Ciudei", "Чудей", "Q4517638"),
+    "storojinet_12": (47.9978, 25.5986, "UA", "Crasna Ilschi", "Красноїльськ", "Q1786741"),
+    "storojinet_13": (48.0210, 25.5630, "UA", "Crasna Putnei", "Красна Путна", "Q1786741"),
+    "storojinet_16": (48.0615, 25.6350, "UA", "Huta Nouă (Crăsnoșoara Nouă)", "Нова Красношора", "Q4322098"),
+    "storojinet_17": (48.0365, 25.5340, "UA", "Huta Veche (Crăsnoșoara Veche)", "Стара Красношора", "Q4439638"),
+    "storojinet_20": (48.2159, 25.5154, "UA", "Jadova", "Стара Жадова", "Q4439678"),
+    "storojinet_22": (48.0492, 25.7163, "UA", "Pătrăuții pe Siret", "Нижні Петрівці / Верхні Петрівці", "Q4319034"),
+    "storojinet_25": (48.2344, 25.6317, "UA", "Slobozia Comăreștilor", "Слобода-Комарівці", "Q4423493"),
+
+    # Suceava disambiguations
+    "suceava_00": (47.6475, 26.2556, "RO", "Suceava", "Сучава", "Q181210"),
+    "suceava_04": (47.6694, 26.1856, "RO", "Buninți (Mihoveni)", "Бунінць", "Q12735584"),
+    "suceava_05": (47.8025, 26.1535, "RO", "Călinești-Cuparencu", "Келінешть-Купаренку", "Q12107817"),
+    "suceava_06": (47.7758, 26.1356, "RO", "Călinești-Enache", "Келінешть", "Q12109531"),
+    "suceava_07": (47.5625, 26.4792, "RO", "Chilișeni", "Кілішень", "Q12116439"),
+    "suceava_12": (47.7417, 26.1353, "RO", "Dărmănești (Hatna)", "Дерменешть", "Q2680088"),
+    "suceava_13": (47.7689, 26.0964, "RO", "Iacobești (Fogadjisten)", "Якобешть", "Q12730350"),
+    "suceava_16": (47.6745, 26.2355, "RO", "Ițcani (gară)", "Іцкань", "Q6103667"),
+    "suceava_17": (47.6850, 26.2240, "RO", "Ițcanii Noi", "Нові Іцкань", "Q6103667"),
+    "suceava_18": (47.7319, 26.2044, "RO", "Lipoveni", "Ліповень", "Q12732304"),
+    "suceava_20": (47.5697, 26.1786, "RO", "Liteni (Moara)", "Літень", "Q12732346"),
+    "suceava_21": (47.6119, 25.9839, "RO", "Liteni / Liuzii Humorului", "Люзій-Гуморулуй", "Q12732346"),
+    "suceava_26": (47.7219, 26.1894, "RO", "Pătrăuți", "Петреуць", "Q2680115"),
+    "suceava_31": (47.5745, 26.4627, "RO", "Poieni-Suceava (Ruși-Poieni)", "Поєнь-Сучава", "Q12143175"),
+    "suceava_34": (47.7700, 26.0850, "RO", "Slobozia Sucevei (Slobozia Milișăuțului)", "Слобозія-Сучевей", "Q12741008"),
+
+    # Vășcăuți disambiguations
+    "vascauti_00": (48.3811, 25.5078, "UA", "Vășcăuți pe Ceremuș", "Вашківці", "Q149162"),
+    "vascauti_02": (48.3580, 25.3434, "UA", "Bănila pe Ceremuș (Bănila Rusească)", "Банилів", "Q4077323"),
+    "vascauti_04": (48.3419, 25.5794, "UA", "Călinești pe Ceremuș", "Кальнівці", "Q4210557"),
+    "vascauti_05": (48.3278, 25.4564, "UA", "Carapciu pe Ceremuș", "Карапчів", "Q4214167"),
+    "vascauti_10": (48.3211, 25.6463, "UA", "Ostra pe Prut", "Остра", "Q2094376"),
+    "vascauti_11": (48.3869, 25.4200, "UA", "Slobozia Bănilei", "Слобода-Банилів", "Q4423487"),
+    "vascauti_12": (48.3215, 25.5678, "UA", "Stăneștii de Jos (pe Ceremuș)", "Нижні Станівці", "Q4319044"),
+    "vascauti_13": (48.2980, 25.5934, "UA", "Stăneștii de Sus (pe Ceremuș)", "Верхні Станівці", "Q4108609"),
+    "vascauti_15": (48.3357, 25.5302, "UA", "Voloca pe Ceremuș", "Волока", "Q4123843"),
+
+    # Vijnița disambiguations
+    "vijnita_00": (48.2481, 25.1944, "UA", "Vijnița", "Вижниця", "Q149154"),
+    "vijnita_02": (48.1819, 25.3489, "UA", "Berhomet pe Siret", "Берегомет", "Q1020038"),
+    "vijnita_04": (48.0489, 25.0519, "UA", "Chiselița", "Киселиці", "Q4222083"),
+    "vijnita_07": (48.0653, 24.9711, "UA", "Câmpulung Rusesc (Dovhopillea)", "Довгопілля", "Q4165359"),
+    "vijnita_10": (48.1986, 25.4308, "UA", "Lucavăț pe Siret", "Лукавці", "Q4268536"),
+    "vijnita_18": (48.0686, 25.0258, "UA", "Gura Putilei (Ust-Putyla)", "Усть-Путила", "Q4478355"),
+    "vijnita_20": (48.2342, 25.1586, "UA", "Rivna (Vijnița)", "Рівня", "Q4395237"),
+    "vijnita_23": (47.9936, 25.0878, "UA", "Putila (Storonețul Putilei)", "Путила", "Q1020066"),
+    "vijnita_24": (48.0460, 25.3370, "UA", "Șipotul Privat (Șepit pe Siret)", "Шепіт", "Q4522959"),
+    "vijnita_26": (48.2136, 25.1764, "UA", "Vijenca", "Виженка", "Q4110855"),
+
+    # Zastavna disambiguations
+    "zastavna_00": (48.5231, 25.8439, "UA", "Zastavna", "Заставна", "Q149152"),
+    "zastavna_03": (48.5822, 25.6493, "UA", "Borăuți", "Борівці", "Q4094450"),
+    "zastavna_06": (48.5808, 25.6808, "UA", "Chiseleu", "Киселів", "Q4222085"),
+    "zastavna_10": (48.6347, 25.8294, "UA", "Culeuți", "Кулівці", "Q4246281"),
+    "zastavna_15": (48.5992, 26.0219, "UA", "Mitcău", "Митків", "Q4296712"),
+    "zastavna_17": (48.5739, 25.9714, "UA", "Ocna Bucovinei (Vikno)", "Вікно", "Q4332589"),
+}
+
+
+def norm(s):
+    if not s:
+        return ""
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = s.lower().replace("ł", "l").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def cyr_to_lat(s):
+    table = {
+        'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ie','ж':'j','з':'z',
+        'и':'y','і':'i','ї':'ii','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p',
+        'р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'t','ч':'ci','ш':'s','щ':'sci',
+        'ь':'','ю':'iu','я':'ia','’':'',"'":''
+    }
+    return "".join(table.get(ch, ch) for ch in s.lower())
+
+
+# Exact communes of BH Siret that lie in Romania today (the other 19 of Siret lie in Ukraine today;
+# in BH Rădăuți all lie in Romania except Seletin #20; Câmpulung, Gura Humorului, Suceava are 100% RO;
+# Cernăuți, Coțman, Vășcăuți, Vijnița, Storojineț, Zastavna are 100% UA):
+SIRET_IN_ROMANIA = {0, 1, 2, 3, 4, 5, 6, 8, 10, 14, 15, 16, 19, 20, 21, 25, 26, 32, 36, 37}
+
+
+def classify_modern_country(dcode: str, nr: int) -> str:
+    if dcode in ("campulung", "gura_humorului", "suceava"):
+        return "RO"
+    if dcode in ("cernauti_urban", "cernauti_rural", "cotman", "vascauti", "vijnita", "storojinet", "zastavna"):
+        return "UA"
+    if dcode == "radauti":
+        return "UA" if nr == 20 else "RO"
+    if dcode == "siret":
+        return "RO" if nr in SIRET_IN_ROMANIA else "UA"
+    return "RO"
+
+
+def fetch_wikidata_and_wikipedia(wd_ids):
+    """Batch-fetches Romanian/Ukrainian/German/English labels, Wikipedia titles & extracts via Wikidata + MediaWiki API."""
+    headers = {"User-Agent": "Bukovina1910CartographicProject/1.0 (https://geo-spatial.org)"}
+    wd_info = {}
+    unique_wds = sorted({w for w in wd_ids if w and w.startswith("Q")})
+
+    # 1. Wikidata wbgetentities in batches of 50
+    for i in range(0, len(unique_wds), 50):
+        batch = unique_wds[i:i+50]
+        url = (
+            "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
+            f"&ids={'|'.join(batch)}&props=labels|descriptions|sitelinks"
+            "&languages=ro|uk|de|en&sitefilter=rowiki|ukwiki|dewiki|enwiki"
+        )
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for qid, ent in data.get("entities", {}).items():
+                    lbls = ent.get("labels", {})
+                    descs = ent.get("descriptions", {})
+                    slinks = ent.get("sitelinks", {})
+                    wd_info[qid] = {
+                        "label_ro": (lbls.get("ro") or {}).get("value", ""),
+                        "label_uk": (lbls.get("uk") or {}).get("value", ""),
+                        "label_de": (lbls.get("de") or {}).get("value", ""),
+                        "desc_ro": (descs.get("ro") or {}).get("value", ""),
+                        "desc_en": (descs.get("en") or {}).get("value", ""),
+                        "rowiki": (slinks.get("rowiki") or {}).get("title", ""),
+                        "ukwiki": (slinks.get("ukwiki") or {}).get("title", ""),
+                        "dewiki": (slinks.get("dewiki") or {}).get("title", ""),
+                        "enwiki": (slinks.get("enwiki") or {}).get("title", ""),
+                    }
+        except Exception as e:
+            print(f"Wikidata batch {i} error: {e}")
+
+    # 2. Fetch intro extracts from ro.wikipedia.org in batches of 20 (MediaWiki exintro limit is 20 per call!)
+    ro_titles = sorted({v["rowiki"] for v in wd_info.values() if v.get("rowiki")})
+    ro_extracts = {}
+
+    def fetch_ro_batch(titles):
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "format": "json",
+            "prop": "extracts",
+            "exintro": "1",
+            "explaintext": "1",
+            "redirects": "1",
+            "titles": "|".join(titles),
+        })
+        url = f"https://ro.wikipedia.org/w/api.php?{params}"
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            d = json.loads(resp.read().decode("utf-8"))
+            q = d.get("query", {})
+            redir = {r["from"]: r["to"] for r in q.get("redirects", [])}
+            pages = {}
+            for pid, pg in q.get("pages", {}).items():
+                if "extract" in pg and pg["extract"].strip():
+                    pages[pg["title"]] = pg["extract"].strip()
+            out = {}
+            for t in titles:
+                tgt = redir.get(t, t)
+                if tgt in pages:
+                    out[t] = pages[tgt]
+            return out
+
+    batches = [ro_titles[i:i+20] for i in range(0, len(ro_titles), 20)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for res in ex.map(fetch_ro_batch, batches):
+            ro_extracts.update(res)
+
+    print(f"Fetched {len(wd_info)} Wikidata entities and {len(ro_extracts)} Romanian Wikipedia extracts")
+    return wd_info, ro_extracts
+
+
+# Curated historical notes for notable Bukovinian landmarks, colonies, monasteries & towns
+CURATED_NOTES_RO = {
+    "cernauti_urban_00": "Capitala Ducatului Bucovinei, atestată documentar la 8 octombrie 1408 în privilegiul comercial al lui Alexandru cel Bun; sediul Universității «Francisco-Josephina» (1875, unde Ion I. Nistor a fost profesor și rector) și al Mitropoliei Bucovinei și Dalmației (reședința mitropolitană proiectată de Josef Hlávka).",
+    "radauti_00": "Vechi centru urban și prima reședință episcopală a Țării Moldovei; adăpostește Mănăstirea Bogdana (ctitoria lui Bogdan I, necropola primilor voievozi mușatini) și celebra herghelie imperială înființată în 1792.",
+    "suceava_00": "Cetatea de Scaun a Moldovei între 1388 și 1564; până în 1918 a fost oraș de frontieră al Ducatului Bucovinei la hotarul cu Regatul României (punctul vamal și feroviar Ițcani–Burdujeni).",
+    "campulung_00": "Centrul străvechiului «Ocol al Câmpulungului Moldovenesc», cunoscut în cronicile moldovenești pentru autonomia sa obștească de tip «republică țărănească» (descrisă de Dimitrie Cantemir în Descriptio Moldaviae).",
+    "campulung_27": "Stațiune balneoclimaterică renumită în Imperiul Austro-Ungar; la 1 octombrie 1913 a devenit reședința celei de-a douăsprezecea căpitănii districtuale (Bezirkshauptmannschaft Dorna-Watra) a Bucovinei.",
+    "siret_00": "Unul dintre cele mai vechi orașe ale Moldovei medievale, fostă reședință domnească în secolul al XIV-lea (Lațcu și Petru Mușat) și sediu al unei episcopii catolice medievale (1371).",
+    "gura_humorului_00": "Oraș-stațiune la confluența Humorului cu Moldova, dezvoltat rapid în a doua jumătate a secolului al XIX-lea ca nod forestier, administrativ și climateric; reședință de căpitănie din 1893.",
+    "gura_humorului_31": "Adăpostește celebra Mănăstire Voroneț (ctitoria lui Ștefan cel Mare din 1488), supranumită «Capela Sixtină a Estului» pentru fresca Judecății de Apoi și «albastrul de Voroneț».",
+    "gura_humorului_20": "Vatra istorică a Mănăstirii Humorului (ctitorită în 1530 de marele logofăt Toader Bubuiog), monument UNESCO cu pictură exterioară din secolul al XVI-lea.",
+    "radauti_17": "Adăpostește Mănăstirea Putna (1466–1469), prima ctitorie și necropola lui Ștefan cel Mare; locul marii Serbări de la Putna din august 1871 organizate de Mihai Eminescu, Ioan Slavici și Ciprian Porumbescu.",
+    "radauti_22": "Adăpostește Mănăstirea Sucevița (ctitorie a familiei Movilă, sfârșitul secolului al XVI-lea), ultimul mare ansamblu monastic moldovenesc cu frescă exterioară integral păstrată.",
+    "campulung_28": "Adăpostește Mănăstirea Moldovița (ctitorită de Petru Rareș în 1532, pictată în 1537), monument emblematic al artei medievale moldovenești.",
+    "gura_humorului_01": "Vechi sat răzeșesc și boieresc, renumit pentru Biserica «Tăierea Capului Sf. Ioan Botezătorul» din Arbore (1502, ctitoria hatmanului Luca Arbore).",
+    "suceava_24": "Localitate dezvoltată în jurul Mănăstirii Dragomirna (1609, ctitoria mitropolitului Anastasie Crimca), împreună cu o importantă colonie germană șvăbească stabilită în 1787.",
+    "suceava_26": "Adăpostește Biserica Sfânta Cruce din Pătrăuți (1487), cea mai veche ctitorie păstrată în forma originală a lui Ștefan cel Mare.",
+    "gura_humorului_08": "Important centru al exploatării sării gemă în Bucovina habsburgică (Salina Cacica, deschisă în 1791), colonizat cu mineri polonezi din Bochnia și Wieliczka, ruteni și germani.",
+    "siret_12": "Fântâna Albă (Bila Krînîțea), întemeiată în 1784 de lipoveni staroveri, devenită din 1846 sediul mondial al Mitropoliei Ortodoxe de Rit Vechi; locul tragicului masacru de la 1 aprilie 1941.",
+    "siret_16": "Hadikfalva (azi Dornești), cea mai mare dintre cele cinci colonii ale secuilor bucovineni, întemeiată în 1785 și numită după feldmareșalul conte András Hadik, guvernator militar al Bucovinei.",
+    "radauti_01": "Andrásfalva (azi Măneuți), colonie a secuilor bucovineni întemeiată în 1786 pe moșia mănăstirească secularizată din lunca Sucevei.",
+    "siret_36": "Istensegíts (azi Țibeni), una dintre primele colonii ale secuilor din Bucovina (1776/1777), al cărei nume maghiar înseamnă «Doamne-ajută».",
+    "suceava_13": "Fogadjisten (azi Iacobești), colonie secuiască întemeiată în 1776 în apropierea Sucevei.",
+    "gura_humorului_18": "Józseffalva (azi Vornicenii Mari / Tolova), colonie de secui bucovineni întemeiată în 1785 și numită în onoarea împăratului Iosif al II-lea.",
+    "gura_humorului_29": "Stupca (azi Ciprian Porumbescu), satul în care a copilărit, a compus și s-a stins din viață compozitorul Ciprian Porumbescu (1853–1883), unde tatăl său Iraclie Porumbescu a slujit ca preot.",
+    "radauti_25": "Vicovu de Sus — localitatea natală a istoricului Ion I. Nistor (născut la 4/17 august 1876 în cătunul Bivolărie din Vicovu de Sus), autorul Hărții Etnografice a Bucovinei.",
+    "cernauti_rural_33": "Sadagura — târg istoric întemeiat în timpul războiului ruso-turc (monetăria baronului Gartenberg, 1771), devenit în secolul al XIX-lea renumit centru al hasidismului (dinastia rabinică Ruzhin-Sadgora).",
+    "cernauti_rural_02": "Boian — mare așezare românească pe valea Prutului, punct strategic de frontieră la triplexul istoric dintre Bucovina (Austro-Ungaria), Basarabia (Imperiul Rus) și Regatul României.",
+    "campulung_14": "Iacobeni — principalul centru minier și metalurgic din Carpații Bucovinei habsburgice (mine de mangan și fier exploatate de familia Manz și apoi de Fondul Bisericesc Ortodox, colonizate cu mineri țipțeri germani din Zips).",
+    "vijnita_00": "Vijnița — poartă de intrare în Carpații Huțulilor la ieșirea Ceremușului din munți, important centru comercial al plutăritului, al meșteșugurilor huțule și al dinastiei hasidice Vizhnitz.",
+    "vijnita_23": "Storonețul Putilei (Putila) — inima etnografică a Huțulșcinei bucovinene pe valea râului Putila, asociată cu legenda haiducului Lukian Kobîlițea și cu scriitorul Iurii Fedkovîci.",
+}
+
+
+def main():
+    with open("data/bukovina-1910.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    with open(os.path.join(SCRATCH, "osm_places.json"), encoding="utf-8") as f:
+        osm_places_raw = json.load(f)["elements"]
+
+    # Cache Wikidata/Wikipedia results locally so re-runs are instant
+    cache_file = os.path.join(SCRATCH, "wiki_cache.json")
+
+    # Index OSM places
+    places = []
+    for el in osm_places_raw:
+        lat = el.get("lat") or (el.get("center") or {}).get("lat")
+        lon = el.get("lon") or (el.get("center") or {}).get("lon")
+        if lat is None or lon is None:
+            continue
+        tags = el.get("tags", {})
+        names_raw = set()
+        for k, v in tags.items():
+            if k in ("name", "name:ro", "name:de", "name:uk", "name:pl", "name:hu", "old_name", "old_name:ro", "old_name:de", "alt_name", "alt_name:ro", "official_name"):
+                for part in re.split(r"[;,/]", v):
+                    part = part.strip()
+                    if part:
+                        names_raw.add(part)
+                        names_raw.add(cyr_to_lat(part))
+        places.append({
+            "osm_id": f"{el['type']}/{el['id']}",
+            "lat": float(lat),
+            "lon": float(lon),
+            "place": tags.get("place", ""),
+            "name": tags.get("name", ""),
+            "name_ro": tags.get("name:ro", ""),
+            "name_uk": tags.get("name:uk", ""),
+            "name_de": tags.get("name:de", ""),
+            "wikidata": tags.get("wikidata", ""),
+            "wikipedia": tags.get("wikipedia", ""),
+            "cands": {norm(x) for x in names_raw if len(norm(x)) >= 2},
+        })
+
+    prelim = []
+    for r in rows:
+        rid = r["id"]
+        dcode = r["district_code"]
+        lat0, lat1, lon0, lon1 = DISTRICT_BBOX[dcode]
+
+        if rid in KNOWN_COORDS_OVERRIDE:
+            lat, lon, ctry, m_ro, m_uk, wd = KNOWN_COORDS_OVERRIDE[rid]
+            prelim.append((r, lat, lon, ctry, m_ro, m_uk, "", wd))
+            continue
+
+        q_names = set()
+        base_ro = re.sub(r"\s*\([^)]*\)", "", r["name_ro"]).strip()
+        q_names.add(norm(base_ro))
+        q_simple = re.sub(r"\b(pe|langa|am|nad)\s+\w+$", "", norm(base_ro)).strip()
+        if len(q_simple) >= 3:
+            q_names.add(q_simple)
+        for p in r["name_1900_trilingual"].split(","):
+            p = re.sub(r"\bauch\b.*", "", p).strip()
+            np_ = norm(p)
+            if len(np_) >= 3:
+                q_names.add(np_)
+
+        extra = set()
+        for qn in q_names:
+            if qn.endswith("ti"):
+                extra.add(qn[:-1])
+            if qn.endswith("t"):
+                extra.add(qn + "i")
+        q_names |= {x for x in extra if len(x) >= 3}
+
+        best = None
+        best_score = -1.0
+        for pl in places:
+            if not (lat0 <= pl["lat"] <= lat1 and lon0 <= pl["lon"] <= lon1):
+                continue
+            sim = 0.0
+            for qn in q_names:
+                if qn in pl["cands"]:
+                    sim = 1.0
+                    break
+                for cn in pl["cands"]:
+                    r_sim = difflib.SequenceMatcher(None, qn, cn).ratio()
+                    if r_sim > sim:
+                        sim = r_sim
+            rank_bonus = 0.03 if pl["place"] in ("city", "town", "village") else 0.0
+            if sim + rank_bonus > best_score:
+                best_score = sim + rank_bonus
+                best = pl
+
+        assert best is not None, f"No match for {rid} {r['name_ro']}"
+        ctry = classify_modern_country(dcode, int(r["nr"]))
+        m_ro = best["name_ro"] or (best["name"] if ctry == "RO" else r["name_ro"])
+        m_uk = best["name_uk"] or (best["name"] if ctry == "UA" else "")
+        prelim.append((r, best["lat"], best["lon"], ctry, m_ro, m_uk, best["name_de"], best["wikidata"]))
+
+    # Fetch Wikidata & Wikipedia extracts (with disk cache)
+    if os.path.exists(cache_file):
+        with open(cache_file, encoding="utf-8") as cf:
+            cached = json.load(cf)
+            wd_info, ro_extracts = cached["wd_info"], cached["ro_extracts"]
+        print(f"Loaded cached {len(wd_info)} Wikidata & {len(ro_extracts)} Wikipedia extracts")
+    else:
+        wd_list = [x[7] for x in prelim]
+        wd_info, ro_extracts = fetch_wikidata_and_wikipedia(wd_list)
+        with open(cache_file, "w", encoding="utf-8") as cf:
+            json.dump({"wd_info": wd_info, "ro_extracts": ro_extracts}, cf, ensure_ascii=False)
+
+    features = []
+    ro_count = ua_count = 0
+    for r, lat, lon, ctry, m_ro, m_uk, m_de, wd in prelim:
+        rid = r["id"]
+        if ctry == "RO":
+            ro_count += 1
+            ctry_ro, ctry_de = "România", "Rumänien"
+            admin_ro = "Județul Suceava, România"
+            admin_de = "Kreis Suceava, Rumänien"
+        else:
+            ua_count += 1
+            ctry_ro, ctry_de = "Ucraina", "Ukraine"
+            admin_ro = "Regiunea Cernăuți, Ucraina"
+            admin_de = "Oblast Tscherniwzi, Ukraine"
+
+        wdi = wd_info.get(wd, {})
+        if wdi.get("label_ro") and ctry == "UA" and rid not in KNOWN_COORDS_OVERRIDE:
+            m_ro = wdi["label_ro"]
+        if wdi.get("label_uk") and not m_uk:
+            m_uk = wdi["label_uk"]
+        if not m_de:
+            # Take first part of 1900 trilingual name (Austrian German official name!)
+            m_de = r["name_1900_trilingual"].split(",")[0].strip() or wdi.get("label_de", r["name_ro"])
+
+        rowiki_title = wdi.get("rowiki", "")
+        ukwiki_title = wdi.get("ukwiki", "")
+        wiki_url = ""
+        if rowiki_title:
+            wiki_url = f"https://ro.wikipedia.org/wiki/{urllib.parse.quote(rowiki_title.replace(' ', '_'))}"
+        elif ukwiki_title:
+            wiki_url = f"https://uk.wikipedia.org/wiki/{urllib.parse.quote(ukwiki_title.replace(' ', '_'))}"
+
+        raw_ext = ro_extracts.get(rowiki_title, "")
+        # Clean & trim Wikipedia extract to 2-3 crisp sentences
+        if raw_ext:
+            raw_ext = re.sub(r"\s+", " ", raw_ext).strip()
+            sents = re.split(r"(?<=[.!?])\s+", raw_ext)
+            short_ext = " ".join(sents[:3])
+            if len(short_ext) > 520:
+                short_ext = short_ext[:517].rsplit(" ", 1)[0] + "…"
+        else:
+            short_ext = ""
+
+        curated = CURATED_NOTES_RO.get(rid, "")
+        if curated and short_ext:
+            hist_summary = f"{curated} {short_ext}"
+            if len(hist_summary) > 680:
+                hist_summary = curated + " " + sents[0]
+        elif curated:
+            hist_summary = curated
+        elif short_ext:
+            hist_summary = short_ext
+        else:
+            # Build an accurate historical-administrative summary from the 1900/1910 census & administrative metadata
+            court_clean = r["court_1900"].split(",")[0].replace("I. ", "").replace("II. ", "").replace("III. ", "").strip()
+            hist_summary = (
+                f"Localitate istorică din Ducatul Bucovinei (în 1910 în căpitănia districtuală {r['district_ro']}"
+                + (f", ocolul judecătoresc {court_clean}" if court_clean else "")
+                + f"), situată astăzi în {admin_ro}."
+            )
+
+        # Numeric conversions & dominant ethnicity calculation for 1910 and 1900
+        t1910 = int(r["total_1910"])
+        t1900 = int(r["total_1900"])
+        n_groups_1910 = {
+            "romani": int(r["nistor_romani"]),
+            "ruteni": int(r["nistor_ruteni"]),
+            "hutani": int(r["nistor_hutani"]),
+            "evrei": int(r["nistor_evrei"]),
+            "germani": int(r["nistor_germani"]),
+            "poloni": int(r["nistor_poloni"]),
+            "maghiari": int(r["nistor_maghiari"]),
+            "lipoveni": int(r["nistor_lipoveni"]),
+            "altii": int(r["nistor_altii"]),
+        }
+        dom_1910 = max(n_groups_1910.items(), key=lambda kv: kv[1])[0]
+        dom_1910_pct = round(100.0 * n_groups_1910[dom_1910] / max(1, t1910), 1)
+
+        # 1900 Nistor-equivalent groups (applying same Hutsul/Lipovan regional lens for clean 1900<->1910 comparison!)
+        rut1900_raw = int(r["ruteni_1900"])
+        is_hutsul = int(r["nistor_hutani"]) > 0 and int(r["nistor_ruteni"]) == 0
+        lip1900 = 0
+        for m_lip in re.findall(r"(\d+)\s*Lippowaner", r["note_1900"]):
+            lip1900 += int(m_lip)
+        if rid == "siret_12" and lip1900 == 0:
+            lip1900 = rut1900_raw
+        rut1900_rem = max(0, rut1900_raw - lip1900)
+        hut1900 = rut1900_rem if is_hutsul else 0
+        rut1900_nist = 0 if is_hutsul else rut1900_rem
+
+        n_groups_1900 = {
+            "romani": int(r["romani_1900"]),
+            "ruteni": rut1900_nist,
+            "hutani": hut1900,
+            "evrei": int(r["evrei_1900"]),
+            "germani": int(r["germani_1900"]),
+            "poloni": int(r["poloni_1900"]),
+            "maghiari": int(r["maghiari_1900"]),
+            "lipoveni": lip1900,
+            "altii": int(r["altii_1900"]),
+        }
+        dom_1900 = max(n_groups_1900.items(), key=lambda kv: kv[1])[0] if t1900 > 0 else dom_1910
+        pct_change_1900_1910 = round(100.0 * (t1910 - t1900) / t1900, 1) if t1900 > 0 else 0.0
+
+        # Nistor symbol class (matching original legend!)
+        if rid == "cernauti_urban_00":
+            sym_class = "cernauti"
+        elif r["status"] == "suburbie":
+            sym_class = "suburbie"
+        elif r["status"] == "oras":
+            sym_class = "oras_10_20k" if t1910 >= 10000 else "oras"
+        elif r["status"] == "targ":
+            sym_class = "targ"
+        else:
+            if t1910 >= 5000:
+                sym_class = "sat_5000_10000"
+            elif t1910 >= 2500:
+                sym_class = "sat_2500_5000"
+            elif t1910 >= 1000:
+                sym_class = "sat_1000_2500"
+            else:
+                sym_class = "sat_sub_1000"
+
+        props = {
+            "id": rid,
+            "district_code": r["district_code"],
+            "district_ro": r["district_ro"],
+            "district_de": r["district_de"],
+            "nr": int(r["nr"]),
+            "name_1910_ro": r["name_ro"],
+            "name_1910_de": m_de,
+            "name_modern_ro": m_ro,
+            "name_modern_uk": m_uk,
+            "name_1900_trilingual": r["name_1900_trilingual"],
+            "status": r["status"],
+            "nistor_sym_class": sym_class,
+            "country_today": ctry,
+            "country_today_ro": ctry_ro,
+            "country_today_de": ctry_de,
+            "admin_today_ro": admin_ro,
+            "admin_today_de": admin_de,
+            "lat": round(lat, 5),
+            "lon": round(lon, 5),
+            "area_ha": int(r["area_ha"]),
+            "houses_1900": int(r["houses_1900"]),
+            "density_1910_km2": round(t1910 / (int(r["area_ha"]) / 100.0), 1) if int(r["area_ha"]) > 0 else None,
+            # 1910 Nistor ethnographic
+            "total_1910": t1910,
+            "romani_1910": n_groups_1910["romani"],
+            "ruteni_1910": n_groups_1910["ruteni"],
+            "hutani_1910": n_groups_1910["hutani"],
+            "evrei_1910": n_groups_1910["evrei"],
+            "germani_1910": n_groups_1910["germani"],
+            "poloni_1910": n_groups_1910["poloni"],
+            "maghiari_1910": n_groups_1910["maghiari"],
+            "lipoveni_1910": n_groups_1910["lipoveni"],
+            "altii_1910": n_groups_1910["altii"],
+            "dominant_1910": dom_1910,
+            "dominant_1910_pct": dom_1910_pct,
+            # 1910 Official Austrian Umgangssprache
+            "lang1910_romanian": int(r["lang1910_romanian"]),
+            "lang1910_ruthenian": int(r["lang1910_ruthenian"]),
+            "lang1910_german": int(r["lang1910_german"]),
+            "lang1910_polish": int(r["lang1910_polish"]),
+            "lang1910_bms": int(r["lang1910_bms"]),
+            "lang1910_magyar": int(r["lang1910_magyar"]),
+            "lang1910_other": int(r["lang1910_other"]),
+            # 1900 Linked Census
+            "total_1900": t1900,
+            "romani_1900": n_groups_1900["romani"],
+            "ruteni_1900": n_groups_1900["ruteni"],
+            "hutani_1900": n_groups_1900["hutani"],
+            "evrei_1900": n_groups_1900["evrei"],
+            "germani_1900": n_groups_1900["germani"],
+            "poloni_1900": n_groups_1900["poloni"],
+            "maghiari_1900": n_groups_1900["maghiari"],
+            "lipoveni_1900": n_groups_1900["lipoveni"],
+            "altii_1900": n_groups_1900["altii"],
+            "dominant_1900": dom_1900,
+            "rel1900_orthodox": int(r["rel1900_orthodox"]),
+            "rel1900_catholic_all": int(r["rel1900_catholic_all"]),
+            "rel1900_greek_catholic": int(r["rel1900_greek_catholic"]),
+            "pop_diff_1900_1910": t1910 - t1900,
+            "pop_pct_change_1900_1910": pct_change_1900_1910,
+            # Historical & Wiki enrichment
+            "wikidata_id": wd,
+            "wikipedia_url": wiki_url,
+            "history_ro": hist_summary,
+        }
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [round(lon, 5), round(lat, 5)]},
+            "properties": props,
+        })
+
+    # Also add an aggregate feature or property for Czernowitz Grand Total (85,458) as drawn on Nistor's map!
+    cz_subs = [f["properties"] for f in features if f["properties"]["district_code"] == "cernauti_urban"]
+    for f in features:
+        if f["properties"]["id"] == "cernauti_urban_00":
+            f["properties"]["cernauti_metro_1910"] = sum(x["total_1910"] for x in cz_subs)
+            f["properties"]["cernauti_metro_1900"] = sum(x["total_1900"] for x in cz_subs)
+            f["properties"]["cernauti_metro_breakdown_1910"] = {
+                k: sum(x[f"{k}_1910"] for x in cz_subs)
+                for k in ["romani", "ruteni", "hutani", "evrei", "germani", "poloni", "maghiari", "lipoveni", "altii"]
+            }
+            f["properties"]["cernauti_metro_breakdown_1900"] = {
+                k: sum(x[f"{k}_1900"] for x in cz_subs)
+                for k in ["romani", "ruteni", "hutani", "evrei", "germani", "poloni", "maghiari", "lipoveni", "altii"]
+            }
+
+    fc = {"type": "FeatureCollection", "features": features}
+    geojson_path = "data/bukovina-localities-enriched.geojson"
+    with open(geojson_path, "w", encoding="utf-8") as f:
+        json.dump(fc, f, ensure_ascii=False, indent=2)
+
+    # Export GeoParquet (serialize nested dict fields to JSON string for clean Arrow schema)
+    gdf_rows = []
+    for f in features:
+        p = dict(f["properties"])
+        for k in list(p.keys()):
+            if isinstance(p[k], dict):
+                p[k] = json.dumps(p[k], ensure_ascii=False)
+        p["geometry"] = Point(f["geometry"]["coordinates"])
+        gdf_rows.append(p)
+    gdf = gpd.GeoDataFrame(gdf_rows, crs="EPSG:4326")
+    parquet_path = "data/bukovina-localities-enriched.parquet"
+    gdf.to_parquet(parquet_path, index=False)
+
+    print(f"SUCCESS: Spatialized & enriched {len(features)} localities ({ro_count} in Romania, {ua_count} in Ukraine)")
+    print(f"Saved {geojson_path} ({os.path.getsize(geojson_path)/1024:.1f} KB) and {parquet_path} ({os.path.getsize(parquet_path)/1024:.1f} KB)")
+
+
+if __name__ == "__main__":
+    main()

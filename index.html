@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă | geo-spatial.org</title>
+  <meta name="description" content="Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910 (MapLibre GL JS, PMTiles, GeoParquet, uPlot)." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="./favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app-shell is-classic-mode">
+    <!-- MapLibre GL JS Canvas -->
+    <main id="map" class="map-canvas" aria-label="Harta etnografică interactivă a Bucovinei (1910)"></main>
+
+    <!-- Classic Mode 100% Vector SVG Frame, Ferro/Paris Neatline, Coat of Arms, Title & Legend -->
+    <div id="classic-overlay" class="classic-overlay"></div>
+
+    <!-- Modern Mode Structured Legend & Interactive Color Key -->
+    <aside id="modern-legend-panel" class="modern-legend-panel" aria-label="Explicația culorilor și legenda hărții" hidden></aside>
+
+    <!-- Compact Top Floating Control Bar (Always accessible in both Classic & Modern modes) -->
+    <header class="top-control-dock" role="toolbar" aria-label="Comenzi principale ale hărții">
+      <div class="dock-segment" role="group" aria-label="Mod de afișare">
+        <button type="button" id="btn-mode-classic" class="seg-btn is-active" aria-pressed="true">Clasic (Nistor 1910)</button>
+        <button type="button" id="btn-mode-modern" class="seg-btn" aria-pressed="false">Modern (Positron)</button>
+      </div>
+
+      <div class="dock-segment" role="group" aria-label="Limba hărții">
+        <button type="button" id="btn-lang-ro" class="seg-btn is-active" aria-pressed="true" title="Versiunea în limba română (Scara 1:300.000)">RO</button>
+        <button type="button" id="btn-lang-de" class="seg-btn" aria-pressed="false" title="Deutsche Ausgabe (Maßstab 1:350.000)">DE</button>
+      </div>
+
+      <div class="dock-select-wrap">
+        <label for="select-view-mode" class="sr-only">Informație afișată</label>
+        <select id="select-view-mode" class="dock-select" aria-label="Informație tematică afișată"></select>
+      </div>
+
+      <div class="dock-actions">
+        <button type="button" id="btn-toggle-drawer" class="dock-btn" aria-expanded="false" title="Panou straturi, căutare și hartă scanată georeferențiată">
+          <span>Straturi & Căutare</span>
+        </button>
+        <button type="button" id="btn-open-explorer" class="dock-btn dock-btn-accent" command="show-modal" commandfor="explorer-dialog">
+          <span>Analiză 1900↔1910 & Studiu</span>
+        </button>
+        <button type="button" id="btn-fit-bounds" class="dock-btn" title="Reîncadrează întregul Ducat al Bucovinei">
+          <span>Încadrează</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Side Control Panel (Search, Georeferenced Raster Tiles, Switches, Active Legend) -->
+    <aside id="control-drawer" class="control-drawer" aria-label="Straturi, căutare și opțiuni cartografice" hidden>
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawer-title" class="drawer-title">Control cartografic</h2>
+          <p id="drawer-subtitle" class="drawer-subtitle">Ducatul Bucovinei · 341 localități (1900 & 1910)</p>
+        </div>
+        <button type="button" id="btn-close-drawer" class="icon-close-btn" aria-label="Închide panoul">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Search locality -->
+        <div class="control-block">
+          <label for="locality-search" class="block-label" id="lbl-search">Caută localitate (RO / DE / UA)</label>
+          <div class="search-box-wrap">
+            <input type="search" id="locality-search" class="search-input" placeholder="Ex: Cernăuți, Rădăuți, Vijnița, Sadagura, Fântâna Albă…" autocomplete="off" />
+            <ul id="search-results" class="search-results" hidden></ul>
+          </div>
+        </div>
+
+        <!-- Active View Mode Description -->
+        <div class="control-block mode-info-card">
+          <p id="view-mode-desc" class="mode-desc-text"></p>
+          <div id="active-filter-pill" class="active-filter-pill" hidden>
+            <span id="active-filter-text"></span>
+            <button type="button" id="btn-clear-ethnic-filter" class="pill-clear-btn">✕</button>
+          </div>
+        </div>
+
+        <!-- Georeferenced Original Scans -->
+        <div class="control-block">
+          <label for="select-raster-overlay" class="block-label" id="lbl-raster">Hartă istorică georeferențiată</label>
+          <select id="select-raster-overlay" class="panel-select">
+            <option value="none">Oprit (afișare 100% vectorială)</option>
+            <option value="ro">Harta originală în limba română (1:300.000)</option>
+            <option value="de">Harta originală în limba germană (1:350.000)</option>
+          </select>
+          <div id="raster-opacity-row" class="slider-row" hidden>
+            <label for="input-raster-opacity" id="lbl-opacity">Opacitate scanare: <strong id="val-opacity">78%</strong></label>
+            <input type="range" id="input-raster-opacity" min="0" max="100" value="78" />
+          </div>
+        </div>
+
+        <!-- Accessible Native Switch Toggles -->
+        <div class="control-block switches-list">
+          <label class="switch-row">
+            <span id="lbl-district-choro">Coropletă pe căpitănii (districte 1910)</span>
+            <input type="checkbox" id="sw-district-choro" switch />
+          </label>
+          <label class="switch-row">
+            <span id="lbl-modern-border">Frontiera actuală România–Ucraina</span>
+            <input type="checkbox" id="sw-modern-border" switch />
+          </label>
+          <label class="switch-row">
+            <span id="lbl-railways">Căi ferate istorice (OSM vectorial)</span>
+            <input type="checkbox" id="sw-railways" switch />
+          </label>
+          <label class="switch-row">
+            <span id="lbl-suburbs">Separă cele 5 suburbii ale Cernăuților</span>
+            <input type="checkbox" id="sw-suburbs" switch />
+          </label>
+          <label class="switch-row">
+            <span id="lbl-labels">Afișează denumirile în hartă</span>
+            <input type="checkbox" id="sw-labels" switch checked />
+          </label>
+        </div>
+
+        <!-- Multi-select Group Filter inside Drawer -->
+        <div class="control-block">
+          <div class="block-label-row">
+            <span class="block-label" id="lbl-interactive-legend">Filtru pe grupuri</span>
+            <button type="button" id="btn-reset-ethnic" class="link-mini-btn" hidden>Resetează</button>
+          </div>
+          <div id="drawer-ethnic-grid" class="drawer-ethnic-grid"></div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="control-block kpi-mini-grid">
+          <div class="kpi-mini">
+            <span class="kpi-mini-lbl">Populație civilă 1910</span>
+            <strong class="kpi-mini-val">794.869</strong>
+            <small class="kpi-mini-sub">800.098 cu garnizoana</small>
+          </div>
+          <div class="kpi-mini">
+            <span class="kpi-mini-lbl">Populație civilă 1900</span>
+            <strong class="kpi-mini-val">728.252</strong>
+            <small class="kpi-mini-sub">730.195 cu garnizoana</small>
+          </div>
+          <div class="kpi-mini" title="149 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul României (județul Suceava), însumând 295.446 locuitori la 1910.">
+            <span class="kpi-mini-lbl">Azi în România 🇷🇴</span>
+            <strong class="kpi-mini-val">149 localități</strong>
+            <small class="kpi-mini-sub">295.446 loc. (1910) · Jud. Suceava</small>
+          </div>
+          <div class="kpi-mini" title="192 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul Ucrainei (regiunea Cernăuți), însumând 499.423 locuitori la 1910.">
+            <span class="kpi-mini-lbl">Azi în Ucraina 🇺🇦</span>
+            <strong class="kpi-mini-val">192 localități</strong>
+            <small class="kpi-mini-sub">499.423 loc. (1910) · Reg. Cernăuți</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mouseover Interactive Hovercard (with live uPlot chart!) -->
+    <div id="hover-card" class="hover-card" hidden aria-live="off">
+      <div class="hc-header">
+        <div>
+          <div class="hc-badges">
+            <span id="hc-country-badge" class="country-badge"></span>
+            <span id="hc-district-badge" class="district-badge"></span>
+          </div>
+          <h3 id="hc-title" class="hc-title"></h3>
+          <p id="hc-subtitle" class="hc-subtitle"></p>
+        </div>
+        <div class="hc-pop-box">
+          <span class="hc-pop-lbl">1910</span>
+          <strong id="hc-pop-1910" class="hc-pop-val"></strong>
+          <small id="hc-pop-delta" class="hc-pop-delta"></small>
+        </div>
+      </div>
+
+      <div id="hc-breakdown-pills" class="hc-pills"></div>
+
+      <div class="hc-chart-title">Comparație etnică 1900 vs. 1910 (uPlot)</div>
+      <div id="hc-uplot" class="hc-uplot"></div>
+
+      <p id="hc-history" class="hc-history"></p>
+      <div class="hc-footer" id="hc-footer">Clic pe diagramă pentru fișa enciclopedică completă & analiza Umgangssprache</div>
+    </div>
+
+    <!-- Pinned Locality Detail Inspector (on Click) -->
+    <section id="locality-inspector" class="locality-inspector" aria-labelledby="insp-title" hidden>
+      <div class="insp-head">
+        <div>
+          <div class="hc-badges">
+            <span id="insp-country-badge" class="country-badge"></span>
+            <span id="insp-district-badge" class="district-badge"></span>
+          </div>
+          <h2 id="insp-title" class="insp-title"></h2>
+          <p id="insp-names" class="insp-names"></p>
+        </div>
+        <button type="button" id="btn-close-inspector" class="icon-close-btn" aria-label="Închide fișa localității">✕</button>
+      </div>
+
+      <div class="insp-body">
+        <div class="insp-metrics" id="insp-metrics"></div>
+
+        <div class="insp-history-box">
+          <p id="insp-history" class="insp-history-text"></p>
+          <div id="insp-links" class="insp-links"></div>
+        </div>
+
+        <div class="insp-chart-block">
+          <h3 class="insp-sec-title">Evoluția pe grupuri etnice: 1900 vs. 1910</h3>
+          <div id="insp-chart-decade" class="insp-uplot"></div>
+        </div>
+
+        <div class="insp-chart-block">
+          <h3 class="insp-sec-title">1910: Etnografic (Nistor) vs. Limba de conversație (Viena)</h3>
+          <div id="insp-chart-method" class="insp-uplot"></div>
+        </div>
+
+        <div class="insp-table-mini-wrap" id="insp-breakdown-table"></div>
+      </div>
+    </section>
+
+    <!-- Native Modal Dialog: Explorer Table (341 localities), 1900<->1910 Analytics & Historical/Cartographic Study -->
+    <dialog id="explorer-dialog" closedby="any" aria-labelledby="explorer-dialog-title">
+      <div class="modal-shell">
+        <header class="modal-header">
+          <div>
+            <p class="modal-eyebrow">Proiect special de Ziua Bucovinei · geo-spatial.org</p>
+            <h1 id="explorer-dialog-title" class="modal-title">Bucovina la 1900 și 1910 — Analiză demografică, tabel explorator și studiu istoric-cartografic</h1>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="modal-close-btn" autofocus aria-label="Închide fereastra">Închide (Esc)</button>
+          </form>
+        </header>
+
+        <div class="tabs-container">
+          <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Secțiuni de analiză și documentare">
+            <button type="button" role="tab" id="tab-btn-compare" aria-selected="true" focusgroupstart>Comparație 1900 ↔ 1910 & Căpitănii</button>
+            <button type="button" role="tab" id="tab-btn-table" aria-selected="false">Tabel complet (341 localități)</button>
+            <button type="button" role="tab" id="tab-btn-study" aria-selected="false">Studiu istoric & analiză cartografică</button>
+            <button type="button" role="tab" id="tab-btn-impl" aria-selected="false">Implementare</button>
+          </div>
+
+          <!-- Tab Panel 1: 1900 <-> 1910 Comparative Analytics -->
+          <div role="tabpanel" id="panel-compare" aria-labelledby="tab-btn-compare" tabindex="0">
+            <div class="tabpanel-inner" id="compare-dashboard-content"></div>
+          </div>
+
+          <!-- Tab Panel 2: Accessible Sortable & Responsive Table of all 341 localities -->
+          <div role="tabpanel" id="panel-table" aria-labelledby="tab-btn-table" hidden="until-found">
+            <div class="tabpanel-inner">
+              <div class="table-controls-bar">
+                <input type="search" id="table-filter-input" class="search-input" placeholder="Filtrează după nume român, german, ucrainean sau căpitănie…" aria-label="Filtrează localitățile în tabel" />
+                <select id="table-filter-district" class="panel-select" aria-label="Filtrează după căpitănia din 1910">
+                  <option value="all">Toate cele 12 unități (1910)</option>
+                </select>
+                <select id="table-filter-country" class="panel-select" aria-label="Filtrează după țara actuală">
+                  <option value="all">România + Ucraina (341)</option>
+                  <option value="RO">🇷🇴 România astăzi (149)</option>
+                  <option value="UA">🇺🇦 Ucraina astăzi (192)</option>
+                </select>
+                <span id="table-count-badge" class="count-badge">341 localități</span>
+              </div>
+
+              <p id="table-sort-status" role="status" class="visually-hidden"></p>
+
+              <div tabindex="0" role="region" aria-labelledby="loc-table-caption" class="table-wrapper">
+                <table id="loc-table">
+                  <caption id="loc-table-caption" class="sr-only">Recensămintele din 1900 și 1910 pe localități în Ducatul Bucovinei (clic pe antet pentru sortare, clic pe rând pentru localizare pe hartă)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort">Localitate (1910 / azi)<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort">Căpitănie<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort">Țară azi<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="loc-table" command="--sort">Pop. 1910<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Pop. 1900<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Δ %<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Români<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Ruteni<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Huțani<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Evrei<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Nemți<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Poloni<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Magh./Lip.<span class="sort-icon" aria-hidden="true"></span></button></th>
+                    </tr>
+                  </thead>
+                  <tbody id="loc-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Panel 3: Scholarly Historical & Cartographic Study -->
+          <div role="tabpanel" id="panel-study" aria-labelledby="tab-btn-study" hidden="until-found">
+            <div class="tabpanel-inner study-prose" id="study-article-container"></div>
+          </div>
+
+          <!-- Tab Panel 4: Technical Implementation, Open Source Stack & Open Data Downloads -->
+          <div role="tabpanel" id="panel-impl" aria-labelledby="tab-btn-impl" hidden="until-found">
+            <div class="tabpanel-inner study-prose" id="impl-article-container"></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

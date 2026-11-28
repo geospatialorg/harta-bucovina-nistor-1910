@@ -1,0 +1,463 @@
+/**
+ * Pure Vector SVG Classic Cartographic Frame, Dual Ferro/Paris Neatline,
+ * Title Cartouche, Coat of Arms, Color Key, and Legend for Ion I. Nistor's 1910 Map.
+ *
+ * Dynamically projects the historical MGI Ferro/Paris meridians and parallels
+ * onto the live MapLibre viewport at 60 FPS!
+ */
+
+import { ETHNIC_GROUPS, I18N } from './config.js';
+
+const PARIS_OFFSET_DEG = 2 + 20 / 60 + 14.025 / 3600; // 2.337229° E of Greenwich
+// Small MGI Hermannskogel -> WGS84 shift in Bukovina (~ -0.0055° lon)
+const MGI_LON_SHIFT = -0.0055;
+
+function parisLonToWgs(parisLon) {
+  return parisLon + PARIS_OFFSET_DEG + MGI_LON_SHIFT;
+}
+
+export class ClassicCartographicFrame {
+  constructor({ map, container, onToggleEthnicGroup }) {
+    this.map = map;
+    this.container = container;
+    this.onToggleEthnicGroup = onToggleEthnicGroup;
+    this.lang = 'ro';
+    this.visible = true;
+    this.selectedEthnics = new Set();
+    this.compactCartouches = false;
+
+    this._buildDOM();
+    this._bindEvents();
+  }
+
+  _buildDOM() {
+    this.container.innerHTML = `
+      <svg class="classic-neatline-svg" id="classic-neatline-svg" aria-hidden="true"></svg>
+
+      <!-- Top-Left Title Cartouche (100% Vector HTML/SVG Typography) -->
+      <div class="classic-cartouche classic-title-box" id="classic-title-box"></div>
+
+      <!-- Top-Right Vector Coat of Arms -->
+      <div class="classic-cartouche classic-coat-box" id="classic-coat-box">
+        <img id="classic-coat-img" src="./assets/stema-ro.svg" alt="Stema Ducatului Bucovinei" />
+      </div>
+
+      <!-- Bottom-Left Vector Color Key (Interactive!) -->
+      <div class="classic-cartouche classic-colors-box" id="classic-colors-box"></div>
+
+      <!-- Bottom-Right Vector Legend + Live Graphic Scale Bar -->
+      <div class="classic-cartouche classic-legend-box" id="classic-legend-box"></div>
+
+      <!-- Subtle toggle to collapse/restore corner cartouches when inspecting corners -->
+      <button type="button" class="classic-cartouche-toggle" id="classic-cartouche-toggle" title="Ascunde/afișează cartușele și legenda clasică">
+        Cartușe & Legendă
+      </button>
+    `;
+
+    this.svgEl = this.container.querySelector('#classic-neatline-svg');
+    this.titleEl = this.container.querySelector('#classic-title-box');
+    this.coatImgEl = this.container.querySelector('#classic-coat-img');
+    this.colorsEl = this.container.querySelector('#classic-colors-box');
+    this.legendEl = this.container.querySelector('#classic-legend-box');
+    this.toggleBtn = this.container.querySelector('#classic-cartouche-toggle');
+
+    this.toggleBtn.addEventListener('click', () => {
+      this.compactCartouches = !this.compactCartouches;
+      this.container.classList.toggle('cartouches-minimized', this.compactCartouches);
+    });
+
+    this.renderStaticCartouches();
+  }
+
+  _bindEvents() {
+    const update = () => {
+      if (this.visible) this.updateNeatlineAndScale();
+    };
+    this.map.on('move', update);
+    this.map.on('resize', update);
+  }
+
+  setLanguage(lang) {
+    this.lang = lang;
+    this.coatImgEl.src = lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
+    this.coatImgEl.alt = lang === 'de' ? 'Wappen des Herzogtums Bukowina' : 'Stema Ducatului Bucovinei';
+    this.renderStaticCartouches();
+    this.updateNeatlineAndScale();
+  }
+
+  setVisible(visible) {
+    this.visible = visible;
+    this.container.hidden = !visible;
+    if (visible) {
+      this.renderStaticCartouches();
+      this.updateNeatlineAndScale();
+    }
+  }
+
+  setSelectedEthnics(groupSet) {
+    this.selectedEthnics = new Set(groupSet || []);
+    this.renderStaticCartouches();
+  }
+
+  renderStaticCartouches() {
+    const t = I18N[this.lang];
+
+    // 1. Title Cartouche (faithful to RO 1:300.000 vs DE 1:350 000 lithographic plates)
+    if (this.lang === 'ro') {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap">
+          <div class="nt-line1">HARTA ETNOGRAFICĂ</div>
+          <div class="nt-small">A</div>
+          <div class="nt-main">BUCOVINEI</div>
+          <div class="nt-sub">INTOCMITĂ PE TEMEIUL RECENZĂMÂNTULUI</div>
+          <div class="nt-sub2">OFICIAL DIN 1910</div>
+          <div class="nt-small">DE</div>
+          <div class="nt-author">I. Nistor</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale">Scara. 1 : 300.000</div>
+          <svg class="nt-ornament" viewBox="0 0 110 10" aria-hidden="true">
+            <line x1="15" y1="3" x2="43" y2="3" stroke="#231c18" stroke-width="1"/>
+            <line x1="15" y1="6.5" x2="43" y2="6.5" stroke="#231c18" stroke-width="1"/>
+            <rect x="49" y="2.5" width="4" height="4.5" fill="#231c18"/>
+            <circle cx="46" cy="4.8" r="1.1" fill="#231c18"/>
+            <circle cx="56" cy="4.8" r="1.1" fill="#231c18"/>
+            <line x1="60" y1="3" x2="88" y2="3" stroke="#231c18" stroke-width="1"/>
+            <line x1="60" y1="6.5" x2="88" y2="6.5" stroke="#231c18" stroke-width="1"/>
+          </svg>
+        </div>
+      `;
+    } else {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap">
+          <div class="nt-line1">ETHNOGRAPHISCHE LANDKARTE</div>
+          <div class="nt-small">der</div>
+          <div class="nt-main">BUKOWINA</div>
+          <div class="nt-sub2">nach der Volkszählung von 1910</div>
+          <div class="nt-small">von</div>
+          <div class="nt-author">I. Nistor</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale">Maßstab 1 : 350 000</div>
+          <svg class="nt-ornament" viewBox="0 0 110 10" aria-hidden="true">
+            <line x1="15" y1="3" x2="43" y2="3" stroke="#231c18" stroke-width="1"/>
+            <line x1="15" y1="6.5" x2="43" y2="6.5" stroke="#231c18" stroke-width="1"/>
+            <rect x="49" y="2.5" width="4" height="4.5" fill="#231c18"/>
+            <circle cx="46" cy="4.8" r="1.1" fill="#231c18"/>
+            <circle cx="56" cy="4.8" r="1.1" fill="#231c18"/>
+            <line x1="60" y1="3" x2="88" y2="3" stroke="#231c18" stroke-width="1"/>
+            <line x1="60" y1="6.5" x2="88" y2="6.5" stroke="#231c18" stroke-width="1"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    // 2. Color Key (Explicația culorilor / Farbenerklärung — supports multi-select!)
+    const groups8 = ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
+    const hasFilter = this.selectedEthnics.size > 0;
+    this.colorsEl.innerHTML = `
+      <div class="classic-colors-title">${t.classicColorTitle}</div>
+      <div class="classic-colors-list">
+        ${groups8.map((g) => {
+          const isSel = this.selectedEthnics.has(g.key);
+          const isDim = hasFilter && !isSel;
+          return `
+            <button type="button" class="classic-color-item ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dimmed' : ''}" aria-pressed="${isSel}" data-ethnic="${g.key}">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="8.2" fill="${g.color}" stroke="#231c18" stroke-width="1.2"/>
+              </svg>
+              <span>${g[this.lang]}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+    this.colorsEl.querySelectorAll('.classic-color-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.ethnic;
+        if (this.onToggleEthnicGroup) this.onToggleEthnicGroup(key);
+      });
+    });
+
+    // 3. Legend (LEGENDA / LEGENDE) + Dynamic SVG Scale Bar placeholder
+    this.legendEl.innerHTML = `
+      <div class="classic-leg-header">${t.classicLegendTitle}</div>
+      <div class="classic-leg-borders">
+        <div class="cleg-row">
+          <svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true">
+            <line x1="2" y1="6" x2="62" y2="6" stroke="#ec996b" stroke-width="4" opacity="0.65"/>
+            <line x1="2" y1="6" x2="62" y2="6" stroke="#231c18" stroke-width="1.5"/>
+            <path d="M8,3 v6 M18,3 v6 M28,3 v6 M38,3 v6 M48,3 v6 M58,3 v6" stroke="#231c18" stroke-width="1.1"/>
+          </svg>
+          <span>${t.legImperial}</span>
+        </div>
+        <div class="cleg-row">
+          <svg width="56" height="12" viewBox="0 0 56 12" aria-hidden="true">
+            <line x1="2" y1="6" x2="54" y2="6" stroke="#231c18" stroke-width="1.1" stroke-dasharray="5,3"/>
+          </svg>
+          <span>${t.legSubdistrict}</span>
+        </div>
+        <div class="cleg-row">
+          <svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true">
+            <line x1="2" y1="6" x2="62" y2="6" stroke="#ec996b" stroke-width="3.2" opacity="0.55"/>
+            <line x1="2" y1="6" x2="62" y2="6" stroke="#231c18" stroke-width="1.2"/>
+            <path d="M10,3.5 v5 M22,3.5 v5 M34,3.5 v5 M46,3.5 v5 M58,3.5 v5" stroke="#231c18" stroke-width="0.9"/>
+          </svg>
+          <span>${t.legBukovina}</span>
+        </div>
+        <div class="cleg-row">
+          <svg width="56" height="12" viewBox="0 0 56 12" aria-hidden="true">
+            <line x1="2" y1="4.5" x2="54" y2="4.5" stroke="#231c18" stroke-width="1.1"/>
+            <line x1="2" y1="7.5" x2="54" y2="7.5" stroke="#231c18" stroke-width="1.1"/>
+          </svg>
+          <span>${t.legCapDistrict}</span>
+        </div>
+        <div class="cleg-row">
+          <svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true">
+            <line x1="2" y1="6" x2="62" y2="6" stroke="#231c18" stroke-width="1.2" stroke-dasharray="9,3,2,3"/>
+          </svg>
+          <span>${t.legDistrict}</span>
+        </div>
+        <div class="cleg-row">
+          <svg width="56" height="12" viewBox="0 0 56 12" aria-hidden="true">
+            <line x1="2" y1="6" x2="54" y2="6" stroke="#231c18" stroke-width="1.1"/>
+          </svg>
+          <span>${t.legCapSubdistrict}</span>
+        </div>
+      </div>
+
+      <div class="classic-leg-circles">
+        <div class="cleg-col">
+          <div class="cleg-sym">
+            <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#231c18" stroke-width="1.1"/><circle cx="13" cy="13" r="8" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+            <span>${t.legTown}</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" style="margin-left:6px"><circle cx="9" cy="9" r="6.8" fill="none" stroke="#231c18" stroke-width="1.6"/></svg>
+            <span>${t.legMarket}</span>
+          </div>
+          <div class="cleg-sym">
+            <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="#231c18" stroke-width="1.2"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+            <span>${t.legCzernowitz}</span>
+          </div>
+          <div class="cleg-sym">
+            <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.2" fill="none" stroke="#231c18" stroke-width="1.1"/><circle cx="13" cy="13" r="7.8" fill="none" stroke="#231c18" stroke-width="1"/></svg>
+            <span>${t.legTown10_20}</span>
+          </div>
+        </div>
+        <div class="cleg-col">
+          <div class="cleg-sym">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+            <span>${t.legVil5_10}</span>
+          </div>
+          <div class="cleg-sym">
+            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+            <span>${t.legVil25_5}</span>
+          </div>
+          <div class="cleg-sym">
+            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+            <span>${t.legVil1_25}</span>
+          </div>
+          <div class="cleg-sym">
+            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.6" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+            <span>${t.legVilSub1}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="classic-scalebar-wrap" id="classic-scalebar-wrap"></div>
+    `;
+  }
+
+  updateNeatlineAndScale() {
+    const rect = this.container.getBoundingClientRect();
+    const W = rect.width;
+    const H = rect.height;
+    if (W < 100 || H < 100) return;
+
+    const t = I18N[this.lang];
+    const isSmall = W < 760;
+    const outerPad = isSmall ? 6 : 12;
+    const topBand = isSmall ? 20 : 26;
+    const botBand = isSmall ? 26 : 34;
+    const sideBand = isSmall ? 22 : 30;
+    const ladderW = 5;
+
+    const ix0 = outerPad + sideBand;
+    const ix1 = W - outerPad - sideBand;
+    const iy0 = outerPad + topBand;
+    const iy1 = H - outerPad - botBand;
+
+    const ox0 = outerPad;
+    const ox1 = W - outerPad;
+    const oy0 = outerPad;
+    const oy1 = H - outerPad - 10; // Reserve 10px below bottom frame for "Lito GÖBL-RASIDESCU București"
+
+    // Unproject inner neatline corners to compute exact live Ferro/Paris longitudes & latitudes along all 4 edges!
+    const nw = this.map.unproject([ix0, iy0]);
+    const ne = this.map.unproject([ix1, iy0]);
+    const sw = this.map.unproject([ix0, iy1]);
+    const se = this.map.unproject([ix1, iy1]);
+
+    const parts = [];
+
+    // 1. Cream margin mask outside inner neatline (covers vector map outside neatline cleanly!)
+    const maskPath = `M 0 0 H ${W} V ${H} H 0 Z M ${ix0} ${iy0} V ${iy1} H ${ix1} V ${iy0} Z`;
+    parts.push(`<path d="${maskPath}" fill="#faf7ef" fill-rule="evenodd"/>`);
+
+    // 2. Heavy outer lithographic double frame + inner ladder neatline frame
+    parts.push(`<rect x="${ox0}" y="${oy0}" width="${ox1 - ox0}" height="${oy1 - oy0}" fill="none" stroke="#231c18" stroke-width="2.6"/>`);
+    parts.push(`<rect x="${ox0 + 3.5}" y="${oy0 + 3.5}" width="${ox1 - ox0 - 7}" height="${oy1 - oy0 - 7}" fill="none" stroke="#231c18" stroke-width="0.7"/>`);
+    parts.push(`<rect x="${ix0 - ladderW}" y="${iy0 - ladderW}" width="${ix1 - ix0 + 2 * ladderW}" height="${iy1 - iy0 + 2 * ladderW}" fill="none" stroke="#231c18" stroke-width="1"/>`);
+    parts.push(`<rect x="${ix0}" y="${iy0}" width="${ix1 - ix0}" height="${iy1 - iy0}" fill="none" stroke="#231c18" stroke-width="1"/>`);
+
+    // Helper: 5-arcminute (1/12°) alternating black/white ladder subdivisions!
+    const stepDeg = 5 / 60; // 5'
+
+    // TOP LADDER: East of Ferro (= Paris + 20°)
+    const topParisMin = (nw.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
+    const topParisMax = (ne.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
+    const kTopStart = Math.floor(topParisMin / stepDeg);
+    const kTopEnd = Math.ceil(topParisMax / stepDeg);
+    for (let k = kTopStart; k <= kTopEnd; k++) {
+      const p0 = k * stepDeg;
+      const p1 = (k + 1) * stepDeg;
+      const xA = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p0), nw.lat]).x));
+      const xB = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p1), nw.lat]).x));
+      if (xB - xA > 0.5 && Math.abs(k) % 2 === 1) {
+        parts.push(`<rect x="${xA.toFixed(1)}" y="${iy0 - ladderW}" width="${(xB - xA).toFixed(1)}" height="${ladderW}" fill="#231c18"/>`);
+      }
+      // Every 30' (k % 6 === 0): draw meridian tick & Ferro label!
+      if (k % 6 === 0) {
+        const xTick = this.map.project([parisLonToWgs(p0), nw.lat]).x;
+        if (xTick >= ix0 + 8 && xTick <= ix1 - 8) {
+          parts.push(`<line x1="${xTick.toFixed(1)}" y1="${oy0 + 4}" x2="${xTick.toFixed(1)}" y2="${iy0}" stroke="#231c18" stroke-width="0.9"/>`);
+          const ferroDeg = p0 + 20.0;
+          const isWhole = Math.abs(ferroDeg - Math.round(ferroDeg)) < 1e-4;
+          const lbl = isWhole ? `${Math.round(ferroDeg)}°` : `30′`;
+          parts.push(`<text x="${(xTick + 4).toFixed(1)}" y="${iy0 - 8}" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+          if (Math.round(ferroDeg) === 43 && xTick + 95 < ix1) {
+            parts.push(`<text x="${(xTick + 32).toFixed(1)}" y="${iy0 - 8}" font-family="'Source Sans 3', sans-serif" font-size="10.5" fill="#231c18">${t.ferroLabel}</text>`);
+          }
+        }
+      }
+    }
+
+    // BOTTOM LADDER: East of Paris
+    const botParisMin = (sw.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
+    const botParisMax = (se.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
+    const kBotStart = Math.floor(botParisMin / stepDeg);
+    const kBotEnd = Math.ceil(botParisMax / stepDeg);
+    for (let k = kBotStart; k <= kBotEnd; k++) {
+      const p0 = k * stepDeg;
+      const p1 = (k + 1) * stepDeg;
+      const xA = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p0), sw.lat]).x));
+      const xB = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p1), sw.lat]).x));
+      if (xB - xA > 0.5 && Math.abs(k) % 2 === 1) {
+        parts.push(`<rect x="${xA.toFixed(1)}" y="${iy1}" width="${(xB - xA).toFixed(1)}" height="${ladderW}" fill="#231c18"/>`);
+      }
+      if (k % 6 === 0) {
+        const xTick = this.map.project([parisLonToWgs(p0), sw.lat]).x;
+        if (xTick >= ix0 + 8 && xTick <= ix1 - 8) {
+          parts.push(`<line x1="${xTick.toFixed(1)}" y1="${iy1}" x2="${xTick.toFixed(1)}" y2="${oy1 - 4}" stroke="#231c18" stroke-width="0.9"/>`);
+          const isWhole = Math.abs(p0 - Math.round(p0)) < 1e-4;
+          const lbl = isWhole ? `${Math.round(p0)}°` : `30′`;
+          parts.push(`<text x="${(xTick + 4).toFixed(1)}" y="${iy1 + 17}" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+          if (Math.round(p0) === 23 && xTick + 95 < ix1) {
+            parts.push(`<text x="${(xTick + 32).toFixed(1)}" y="${iy1 + 17}" font-family="'Source Sans 3', sans-serif" font-size="10.5" fill="#231c18">${t.parisLabel}</text>`);
+          }
+        }
+      }
+    }
+
+    // LEFT & RIGHT LADDERS: Latitude North
+    const latMin = Math.min(sw.lat, se.lat);
+    const latMax = Math.max(nw.lat, ne.lat);
+    const kLatStart = Math.floor(latMin / stepDeg);
+    const kLatEnd = Math.ceil(latMax / stepDeg);
+    for (let k = kLatStart; k <= kLatEnd; k++) {
+      const l0 = k * stepDeg;
+      const l1 = (k + 1) * stepDeg;
+      // Note screen Y increases southward!
+      const yA_L = Math.max(iy0, Math.min(iy1, this.map.project([nw.lng, l1]).y));
+      const yB_L = Math.max(iy0, Math.min(iy1, this.map.project([nw.lng, l0]).y));
+      if (yB_L - yA_L > 0.5 && Math.abs(k) % 2 === 1) {
+        parts.push(`<rect x="${ix0 - ladderW}" y="${yA_L.toFixed(1)}" width="${ladderW}" height="${(yB_L - yA_L).toFixed(1)}" fill="#231c18"/>`);
+        parts.push(`<rect x="${ix1}" y="${yA_L.toFixed(1)}" width="${ladderW}" height="${(yB_L - yA_L).toFixed(1)}" fill="#231c18"/>`);
+      }
+      if (k % 6 === 0) {
+        const yTickL = this.map.project([nw.lng, l0]).y;
+        const yTickR = this.map.project([ne.lng, l0]).y;
+        const isWhole = Math.abs(l0 - Math.round(l0)) < 1e-4;
+        const lbl = isWhole ? `${Math.round(l0)}°` : `30′`;
+        if (yTickL >= iy0 + 12 && yTickL <= iy1 - 12) {
+          parts.push(`<line x1="${ox0 + 4}" y1="${yTickL.toFixed(1)}" x2="${ix0}" y2="${yTickL.toFixed(1)}" stroke="#231c18" stroke-width="0.9"/>`);
+          parts.push(`<text x="${ox0 + 6}" y="${(yTickL - 3).toFixed(1)}" font-family="'Source Serif 4', Georgia, serif" font-size="11.5" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+        }
+        if (yTickR >= iy0 + 12 && yTickR <= iy1 - 12) {
+          parts.push(`<line x1="${ix1}" y1="${yTickR.toFixed(1)}" x2="${ox1 - 4}" y2="${yTickR.toFixed(1)}" stroke="#231c18" stroke-width="0.9"/>`);
+          parts.push(`<text x="${ix1 + 7}" y="${(yTickR - 3).toFixed(1)}" font-family="'Source Serif 4', Georgia, serif" font-size="11.5" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+        }
+      }
+    }
+
+    // Colophon below bottom-left outer frame ("Lito GÖBL-RASIDESCU București")
+    parts.push(`<text x="${ox0 + 4}" y="${H - 2}" font-family="'Source Sans 3', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.4" fill="#2b221e">${t.colophon}</text>`);
+
+    this.svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    this.svgEl.innerHTML = parts.join('');
+
+    // Update live dynamic Graphic Scale Bar inside Legend (`10 5 0 10 20 30 Km.`)
+    const scaleWrap = this.legendEl.querySelector('#classic-scalebar-wrap');
+    if (scaleWrap) {
+      const center = this.map.getCenter();
+      // Compute exact screen pixels per 10 km at current zoom & latitude
+      const dLon10km = 10.0 / (111.32 * Math.cos((center.lat * Math.PI) / 180));
+      const p0 = this.map.project([center.lng, center.lat]);
+      const p10 = this.map.project([center.lng + dLon10km, center.lat]);
+      const pxPer10km = Math.abs(p10.x - p0.x);
+
+      // Choose clean km unit so total 4-unit bar fits nicely (120..230 px) inside legend
+      let unitKm = 10;
+      if (pxPer10km * 4 > 250) unitKm = 5;
+      if (pxPer10km * 4 > 500) unitKm = 2;
+      if (pxPer10km * 4 > 1000) unitKm = 1;
+      if (pxPer10km * 4 < 90) unitKm = 20;
+
+      const uPx = pxPer10km * (unitKm / 10);
+      const totalPx = uPx * 4; // [-1u .. 0 .. +3u], just like Nistor's "10  5  0  10  20  30 Km"!
+      const halfUPx = uPx * 0.5;
+      const svgW = Math.max(150, Math.ceil(totalPx + 28));
+      const xStart = 12;
+      const xZero = xStart + uPx;
+
+      // Subdivide left [xStart .. xZero] into 10 tiny km ticks (just like Nistor's 10..5..0!)
+      let subTicks = '';
+      for (let i = 0; i <= 10; i++) {
+        const tx = xStart + (uPx * i) / 10;
+        subTicks += `<line x1="${tx.toFixed(1)}" y1="16" x2="${tx.toFixed(1)}" y2="20" stroke="#231c18" stroke-width="0.7"/>`;
+      }
+
+      scaleWrap.innerHTML = `
+        <div class="classic-scale-title">${t.legScale}</div>
+        <svg width="${svgW}" height="26" viewBox="0 0 ${svgW} 26" aria-label="${t.legScale}">
+          <line x1="${xStart}" y1="16" x2="${(xStart + totalPx).toFixed(1)}" y2="16" stroke="#231c18" stroke-width="1.1"/>
+          <line x1="${xStart}" y1="20" x2="${(xStart + totalPx).toFixed(1)}" y2="20" stroke="#231c18" stroke-width="1.1"/>
+          ${subTicks}
+          <line x1="${xStart}" y1="12" x2="${xStart}" y2="20" stroke="#231c18" stroke-width="1.1"/>
+          <line x1="${(xStart + halfUPx).toFixed(1)}" y1="13" x2="${(xStart + halfUPx).toFixed(1)}" y2="20" stroke="#231c18" stroke-width="1"/>
+          <line x1="${xZero.toFixed(1)}" y1="12" x2="${xZero.toFixed(1)}" y2="20" stroke="#231c18" stroke-width="1.2"/>
+          <line x1="${(xZero + uPx).toFixed(1)}" y1="12" x2="${(xZero + uPx).toFixed(1)}" y2="20" stroke="#231c18" stroke-width="1.1"/>
+          <line x1="${(xZero + 2 * uPx).toFixed(1)}" y1="12" x2="${(xZero + 2 * uPx).toFixed(1)}" y2="20" stroke="#231c18" stroke-width="1.1"/>
+          <line x1="${(xZero + 3 * uPx).toFixed(1)}" y1="12" x2="${(xZero + 3 * uPx).toFixed(1)}" y2="20" stroke="#231c18" stroke-width="1.1"/>
+          <text x="${xStart}" y="10" text-anchor="middle" font-size="8.5" fill="#231c18">${unitKm}</text>
+          <text x="${(xStart + halfUPx).toFixed(1)}" y="10" text-anchor="middle" font-size="8.5" fill="#231c18">${unitKm / 2}</text>
+          <text x="${xZero.toFixed(1)}" y="10" text-anchor="middle" font-size="8.5" font-weight="700" fill="#231c18">0</text>
+          <text x="${(xZero + uPx).toFixed(1)}" y="10" text-anchor="middle" font-size="8.5" fill="#231c18">${unitKm}</text>
+          <text x="${(xZero + 2 * uPx).toFixed(1)}" y="10" text-anchor="middle" font-size="8.5" fill="#231c18">${unitKm * 2}</text>
+          <text x="${(xZero + 3 * uPx).toFixed(1)}" y="10" text-anchor="middle" font-size="8.5" fill="#231c18">${unitKm * 3} Km</text>
+        </svg>
+      `;
+    }
+  }
+}
