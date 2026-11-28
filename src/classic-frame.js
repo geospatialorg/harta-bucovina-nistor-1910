@@ -30,7 +30,10 @@ export class ClassicCartographicFrame {
     this.viewMode = 'nistor_1910';
     this.visible = true;
     this.selectedEthnics = new Set();
-    this.compactCartouches = false;
+    this.compactCartouches = typeof window !== 'undefined' && (
+      (window.innerWidth >= 768 && window.innerWidth < 960) ||
+      window.innerHeight < 540
+    );
 
     this._buildDOM();
     this._bindEvents();
@@ -71,6 +74,7 @@ export class ClassicCartographicFrame {
       this.compactCartouches = !this.compactCartouches;
       this.container.classList.toggle('cartouches-minimized', this.compactCartouches);
     });
+    this.container.classList.toggle('cartouches-minimized', this.compactCartouches);
 
     this.renderStaticCartouches();
   }
@@ -112,6 +116,9 @@ export class ClassicCartographicFrame {
 
   renderStaticCartouches() {
     const t = I18N[this.lang];
+    if (this.toggleBtn && t.cartoucheToggle) {
+      this.toggleBtn.textContent = t.cartoucheToggle;
+    }
 
     // 1. Title Cartouche (faithful to RO 1:300.000 vs DE 1:350 000 lithographic plates)
     if (this.lang === 'ro') {
@@ -295,22 +302,34 @@ export class ClassicCartographicFrame {
     if (W < 100 || H < 100) return;
 
     const t = I18N[this.lang];
-    const isSmall = W < 760;
-    const outerPad = isSmall ? 6 : 12;
-    const topBand = isSmall ? 20 : 26;
-    const botBand = isSmall ? 26 : 34;
-    const sideBand = isSmall ? 22 : 30;
-    const ladderW = 5;
+    const isPhone = W < 768;
+    const outerPad = isPhone ? 4 : 12;
+    const topBand = isPhone ? 16 : 26;
+    const botBand = isPhone ? 18 : 34;
+    const sideBand = isPhone ? 19 : 30;
+    const ladderW = isPhone ? 4 : 5;
+    const degFontSize = isPhone ? '9.5' : '12';
+    const latFontSize = isPhone ? '9' : '11.5';
+    const subFontSize = isPhone ? '8.5' : '10.5';
 
-    const ix0 = outerPad + sideBand;
-    const ix1 = W - outerPad - sideBand;
-    const iy0 = outerPad + topBand;
-    const iy1 = H - outerPad - botBand;
+    let ox0 = outerPad;
+    let ox1 = W - outerPad;
+    let oy0 = outerPad;
+    let oy1 = H - outerPad - 10; // Reserve 10px below bottom frame for "Lito GÖBL-RASIDESCU București"
 
-    const ox0 = outerPad;
-    const ox1 = W - outerPad;
-    const oy0 = outerPad;
-    const oy1 = H - outerPad - 10; // Reserve 10px below bottom frame for "Lito GÖBL-RASIDESCU București"
+    if (isPhone) {
+      const topBarEl = document.getElementById('mobile-top-bar');
+      const botBarEl = document.getElementById('mobile-bottom-bar');
+      const topBarH = topBarEl && topBarEl.offsetHeight > 0 ? topBarEl.offsetHeight : 52;
+      const botBarH = botBarEl && botBarEl.offsetHeight > 0 ? botBarEl.offsetHeight : 58;
+      oy0 = topBarH + 3;
+      oy1 = H - botBarH - 11;
+    }
+
+    const ix0 = ox0 + sideBand;
+    const ix1 = ox1 - sideBand;
+    const iy0 = oy0 + topBand;
+    const iy1 = oy1 - botBand;
 
     // Unproject inner neatline corners to compute exact live Ferro/Paris longitudes & latitudes along all 4 edges!
     const nw = this.map.unproject([ix0, iy0]);
@@ -325,8 +344,8 @@ export class ClassicCartographicFrame {
     parts.push(`<path d="${maskPath}" fill="#faf7ef" fill-rule="evenodd"/>`);
 
     // 2. Heavy outer lithographic double frame + inner ladder neatline frame
-    parts.push(`<rect x="${ox0}" y="${oy0}" width="${ox1 - ox0}" height="${oy1 - oy0}" fill="none" stroke="#231c18" stroke-width="2.6"/>`);
-    parts.push(`<rect x="${ox0 + 3.5}" y="${oy0 + 3.5}" width="${ox1 - ox0 - 7}" height="${oy1 - oy0 - 7}" fill="none" stroke="#231c18" stroke-width="0.7"/>`);
+    parts.push(`<rect x="${ox0}" y="${oy0}" width="${ox1 - ox0}" height="${oy1 - oy0}" fill="none" stroke="#231c18" stroke-width="${isPhone ? '2.0' : '2.6'}"/>`);
+    parts.push(`<rect x="${ox0 + 3}" y="${oy0 + 3}" width="${ox1 - ox0 - 6}" height="${oy1 - oy0 - 6}" fill="none" stroke="#231c18" stroke-width="0.7"/>`);
     parts.push(`<rect x="${ix0 - ladderW}" y="${iy0 - ladderW}" width="${ix1 - ix0 + 2 * ladderW}" height="${iy1 - iy0 + 2 * ladderW}" fill="none" stroke="#231c18" stroke-width="1"/>`);
     parts.push(`<rect x="${ix0}" y="${iy0}" width="${ix1 - ix0}" height="${iy1 - iy0}" fill="none" stroke="#231c18" stroke-width="1"/>`);
 
@@ -350,13 +369,16 @@ export class ClassicCartographicFrame {
       if (k % 6 === 0) {
         const xTick = this.map.project([parisLonToWgs(p0), nw.lat]).x;
         if (xTick >= ix0 + 8 && xTick <= ix1 - 8) {
-          parts.push(`<line x1="${xTick.toFixed(1)}" y1="${oy0 + 4}" x2="${xTick.toFixed(1)}" y2="${iy0}" stroke="#231c18" stroke-width="0.9"/>`);
+          parts.push(`<line x1="${xTick.toFixed(1)}" y1="${oy0 + 3}" x2="${xTick.toFixed(1)}" y2="${iy0}" stroke="#231c18" stroke-width="0.9"/>`);
           const ferroDeg = p0 + 20.0;
           const isWhole = Math.abs(ferroDeg - Math.round(ferroDeg)) < 1e-4;
           const lbl = isWhole ? `${Math.round(ferroDeg)}°` : `30′`;
-          parts.push(`<text x="${(xTick + 4).toFixed(1)}" y="${iy0 - 8}" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
-          if (Math.round(ferroDeg) === 43 && xTick + 95 < ix1) {
-            parts.push(`<text x="${(xTick + 32).toFixed(1)}" y="${iy0 - 8}" font-family="'Source Sans 3', sans-serif" font-size="10.5" fill="#231c18">${t.ferroLabel}</text>`);
+          const lblY = isPhone ? iy0 - 5.5 : iy0 - 8;
+          parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+          const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), nw.lat]).x;
+          const minSpan = isPhone ? 82 : 108;
+          if (isWhole && Math.round(ferroDeg) === 43 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
+            parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.ferroLabel}</text>`);
           }
         }
       }
@@ -378,12 +400,15 @@ export class ClassicCartographicFrame {
       if (k % 6 === 0) {
         const xTick = this.map.project([parisLonToWgs(p0), sw.lat]).x;
         if (xTick >= ix0 + 8 && xTick <= ix1 - 8) {
-          parts.push(`<line x1="${xTick.toFixed(1)}" y1="${iy1}" x2="${xTick.toFixed(1)}" y2="${oy1 - 4}" stroke="#231c18" stroke-width="0.9"/>`);
+          parts.push(`<line x1="${xTick.toFixed(1)}" y1="${iy1}" x2="${xTick.toFixed(1)}" y2="${oy1 - 3}" stroke="#231c18" stroke-width="0.9"/>`);
           const isWhole = Math.abs(p0 - Math.round(p0)) < 1e-4;
           const lbl = isWhole ? `${Math.round(p0)}°` : `30′`;
-          parts.push(`<text x="${(xTick + 4).toFixed(1)}" y="${iy1 + 17}" font-family="'Source Serif 4', Georgia, serif" font-size="12" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
-          if (Math.round(p0) === 23 && xTick + 95 < ix1) {
-            parts.push(`<text x="${(xTick + 32).toFixed(1)}" y="${iy1 + 17}" font-family="'Source Sans 3', sans-serif" font-size="10.5" fill="#231c18">${t.parisLabel}</text>`);
+          const lblY = isPhone ? iy1 + 13 : iy1 + 17;
+          parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+          const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), sw.lat]).x;
+          const minSpan = isPhone ? 82 : 108;
+          if (isWhole && Math.round(p0) === 23 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
+            parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.parisLabel}</text>`);
           }
         }
       }
@@ -410,18 +435,19 @@ export class ClassicCartographicFrame {
         const isWhole = Math.abs(l0 - Math.round(l0)) < 1e-4;
         const lbl = isWhole ? `${Math.round(l0)}°` : `30′`;
         if (yTickL >= iy0 + 12 && yTickL <= iy1 - 12) {
-          parts.push(`<line x1="${ox0 + 4}" y1="${yTickL.toFixed(1)}" x2="${ix0}" y2="${yTickL.toFixed(1)}" stroke="#231c18" stroke-width="0.9"/>`);
-          parts.push(`<text x="${ox0 + 6}" y="${(yTickL - 3).toFixed(1)}" font-family="'Source Serif 4', Georgia, serif" font-size="11.5" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+          parts.push(`<line x1="${ox0 + 3}" y1="${yTickL.toFixed(1)}" x2="${ix0}" y2="${yTickL.toFixed(1)}" stroke="#231c18" stroke-width="0.9"/>`);
+          parts.push(`<text x="${ox0 + (isPhone ? 4 : 6)}" y="${(yTickL - 3).toFixed(1)}" font-family="'Source Serif 4', Georgia, serif" font-size="${latFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
         }
         if (yTickR >= iy0 + 12 && yTickR <= iy1 - 12) {
-          parts.push(`<line x1="${ix1}" y1="${yTickR.toFixed(1)}" x2="${ox1 - 4}" y2="${yTickR.toFixed(1)}" stroke="#231c18" stroke-width="0.9"/>`);
-          parts.push(`<text x="${ix1 + 7}" y="${(yTickR - 3).toFixed(1)}" font-family="'Source Serif 4', Georgia, serif" font-size="11.5" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
+          parts.push(`<line x1="${ix1}" y1="${yTickR.toFixed(1)}" x2="${ox1 - 3}" y2="${yTickR.toFixed(1)}" stroke="#231c18" stroke-width="0.9"/>`);
+          parts.push(`<text x="${ix1 + (isPhone ? 5 : 7)}" y="${(yTickR - 3).toFixed(1)}" font-family="'Source Serif 4', Georgia, serif" font-size="${latFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
         }
       }
     }
 
     // Colophon below bottom-left outer frame ("Lito GÖBL-RASIDESCU București")
-    parts.push(`<text x="${ox0 + 4}" y="${H - 2}" font-family="'Source Sans 3', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.4" fill="#2b221e">${t.colophon}</text>`);
+    const colophonY = isPhone ? oy1 + 9.5 : H - 2;
+    parts.push(`<text x="${ox0 + 4}" y="${colophonY}" font-family="'Public Sans', sans-serif" font-size="${isPhone ? '8.5' : '10.5'}" font-weight="600" letter-spacing="0.4" fill="#2b221e">${t.colophon}</text>`);
 
     this.svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
     this.svgEl.innerHTML = parts.join('');

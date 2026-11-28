@@ -67,6 +67,25 @@ let inspDecadeChart = null;
 let inspMethodChart = null;
 let overviewChartInst = null;
 
+const isMobileLayout = () => window.innerWidth < 768;
+const isSheetLayout = () => window.innerWidth < 900;
+const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
+
+function getResponsiveBoundsPadding() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (h < 500 && w >= 768) {
+    return { top: 54, bottom: 48, left: 36, right: 36 };
+  }
+  if (w < 768) {
+    return { top: 82, bottom: 92, left: 28, right: 28 };
+  }
+  if (w < 1080) {
+    return { top: 76, bottom: 76, left: 46, right: 46 };
+  }
+  return { top: 65, bottom: 65, left: 65, right: 65 };
+}
+
 /**
  * Progressive enhancement & fallbacks required by `modern-web-guidance`:
  *  - `light-dismiss-a-dialog`: coordinate check for browsers lacking `HTMLDialogElement.prototype.closedBy`
@@ -95,9 +114,11 @@ function installModernWebFallbacks() {
   }
 
   if (!('commandForElement' in HTMLButtonElement.prototype)) {
-    const openBtn = document.getElementById('btn-open-explorer');
-    if (openBtn && dialog) {
-      openBtn.addEventListener('click', () => dialog.showModal());
+    for (const btnId of ['btn-open-explorer', 'mob-btn-details']) {
+      const openBtn = document.getElementById(btnId);
+      if (openBtn && dialog) {
+        openBtn.addEventListener('click', () => dialog.showModal());
+      }
     }
   }
 }
@@ -148,7 +169,7 @@ async function initApp() {
     container: 'map',
     style: positronStyle,
     bounds: BUKOVINA_BOUNDS,
-    fitBoundsOptions: { padding: { top: 65, bottom: 65, left: 65, right: 65 } },
+    fitBoundsOptions: { padding: getResponsiveBoundsPadding() },
     maxZoom: 15.5,
     minZoom: 6,
     attributionControl: false,
@@ -164,6 +185,19 @@ async function initApp() {
   );
 
   await new Promise((resolve) => map.once('load', resolve));
+
+  // Collapse MapLibre's compact attribution pill by default on mobile & tablet so it stays a neat `ⓘ` button
+  const collapseCompactAttribution = () => {
+    if (window.innerWidth < 1080) {
+      const attribEl = document.querySelector('.maplibregl-ctrl-attrib');
+      if (attribEl) {
+        attribEl.classList.remove('maplibregl-compact-show');
+        attribEl.removeAttribute('open');
+      }
+    }
+  };
+  collapseCompactAttribution();
+  window.addEventListener('resize', collapseCompactAttribution);
 
   // 1. Add PMTiles Historical & OSM Vector Source + Georeferenced Static Raster Tile Sources + Localities Source
   map.addSource('bukovina-pmtiles', {
@@ -625,9 +659,18 @@ function applyMapMode() {
   document.getElementById('btn-mode-modern').classList.toggle('is-active', !isClassic);
   document.getElementById('btn-mode-modern').setAttribute('aria-pressed', String(!isClassic));
 
+  const mobModeBtn = document.getElementById('mobile-btn-mode');
+  const mobModeLbl = document.getElementById('mobile-lbl-mode');
+  if (mobModeBtn && mobModeLbl) {
+    const t = I18N[state.lang];
+    mobModeBtn.classList.toggle('is-classic', isClassic);
+    mobModeLbl.textContent = isClassic ? t.mobModeClassicShort : t.mobModeModernShort;
+  }
+
   syncLayerVisibilities();
   classicFrame.setVisible(isClassic);
   renderModernLegend();
+  renderMobileLegendSheet();
   refreshSpritesAndSource();
 }
 
@@ -639,12 +682,13 @@ function setLanguage(lang) {
   document.getElementById('btn-lang-de').classList.toggle('is-active', lang === 'de');
   document.getElementById('btn-lang-de').setAttribute('aria-pressed', String(lang === 'de'));
 
+  const mobLangLbl = document.getElementById('mobile-lbl-lang');
+  if (mobLangLbl) mobLangLbl.textContent = lang.toUpperCase();
+
   // Update Neighbor Territory inscriptions language on map
   if (map.getLayer('classic-neighbor-labels')) {
     map.setLayoutProperty('classic-neighbor-labels', 'text-field', ['get', lang === 'de' ? 'label_de' : 'label_ro']);
   }
-  // Note: On Nistor's 1918 German lithograph, river labels remained in Romanian on the shared stone,
-  // while in German mode we can show German river names or Romanian; showing `name_de` makes the bilingual toggle super informative!
   if (map.getLayer('classic-rivers-label')) {
     map.setLayoutProperty('classic-rivers-label', 'text-field', ['get', lang === 'de' ? 'name_de' : 'name_ro']);
   }
@@ -652,8 +696,9 @@ function setLanguage(lang) {
   classicFrame.setLanguage(lang);
   updateUITexts();
   refreshGeoJSONLabelsOnly();
-  if (state.selectedLocalityId) {
-    openLocalityInspector(localitiesById.get(state.selectedLocalityId));
+  if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
+    const wasExp = document.getElementById('locality-inspector').classList.contains('is-expanded');
+    openLocalityInspector(localitiesById.get(state.selectedLocalityId), { keepExpanded: wasExp });
   }
 }
 
@@ -664,10 +709,46 @@ function updateUITexts() {
   document.getElementById('btn-fit-bounds').querySelector('span').textContent = t.fitBukovina;
   document.getElementById('btn-open-explorer').querySelector('span').textContent = t.openExplorerBtn;
 
+  const optionsHtml = VIEW_MODES.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join('');
   const sel = document.getElementById('select-view-mode');
-  const prevVal = sel.value || state.viewMode;
-  sel.innerHTML = VIEW_MODES.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join('');
+  const prevVal = state.viewMode;
+  sel.innerHTML = optionsHtml;
   sel.value = prevVal;
+
+  const mobSel = document.getElementById('mobile-select-view-mode');
+  if (mobSel) {
+    mobSel.innerHTML = optionsHtml;
+    mobSel.value = prevVal;
+  }
+
+  const mobModeLbl = document.getElementById('mobile-lbl-mode');
+  if (mobModeLbl) {
+    mobModeLbl.textContent = state.mapMode === 'classic' ? t.mobModeClassicShort : t.mobModeModernShort;
+  }
+  const mobLangLbl = document.getElementById('mobile-lbl-lang');
+  if (mobLangLbl) mobLangLbl.textContent = state.lang.toUpperCase();
+
+  const setTxt = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val) el.textContent = val;
+  };
+  setTxt('mob-lbl-search', t.mobNavSearch);
+  setTxt('mob-lbl-legend', t.mobNavLegend);
+  setTxt('mob-lbl-layers', t.mobNavLayers);
+  setTxt('mob-lbl-details', t.mobNavDetails);
+  setTxt('mob-search-title', t.mobSearchTitle);
+  setTxt('mob-quick-label', t.mobQuickCities);
+  setTxt('mob-legend-title', t.modLegHeader);
+  setTxt('lbl-mob-fit', t.mobFitBukovina);
+
+  const mobSearchIn = document.getElementById('mobile-locality-search');
+  if (mobSearchIn) mobSearchIn.placeholder = t.searchPlaceholder;
+
+  const inspEl = document.getElementById('locality-inspector');
+  const inspExpLbl = document.getElementById('lbl-insp-expand');
+  if (inspEl && inspExpLbl) {
+    inspExpLbl.textContent = inspEl.classList.contains('is-expanded') ? t.mobInspCollapse : t.mobInspExpand;
+  }
 
   const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
   document.getElementById('view-mode-desc').textContent = state.lang === 'de' ? vm.desc_de : vm.desc_ro;
@@ -694,6 +775,7 @@ function updateUITexts() {
   syncEthnicFilterUI();
   renderDrawerEthnicGrid();
   renderModernLegend();
+  renderMobileLegendSheet();
 }
 
 function getActivePaletteForMode(mode) {
@@ -750,6 +832,17 @@ function syncEthnicFilterUI() {
     resetBtn.hidden = true;
     if (classicFrame) classicFrame.setSelectedEthnics(state.selectedEthnics);
   }
+
+  const mobBadge = document.getElementById('mob-legend-badge');
+  const mobReset = document.getElementById('btn-mob-legend-reset');
+  if (mobBadge) {
+    mobBadge.hidden = state.selectedEthnics.size === 0;
+    mobBadge.textContent = String(state.selectedEthnics.size);
+  }
+  if (mobReset) {
+    mobReset.hidden = state.selectedEthnics.size === 0;
+    mobReset.textContent = state.lang === 'de' ? 'Alle' : 'Reset';
+  }
 }
 
 function toggleEthnicFilter(groupKey) {
@@ -763,6 +856,7 @@ function toggleEthnicFilter(groupKey) {
   syncEthnicFilterUI();
   renderDrawerEthnicGrid();
   renderModernLegend();
+  renderMobileLegendSheet();
   refreshSpritesAndSource();
 }
 
@@ -771,6 +865,7 @@ function clearEthnicFilters() {
   syncEthnicFilterUI();
   renderDrawerEthnicGrid();
   renderModernLegend();
+  renderMobileLegendSheet();
   refreshSpritesAndSource();
 }
 
@@ -915,6 +1010,169 @@ function renderModernLegend() {
   });
 }
 
+function closeMobileSheets({ except = null } = {}) {
+  const searchSheet = document.getElementById('mobile-search-sheet');
+  const legendSheet = document.getElementById('mobile-legend-sheet');
+  const drawer = document.getElementById('control-drawer');
+  const insp = document.getElementById('locality-inspector');
+
+  if (searchSheet && except !== 'search') searchSheet.hidden = true;
+  if (legendSheet && except !== 'legend') legendSheet.hidden = true;
+  if (drawer && except !== 'layers' && isSheetLayout()) {
+    drawer.hidden = true;
+    document.getElementById('btn-toggle-drawer')?.setAttribute('aria-expanded', 'false');
+  }
+  if (insp && except !== 'inspector' && isSheetLayout()) {
+    insp.hidden = true;
+    insp.classList.remove('is-expanded');
+    state.selectedLocalityId = null;
+    if (map && map.getSource('selected-point')) {
+      map.getSource('selected-point').setData({ type: 'FeatureCollection', features: [] });
+    }
+  }
+  syncMobileBottomNavState();
+}
+
+function syncMobileBottomNavState() {
+  const sOpen = !document.getElementById('mobile-search-sheet')?.hidden;
+  const lOpen = !document.getElementById('mobile-legend-sheet')?.hidden;
+  const dOpen = !document.getElementById('control-drawer')?.hidden;
+
+  const btnS = document.getElementById('mob-btn-search');
+  const btnL = document.getElementById('mob-btn-legend');
+  const btnD = document.getElementById('mob-btn-layers');
+  if (btnS) {
+    btnS.classList.toggle('is-active', Boolean(sOpen));
+    btnS.setAttribute('aria-expanded', String(Boolean(sOpen)));
+  }
+  if (btnL) {
+    btnL.classList.toggle('is-active', Boolean(lOpen));
+    btnL.setAttribute('aria-expanded', String(Boolean(lOpen)));
+  }
+  if (btnD) {
+    btnD.classList.toggle('is-active', Boolean(dOpen));
+    btnD.setAttribute('aria-expanded', String(Boolean(dOpen)));
+  }
+}
+
+function renderMobileLegendSheet() {
+  const body = document.getElementById('mobile-legend-body');
+  const subEl = document.getElementById('mob-legend-subtitle');
+  if (!body) return;
+
+  const t = I18N[state.lang];
+  const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
+  if (subEl) {
+    subEl.textContent = `${vm[state.lang]} · ${state.lang === 'de' ? 'Maßstab 1:350.000' : 'Scara 1:300.000'}`;
+  }
+
+  const palette = getActivePaletteForMode(state.viewMode);
+  const hasFilter = state.selectedEthnics.size > 0;
+  const coatSrc = state.lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
+
+  let specialModeHtml = '';
+  if (state.viewMode === 'compare_1900_1910') {
+    specialModeHtml = `
+      <div class="mleg-special-box">
+        <div class="mleg-subnote">${state.lang === 'de' ? 'Innenkreis = 1900 · Außenring = 1910' : 'Cerc interior = 1900 · Inel exterior = 1910'}</div>
+        <div class="mleg-growth-row">
+          <span><i style="border-color:#15803d"></i> ≥+15%</span>
+          <span><i style="border-color:#65a30d"></i> +5..15%</span>
+          <span><i style="border-color:#a8a29e"></i> ±5%</span>
+          <span><i style="border-color:#dc2626"></i> ≤−3%</span>
+        </div>
+      </div>
+    `;
+  }
+
+  body.innerHTML = `
+    <div class="mob-cartouche-banner">
+      <img src="${coatSrc}" width="44" height="54" alt="" aria-hidden="true" />
+      <div>
+        <strong>${state.lang === 'de' ? 'ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (I. Nistor)' : 'HARTA ETNOGRAFICĂ A BUCOVINEI (I. Nistor · 1910)'}</strong>
+        <p>${state.lang === 'de' ? vm.desc_de : vm.desc_ro}</p>
+      </div>
+    </div>
+
+    <div class="mleg-section">
+      <div class="mleg-sec-lbl">${t.filterGroupsLabel} (${t.modLegColors})</div>
+      ${specialModeHtml}
+      <div class="mob-legend-colors-grid">
+        ${palette.map((g) => {
+          const isSel = state.selectedEthnics.has(g.key);
+          const isDim = hasFilter && !isSel;
+          return `
+            <button type="button" class="mleg-color-chip mob-color-chip ${isSel ? 'is-selected' : ''} ${isDim ? 'is-dimmed' : ''}" aria-pressed="${isSel}" data-key="${g.key}">
+              <span class="eth-dot" style="background:${g.color};width:13px;height:13px"></span>
+              <span>${g[state.lang]}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="mleg-section">
+      <div class="mleg-sec-lbl">${t.modLegSymbols}</div>
+      <div class="mleg-sym-grid">
+        <span class="mleg-sym-item">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="#231c18" stroke-width="1.1"/><circle cx="10" cy="10" r="6" fill="none" stroke="#231c18" stroke-width="1.1"/></svg>
+          <span>${t.legTown} (≥10k / 85k)</span>
+        </span>
+        <span class="mleg-sym-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="#231c18" stroke-width="1.6"/></svg>
+          <span>${t.legMarket}</span>
+        </span>
+        <span class="mleg-sym-item">
+          <svg width="38" height="16" viewBox="0 0 38 16" aria-hidden="true">
+            <circle cx="7" cy="8" r="6" fill="none" stroke="#231c18" stroke-width="1"/>
+            <circle cx="19" cy="8" r="4.5" fill="none" stroke="#231c18" stroke-width="1"/>
+            <circle cx="29" cy="8" r="3.2" fill="none" stroke="#231c18" stroke-width="1"/>
+            <circle cx="35.5" cy="8" r="2" fill="none" stroke="#231c18" stroke-width="1"/>
+          </svg>
+          <span>${state.lang === 'de' ? 'Dorf (>5k..&lt;1k)' : 'Sat (>5k..&lt;1k)'}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="mleg-section">
+      <div class="mleg-sec-lbl">${t.modLegBorders}</div>
+      <div class="mleg-borders-grid">
+        <span class="mleg-bitem">
+          <svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><line x1="1" y1="5" x2="31" y2="5" stroke="#ec996b" stroke-width="4" opacity="0.65"/><line x1="1" y1="5" x2="31" y2="5" stroke="#231c18" stroke-width="1.5"/><path d="M6,2 v6 M16,2 v6 M26,2 v6" stroke="#231c18" stroke-width="1.1"/></svg>
+          <span>${t.legBukovina}</span>
+        </span>
+        <span class="mleg-bitem">
+          <svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><line x1="1" y1="5" x2="31" y2="5" stroke="#231c18" stroke-width="1.2" stroke-dasharray="7,2.5,1.5,2.5"/></svg>
+          <span>${t.legDistrict}</span>
+        </span>
+        <span class="mleg-bitem">
+          <svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><line x1="1" y1="5" x2="31" y2="5" stroke="#231c18" stroke-width="1" stroke-dasharray="4,3"/></svg>
+          <span>${t.legSubdistrict}</span>
+        </span>
+        <span class="mleg-bitem">
+          <svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><line x1="1" y1="5" x2="31" y2="5" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4,2"/></svg>
+          <span>${state.lang === 'de' ? 'Grenze RO–UA heute' : 'Frontiera RO–UA azi'}</span>
+        </span>
+      </div>
+    </div>
+  `;
+
+  body.querySelectorAll('.mob-color-chip').forEach((chip) => {
+    chip.addEventListener('click', () => toggleEthnicFilter(chip.dataset.key));
+  });
+}
+
+function applyViewModeSelection(nextMode) {
+  state.viewMode = nextMode;
+  state.selectedEthnics.clear();
+  updateUITexts();
+  refreshSpritesAndSource();
+  if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
+    const wasExp = document.getElementById('locality-inspector').classList.contains('is-expanded');
+    openLocalityInspector(localitiesById.get(state.selectedLocalityId), { keepExpanded: wasExp });
+  }
+}
+
 function initControlsUI() {
   updateUITexts();
 
@@ -932,28 +1190,125 @@ function initControlsUI() {
   document.getElementById('btn-lang-de').addEventListener('click', () => setLanguage('de'));
 
   document.getElementById('select-view-mode').addEventListener('change', (e) => {
-    state.viewMode = e.target.value;
-    state.selectedEthnics.clear();
-    updateUITexts();
-    refreshSpritesAndSource();
-    if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
-      openLocalityInspector(localitiesById.get(state.selectedLocalityId));
-    }
+    applyViewModeSelection(e.target.value);
   });
 
-  document.getElementById('btn-fit-bounds').addEventListener('click', () => {
-    map.fitBounds(BUKOVINA_BOUNDS, { padding: { top: 65, bottom: 65, left: 65, right: 65 }, duration: 750 });
+  // Mobile Top Bar controls
+  document.getElementById('mobile-select-view-mode')?.addEventListener('change', (e) => {
+    applyViewModeSelection(e.target.value);
   });
 
-  // Side drawer open/close
+  document.getElementById('mobile-btn-mode')?.addEventListener('click', () => {
+    state.mapMode = state.mapMode === 'classic' ? 'modern' : 'classic';
+    applyMapMode();
+  });
+
+  document.getElementById('mobile-btn-lang')?.addEventListener('click', () => {
+    setLanguage(state.lang === 'ro' ? 'de' : 'ro');
+  });
+
+  const fitMapToBukovina = () => {
+    map.fitBounds(BUKOVINA_BOUNDS, { padding: getResponsiveBoundsPadding(), duration: 750 });
+  };
+  document.getElementById('btn-fit-bounds').addEventListener('click', fitMapToBukovina);
+  document.getElementById('mob-btn-fit-bounds')?.addEventListener('click', () => {
+    closeMobileSheets();
+    fitMapToBukovina();
+  });
+
+  // Side / Bottom Layers drawer open/close
   const drawer = document.getElementById('control-drawer');
   const toggleDrawerBtn = document.getElementById('btn-toggle-drawer');
   const setDrawerOpen = (open) => {
+    if (open && isSheetLayout()) {
+      closeMobileSheets({ except: 'layers' });
+    }
     drawer.hidden = !open;
     toggleDrawerBtn.setAttribute('aria-expanded', String(open));
+    syncMobileBottomNavState();
   };
   toggleDrawerBtn.addEventListener('click', () => setDrawerOpen(drawer.hidden));
   document.getElementById('btn-close-drawer').addEventListener('click', () => setDrawerOpen(false));
+
+  // Mobile Bottom Bar Navigation (Search, Legend, Layers, Details)
+  const mobSearchSheet = document.getElementById('mobile-search-sheet');
+  const mobLegendSheet = document.getElementById('mobile-legend-sheet');
+
+  document.getElementById('mob-btn-search')?.addEventListener('click', () => {
+    const willOpen = mobSearchSheet.hidden;
+    closeMobileSheets({ except: willOpen ? 'search' : null });
+    mobSearchSheet.hidden = !willOpen;
+    syncMobileBottomNavState();
+    if (willOpen) {
+      setTimeout(() => document.getElementById('mobile-locality-search')?.focus(), 40);
+    }
+  });
+  document.getElementById('btn-close-mob-search')?.addEventListener('click', () => {
+    mobSearchSheet.hidden = true;
+    syncMobileBottomNavState();
+  });
+
+  document.getElementById('mob-btn-legend')?.addEventListener('click', () => {
+    const willOpen = mobLegendSheet.hidden;
+    closeMobileSheets({ except: willOpen ? 'legend' : null });
+    mobLegendSheet.hidden = !willOpen;
+    if (willOpen) renderMobileLegendSheet();
+    syncMobileBottomNavState();
+  });
+  document.getElementById('btn-close-mob-legend')?.addEventListener('click', () => {
+    mobLegendSheet.hidden = true;
+    syncMobileBottomNavState();
+  });
+  document.getElementById('btn-mob-legend-reset')?.addEventListener('click', () => clearEthnicFilters());
+
+  document.getElementById('mob-btn-layers')?.addEventListener('click', () => {
+    setDrawerOpen(drawer.hidden);
+  });
+  document.getElementById('mob-btn-details')?.addEventListener('click', () => {
+    closeMobileSheets();
+  });
+
+  // Populate Mobile Quick-Jump Cities
+  const quickCitiesBox = document.getElementById('mobile-quick-cities');
+  if (quickCitiesBox) {
+    const featuredNames = [
+      'Cernăuți', 'Suceava', 'Rădăuți', 'Câmpulung', 'Dorna-Vatra',
+      'Gura-Humorului', 'Siret', 'Storojineț', 'Vijnița', 'Sadagura',
+      'Putna', 'Fântâna-Albă',
+    ];
+    const featuredLocs = featuredNames
+      .map((nm) => localities.find((l) => l.name_1910_ro.toLowerCase() === nm.toLowerCase() || l.name_modern_ro.toLowerCase() === nm.toLowerCase()))
+      .filter(Boolean);
+    quickCitiesBox.innerHTML = featuredLocs.map((l) => `
+      <button type="button" class="mob-city-chip" data-id="${l.id}">
+        <span>${l.country_today === 'RO' ? '🇷🇴' : '🇺🇦'}</span>
+        <span>${l.name_modern_ro || l.name_1910_ro}</span>
+      </button>
+    `).join('');
+    quickCitiesBox.querySelectorAll('.mob-city-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const loc = localitiesById.get(btn.dataset.id);
+        if (loc) flyToAndSelectLocality(loc);
+      });
+    });
+  }
+
+  // Mobile Inspector Peek <-> Expand toggle
+  const toggleInspectorExpanded = () => {
+    const insp = document.getElementById('locality-inspector');
+    const expBtn = document.getElementById('btn-insp-expand');
+    const expLbl = document.getElementById('lbl-insp-expand');
+    if (!insp) return;
+    const expanded = !insp.classList.contains('is-expanded');
+    insp.classList.toggle('is-expanded', expanded);
+    if (expBtn) expBtn.setAttribute('aria-expanded', String(expanded));
+    if (expLbl) {
+      const t = I18N[state.lang];
+      expLbl.textContent = expanded ? t.mobInspCollapse : t.mobInspExpand;
+    }
+  };
+  document.getElementById('btn-insp-expand')?.addEventListener('click', toggleInspectorExpanded);
+  document.getElementById('insp-sheet-grabber')?.addEventListener('click', toggleInspectorExpanded);
 
   // Clear ethnic filter buttons
   document.getElementById('btn-clear-ethnic-filter').addEventListener('click', () => clearEthnicFilters());
@@ -1022,48 +1377,54 @@ function initControlsUI() {
     syncLayerVisibilities();
   });
 
-  // Search box autocomplete
-  const searchIn = document.getElementById('locality-search');
-  const searchRes = document.getElementById('search-results');
-
+  // Shared Search Autocomplete Binder (Desktop Drawer + Mobile Search Sheet)
   const normStr = (s) => (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  searchIn.addEventListener('input', () => {
-    const q = normStr(searchIn.value.trim());
-    if (q.length < 2) {
-      searchRes.hidden = true;
-      return;
-    }
-    const hits = localities.filter((l) => {
-      const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_1900_trilingual}`);
-      return hay.includes(q);
-    }).slice(0, 12);
+  const bindSearchInput = (inputEl, listEl) => {
+    if (!inputEl || !listEl) return;
+    inputEl.addEventListener('input', () => {
+      const q = normStr(inputEl.value.trim());
+      if (q.length < 2) {
+        listEl.hidden = true;
+        return;
+      }
+      const hits = localities.filter((l) => {
+        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_1900_trilingual}`);
+        return hay.includes(q);
+      }).slice(0, 12);
 
-    if (hits.length === 0) {
-      searchRes.hidden = true;
-      return;
-    }
-    searchRes.hidden = false;
-    searchRes.innerHTML = hits.map((l) => `
-      <li>
-        <button type="button" data-id="${l.id}">
-          <span><strong>${l.name_1910_ro}</strong> <small>(${l.country_today === 'RO' ? '🇷🇴' : '🇺🇦'} ${l.name_modern_ro})</small></span>
-          <span style="font-family:var(--font-mono);font-size:0.74rem">${l.total_1910.toLocaleString('ro-RO')}</span>
-        </button>
-      </li>
-    `).join('');
+      if (hits.length === 0) {
+        listEl.hidden = true;
+        return;
+      }
+      listEl.hidden = false;
+      listEl.innerHTML = hits.map((l) => `
+        <li>
+          <button type="button" data-id="${l.id}">
+            <span><strong>${l.name_1910_ro}</strong> <small>(${l.country_today === 'RO' ? '🇷🇴' : '🇺🇦'} ${l.name_modern_ro})</small></span>
+            <span style="font-family:var(--font-mono);font-size:0.74rem">${l.total_1910.toLocaleString('ro-RO')}</span>
+          </button>
+        </li>
+      `).join('');
 
-    searchRes.querySelectorAll('button').forEach((b) => {
-      b.addEventListener('click', () => {
-        const loc = localitiesById.get(b.dataset.id);
-        searchRes.hidden = true;
-        searchIn.value = loc.name_1910_ro;
-        flyToAndSelectLocality(loc);
+      listEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          const loc = localitiesById.get(b.dataset.id);
+          listEl.hidden = true;
+          inputEl.value = loc.name_1910_ro;
+          inputEl.blur();
+          flyToAndSelectLocality(loc);
+        });
       });
     });
-  });
+  };
+
+  bindSearchInput(document.getElementById('locality-search'), document.getElementById('search-results'));
+  bindSearchInput(document.getElementById('mobile-locality-search'), document.getElementById('mobile-search-results'));
 
   document.getElementById('btn-close-inspector').addEventListener('click', () => {
-    document.getElementById('locality-inspector').hidden = true;
+    const insp = document.getElementById('locality-inspector');
+    insp.hidden = true;
+    insp.classList.remove('is-expanded');
     state.selectedLocalityId = null;
     map.getSource('selected-point').setData({ type: 'FeatureCollection', features: [] });
   });
@@ -1210,17 +1571,29 @@ function hideHoverCard() {
 
 function flyToAndSelectLocality(loc) {
   if (!loc) return;
+  if (isSheetLayout()) {
+    closeMobileSheets({ except: 'inspector' });
+  }
   if (loc.status === 'suburbie' && !state.expandSuburbs) {
     state.expandSuburbs = true;
     document.getElementById('sw-suburbs').checked = true;
     refreshSpritesAndSource();
   }
-  map.flyTo({ center: [loc.lon, loc.lat], zoom: Math.max(map.getZoom(), 10.8), duration: 700 });
+  const yOffset = isSheetLayout() ? -Math.round(window.innerHeight * 0.13) : 0;
+  map.flyTo({
+    center: [loc.lon, loc.lat],
+    zoom: Math.max(map.getZoom(), isMobileLayout() ? 10.2 : 10.8),
+    offset: [0, yOffset],
+    duration: 700,
+  });
   openLocalityInspector(loc);
 }
 
-function openLocalityInspector(loc) {
+function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   if (!loc) return;
+  if (isSheetLayout()) {
+    closeMobileSheets({ except: 'inspector' });
+  }
   state.selectedLocalityId = loc.id;
   map.getSource('selected-point').setData({
     type: 'FeatureCollection',
@@ -1228,23 +1601,64 @@ function openLocalityInspector(loc) {
   });
 
   const insp = document.getElementById('locality-inspector');
+  const t = I18N[state.lang];
+  if (!keepExpanded) {
+    insp.classList.remove('is-expanded');
+  }
   insp.hidden = false;
+
+  const expBtn = document.getElementById('btn-insp-expand');
+  const expLbl = document.getElementById('lbl-insp-expand');
+  const isExp = insp.classList.contains('is-expanded');
+  if (expBtn) expBtn.setAttribute('aria-expanded', String(isExp));
+  if (expLbl) expLbl.textContent = isExp ? t.mobInspCollapse : t.mobInspExpand;
 
   const isRo = loc.country_today === 'RO';
   const cBadge = document.getElementById('insp-country-badge');
   cBadge.className = `country-badge ${isRo ? 'is-ro' : 'is-ua'}`;
-  cBadge.textContent = isRo ? '🇷🇴 România astăzi' : '🇺🇦 Ucraina astăzi';
+  cBadge.textContent = isRo
+    ? (state.lang === 'de' ? '🇷🇴 Heute Rumänien' : '🇷🇴 România astăzi')
+    : (state.lang === 'de' ? '🇺🇦 Heute Ukraine' : '🇺🇦 Ucraina astăzi');
   document.getElementById('insp-district-badge').textContent = `${state.lang === 'de' ? 'Bezirk' : 'Căpitănia'}: ${state.lang === 'de' ? loc.district_de : loc.district_ro}`;
 
   document.getElementById('insp-title').textContent = `${loc.name_1910_ro}${loc.name_modern_ro && loc.name_modern_ro !== loc.name_1910_ro ? ` (${loc.name_modern_ro})` : ''}`;
   document.getElementById('insp-names').textContent = [
-    loc.name_1910_de ? `Germană (1910): ${loc.name_1910_de}` : '',
-    loc.name_modern_uk ? `Ucraineană: ${loc.name_modern_uk}` : '',
+    loc.name_1910_de ? `DE: ${loc.name_1910_de}` : '',
+    loc.name_modern_uk ? `UA: ${loc.name_modern_uk}` : '',
     state.lang === 'de' ? loc.admin_today_de : loc.admin_today_ro,
   ].filter(Boolean).join(' · ');
 
-  const t = I18N[state.lang];
   const diffSign = loc.pop_diff_1900_1910 >= 0 ? '+' : '';
+
+  // Populate Mobile Peek Summary Bar (key population + top 4 colored pills)
+  const is1900Focus = state.viewMode === 'nistor_1900' || state.viewMode === 'umgangssprache_1900' || state.viewMode === 'confession_1900';
+  const peekBasePop = is1900Focus ? loc.total_1900 : loc.total_1910;
+  const peekSummaryEl = document.getElementById('insp-peek-summary');
+  const peekPillsEl = document.getElementById('insp-mobile-pills');
+  if (peekSummaryEl) {
+    peekSummaryEl.innerHTML = `
+      <span><strong>${is1900Focus ? '1900' : '1910'}:</strong> ${peekBasePop.toLocaleString('ro-RO')} loc.</span>
+      <span class="${loc.pop_diff_1900_1910 >= 0 ? 'is-pos' : 'is-neg'}">${diffSign}${loc.pop_pct_change_1900_1910}% (1900→1910)</span>
+    `;
+  }
+  if (peekPillsEl) {
+    let peekItems = [];
+    if (state.viewMode === 'umgangssprache_1900') {
+      peekItems = UMGANGSSPRACHE_1900_GROUPS.map((g) => ({ ...g, val: loc[g.key] || 0 }));
+    } else if (state.viewMode === 'confession_1900') {
+      peekItems = CONFESSION_1900_GROUPS.map((g) => ({ ...g, val: loc[g.key] || 0 }));
+    } else if (state.viewMode === 'nistor_1900') {
+      peekItems = ETHNIC_GROUPS.map((g) => ({ ...g, val: loc[`${g.key}_1900`] || 0 }));
+    } else {
+      peekItems = ETHNIC_GROUPS.map((g) => ({ ...g, val: loc[`${g.key}_1910`] || 0 }));
+    }
+    const topPeek = peekItems.filter((x) => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 4);
+    peekPillsEl.innerHTML = topPeek.map((p) => {
+      const sh = ((p.val / Math.max(1, peekBasePop)) * 100).toFixed(1);
+      return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p[state.lang]}: <strong>${sh}%</strong></span>`;
+    }).join('');
+  }
+
   document.getElementById('insp-metrics').innerHTML = `
     <div class="insp-metric-card"><span>${t.pop1910}</span><strong>${loc.total_1910.toLocaleString('ro-RO')}</strong></div>
     <div class="insp-metric-card"><span>${t.pop1900}</span><strong>${loc.total_1900.toLocaleString('ro-RO')}</strong></div>
@@ -1270,20 +1684,21 @@ function openLocalityInspector(loc) {
 
   const secTitle1 = document.getElementById('insp-sec-title-1');
   const secTitle2 = document.getElementById('insp-sec-title-2');
+  const chartW = Math.max(252, Math.min(356, (insp.clientWidth || Math.min(window.innerWidth - 16, 392)) - 30));
 
   if (state.viewMode === 'confession_1900') {
     secTitle1.textContent = state.lang === 'de' ? 'Konfessionelle Gliederung (1900)' : 'Structura confesională la 1900';
     secTitle2.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
     inspDecadeChart = renderConfession1900Chart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
-      width: 350,
-      height: 158,
+      width: chartW,
+      height: 156,
       expandSuburbs: true,
     });
     inspMethodChart = renderLocalityComparisonChart(document.getElementById('insp-chart-method'), loc, {
       lang: state.lang,
-      width: 350,
-      height: 158,
+      width: chartW,
+      height: 156,
       expandSuburbs: true,
     });
   } else if (state.viewMode === 'umgangssprache_1900') {
@@ -1291,14 +1706,14 @@ function openLocalityInspector(loc) {
     secTitle2.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
     inspDecadeChart = renderMethodologyChart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
-      width: 350,
-      height: 158,
+      width: chartW,
+      height: 156,
       expandSuburbs: true,
     });
     inspMethodChart = renderLocalityComparisonChart(document.getElementById('insp-chart-method'), loc, {
       lang: state.lang,
-      width: 350,
-      height: 158,
+      width: chartW,
+      height: 156,
       expandSuburbs: true,
     });
   } else {
@@ -1306,14 +1721,14 @@ function openLocalityInspector(loc) {
     secTitle2.textContent = state.lang === 'de' ? '1900: Umgangssprache (Wien) vs. Ethnographisch' : '1900: Limba oficială (Viena) vs. Etnografic';
     inspDecadeChart = renderLocalityComparisonChart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
-      width: 350,
-      height: 158,
+      width: chartW,
+      height: 156,
       expandSuburbs: true,
     });
     inspMethodChart = renderMethodologyChart(document.getElementById('insp-chart-method'), loc, {
       lang: state.lang,
-      width: 350,
-      height: 158,
+      width: chartW,
+      height: 156,
       expandSuburbs: true,
     });
   }
@@ -1399,6 +1814,10 @@ function initMapInteractions() {
   };
 
   map.on('mousemove', (e) => {
+    if (isTouchOrCompact()) {
+      hideHoverCard();
+      return;
+    }
     const hitLayers = getActiveHitLayers();
     if (hitLayers.length === 0) {
       map.getCanvas().style.cursor = '';
@@ -1421,14 +1840,29 @@ function initMapInteractions() {
 
   map.on('click', (e) => {
     const hitLayers = getActiveHitLayers();
-    if (hitLayers.length === 0) return;
-    const feats = map.queryRenderedFeatures(e.point, { layers: hitLayers });
+    if (hitLayers.length === 0) {
+      if (isSheetLayout()) closeMobileSheets();
+      return;
+    }
+    const queryTarget = isTouchOrCompact()
+      ? [[e.point.x - 11, e.point.y - 11], [e.point.x + 11, e.point.y + 11]]
+      : e.point;
+    const feats = map.queryRenderedFeatures(queryTarget, { layers: hitLayers });
     if (feats.length > 0) {
       const loc = localitiesById.get(feats[0].properties.id);
       if (loc) {
         hideHoverCard();
         openLocalityInspector(loc);
+        if (isSheetLayout() && e.point.y > window.innerHeight * 0.56) {
+          map.easeTo({
+            center: [loc.lon, loc.lat],
+            offset: [0, -Math.round(window.innerHeight * 0.13)],
+            duration: 380,
+          });
+        }
       }
+    } else if (isSheetLayout()) {
+      closeMobileSheets();
     }
   });
 }
@@ -1456,11 +1890,11 @@ function initExplorerModal() {
 
     if (selectedTab.id === 'tab-btn-compare' && !overviewChartInst) {
       const chartBox = document.getElementById('overview-districts-chart');
-      if (chartBox) {
+      if (chartBox && chartBox.clientWidth > 0) {
         overviewChartInst = renderDistrictOverviewChart(chartBox, districts, {
           lang: state.lang,
-          width: Math.min(920, Math.max(580, chartBox.clientWidth - 20)),
-          height: 240,
+          width: Math.min(920, Math.max(264, chartBox.clientWidth - 12)),
+          height: window.innerWidth < 600 ? 210 : 240,
         });
       }
     }
@@ -1554,21 +1988,34 @@ function initExplorerModal() {
     </div>
   `;
 
-  // Render overview chart whenever dialog opens
+  // Render overview chart whenever dialog opens or viewport resizes
   const dialog = document.getElementById('explorer-dialog');
+  const mountOrResizeOverviewChart = () => {
+    if (!dialog.open) return;
+    const comparePanel = document.getElementById('panel-compare');
+    if (comparePanel && comparePanel.hasAttribute('hidden')) return;
+    const chartBox = document.getElementById('overview-districts-chart');
+    if (chartBox && chartBox.clientWidth > 0) {
+      if (overviewChartInst) {
+        overviewChartInst.destroy();
+        overviewChartInst = null;
+      }
+      overviewChartInst = renderDistrictOverviewChart(chartBox, districts, {
+        lang: state.lang,
+        width: Math.min(960, Math.max(256, chartBox.clientWidth - 12)),
+        height: window.innerWidth < 600 ? 205 : 235,
+      });
+    }
+  };
   const observer = new MutationObserver(() => {
     if (dialog.open && !overviewChartInst) {
-      const chartBox = document.getElementById('overview-districts-chart');
-      if (chartBox && chartBox.clientWidth > 0) {
-        overviewChartInst = renderDistrictOverviewChart(chartBox, districts, {
-          lang: state.lang,
-          width: Math.min(960, chartBox.clientWidth - 16),
-          height: 235,
-        });
-      }
+      mountOrResizeOverviewChart();
     }
   });
   observer.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  window.addEventListener('resize', () => {
+    if (dialog.open) mountOrResizeOverviewChart();
+  });
 
   // Render Tab 2: Accessible Sortable & Filterable Table (`sortable-table` + `responsive-table` guides)
   populateSortableTable();

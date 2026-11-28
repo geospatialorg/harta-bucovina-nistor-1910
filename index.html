@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă | geo-spatial.org</title>
   <meta name="description" content="Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910 (MapLibre GL JS, PMTiles, GeoParquet, uPlot)." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -22,7 +22,22 @@
     <!-- Modern Mode Structured Legend & Interactive Color Key -->
     <aside id="modern-legend-panel" class="modern-legend-panel" aria-label="Explicația culorilor și legenda hărții" hidden></aside>
 
-    <!-- Compact Top Floating Control Bar (Always accessible in both Classic & Modern modes) -->
+    <!-- Dedicated Mobile Top Bar (Compact single-row header for smartphones) -->
+    <header id="mobile-top-bar" class="mobile-top-bar" role="toolbar" aria-label="Comenzi rapide mobil">
+      <img src="./favicon.svg" width="24" height="24" alt="" aria-hidden="true" class="mob-emblem" />
+      <div class="mob-select-wrap">
+        <label for="mobile-select-view-mode" class="sr-only">Informație tematică afișată</label>
+        <select id="mobile-select-view-mode" class="mobile-view-select" aria-label="Informație tematică afișată"></select>
+      </div>
+      <button type="button" id="mobile-btn-mode" class="mob-chip-btn is-classic" aria-label="Comută între harta clasică Nistor și harta modernă Positron">
+        <span id="mobile-lbl-mode">Clasic</span>
+      </button>
+      <button type="button" id="mobile-btn-lang" class="mob-chip-btn mob-lang-btn" aria-label="Comută limba hărții între română și germană">
+        <span id="mobile-lbl-lang">RO</span>
+      </button>
+    </header>
+
+    <!-- Compact Top Floating Control Bar (Desktop & Tablet) -->
     <header class="top-control-dock" role="toolbar" aria-label="Comenzi principale ale hărții">
       <div class="dock-segment" role="group" aria-label="Mod de afișare">
         <button type="button" id="btn-mode-classic" class="seg-btn is-active" aria-pressed="true">Clasic (Nistor 1910)</button>
@@ -63,8 +78,8 @@
       </div>
 
       <div class="drawer-body">
-        <!-- Search locality -->
-        <div class="control-block">
+        <!-- Search locality (Desktop/Tablet — phones have dedicated Search sheet) -->
+        <div class="control-block drawer-desktop-only">
           <label for="locality-search" class="block-label" id="lbl-search">Caută localitate (RO / DE / UA)</label>
           <div class="search-box-wrap">
             <input type="search" id="locality-search" class="search-input" placeholder="Ex: Cernăuți, Rădăuți, Vijnița, Sadagura, Fântâna Albă…" autocomplete="off" />
@@ -131,8 +146,8 @@
           </label>
         </div>
 
-        <!-- Multi-select Group Filter inside Drawer -->
-        <div class="control-block">
+        <!-- Multi-select Group Filter inside Drawer (Desktop/Tablet — phones have dedicated Legend sheet) -->
+        <div class="control-block drawer-desktop-only">
           <div class="block-label-row">
             <span class="block-label" id="lbl-interactive-legend">Filtru pe grupuri</span>
             <button type="button" id="btn-reset-ethnic" class="link-mini-btn" hidden>Resetează</button>
@@ -140,8 +155,15 @@
           <div id="drawer-ethnic-grid" class="drawer-ethnic-grid"></div>
         </div>
 
+        <!-- Mobile Quick Fit Bounds inside Layers Sheet -->
+        <div class="control-block drawer-mobile-only">
+          <button type="button" id="mob-btn-fit-bounds" class="mob-action-full-btn">
+            <span id="lbl-mob-fit">Reîncadrează întreaga Bucovină</span>
+          </button>
+        </div>
+
         <!-- Summary KPIs -->
-        <div class="control-block kpi-mini-grid">
+        <div class="control-block kpi-mini-grid drawer-desktop-only">
           <div class="kpi-mini">
             <span class="kpi-mini-lbl">Populație civilă 1910</span>
             <strong class="kpi-mini-val">794.869</strong>
@@ -193,8 +215,9 @@
       <div class="hc-footer" id="hc-footer">Clic pe diagramă pentru fișa enciclopedică completă & analiza Umgangssprache</div>
     </div>
 
-    <!-- Pinned Locality Detail Inspector (on Click) -->
+    <!-- Pinned Locality Detail Inspector (Side Panel on Desktop / 2-Stage Peek-Expand Bottom Sheet on Mobile) -->
     <section id="locality-inspector" class="locality-inspector" aria-labelledby="insp-title" hidden>
+      <div class="sheet-grabber" id="insp-sheet-grabber" aria-hidden="true"><span></span></div>
       <div class="insp-head">
         <div>
           <div class="hc-badges">
@@ -205,6 +228,16 @@
           <p id="insp-names" class="insp-names"></p>
         </div>
         <button type="button" id="btn-close-inspector" class="icon-close-btn" aria-label="Închide fișa localității">✕</button>
+      </div>
+
+      <!-- Mobile/Compact Peek Summary Bar (visible on phones & portrait tablets) -->
+      <div class="insp-peek-bar" id="insp-peek-bar">
+        <div class="insp-peek-summary" id="insp-peek-summary"></div>
+        <div class="insp-peek-pills" id="insp-mobile-pills"></div>
+        <button type="button" id="btn-insp-expand" class="insp-expand-btn" aria-expanded="false">
+          <span id="lbl-insp-expand">Grafice & istoric complet</span>
+          <span class="insp-expand-chevron" aria-hidden="true">▴</span>
+        </button>
       </div>
 
       <div class="insp-body">
@@ -228,6 +261,67 @@
         <div class="insp-table-mini-wrap" id="insp-breakdown-table"></div>
       </div>
     </section>
+
+    <!-- Dedicated Mobile Search & Quick-Jump Bottom Sheet -->
+    <section id="mobile-search-sheet" class="mobile-sheet" aria-labelledby="mob-search-title" hidden>
+      <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+      <div class="drawer-head">
+        <div>
+          <h2 id="mob-search-title" class="drawer-title">Caută localitate (341)</h2>
+          <p class="drawer-subtitle" id="mob-search-sub">Română · Germană · Ucraineană</p>
+        </div>
+        <button type="button" id="btn-close-mob-search" class="icon-close-btn" aria-label="Închide căutarea">✕</button>
+      </div>
+      <div class="mobile-sheet-body">
+        <label for="mobile-locality-search" class="sr-only">Caută localitate</label>
+        <input type="search" id="mobile-locality-search" class="search-input mobile-search-input" placeholder="Caută sat, oraș, nume german/ucrainean…" autocomplete="off" />
+        <ul id="mobile-search-results" class="mobile-search-results" hidden></ul>
+
+        <div class="mob-quick-block">
+          <span class="block-label" id="mob-quick-label">Acces rapid — localități reprezentative</span>
+          <div class="mob-quick-chips" id="mobile-quick-cities"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Mobile Legend, Cartouche Summary & Multi-Filter Bottom Sheet -->
+    <section id="mobile-legend-sheet" class="mobile-sheet" aria-labelledby="mob-legend-title" hidden>
+      <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+      <div class="drawer-head">
+        <div>
+          <h2 id="mob-legend-title" class="drawer-title">Explicația culorilor & Legendă</h2>
+          <p class="drawer-subtitle" id="mob-legend-subtitle"></p>
+        </div>
+        <div class="mob-sheet-head-actions">
+          <button type="button" id="btn-mob-legend-reset" class="mleg-reset-btn" hidden>Reset</button>
+          <button type="button" id="btn-close-mob-legend" class="icon-close-btn" aria-label="Închide legenda">✕</button>
+        </div>
+      </div>
+      <div class="mobile-sheet-body" id="mobile-legend-body"></div>
+    </section>
+
+    <!-- Dedicated Mobile Bottom Navigation Bar -->
+    <nav id="mobile-bottom-bar" class="mobile-bottom-bar" aria-label="Meniu principal mobil">
+      <button type="button" id="mob-btn-search" class="mob-nav-btn" aria-expanded="false" aria-controls="mobile-search-sheet">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span id="mob-lbl-search">Caută</span>
+      </button>
+      <button type="button" id="mob-btn-legend" class="mob-nav-btn" aria-expanded="false" aria-controls="mobile-legend-sheet">
+        <span class="mob-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/><path d="M12 12 4.2 16.5"/></svg>
+          <span id="mob-legend-badge" class="mob-nav-badge" hidden>0</span>
+        </span>
+        <span id="mob-lbl-legend">Legendă</span>
+      </button>
+      <button type="button" id="mob-btn-layers" class="mob-nav-btn" aria-expanded="false" aria-controls="control-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+        <span id="mob-lbl-layers">Straturi</span>
+      </button>
+      <button type="button" id="mob-btn-details" class="mob-nav-btn mob-nav-accent" command="show-modal" commandfor="explorer-dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+        <span id="mob-lbl-details">Detalii</span>
+      </button>
+    </nav>
 
     <!-- Native Modal Dialog: Explorer Table (341 localities), 1900<->1910 Analytics & Historical/Cartographic Study -->
     <dialog id="explorer-dialog" closedby="any" aria-labelledby="explorer-dialog-title">

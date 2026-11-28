@@ -296,18 +296,23 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
   const xVals = sorted.map((_, i) => i);
   const y1900 = sorted.map((d) => d.total_1900);
   const y1910 = sorted.map((d) => d.total_1910);
+  const maxChars = width < 440 ? 4 : (width < 640 ? 6 : 10);
   const labels = sorted.map((d) => {
     const raw = (lang === 'de' ? d.name_de : d.name_ro).replace(/\s*\([^)]*\)/g, '');
-    return raw.length > 10 ? `${raw.slice(0, 9)}.` : raw;
+    return raw.length > maxChars ? `${raw.slice(0, maxChars - 1)}.` : raw;
   });
 
   const maxVal = Math.max(...y1910, 1000);
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#78716c', '#b91c1c'] });
+  const xAxis = makeCategoryXAxis(xVals, labels);
+  if (width < 480) {
+    xAxis.font = '600 9px "Public Sans", system-ui, sans-serif';
+  }
 
   const opts = {
     width,
     height,
-    padding: [10, 16, 4, 8],
+    padding: [10, width < 480 ? 8 : 16, 4, 4],
     legend: { show: true, live: true },
     cursor: { drag: { x: false, y: false } },
     scales: {
@@ -315,10 +320,10 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
       y: { min: 0, max: maxVal * 1.12 },
     },
     axes: [
-      makeCategoryXAxis(xVals, labels),
+      xAxis,
       {
-        size: 52,
-        font: '11px "IBM Plex Mono", monospace',
+        size: width < 480 ? 40 : 52,
+        font: width < 480 ? '9.5px "IBM Plex Mono", monospace' : '11px "IBM Plex Mono", monospace',
         stroke: '#44403c',
         grid: { stroke: 'rgba(120, 108, 95, 0.18)', width: 1 },
         values: (u, vals) => vals.map((v) => `${Math.round(v / 1000)}k`),

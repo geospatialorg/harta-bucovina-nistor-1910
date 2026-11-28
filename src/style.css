@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  --target-size: 24px;
   --paper-cream: #f6f2e6;
   --paper-margin: #faf7ef;
   --ink-dark: #231c18;
@@ -19,6 +20,12 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -31,7 +38,32 @@ html, body {
   font-family: var(--font-sans);
   color: var(--ink-dark);
   background: var(--paper-cream);
-  overflow: hidden;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+img, video {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(p, li) {
+  text-wrap: pretty;
+}
+
+:where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), [role="button"], nav a, label:has(input[type="checkbox"], input[type="radio"])) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
 }
 
 .sr-only,
@@ -49,8 +81,10 @@ html, body {
 
 .app-shell {
   position: relative;
-  width: 100vw;
+  width: 100dvw;
   height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
 }
 
 .map-canvas {
@@ -91,6 +125,7 @@ html, body {
 
 .classic-overlay.cartouches-minimized .classic-cartouche {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: scale(0.96);
 }
@@ -340,13 +375,20 @@ html, body {
   background: #efe8d6;
 }
 
-/* Hide classic corner cartouches on small mobile screens so map remains usable */
-@media (width < 900px) {
-  .classic-title-box { top: 64px; left: 36px; padding: 7px 10px; transform: scale(0.82); transform-origin: top left; }
-  .classic-coat-box { top: 64px; right: 36px; }
-  .classic-coat-box img { width: 82px; }
-  .classic-legend-box { display: none; }
-  .classic-colors-box { bottom: 44px; left: 34px; transform: scale(0.88); transform-origin: bottom left; }
+/* Compact classic corner cartouches on tablets; hide on smartphones (accessible via Legend sheet) */
+@media (width < 1100px) and (width >= 768px) {
+  .classic-title-box { top: 96px; left: 42px; padding: 7px 10px; transform: scale(0.84); transform-origin: top left; }
+  .classic-coat-box { top: 94px; right: 44px; }
+  .classic-coat-box img { width: 92px; }
+  .classic-legend-box { bottom: 52px; right: 44px; transform: scale(0.84); transform-origin: bottom right; }
+  .classic-colors-box { bottom: 52px; left: 44px; transform: scale(0.86); transform-origin: bottom left; }
+}
+
+@media (width < 768px) {
+  .classic-cartouche,
+  .classic-cartouche-toggle {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -1123,7 +1165,7 @@ dialog::backdrop {
 .modal-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 1.8vw, 1.38rem);
+  font-size: clamp(0.98rem, 0.85rem + 1.1vw, 1.38rem);
   line-height: 1.25;
 }
 
@@ -1824,5 +1866,587 @@ th[aria-sort="descending"] .sort-icon::after {
     right: 46px;
     bottom: 12px;
     width: 268px;
+  }
+}
+
+/* ==========================================================================
+   DEDICATED MOBILE & TABLET INTERFACE (Smartphones < 768px & Tablets < 1080px)
+   ========================================================================== */
+
+/* Hide mobile-only chrome on desktop & landscape tablets */
+.mobile-top-bar,
+.mobile-bottom-bar,
+.mobile-sheet,
+.drawer-mobile-only,
+.sheet-grabber,
+.insp-peek-bar {
+  display: none;
+}
+
+.mobile-sheet[hidden] {
+  display: none !important;
+}
+
+/* Sheet Grabber Handle (Mobile & Portrait Tablet Bottom Sheets) */
+.sheet-grabber {
+  justify-content: center;
+  align-items: center;
+  padding: 7px 0 3px;
+  cursor: pointer;
+}
+
+.sheet-grabber span {
+  display: block;
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(35, 28, 24, 0.24);
+}
+
+/* Tablet Refinements (768px .. 1080px) */
+@media (width >= 768px) and (width < 1080px) {
+  .top-control-dock {
+    top: 42px;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+
+  .seg-btn,
+  .dock-btn,
+  .dock-select {
+    font-size: 0.72rem;
+    padding-inline: 8px;
+  }
+
+  .control-drawer {
+    left: 44px;
+    width: 316px;
+  }
+
+  .locality-inspector {
+    right: 44px;
+    width: 348px;
+  }
+}
+
+/* Portrait Tablet & Smartphone Bottom-Sheet Inspector (< 900px) */
+@media (width < 900px) {
+  .sheet-grabber {
+    display: flex;
+  }
+
+  .insp-peek-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 14px 11px;
+    background: #fcfaf5;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .insp-peek-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .insp-peek-summary .is-pos {
+    color: #15803d;
+    font-weight: 700;
+  }
+
+  .insp-peek-summary .is-neg {
+    color: #b91c1c;
+    font-weight: 700;
+  }
+
+  .insp-peek-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .insp-expand-btn {
+    width: 100%;
+    min-block-size: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    appearance: none;
+    border: 1px solid rgba(184, 55, 40, 0.32);
+    border-radius: 8px;
+    background: #f5efe2;
+    color: var(--accent-red);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .locality-inspector.is-expanded .insp-expand-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* In Peek mode on < 900px, hide full body until user taps "Grafice & istoric complet" */
+  .locality-inspector:not(.is-expanded) .insp-body {
+    display: none;
+  }
+
+  /* Portrait Tablet positioning (768px..899px) */
+  @media (width >= 768px) {
+    .locality-inspector,
+    .app-shell:not(.is-classic-mode) .locality-inspector {
+      top: auto;
+      bottom: 54px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      width: min(520px, calc(100dvw - 88px));
+      max-height: calc(100dvh - 160px);
+    }
+
+    .control-drawer,
+    .app-shell:not(.is-classic-mode) .control-drawer {
+      top: auto;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(460px, calc(100dvw - 88px));
+      max-height: 68dvh;
+    }
+  }
+}
+
+/* Dedicated Smartphone Experience (< 768px) */
+@media (width < 768px) {
+  .top-control-dock,
+  .modern-legend-panel,
+  .drawer-desktop-only,
+  .hover-card {
+    display: none !important;
+  }
+
+  .drawer-mobile-only {
+    display: flex;
+  }
+
+  /* 1. Compact Single-Row Top Bar (< 12% viewport height, safe-area padded) */
+  .mobile-top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+    padding-bottom: 6px;
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+    background: rgba(250, 247, 239, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(35, 28, 24, 0.18);
+    box-shadow: 0 2px 10px rgba(28, 22, 18, 0.08);
+  }
+
+  .mob-emblem {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+  }
+
+  .mob-select-wrap {
+    flex: 1 1 0%;
+    min-inline-size: 0;
+  }
+
+  /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
+  .mobile-view-select {
+    width: 100%;
+    min-block-size: 40px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    background: #ffffff;
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .mob-chip-btn {
+    flex: 0 0 auto;
+    min-block-size: 40px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    background: #ffffff;
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mob-chip-btn.is-classic {
+    background: var(--ink-dark);
+    color: #faf7ef;
+    border-color: var(--ink-dark);
+  }
+
+  .mob-lang-btn {
+    min-inline-size: 42px;
+    text-align: center;
+    background: #f3ede0;
+  }
+
+  /* 2. Thumb-Friendly Bottom Navigation Bar */
+  .mobile-bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding-top: 5px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(6px, env(safe-area-inset-left, 0px));
+    padding-right: max(6px, env(safe-area-inset-right, 0px));
+    background: rgba(250, 247, 239, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(35, 28, 24, 0.2);
+    box-shadow: 0 -4px 16px rgba(28, 22, 18, 0.1);
+  }
+
+  .mob-nav-btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-dark);
+    min-block-size: 46px;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mob-nav-btn.is-active {
+    background: rgba(184, 55, 40, 0.13);
+    color: var(--accent-red);
+  }
+
+  .mob-nav-accent {
+    color: var(--accent-red);
+  }
+
+  .mob-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mob-nav-badge {
+    position: absolute;
+    top: -5px;
+    right: -9px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent-red);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  /* 3. Keep MapLibre Zoom & Compact Attribution Controls Clear of Bottom Bar & Neatline */
+  .maplibregl-ctrl-bottom-right {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 22px !important;
+  }
+
+  .maplibregl-ctrl-bottom-left {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 22px !important;
+  }
+
+  /* 4. Unified Mobile Bottom Sheets (Search, Legend, Layers, Locality Inspector) */
+  .mobile-sheet,
+  .control-drawer,
+  .app-shell:not(.is-classic-mode) .control-drawer,
+  .locality-inspector,
+  .app-shell:not(.is-classic-mode) .locality-inspector {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: calc(57px + env(safe-area-inset-bottom, 0px));
+    width: 100dvw;
+    max-width: 100dvw;
+    max-height: calc(78dvh - 58px);
+    z-index: 28;
+    background: #fcfaf5;
+    border: none;
+    border-top: 1px solid rgba(35, 28, 24, 0.24);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 32px rgba(20, 15, 12, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .control-drawer[hidden],
+  .locality-inspector[hidden] {
+    display: none !important;
+  }
+
+  /* Expanded Inspector fills comfortable reading height above bottom bar */
+  .locality-inspector.is-expanded {
+    max-height: calc(100dvh - 118px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+
+  .insp-head {
+    padding: 8px 14px 8px;
+  }
+
+  .insp-title {
+    font-size: 1.06rem;
+  }
+
+  .insp-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mobile-sheet-body {
+    padding: 12px 14px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 16px font-size prevents iOS Safari zoom on search input */
+  .mobile-search-input {
+    font-size: 1rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .mobile-search-results {
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: #ffffff;
+    border: 1px solid rgba(35, 28, 24, 0.2);
+    border-radius: 10px;
+    max-height: 210px;
+    overflow-y: auto;
+  }
+
+  .mobile-search-results[hidden] {
+    display: none;
+  }
+
+  .mobile-search-results li button {
+    width: 100%;
+    min-block-size: 44px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(35, 28, 24, 0.08);
+    padding: 8px 10px;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .mob-quick-block {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .mob-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mob-city-chip {
+    appearance: none;
+    border: 1px solid rgba(35, 28, 24, 0.2);
+    border-radius: 999px;
+    background: #f5efe2;
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    min-block-size: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .mob-sheet-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mob-cartouche-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 11px;
+    background: #f4eee0;
+    border: 1px solid rgba(35, 28, 24, 0.14);
+    border-radius: 10px;
+  }
+
+  .mob-cartouche-banner img {
+    flex: 0 0 auto;
+    width: 40px;
+    height: auto;
+  }
+
+  .mob-cartouche-banner strong {
+    display: block;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
+  }
+
+  .mob-cartouche-banner p {
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.38;
+    color: #3f362e;
+  }
+
+  .mob-legend-colors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .mob-color-chip {
+    min-block-size: 44px;
+    padding: 6px 9px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .mob-action-full-btn {
+    width: 100%;
+    min-block-size: 44px;
+    border-radius: 9px;
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    background: #f3ede0;
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .switch-row {
+    min-block-size: 42px;
+    font-size: 0.84rem;
+  }
+
+  /* 5. Full-Screen Edge-to-Edge Modal Dialog on Smartphones */
+  dialog:modal {
+    width: 100dvw;
+    max-width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  .modal-shell {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .modal-header {
+    padding: max(10px, env(safe-area-inset-top, 0px)) 14px 10px;
+    gap: 10px;
+  }
+
+  .modal-eyebrow {
+    font-size: 0.66rem;
+  }
+
+  .tablist-scroller {
+    padding-inline: 8px;
+    min-height: 46px;
+  }
+
+  [role="tab"] {
+    font-size: 0.8rem;
+    padding: 10px 12px;
+  }
+
+  .tabpanel-inner {
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 9px 10px;
+  }
+
+  .stat-card-val {
+    font-size: 1.08rem;
+  }
+
+  .study-prose {
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+
+  .study-prose table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .download-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width < 400px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
   }
 }
