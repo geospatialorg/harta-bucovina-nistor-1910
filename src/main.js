@@ -50,6 +50,8 @@ const state = {
   expandSuburbs: false,
   showPies: true,
   showLabels: true,
+  showAdminBorders: true,
+  showRivers: true,
   selectedLocalityId: null,
   hoveredLocalityId: null,
 };
@@ -561,6 +563,58 @@ async function initApp() {
   classicFrame.updateNeatlineAndScale();
 }
 
+function setVis(layerId, visible) {
+  if (map && map.getLayer(layerId)) {
+    map.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none');
+  }
+}
+
+function syncLayerVisibilities() {
+  const isClassic = state.mapMode === 'classic';
+
+  // 1. Positron basemap layers (respecting rivers, borders, and place/country label toggles in Modern Mode too!)
+  for (const id of positronLayerIds) {
+    if (!map.getLayer(id)) continue;
+    if (isClassic) {
+      map.setLayoutProperty(id, 'visibility', 'none');
+      continue;
+    }
+    const lid = id.toLowerCase();
+    let showPosLayer = true;
+    if (!state.showRivers && (lid.includes('water'))) showPosLayer = false;
+    if (!state.showAdminBorders && (lid.includes('boundary') || lid.includes('admin'))) showPosLayer = false;
+    if (!state.showLabels && (lid.includes('label') || lid.includes('place') || lid.includes('country') || lid.includes('state'))) showPosLayer = false;
+    map.setLayoutProperty(id, 'visibility', showPosLayer ? 'visible' : 'none');
+  }
+
+  // 2. Classic paper & graticule
+  setVis('classic-paper-bg', isClassic);
+  setVis('classic-bukovina-fill', isClassic);
+  setVis('classic-graticule', isClassic);
+
+  // 3. Hydrography (lines + curved river labels)
+  setVis('classic-rivers-line', isClassic && state.showRivers);
+  setVis('classic-rivers-label', isClassic && state.showRivers && state.showLabels);
+
+  // 4. Historical 1910 Administrative Borders & Territorial Halo
+  setVis('classic-bukovina-halo', isClassic && state.showAdminBorders);
+  setVis('borders-modern-glow', !isClassic && state.showAdminBorders);
+  setVis('borders-subdistrict', state.showAdminBorders);
+  setVis('borders-district', state.showAdminBorders);
+  setVis('borders-outer-base', state.showAdminBorders);
+  setVis('borders-outer-ticks', state.showAdminBorders);
+
+  // 5. Optional Thematic Overlays
+  setVis('districts-choropleth', state.showDistrictChoro);
+  setVis('border-modern-ro-ua', state.showModernBorder);
+  setVis('osm-railways', state.showRailways);
+
+  // 6. Pie Circles + Locality & Neighbor Country Labels
+  setVis('localities-pies', state.showPies);
+  setVis('localities-labels', state.showLabels);
+  setVis('classic-neighbor-labels', isClassic && state.showLabels);
+}
+
 function applyMapMode() {
   const isClassic = state.mapMode === 'classic';
   const appEl = document.getElementById('app');
@@ -571,33 +625,7 @@ function applyMapMode() {
   document.getElementById('btn-mode-modern').classList.toggle('is-active', !isClassic);
   document.getElementById('btn-mode-modern').setAttribute('aria-pressed', String(!isClassic));
 
-  // Toggle Positron basemap layers vs Classic lithographic vector layers
-  const posVis = isClassic ? 'none' : 'visible';
-  for (const id of positronLayerIds) {
-    if (map.getLayer(id)) {
-      map.setLayoutProperty(id, 'visibility', posVis);
-    }
-  }
-
-  const classicOnlyLayers = [
-    'classic-paper-bg',
-    'classic-bukovina-fill',
-    'classic-bukovina-halo',
-    'classic-graticule',
-    'classic-rivers-line',
-    'classic-rivers-label',
-    'classic-neighbor-labels',
-  ];
-  for (const id of classicOnlyLayers) {
-    if (map.getLayer(id)) {
-      map.setLayoutProperty(id, 'visibility', isClassic ? 'visible' : 'none');
-    }
-  }
-
-  if (map.getLayer('borders-modern-glow')) {
-    map.setLayoutProperty('borders-modern-glow', 'visibility', isClassic ? 'none' : 'visible');
-  }
-
+  syncLayerVisibilities();
   classicFrame.setVisible(isClassic);
   renderModernLegend();
   refreshSpritesAndSource();
@@ -658,6 +686,8 @@ function updateUITexts() {
   document.getElementById('lbl-suburbs').textContent = t.suburbsToggle;
   document.getElementById('lbl-pies').textContent = t.piesToggle;
   document.getElementById('lbl-labels').textContent = t.labelsToggle;
+  document.getElementById('lbl-admin-borders').textContent = t.adminBordersToggle;
+  document.getElementById('lbl-rivers').textContent = t.riversToggle;
   document.getElementById('hc-footer').textContent = t.clickForMore;
 
   if (classicFrame) classicFrame.setViewMode(state.viewMode);
@@ -952,17 +982,17 @@ function initControlsUI() {
   // Switch controls
   document.getElementById('sw-district-choro').addEventListener('change', (e) => {
     state.showDistrictChoro = e.target.checked;
-    map.setLayoutProperty('districts-choropleth', 'visibility', state.showDistrictChoro ? 'visible' : 'none');
+    syncLayerVisibilities();
   });
 
   document.getElementById('sw-modern-border').addEventListener('change', (e) => {
     state.showModernBorder = e.target.checked;
-    map.setLayoutProperty('border-modern-ro-ua', 'visibility', state.showModernBorder ? 'visible' : 'none');
+    syncLayerVisibilities();
   });
 
   document.getElementById('sw-railways').addEventListener('change', (e) => {
     state.showRailways = e.target.checked;
-    map.setLayoutProperty('osm-railways', 'visibility', state.showRailways ? 'visible' : 'none');
+    syncLayerVisibilities();
   });
 
   document.getElementById('sw-suburbs').addEventListener('change', (e) => {
@@ -972,14 +1002,24 @@ function initControlsUI() {
 
   document.getElementById('sw-pies').addEventListener('change', (e) => {
     state.showPies = e.target.checked;
-    map.setLayoutProperty('localities-pies', 'visibility', state.showPies ? 'visible' : 'none');
+    syncLayerVisibilities();
     if (!state.showPies && !state.showLabels) hideHoverCard();
   });
 
   document.getElementById('sw-labels').addEventListener('change', (e) => {
     state.showLabels = e.target.checked;
-    map.setLayoutProperty('localities-labels', 'visibility', state.showLabels ? 'visible' : 'none');
+    syncLayerVisibilities();
     if (!state.showPies && !state.showLabels) hideHoverCard();
+  });
+
+  document.getElementById('sw-admin-borders').addEventListener('change', (e) => {
+    state.showAdminBorders = e.target.checked;
+    syncLayerVisibilities();
+  });
+
+  document.getElementById('sw-rivers').addEventListener('change', (e) => {
+    state.showRivers = e.target.checked;
+    syncLayerVisibilities();
   });
 
   // Search box autocomplete
