@@ -4,6 +4,7 @@ dist
 .github
 .DS_Store
 data
+deploy
 references
 scripts
 *.md

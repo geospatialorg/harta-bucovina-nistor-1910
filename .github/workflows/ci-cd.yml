@@ -152,15 +152,15 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # ---------------------------------------------------------------------------
-  # 4. Optional: Production Deploy to geo-spatial.org Server (Webhook or SSH)
+  # 4. Production Deploy to bucovina-1910.geo-spatial.org (85.120.206.113)
   # ---------------------------------------------------------------------------
   deploy-production:
-    name: Deploy Container to Production Server
+    name: Deploy Container to geo-spatial.org
     needs: publish-container
-    if: github.ref == 'refs/heads/main' && (vars.ENABLE_SERVER_DEPLOY == 'true')
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_SERVER_DEPLOY == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Deployment Webhook (Coolify / Portainer / Watchtower)
+      - name: Trigger Deployment Webhook (Optional alternative)
         if: env.WEBHOOK_URL != ''
         env:
           WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
@@ -172,29 +172,48 @@ jobs:
             curl -fsSL -X POST "$WEBHOOK_URL"
           fi
 
-      - name: Deploy via SSH + Docker Compose on target host
+      - name: Deploy via SSH + Docker Compose on geo-spatial.org server
         if: env.SSH_HOST != ''
         env:
           SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
           SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT }}
           SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_SERVER_PATH || '/opt/harta-bucovina-nistor-1910' }}
-          DEPLOY_CONTAINER_PORT: ${{ vars.DEPLOY_CONTAINER_PORT || '8080' }}
+          GHCR_PAT: ${{ secrets.GHCR_READ_TOKEN }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_SERVER_PATH || '/storage/apps/bucovina-1910' }}
+          DEPLOY_CONTAINER_PORT: ${{ vars.DEPLOY_CONTAINER_PORT || '21910' }}
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts
-          ssh -p "${SSH_PORT:-22}" "${SSH_USER}@${SSH_HOST}" "
+
+          ssh -i ~/.ssh/id_deploy -p "${SSH_PORT:-22}" "${SSH_USER}@${SSH_HOST}" "
             set -e
             mkdir -p '${DEPLOY_PATH}'
             cd '${DEPLOY_PATH}'
-            docker pull ghcr.io/${IMAGE_NAME}:latest
-            docker stop harta-bucovina-nistor-1910 2>/dev/null || true
-            docker rm harta-bucovina-nistor-1910 2>/dev/null || true
-            docker run -d --name harta-bucovina-nistor-1910 --restart unless-stopped \
-              -p ${DEPLOY_CONTAINER_PORT}:80 \
-              ghcr.io/${IMAGE_NAME}:latest
+
+            if [ -n '${GHCR_PAT}' ]; then
+              echo '${GHCR_PAT}' | docker login ghcr.io -u '${GITHUB_ACTOR}' --password-stdin
+            fi
+
+            cat > .env <<EOF
+          APP_PORT=${DEPLOY_CONTAINER_PORT}
+          EOF
+
+            cat > docker-compose.yml <<'EOF'
+          services:
+            bukovina-1910:
+              image: ghcr.io/geospatialorg/harta-bucovina-nistor-1910:latest
+              container_name: harta-bucovina-nistor-1910
+              restart: unless-stopped
+              env_file:
+                - .env
+              ports:
+                - \"127.0.0.1:\${APP_PORT:-21910}:80\"
+          EOF
+
+            docker compose pull
+            docker compose up -d --remove-orphans
             docker image prune -f
           "
