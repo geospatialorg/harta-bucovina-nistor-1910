@@ -57,20 +57,20 @@ export async function loadAppDatasets() {
 
     let metro1910 = null;
     let metro1900 = null;
-    if (row.cernauti_metro_breakdown_1910) {
+    let metroLang1900 = null;
+    let metroRel1900 = null;
+    const parseJsonField = (val) => {
+      if (!val) return null;
       try {
-        metro1910 = typeof row.cernauti_metro_breakdown_1910 === 'string'
-          ? JSON.parse(row.cernauti_metro_breakdown_1910)
-          : row.cernauti_metro_breakdown_1910;
-      } catch { metro1910 = null; }
-    }
-    if (row.cernauti_metro_breakdown_1900) {
-      try {
-        metro1900 = typeof row.cernauti_metro_breakdown_1900 === 'string'
-          ? JSON.parse(row.cernauti_metro_breakdown_1900)
-          : row.cernauti_metro_breakdown_1900;
-      } catch { metro1900 = null; }
-    }
+        return typeof val === 'string' ? JSON.parse(val) : val;
+      } catch {
+        return null;
+      }
+    };
+    metro1910 = parseJsonField(row.cernauti_metro_breakdown_1910);
+    metro1900 = parseJsonField(row.cernauti_metro_breakdown_1900);
+    metroLang1900 = parseJsonField(row.cernauti_metro_lang1900);
+    metroRel1900 = parseJsonField(row.cernauti_metro_rel1900);
 
     return {
       id: row.id,
@@ -129,6 +129,14 @@ export async function loadAppDatasets() {
       altii_1900: toNum(row.altii_1900),
       dominant_1900: row.dominant_1900,
 
+      lang1900_romanian: toNum(row.lang1900_romanian),
+      lang1900_ruthenian: toNum(row.lang1900_ruthenian),
+      lang1900_german: toNum(row.lang1900_german),
+      lang1900_polish: toNum(row.lang1900_polish),
+      lang1900_magyar: toNum(row.lang1900_magyar),
+      lang1900_bms: toNum(row.lang1900_bms),
+      lang1900_other: toNum(row.lang1900_other),
+
       rel1900_orthodox: orth1900,
       rel1900_greek_catholic: gk1900,
       rel1900_rom_cath_only: romCathOnly,
@@ -141,6 +149,8 @@ export async function loadAppDatasets() {
       cernauti_metro_1900: toNum(row.cernauti_metro_1900),
       cernauti_metro_breakdown_1910: metro1910,
       cernauti_metro_breakdown_1900: metro1900,
+      cernauti_metro_lang1900: metroLang1900,
+      cernauti_metro_rel1900: metroRel1900,
 
       wikidata_id: row.wikidata_id || '',
       wikipedia_url: row.wikipedia_url || '',

@@ -11,7 +11,7 @@ import './style.css';
 import {
   ETHNIC_GROUPS,
   ETHNIC_BY_KEY,
-  UMGANGSSPRACHE_GROUPS,
+  UMGANGSSPRACHE_1900_GROUPS,
   CONFESSION_1900_GROUPS,
   VIEW_MODES,
   I18N,
@@ -22,9 +22,10 @@ import { ClassicCartographicFrame } from './classic-frame.js';
 import {
   renderLocalityComparisonChart,
   renderMethodologyChart,
+  renderConfession1900Chart,
   renderDistrictOverviewChart,
 } from './charts.js';
-import { STUDY_HTML, IMPLEMENTATION_HTML } from './study-content.js';
+import { STUDY_HTML, DATA_HTML, IMPLEMENTATION_HTML } from './study-content.js';
 
 // Register PMTiles protocol globally for MapLibre GL JS
 const pmtilesProtocol = new pmtiles.Protocol();
@@ -632,6 +633,7 @@ function updateUITexts() {
   document.getElementById('btn-mode-classic').textContent = t.modeClassic;
   document.getElementById('btn-mode-modern').textContent = t.modeModern;
   document.getElementById('btn-fit-bounds').querySelector('span').textContent = t.fitBukovina;
+  document.getElementById('btn-open-explorer').querySelector('span').textContent = t.openExplorerBtn;
 
   const sel = document.getElementById('select-view-mode');
   const prevVal = sel.value || state.viewMode;
@@ -656,13 +658,14 @@ function updateUITexts() {
   document.getElementById('lbl-labels').textContent = t.labelsToggle;
   document.getElementById('hc-footer').textContent = t.clickForMore;
 
+  if (classicFrame) classicFrame.setViewMode(state.viewMode);
   syncEthnicFilterUI();
   renderDrawerEthnicGrid();
   renderModernLegend();
 }
 
 function getActivePaletteForMode(mode) {
-  if (mode === 'umgangssprache_1910') return UMGANGSSPRACHE_GROUPS;
+  if (mode === 'umgangssprache_1900') return UMGANGSSPRACHE_1900_GROUPS;
   if (mode === 'confession_1900') return CONFESSION_1900_GROUPS;
   return ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
 }
@@ -694,7 +697,7 @@ function syncEthnicFilterUI() {
   const pillTxt = document.getElementById('active-filter-text');
   const resetBtn = document.getElementById('btn-reset-ethnic');
   const palette = getActivePaletteForMode(state.viewMode);
-  const byKey = Object.fromEntries([...ETHNIC_GROUPS, ...UMGANGSSPRACHE_GROUPS, ...CONFESSION_1900_GROUPS].map((g) => [g.key, g]));
+  const byKey = Object.fromEntries([...ETHNIC_GROUPS, ...UMGANGSSPRACHE_1900_GROUPS, ...CONFESSION_1900_GROUPS].map((g) => [g.key, g]));
 
   if (state.selectedEthnics.size > 0) {
     const names = [...state.selectedEthnics]
@@ -915,6 +918,9 @@ function initControlsUI() {
     }
     updateUITexts();
     refreshSpritesAndSource();
+    if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
+      openLocalityInspector(localitiesById.get(state.selectedLocalityId));
+    }
   });
 
   document.getElementById('btn-fit-bounds').addEventListener('click', () => {
@@ -1069,39 +1075,94 @@ function showHoverCard(loc, pointEvt) {
   subParts.push(state.lang === 'de' ? loc.admin_today_de : loc.admin_today_ro);
   document.getElementById('hc-subtitle').textContent = subParts.join(' · ');
 
-  document.getElementById('hc-pop-1910').textContent = p1910.toLocaleString('ro-RO');
+  const is1900Focus = state.viewMode === 'nistor_1900' || state.viewMode === 'umgangssprache_1900' || state.viewMode === 'confession_1900';
+  const popLblEl = card.querySelector('.hc-pop-lbl');
+  if (popLblEl) popLblEl.textContent = is1900Focus ? '1900' : '1910';
+  const activePop = is1900Focus ? p1900 : p1910;
+  document.getElementById('hc-pop-1910').textContent = activePop.toLocaleString('ro-RO');
+
   const deltaEl = document.getElementById('hc-pop-delta');
   const numPct = Number(pct);
   deltaEl.className = `hc-pop-delta ${numPct >= 0 ? 'is-pos' : 'is-neg'}`;
-  deltaEl.textContent = `${numPct >= 0 ? '+' : ''}${pct}% vs 1900`;
+  deltaEl.textContent = is1900Focus
+    ? `1910: ${p1910.toLocaleString('ro-RO')} (${numPct >= 0 ? '+' : ''}${pct}%)`
+    : `${numPct >= 0 ? '+' : ''}${pct}% vs 1900`;
 
-  // Ethnic pills
-  const b10 = isMetroCz ? loc.cernauti_metro_breakdown_1910 : null;
-  const pills = ETHNIC_GROUPS.map((g) => {
-    const val = b10 ? (b10[g.key] || 0) : (loc[`${g.key}_1910`] || 0);
-    return { ...g, val };
-  }).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+  // Dynamic pills & dynamic chart title according to active thematic map!
+  let pills = [];
+  let chartTitle = state.lang === 'de' ? 'Ethnischer Vergleich 1900 vs. 1910' : 'Comparație etnică 1900 vs. 1910';
 
+  if (state.viewMode === 'umgangssprache_1900') {
+    const srcLng = isMetroCz ? loc.cernauti_metro_lang1900 : null;
+    pills = UMGANGSSPRACHE_1900_GROUPS.map((g) => ({
+      ...g,
+      val: srcLng ? (srcLng[g.key] || 0) : (loc[g.key] || 0),
+    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+    chartTitle = state.lang === 'de'
+      ? '1900: Umgangssprache (Wien) vs. Ethnographisch'
+      : '1900: Limba oficială (Viena) vs. Etnografic';
+  } else if (state.viewMode === 'confession_1900') {
+    const srcRel = isMetroCz ? loc.cernauti_metro_rel1900 : null;
+    pills = CONFESSION_1900_GROUPS.map((g) => ({
+      ...g,
+      val: srcRel ? (srcRel[g.key] || 0) : (loc[g.key] || 0),
+    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+    chartTitle = state.lang === 'de'
+      ? 'Konfessionelle Gliederung (1900)'
+      : 'Structura confesională (1900)';
+  } else if (state.viewMode === 'nistor_1900') {
+    const b00 = isMetroCz ? loc.cernauti_metro_breakdown_1900 : null;
+    pills = ETHNIC_GROUPS.map((g) => ({
+      ...g,
+      val: b00 ? (b00[g.key] || 0) : (loc[`${g.key}_1900`] || 0),
+    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+  } else {
+    const b10 = isMetroCz ? loc.cernauti_metro_breakdown_1910 : null;
+    pills = ETHNIC_GROUPS.map((g) => ({
+      ...g,
+      val: b10 ? (b10[g.key] || 0) : (loc[`${g.key}_1910`] || 0),
+    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+  }
+
+  document.getElementById('hc-chart-title').textContent = chartTitle;
   document.getElementById('hc-breakdown-pills').innerHTML = pills.map((p) => {
-    const share = ((p.val / Math.max(1, p1910)) * 100).toFixed(1);
+    const share = ((p.val / Math.max(1, activePop)) * 100).toFixed(1);
     return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p[state.lang]}: <strong>${p.val.toLocaleString('ro-RO')}</strong> (${share}%)</span>`;
   }).join('');
 
   document.getElementById('hc-history').textContent = loc.history_ro;
 
   card.hidden = false;
-  if (state.hoveredLocalityId !== loc.id) {
-    state.hoveredLocalityId = loc.id;
+  const hoverKey = `${loc.id}:${state.viewMode}:${state.lang}:${state.expandSuburbs}`;
+  if (state.hoveredLocalityId !== hoverKey) {
+    state.hoveredLocalityId = hoverKey;
     if (hoverChartInst) {
       hoverChartInst.destroy();
       hoverChartInst = null;
     }
-    hoverChartInst = renderLocalityComparisonChart(document.getElementById('hc-uplot'), loc, {
-      lang: state.lang,
-      width: 316,
-      height: 138,
-      expandSuburbs: state.expandSuburbs,
-    });
+    const hcBox = document.getElementById('hc-uplot');
+    if (state.viewMode === 'umgangssprache_1900') {
+      hoverChartInst = renderMethodologyChart(hcBox, loc, {
+        lang: state.lang,
+        width: 316,
+        height: 142,
+        expandSuburbs: state.expandSuburbs,
+      });
+    } else if (state.viewMode === 'confession_1900') {
+      hoverChartInst = renderConfession1900Chart(hcBox, loc, {
+        lang: state.lang,
+        width: 316,
+        height: 142,
+        expandSuburbs: state.expandSuburbs,
+      });
+    } else {
+      hoverChartInst = renderLocalityComparisonChart(hcBox, loc, {
+        lang: state.lang,
+        width: 316,
+        height: 138,
+        expandSuburbs: state.expandSuburbs,
+      });
+    }
   }
   positionHoverCard(pointEvt.originalEvent.clientX, pointEvt.originalEvent.clientY);
 }
@@ -1171,44 +1232,127 @@ function openLocalityInspector(loc) {
 
   if (inspDecadeChart) inspDecadeChart.destroy();
   if (inspMethodChart) inspMethodChart.destroy();
-  inspDecadeChart = renderLocalityComparisonChart(document.getElementById('insp-chart-decade'), loc, {
-    lang: state.lang,
-    width: 350,
-    height: 158,
-    expandSuburbs: true,
-  });
-  inspMethodChart = renderMethodologyChart(document.getElementById('insp-chart-method'), loc, {
-    lang: state.lang,
-    width: 350,
-    height: 158,
-  });
 
-  // Detailed numeric table inside inspector
-  const rowsHtml = ETHNIC_GROUPS.map((g) => {
-    const v00 = loc[`${g.key}_1900`] || 0;
-    const v10 = loc[`${g.key}_1910`] || 0;
-    if (v00 === 0 && v10 === 0) return '';
-    const d = v10 - v00;
-    const pct = ((v10 / Math.max(1, loc.total_1910)) * 100).toFixed(1);
-    return `
-      <tr>
-        <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-        <td>${v00.toLocaleString('ro-RO')}</td>
-        <td><strong>${v10.toLocaleString('ro-RO')}</strong></td>
-        <td>${pct}%</td>
-        <td style="color:${d >= 0 ? '#15803d' : '#b91c1c'}">${d >= 0 ? '+' : ''}${d.toLocaleString('ro-RO')}</td>
-      </tr>
+  const secTitle1 = document.getElementById('insp-sec-title-1');
+  const secTitle2 = document.getElementById('insp-sec-title-2');
+
+  if (state.viewMode === 'confession_1900') {
+    secTitle1.textContent = state.lang === 'de' ? 'Konfessionelle Gliederung (1900)' : 'Structura confesională la 1900';
+    secTitle2.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
+    inspDecadeChart = renderConfession1900Chart(document.getElementById('insp-chart-decade'), loc, {
+      lang: state.lang,
+      width: 350,
+      height: 158,
+      expandSuburbs: true,
+    });
+    inspMethodChart = renderLocalityComparisonChart(document.getElementById('insp-chart-method'), loc, {
+      lang: state.lang,
+      width: 350,
+      height: 158,
+      expandSuburbs: true,
+    });
+  } else if (state.viewMode === 'umgangssprache_1900') {
+    secTitle1.textContent = state.lang === 'de' ? '1900: Umgangssprache (Wien) vs. Ethnographisch' : '1900: Limba oficială (Viena) vs. Etnografic';
+    secTitle2.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
+    inspDecadeChart = renderMethodologyChart(document.getElementById('insp-chart-decade'), loc, {
+      lang: state.lang,
+      width: 350,
+      height: 158,
+      expandSuburbs: true,
+    });
+    inspMethodChart = renderLocalityComparisonChart(document.getElementById('insp-chart-method'), loc, {
+      lang: state.lang,
+      width: 350,
+      height: 158,
+      expandSuburbs: true,
+    });
+  } else {
+    secTitle1.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
+    secTitle2.textContent = state.lang === 'de' ? '1900: Umgangssprache (Wien) vs. Ethnographisch' : '1900: Limba oficială (Viena) vs. Etnografic';
+    inspDecadeChart = renderLocalityComparisonChart(document.getElementById('insp-chart-decade'), loc, {
+      lang: state.lang,
+      width: 350,
+      height: 158,
+      expandSuburbs: true,
+    });
+    inspMethodChart = renderMethodologyChart(document.getElementById('insp-chart-method'), loc, {
+      lang: state.lang,
+      width: 350,
+      height: 158,
+      expandSuburbs: true,
+    });
+  }
+
+  // Detailed numeric table inside inspector (adapts to Confession / Language / Ethnographic mode!)
+  if (state.viewMode === 'confession_1900') {
+    const confRows = CONFESSION_1900_GROUPS.map((g) => {
+      const v = loc[g.key] || 0;
+      if (v === 0) return '';
+      const pct = ((v / Math.max(1, loc.total_1900)) * 100).toFixed(1);
+      return `
+        <tr>
+          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
+          <td><strong>${v.toLocaleString('ro-RO')}</strong></td>
+          <td>${pct}%</td>
+        </tr>
+      `;
+    }).join('');
+    document.getElementById('insp-breakdown-table').innerHTML = `
+      <table class="insp-mini-table">
+        <thead>
+          <tr><th>Confesiune (1900)</th><th>Credincioși</th><th>% (1900)</th></tr>
+        </thead>
+        <tbody>${confRows}</tbody>
+      </table>
     `;
-  }).join('');
+  } else if (state.viewMode === 'umgangssprache_1900') {
+    const lngRows = UMGANGSSPRACHE_1900_GROUPS.map((g) => {
+      const v = loc[g.key] || 0;
+      if (v === 0) return '';
+      const pct = ((v / Math.max(1, loc.total_1900)) * 100).toFixed(1);
+      return `
+        <tr>
+          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
+          <td><strong>${v.toLocaleString('ro-RO')}</strong></td>
+          <td>${pct}%</td>
+        </tr>
+      `;
+    }).join('');
+    document.getElementById('insp-breakdown-table').innerHTML = `
+      <table class="insp-mini-table">
+        <thead>
+          <tr><th>Limba de conversație (1900)</th><th>Vorbitori</th><th>% (1900)</th></tr>
+        </thead>
+        <tbody>${lngRows}</tbody>
+      </table>
+    `;
+  } else {
+    const rowsHtml = ETHNIC_GROUPS.map((g) => {
+      const v00 = loc[`${g.key}_1900`] || 0;
+      const v10 = loc[`${g.key}_1910`] || 0;
+      if (v00 === 0 && v10 === 0) return '';
+      const d = v10 - v00;
+      const pct = ((v10 / Math.max(1, loc.total_1910)) * 100).toFixed(1);
+      return `
+        <tr>
+          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
+          <td>${v00.toLocaleString('ro-RO')}</td>
+          <td><strong>${v10.toLocaleString('ro-RO')}</strong></td>
+          <td>${pct}%</td>
+          <td style="color:${d >= 0 ? '#15803d' : '#b91c1c'}">${d >= 0 ? '+' : ''}${d.toLocaleString('ro-RO')}</td>
+        </tr>
+      `;
+    }).join('');
 
-  document.getElementById('insp-breakdown-table').innerHTML = `
-    <table class="insp-mini-table">
-      <thead>
-        <tr><th>Grup etnografic</th><th>1900</th><th>1910</th><th>% (1910)</th><th>Δ</th></tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-  `;
+    document.getElementById('insp-breakdown-table').innerHTML = `
+      <table class="insp-mini-table">
+        <thead>
+          <tr><th>Grup etnografic</th><th>1900</th><th>1910</th><th>% (1910)</th><th>Δ</th></tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `;
+  }
 }
 
 function initMapInteractions() {
@@ -1381,8 +1525,9 @@ function initExplorerModal() {
   // Render Tab 2: Accessible Sortable & Filterable Table (`sortable-table` + `responsive-table` guides)
   populateSortableTable();
 
-  // Render Tab 3: Study Article & Tab 4: Technical Implementation + Open Data Downloads
+  // Render Tab 3: Study Article, Tab 4: Open Data Downloads, Tab 5: Technical Implementation
   document.getElementById('study-article-container').innerHTML = STUDY_HTML;
+  document.getElementById('data-article-container').innerHTML = DATA_HTML;
   document.getElementById('impl-article-container').innerHTML = IMPLEMENTATION_HTML;
 }
 

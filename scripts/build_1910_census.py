@@ -910,7 +910,8 @@ def build():
             houses_1900 = 0
             pop1900 = 0
             rom1900 = rut1900 = evr1900 = ger1900 = pol1900 = mag1900 = oth1900 = 0
-            orth1900 = cath1900 = gcath1900 = 0
+            ger_lang_1900 = cze_lang_1900 = oth_lang_only_1900 = 0
+            orth1900 = cath1900 = gcath1900 = rel_other_1900 = 0
             note1900 = ""
         else:
             g = m1900["gem"]
@@ -930,15 +931,20 @@ def build():
             ger1900 = max(0, ger_lang_1900 - evr1900)
             pol1900 = sum(safe_int(x["lang_polish"]) for x in all_r)
             mag1900 = sum(safe_int(x["lang_magyar"]) for x in all_r)
+            cze_lang_1900 = sum(safe_int(x.get("lang_slovak_czech", 0)) for x in all_r)
+            raw_lang_other_col = sum(safe_int(x.get("lang_other", 0)) for x in all_r)
+            oth_lang_only_1900 = max(0, raw_lang_other_col - (pol1900 + mag1900 + cze_lang_1900))
             oth1900 = max(0, pop1900 - (rom1900 + rut1900 + evr1900 + ger1900 + pol1900 + mag1900))
             orth1900 = sum(safe_int(x["rel_orthodox"]) for x in all_r)
             cath1900 = sum(safe_int(x["rel_catholic"]) for x in all_r)
-            # Extract gk. from footnote if present
+            rel_other_1900 = sum(safe_int(x.get("rel_other", 0)) for x in all_r)
+            # Extract gk. from column or footnote if present
+            gk_col = sum(safe_int(x.get("rel_greek_catholic", 0)) for x in all_r)
             gk_sum = 0
             for x in all_r:
                 for m_gk in re.findall(r"(\d+)\s*gk\.", x["note"]):
                     gk_sum += int(m_gk)
-            gcath1900 = gk_sum
+            gcath1900 = gk_col if gk_col > 0 else gk_sum
             note1900 = g["note"]
 
         out_rows.append({
@@ -993,9 +999,18 @@ def build():
             "poloni_1900": pol1900,
             "maghiari_1900": mag1900,
             "altii_1900": oth1900,
+            # Official Austrian 1900 Umgangssprache (100% primary Gemeindelexikon!)
+            "lang1900_romanian": rom1900,
+            "lang1900_ruthenian": rut1900,
+            "lang1900_german": ger_lang_1900,
+            "lang1900_polish": pol1900,
+            "lang1900_magyar": mag1900,
+            "lang1900_bms": cze_lang_1900,
+            "lang1900_other": oth_lang_only_1900,
             "rel1900_orthodox": orth1900,
             "rel1900_catholic_all": cath1900,
             "rel1900_greek_catholic": gcath1900,
+            "rel1900_other_col": rel_other_1900,
             "note_1900": note1900,
         })
 

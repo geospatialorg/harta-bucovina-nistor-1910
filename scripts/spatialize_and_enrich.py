@@ -635,9 +635,17 @@ def main():
             "lipoveni_1900": n_groups_1900["lipoveni"],
             "altii_1900": n_groups_1900["altii"],
             "dominant_1900": dom_1900,
+            "lang1900_romanian": int(r["lang1900_romanian"]),
+            "lang1900_ruthenian": int(r["lang1900_ruthenian"]),
+            "lang1900_german": int(r["lang1900_german"]),
+            "lang1900_polish": int(r["lang1900_polish"]),
+            "lang1900_magyar": int(r["lang1900_magyar"]),
+            "lang1900_bms": int(r["lang1900_bms"]),
+            "lang1900_other": int(r["lang1900_other"]),
             "rel1900_orthodox": int(r["rel1900_orthodox"]),
             "rel1900_catholic_all": int(r["rel1900_catholic_all"]),
             "rel1900_greek_catholic": int(r["rel1900_greek_catholic"]),
+            "rel1900_other_col": int(r["rel1900_other_col"]),
             "pop_diff_1900_1910": t1910 - t1900,
             "pop_pct_change_1900_1910": pct_change_1900_1910,
             # Historical & Wiki enrichment
@@ -664,6 +672,17 @@ def main():
             f["properties"]["cernauti_metro_breakdown_1900"] = {
                 k: sum(x[f"{k}_1900"] for x in cz_subs)
                 for k in ["romani", "ruteni", "hutani", "evrei", "germani", "poloni", "maghiari", "lipoveni", "altii"]
+            }
+            f["properties"]["cernauti_metro_lang1900"] = {
+                k: sum(x[k] for x in cz_subs)
+                for k in ["lang1900_romanian", "lang1900_ruthenian", "lang1900_german", "lang1900_polish", "lang1900_magyar", "lang1900_bms", "lang1900_other"]
+            }
+            f["properties"]["cernauti_metro_rel1900"] = {
+                "rel1900_orthodox": sum(x["rel1900_orthodox"] for x in cz_subs),
+                "rel1900_greek_catholic": sum(x["rel1900_greek_catholic"] for x in cz_subs),
+                "evrei_1900": sum(x["evrei_1900"] for x in cz_subs),
+                "rel1900_rom_cath_only": sum(max(0, x["rel1900_catholic_all"] - x["rel1900_greek_catholic"]) for x in cz_subs),
+                "rel1900_other_est": sum(max(0, x["total_1900"] - (x["rel1900_orthodox"] + x["rel1900_catholic_all"] + x["evrei_1900"])) for x in cz_subs),
             }
 
     fc = {"type": "FeatureCollection", "features": features}

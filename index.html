@@ -44,7 +44,7 @@
           <span>Straturi & Căutare</span>
         </button>
         <button type="button" id="btn-open-explorer" class="dock-btn dock-btn-accent" command="show-modal" commandfor="explorer-dialog">
-          <span>Analiză 1900↔1910 & Studiu</span>
+          <span>Detalii</span>
         </button>
         <button type="button" id="btn-fit-bounds" class="dock-btn" title="Reîncadrează întregul Ducat al Bucovinei">
           <span>Încadrează</span>
@@ -174,7 +174,7 @@
 
       <div id="hc-breakdown-pills" class="hc-pills"></div>
 
-      <div class="hc-chart-title">Comparație etnică 1900 vs. 1910 (uPlot)</div>
+      <div class="hc-chart-title" id="hc-chart-title">Comparație etnică 1900 vs. 1910</div>
       <div id="hc-uplot" class="hc-uplot"></div>
 
       <p id="hc-history" class="hc-history"></p>
@@ -204,12 +204,12 @@
         </div>
 
         <div class="insp-chart-block">
-          <h3 class="insp-sec-title">Evoluția pe grupuri etnice: 1900 vs. 1910</h3>
+          <h3 class="insp-sec-title" id="insp-sec-title-1">Evoluția pe grupuri etnice: 1900 vs. 1910</h3>
           <div id="insp-chart-decade" class="insp-uplot"></div>
         </div>
 
         <div class="insp-chart-block">
-          <h3 class="insp-sec-title">1910: Etnografic (Nistor) vs. Limba de conversație (Viena)</h3>
+          <h3 class="insp-sec-title" id="insp-sec-title-2">1900: Limba oficială (Viena) vs. Etnografic</h3>
           <div id="insp-chart-method" class="insp-uplot"></div>
         </div>
 
@@ -235,6 +235,7 @@
             <button type="button" role="tab" id="tab-btn-compare" aria-selected="true" focusgroupstart>Comparație 1900 ↔ 1910 & Căpitănii</button>
             <button type="button" role="tab" id="tab-btn-table" aria-selected="false">Tabel complet (341 localități)</button>
             <button type="button" role="tab" id="tab-btn-study" aria-selected="false">Studiu istoric & analiză cartografică</button>
+            <button type="button" role="tab" id="tab-btn-data" aria-selected="false">Date</button>
             <button type="button" role="tab" id="tab-btn-impl" aria-selected="false">Implementare</button>
           </div>
 
@@ -292,7 +293,12 @@
             <div class="tabpanel-inner study-prose" id="study-article-container"></div>
           </div>
 
-          <!-- Tab Panel 4: Technical Implementation, Open Source Stack & Open Data Downloads -->
+          <!-- Tab Panel 4: Open Data Downloads (CSV, GPKG EPSG:4326, GeoParquet, PMTiles, GeoJSON) -->
+          <div role="tabpanel" id="panel-data" aria-labelledby="tab-btn-data" hidden="until-found">
+            <div class="tabpanel-inner study-prose" id="data-article-container"></div>
+          </div>
+
+          <!-- Tab Panel 5: Technical Implementation & Open Source Stack -->
           <div role="tabpanel" id="panel-impl" aria-labelledby="tab-btn-impl" hidden="until-found">
             <div class="tabpanel-inner study-prose" id="impl-article-container"></div>
           </div>

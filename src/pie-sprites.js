@@ -5,7 +5,7 @@
 
 import {
   ETHNIC_GROUPS,
-  UMGANGSSPRACHE_GROUPS,
+  UMGANGSSPRACHE_1900_GROUPS,
   CONFESSION_1900_GROUPS,
 } from './config.js';
 
@@ -48,18 +48,24 @@ function getSlicesForLocality(loc, mode, expandSuburbs) {
     })).filter((s) => s.val > 0);
   }
 
-  if (mode === 'umgangssprache_1910') {
-    return UMGANGSSPRACHE_GROUPS.map((g) => ({
+  if (mode === 'umgangssprache_1900') {
+    const src = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_lang1900)
+      ? loc.cernauti_metro_lang1900
+      : null;
+    return UMGANGSSPRACHE_1900_GROUPS.map((g) => ({
       key: g.key,
-      val: loc[g.key] || 0,
+      val: src ? (src[g.key] || 0) : (loc[g.key] || 0),
       color: g.color,
     })).filter((s) => s.val > 0);
   }
 
   if (mode === 'confession_1900') {
+    const src = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_rel1900)
+      ? loc.cernauti_metro_rel1900
+      : null;
     return CONFESSION_1900_GROUPS.map((g) => ({
       key: g.key,
-      val: loc[g.key] || 0,
+      val: src ? (src[g.key] || 0) : (loc[g.key] || 0),
       color: g.color,
     })).filter((s) => s.val > 0);
   }
@@ -136,7 +142,9 @@ export function renderLocalitySprite(loc, {
     ? loc.cernauti_metro_1900
     : loc.total_1900;
 
-  const activePop = (mode === 'nistor_1900' || mode === 'confession_1900') ? (effPop1900 || effPop1910) : effPop1910;
+  const activePop = (mode === 'nistor_1900' || mode === 'umgangssprache_1900' || mode === 'confession_1900')
+    ? (effPop1900 || effPop1910)
+    : effPop1910;
   const { r, ring } = getRadiusAndRing(loc, activePop);
 
   const extraMargin = ring === 'cernauti' ? 7 : (ring === 'oras' ? 5.5 : (ring === 'targ' ? 4.5 : 4.0));
@@ -256,14 +264,21 @@ export function renderLocalitySprite(loc, {
   return { width: pxSize, height: pxSize, data: imgData.data };
 }
 
+const spriteDimensions = new Map();
+
 export function syncAllPieSprites(map, localities, options) {
   for (const loc of localities) {
     const id = `pie_${loc.id}`;
     const sprite = renderLocalitySprite(loc, options);
-    if (map.hasImage(id)) {
+    const prev = spriteDimensions.get(id);
+    if (map.hasImage(id) && prev && prev.w === sprite.width && prev.h === sprite.height) {
       map.updateImage(id, sprite);
     } else {
+      if (map.hasImage(id)) {
+        map.removeImage(id);
+      }
       map.addImage(id, sprite, { pixelRatio: 2 });
+      spriteDimensions.set(id, { w: sprite.width, h: sprite.height });
     }
   }
 }

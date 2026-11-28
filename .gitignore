@@ -3,9 +3,11 @@ node_modules/
 dist/
 .vite/
 
-# OS & editor files
+# OS, Python cache & editor files
 .DS_Store
 *.log
+__pycache__/
+*.py[cod]
 
 # Large regenerable raster intermediates & external reference PDFs
 data/georef/*.tif

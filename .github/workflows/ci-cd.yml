@@ -47,6 +47,8 @@ jobs:
             public/data/bukovina-1900-1910-unificat.csv \
             public/data/bukovina-1910-recensamant.csv \
             public/data/bukovina-1900-recensamant.csv \
+            public/data/bukovina-1900-1910-complet.gpkg \
+            public/data/bukovina-localities-1900-1910.gpkg \
             public/assets/stema-ro.svg \
             public/assets/stema-de.svg \
             public/favicon.svg

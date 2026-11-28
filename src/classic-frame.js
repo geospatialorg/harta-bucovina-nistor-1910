@@ -6,7 +6,12 @@
  * onto the live MapLibre viewport at 60 FPS!
  */
 
-import { ETHNIC_GROUPS, I18N } from './config.js';
+import {
+  ETHNIC_GROUPS,
+  UMGANGSSPRACHE_1900_GROUPS,
+  CONFESSION_1900_GROUPS,
+  I18N,
+} from './config.js';
 
 const PARIS_OFFSET_DEG = 2 + 20 / 60 + 14.025 / 3600; // 2.337229° E of Greenwich
 // Small MGI Hermannskogel -> WGS84 shift in Bukovina (~ -0.0055° lon)
@@ -22,6 +27,7 @@ export class ClassicCartographicFrame {
     this.container = container;
     this.onToggleEthnicGroup = onToggleEthnicGroup;
     this.lang = 'ro';
+    this.viewMode = 'nistor_1910';
     this.visible = true;
     this.selectedEthnics = new Set();
     this.compactCartouches = false;
@@ -99,6 +105,11 @@ export class ClassicCartographicFrame {
     this.renderStaticCartouches();
   }
 
+  setViewMode(viewMode) {
+    this.viewMode = viewMode;
+    this.renderStaticCartouches();
+  }
+
   renderStaticCartouches() {
     const t = I18N[this.lang];
 
@@ -154,13 +165,21 @@ export class ClassicCartographicFrame {
       `;
     }
 
-    // 2. Color Key (Explicația culorilor / Farbenerklärung — supports multi-select!)
-    const groups8 = ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
+    // 2. Color Key (adapts dynamically to active viewMode: Ethnographic / 1900 Language / 1900 Confession!)
+    let activeGroups = ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
+    let colorBoxTitle = t.classicColorTitle;
+    if (this.viewMode === 'umgangssprache_1900') {
+      activeGroups = UMGANGSSPRACHE_1900_GROUPS;
+      colorBoxTitle = t.classicColorLangTitle;
+    } else if (this.viewMode === 'confession_1900') {
+      activeGroups = CONFESSION_1900_GROUPS;
+      colorBoxTitle = t.classicColorConfTitle;
+    }
     const hasFilter = this.selectedEthnics.size > 0;
     this.colorsEl.innerHTML = `
-      <div class="classic-colors-title">${t.classicColorTitle}</div>
+      <div class="classic-colors-title">${colorBoxTitle}</div>
       <div class="classic-colors-list">
-        ${groups8.map((g) => {
+        ${activeGroups.map((g) => {
           const isSel = this.selectedEthnics.has(g.key);
           const isDim = hasFilter && !isSel;
           return `

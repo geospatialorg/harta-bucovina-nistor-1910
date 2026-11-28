@@ -397,10 +397,45 @@ def main():
     subprocess.run(cmd, check=True)
     print(f"\nGenerated multi-layer PMTiles: {pmtiles_path} ({os.path.getsize(pmtiles_path)/1024:.1f} KB)")
 
-    # Copy GeoParquet files to public/data/ for browser-native GeoParquet loading!
+    # Copy GeoParquet & CSV/GeoJSON files to public/data/
     shutil.copyfile("data/bukovina-localities-enriched.parquet", "public/data/localities.parquet")
     shutil.copyfile("data/vector/bukovina-districts-1910.parquet", "public/data/districts.parquet")
     shutil.copyfile("data/vector/bukovina-borders-1910.parquet", "public/data/borders.parquet")
+    shutil.copyfile("data/bukovina-1910.csv", "public/data/bukovina-1910-recensamant.csv")
+    shutil.copyfile("data/bukovina-1900.csv", "public/data/bukovina-1900-recensamant.csv")
+    shutil.copyfile("data/bukovina-localities-enriched.geojson", "public/data/bukovina-localities-enriched.geojson")
+
+    import pandas as pd
+    df_p = pd.read_parquet("data/bukovina-localities-enriched.parquet")
+    drop_json = [c for c in df_p.columns if c == "geometry" or c.startswith("cernauti_metro_")]
+    df_p.drop(columns=drop_json).to_csv("public/data/bukovina-1900-1910-unificat.csv", index=False, encoding="utf-8-sig")
+
+    # Export all geospatial datasets as EPSG:4326 GeoPackages (.gpkg) in public/data/!
+    gpkg_exports = {
+        "public/data/bukovina-localities-1900-1910.gpkg": [("localities", gdf_locs.to_crs("EPSG:4326"))],
+        "public/data/bukovina-districts-1910.gpkg": [("bukovina_districts", gdf_dists.to_crs("EPSG:4326"))],
+        "public/data/bukovina-borders-1910.gpkg": [("borders", gdf_borders.to_crs("EPSG:4326"))],
+        "public/data/bukovina-outline-1910.gpkg": [("bukovina_outline", gdf_buk.to_crs("EPSG:4326"))],
+        "public/data/bukovina-rivers-railways-osm.gpkg": [
+            ("rivers", gdf_rivers.to_crs("EPSG:4326")),
+            ("railways", gdf_rail.to_crs("EPSG:4326")),
+        ],
+        "public/data/bukovina-1900-1910-complet.gpkg": [
+            ("localities", gdf_locs.to_crs("EPSG:4326")),
+            ("bukovina_districts", gdf_dists.to_crs("EPSG:4326")),
+            ("bukovina_outline", gdf_buk.to_crs("EPSG:4326")),
+            ("borders", gdf_borders.to_crs("EPSG:4326")),
+            ("rivers", gdf_rivers.to_crs("EPSG:4326")),
+            ("railways", gdf_rail.to_crs("EPSG:4326")),
+            ("graticule", gdf_graticule.to_crs("EPSG:4326")),
+        ],
+    }
+    for out_gpkg, llist in gpkg_exports.items():
+        if os.path.exists(out_gpkg):
+            os.remove(out_gpkg)
+        for lname, g_4326 in llist:
+            g_4326.to_file(out_gpkg, layer=lname, driver="GPKG")
+        print(f"  Exported EPSG:4326 GeoPackage: {out_gpkg} ({os.path.getsize(out_gpkg)/1024:.1f} KB)")
     # Also save neatline & georef metadata JSON for classic frame positioning
     with open("data/georef/georef-metadata.json", encoding="utf-8") as f:
         georef_meta = json.load(f)
