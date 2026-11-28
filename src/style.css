@@ -1170,7 +1170,7 @@ input[type="checkbox"][switch]:focus-visible {
 }
 
 .hc-history {
-  margin: 6px 0 4px;
+  margin: 6px 0 3px;
   font-size: 0.74rem;
   line-height: 1.38;
   color: #382f28;
@@ -1178,6 +1178,14 @@ input[type="checkbox"][switch]:focus-visible {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.hc-disclaimer {
+  margin: 0 0 4px;
+  font-size: 0.64rem;
+  line-height: 1.3;
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
 .hc-footer {
@@ -1297,6 +1305,16 @@ input[type="checkbox"][switch]:focus-visible {
 
 .insp-links a:hover {
   text-decoration: underline;
+}
+
+.insp-disclaimer {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(35, 28, 24, 0.16);
+  font-size: 0.7rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
 .insp-sec-title {

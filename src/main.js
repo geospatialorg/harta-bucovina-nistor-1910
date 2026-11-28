@@ -839,6 +839,8 @@ function updateUITexts() {
   document.getElementById('lbl-admin-borders').textContent = t.adminBordersToggle;
   document.getElementById('lbl-rivers').textContent = t.riversToggle;
   document.getElementById('hc-footer').textContent = t.clickForMore;
+  setTxt('hc-disclaimer', t.autoDescDisclaimerShort);
+  setTxt('insp-disclaimer', t.autoDescDisclaimerFull);
 
   if (classicFrame) classicFrame.setViewMode(state.viewMode);
   syncEthnicFilterUI();

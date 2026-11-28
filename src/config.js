@@ -149,6 +149,8 @@ export const I18N = {
     mobInspExpand: 'Grafice & istoric complet',
     mobInspCollapse: 'Restrânge la hartă',
     cartoucheToggle: 'Cartușe & Legendă',
+    autoDescDisclaimerShort: 'Notă: descrierile sunt preluate automat (Wikipedia/Wikidata) și mai pot apărea inexactități.',
+    autoDescDisclaimerFull: 'Notă: descrierile localităților au fost preluate automat din surse deschise (Wikipedia / Wikidata) și mai pot apărea inexactități.',
   },
   de: {
     appTitle: 'Bukowina 1910 · Ethnographische Karte von I. Nistor',
@@ -225,5 +227,7 @@ export const I18N = {
     mobInspExpand: 'Diagramme & Ortschronik',
     mobInspCollapse: 'Auf Karte reduzieren',
     cartoucheToggle: 'Kartuschen & Legende',
+    autoDescDisclaimerShort: 'Hinweis: Ortsbeschreibungen wurden automatisch (Wikipedia/Wikidata) übernommen; Ungenauigkeiten sind möglich.',
+    autoDescDisclaimerFull: 'Hinweis: Die Ortsbeschreibungen wurden automatisch aus offenen Quellen (Wikipedia / Wikidata) übernommen; vereinzelte Ungenauigkeiten sind möglich.',
   },
 };

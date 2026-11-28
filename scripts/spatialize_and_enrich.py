@@ -44,105 +44,109 @@ DISTRICT_BBOX = {
 KNOWN_COORDS_OVERRIDE = {
     # Czernowitz & its 5 historical suburbs
     "cernauti_urban_00": (48.2917, 25.9352, "UA", "Cernăuți", "Чернівці", "Q157725"),
-    "cernauti_urban_01": (48.2989, 25.9936, "UA", "Horecea (Cernăuți)", "Гореча", "Q12096921"),
-    "cernauti_urban_02": (48.2889, 25.9694, "UA", "Caliceanca (Cernăuți)", "Калічанка", "Q12107960"),
-    "cernauti_urban_03": (48.3056, 25.9153, "UA", "Clocucica (Cernăuți)", "Клокучка", "Q12110668"),
+    "cernauti_urban_01": (48.2989, 25.9936, "UA", "Horecea (Cernăuți)", "Гореча", ""),
+    "cernauti_urban_02": (48.2889, 25.9694, "UA", "Caliceanca (Cernăuți)", "Калічанка", "Q16700730"),
+    "cernauti_urban_03": (48.3056, 25.9153, "UA", "Clocucica (Cernăuți)", "Клокучка", "Q16701669"),
     "cernauti_urban_04": (48.2731, 25.9325, "UA", "Mănăsterisca (Cernăuți)", "Монастириська", "Q157725"),
-    "cernauti_urban_05": (48.2683, 25.8967, "UA", "Roșa (Cernăuți)", "Роша", "Q12149080"),
+    "cernauti_urban_05": (48.2683, 25.8967, "UA", "Roșa (Cernăuți)", "Роша", ""),
 
     # Cernăuți rural disambiguations
     "cernauti_rural_09": (48.1653, 26.0408, "UA", "Cotul Bainschi", "Кут-Баїнський", "Q4249431"),
-    "cernauti_rural_14": (48.3543, 25.9738, "UA", "Jucica Nouă (Cernăuți)", "Нова Жучка", "Q12133915"),
-    "cernauti_rural_15": (48.3193, 25.9640, "UA", "Jucica Veche (Cernăuți)", "Стара Жучка", "Q12157416"),
-    "cernauti_rural_17": (48.3285, 25.8875, "UA", "Lencăuți-Privat (Cernăuți)", "Ленківці", "Q12117464"),
-    "cernauti_rural_18": (48.3220, 25.9010, "UA", "Lencăuți-Cameral (Cernăuți)", "Ленківці", "Q12117464"),
-    "cernauti_rural_19": (48.2895, 26.0125, "UA", "Ludihorecea", "Людигореча", "Q12096921"),
-    "cernauti_rural_25": (48.2486, 25.8644, "UA", "Mihalcea", "Михальча", "Q4297994"),
-    "cernauti_rural_32": (48.3408, 25.9486, "UA", "Rohozna (Cernăuți)", "Рогізна", "Q12148358"),
-    "cernauti_rural_33": (48.3586, 25.9731, "UA", "Sadagura", "Садгора", "Q1026853"),
+    "cernauti_rural_14": (48.3543, 25.9738, "UA", "Jucica Nouă (Cernăuți)", "Нова Жучка", ""),
+    "cernauti_rural_15": (48.3193, 25.9640, "UA", "Jucica Veche (Cernăuți)", "Стара Жучка", ""),
+    "cernauti_rural_17": (48.3285, 25.8875, "UA", "Lencăuți-Privat (Cernăuți)", "Ленківці", ""),
+    "cernauti_rural_18": (48.3220, 25.9010, "UA", "Lencăuți-Cameral (Cernăuți)", "Ленківці", ""),
+    "cernauti_rural_19": (48.2895, 26.0125, "UA", "Ludihorecea", "Людигореча", ""),
+    "cernauti_rural_22": (48.3485, 25.8145, "UA", "Mămăeștii Noi", "Нові Мамаївці", "Q4279710"),
+    "cernauti_rural_23": (48.3565, 25.8330, "UA", "Mămăeștii Vechi", "Мамаївці", "Q4279710"),
+    "cernauti_rural_25": (48.2486, 25.8644, "UA", "Mihalcea", "Михальча", "Q2089946"),
+    "cernauti_rural_32": (48.3408, 25.9486, "UA", "Rohozna (Cernăuți)", "Рогізна", ""),
+    "cernauti_rural_33": (48.3586, 25.9731, "UA", "Sadagura", "Садгора", "Q2005381"),
     "cernauti_rural_34": (48.3744, 25.9756, "UA", "Șerăuții de Jos", "Долішні Шерівці", "Q4165079"),
     "cernauti_rural_35": (48.3942, 25.9483, "UA", "Șerăuții de Sus", "Горішні Шерівці", "Q4144238"),
-    "cernauti_rural_37": (48.3256, 25.8294, "UA", "Strilețchi Cut (Cotul Vânătorilor)", "Стрілецький Кут", "Q4443922"),
+    "cernauti_rural_37": (48.3256, 25.8294, "UA", "Strilețchi Cut (Cotul Vânătorilor)", "Стрілецький Кут", "Q4443632"),
     "cernauti_rural_41": (48.1929, 25.9346, "UA", "Voloca pe Derelui", "Волока", "Q2091615"),
 
     # Câmpulung disambiguations
-    "campulung_00": (47.5308, 25.5514, "RO", "Câmpulung Moldovenesc", "Кимпулунг-Молдовенеск", "Q211829"),
+    "campulung_00": (47.5308, 25.5514, "RO", "Câmpulung Moldovenesc", "Кимпулунг-Молдовенеск", "Q652802"),
     "campulung_01": (47.7619, 25.4684, "RO", "Argel", "Арджел", "Q8273826"),
     "campulung_03": (47.5405, 25.8216, "RO", "Bucșoaia", "Букшоая", "Q12085547"),
-    "campulung_07": (47.5608, 25.6669, "RO", "Deia", "Дея", "Q12726548"),
-    "campulung_09": (47.4686, 25.7369, "RO", "Doroteia", "Доротея", "Q12726965"),
-    "campulung_11": (47.6119, 25.6508, "RO", "Frumosu", "Фрумосу", "Q2680066"),
-    "campulung_13": (47.4297, 25.6761, "RO", "Gemenea", "Джеменя", "Q12728955"),
+    "campulung_07": (47.5608, 25.6669, "RO", "Deia", "Дея", "Q3824654"),
+    "campulung_09": (47.4686, 25.7369, "RO", "Doroteia", "Доротея", "Q12102144"),
+    "campulung_11": (47.6119, 25.6508, "RO", "Frumosu", "Фрумосу", "Q1004126"),
+    "campulung_13": (47.4297, 25.6761, "RO", "Gemenea", "Джеменя", "Q7992783"),
     "campulung_16": (47.3967, 25.7546, "RO", "Ostra", "Остра", "Q281545"),
-    "campulung_19": (47.5356, 25.6303, "RO", "Prisaca Dornei (Eisenau)", "Прісака-Дорней", "Q12738547"),
+    "campulung_19": (47.5356, 25.6303, "RO", "Prisaca Dornei (Eisenau)", "Прісака-Дорней", "Q12145387"),
     "campulung_20": (47.6897, 25.5150, "RO", "Moldovița (Rușii Moldoviței)", "Молдовіца", "Q16903152"),
-    "campulung_21": (47.6247, 25.4483, "RO", "Paltinu (Rușii pe Boul)", "Палтіну", "Q12737502"),
-    "campulung_27": (47.3461, 25.3553, "RO", "Vatra Dornei", "Ватра-Дорней", "Q365378"),
-    "campulung_28": (47.6531, 25.5725, "RO", "Vatra Moldoviței", "Ватра-Молдовіцей", "Q2680054"),
+    "campulung_21": (47.6247, 25.4483, "RO", "Paltinu (Rușii pe Boul)", "Палтіну", "Q12137620"),
+    "campulung_27": (47.3461, 25.3553, "RO", "Vatra Dornei", "Ватра-Дорней", "Q750239"),
+    "campulung_28": (47.6531, 25.5725, "RO", "Vatra Moldoviței", "Ватра-Молдовіцей", "Q933684"),
 
     # Coțman disambiguations
-    "cotman_00": (48.4425, 25.7592, "UA", "Coțmani", "Кіцмань", "Q149159"),
-    "cotman_01": (48.3742, 25.6383, "UA", "Berhomet pe Prut", "Берегомет", "Q4084274"),
+    "cotman_00": (48.4425, 25.7592, "UA", "Coțmani", "Кіцмань", "Q149151"),
+    "cotman_01": (48.3742, 25.6383, "UA", "Berhomet pe Prut", "Берегомет", ""),
     "cotman_02": (48.4689, 25.6033, "UA", "Clivești", "Хлівище", "Q4498126"),
-    "cotman_04": (48.4856, 25.6328, "UA", "Davidești", "Давидівці", "Q4153644"),
+    "cotman_04": (48.4856, 25.6328, "UA", "Davidești", "Давидівці", ""),
     "cotman_05": (48.3611, 25.6917, "UA", "Dubăuți", "Дубівці", "Q4169310"),
     "cotman_06": (48.4581, 25.6386, "UA", "Havrilești", "Гаврилівці", "Q4131259"),
     "cotman_08": (48.4521, 25.6723, "UA", "Ivancăuți", "Іванківці", "Q4195856"),
-    "cotman_13": (48.4144, 25.6331, "UA", "Orășeni", "Оршівці", "Q4337282"),
+    "cotman_13": (48.4144, 25.6331, "UA", "Orășeni", "Оршівці", ""),
     "cotman_15": (48.3833, 25.6167, "UA", "Piedecăuți", "П'ядиківці", "Q4385478"),
     "cotman_16": (48.3772, 25.6675, "UA", "Revăcăuți", "Реваківці", "Q4391620"),
 
     # Gura Humorului disambiguations
-    "gura_humorului_00": (47.5539, 25.8886, "RO", "Gura Humorului", "Гура-Гуморулуй", "Q568621"),
+    "gura_humorului_00": (47.5539, 25.8886, "RO", "Gura Humorului", "Гура-Гуморулуй", "Q837170"),
     "gura_humorului_02": (47.4856, 26.0289, "RO", "Băișești", "Беїшешть", "Q12723154"),
-    "gura_humorului_04": (47.5280, 25.8810, "RO", "Bori (Boureni, Gura Humorului)", "Борі", "Q568621"),
+    "gura_humorului_04": (47.5280, 25.8810, "RO", "Bori (Boureni, Gura Humorului)", "Борі", "Q837170"),
     "gura_humorului_14": (47.7439, 25.8058, "RO", "Dealu Ederii (Lichtenberg)", "Дялу-Едерій", "Q12726525"),
     "gura_humorului_18": (47.5403, 26.1103, "RO", "Vornicenii Mari (Ioseffalva)", "Ворніченій-Марь", "Q12743683"),
     "gura_humorului_26": (47.6863, 25.8937, "RO", "Poieni-Solca", "Поєнь-Солка", "Q2720390"),
-    "gura_humorului_29": (47.5472, 26.0681, "RO", "Ciprian Porumbescu (Stupca)", "Чипріан-Порумбеску", "Q2680098"),
-    "gura_humorului_30": (47.4608, 25.9739, "RO", "Valea Seacă (Valea-Sacă)", "Валя-Сяке", "Q12743154"),
+    "gura_humorului_29": (47.5472, 26.0681, "RO", "Ciprian Porumbescu (Stupca)", "Чипріан-Порумбеску", "Q867468"),
+    "gura_humorului_30": (47.4608, 25.9739, "RO", "Valea Moldovei (Valea-Sacă)", "Валя-Сяке", "Q2605707"),
 
     # Rădăuți disambiguations & twin colonies
-    "radauti_00": (47.8425, 25.9192, "RO", "Rădăuți", "Редеуць", "Q335834"),
+    "radauti_00": (47.8425, 25.9192, "RO", "Rădăuți", "Редеуць", "Q431347"),
     "radauti_01": (47.8825, 25.9322, "RO", "Măneuți (Andreasfalva)", "Манеуць", "Q12736025"),
-    "radauti_02": (47.8075, 25.9735, "RO", "Bădeuți (Badeuț român)", "Бадеуць", "Q12723121"),
-    "radauti_03": (47.8012, 25.9665, "RO", "Bădeuți (Badeuț nemțesc)", "Німецькі Бадеуць", "Q12723121"),
-    "radauti_06": (47.8936, 25.6897, "RO", "Gura Putnei (Carlsberg)", "Гура-Путней", "Q12729699"),
+    "radauti_02": (47.8075, 25.9735, "RO", "Bădeuți (Badeuț român)", "Бадеуць", "Q8273795"),
+    "radauti_03": (47.8012, 25.9665, "RO", "Bădeuți (Badeuț nemțesc)", "Німецькі Бадеуць", "Q8273795"),
+    "radauti_06": (47.8936, 25.6897, "RO", "Gura Putnei (Carlsberg)", "Гура-Путней", "Q12098484"),
     "radauti_09": (47.9050, 25.8855, "RO", "Frătăuții Vechi (românești)", "Старі Фратівці", "Q2680015"),
     "radauti_10": (47.9110, 25.8695, "RO", "Frătăuții Vechi (nemțești)", "Німецькі Старі Фратівці", "Q2680015"),
-    "radauti_11": (47.7989, 25.7364, "RO", "Voievodeasa (Fürstenthal)", "Воєводяса", "Q12743635"),
+    "radauti_11": (47.7989, 25.7364, "RO", "Voievodeasa (Fürstenthal)", "Воєводяса", "Q12090784"),
     "radauti_18": (47.8260, 25.9860, "RO", "Satu Mare (român)", "Сату-Маре", "Q2680005"),
     "radauti_19": (47.8345, 25.9790, "RO", "Satu Mare (nemțesc)", "Німецьке Сату-Маре", "Q2680005"),
     "radauti_20": (47.8736, 25.2117, "UA", "Seletin", "Селятин", "Q2028212"),
     "radauti_23": (47.7942, 25.2106, "RO", "Izvoarele Sucevei (Șipotul Cameral)", "Ізвоареле-Сучевей", "Q16892989"),
 
     # Siret disambiguations & twin colonies
-    "siret_00": (47.9531, 26.0669, "RO", "Siret", "Сірет", "Q749231"),
-    "siret_05": (47.9219, 26.1069, "RO", "Botoșanița Mare", "Ботошаніца-Маре", "Q12722603"),
-    "siret_08": (47.9358, 26.1786, "RO", "Cândești", "Киндешть", "Q2680157"),
-    "siret_10": (47.9439, 25.9325, "RO", "Climăuți", "Клімеуць", "Q12724529"),
-    "siret_12": (47.9711, 25.8814, "UA", "Fântâna Albă", "Біла Криниця", "Q860260"),
-    "siret_15": (47.9495, 26.1030, "RO", "Gropeni (Gropana)", "Гропень", "Q12729534"),
+    "siret_00": (47.9531, 26.0669, "RO", "Siret", "Сірет", "Q587746"),
+    "siret_05": (47.8753, 26.1058, "RO", "Botoșanița Mare", "Ботошаніца-Маре", "Q12088239"),
+    "siret_06": (47.8547, 26.1264, "RO", "Calafindești", "Калафіндешть", "Q2606142"),
+    "siret_08": (47.9358, 26.1786, "RO", "Cândești", "Киндешть", "Q2284218"),
+    "siret_10": (47.9658, 25.9272, "RO", "Climăuți", "Клімеуць", "Q12110621"),
+    "siret_12": (47.9711, 25.8814, "UA", "Fântâna Albă", "Біла Криниця", "Q694264"),
+    "siret_15": (47.8975, 26.1008, "RO", "Gropeni (Gropana)", "Гропень", "Q12097971"),
     "siret_16": (47.8719, 26.0261, "RO", "Dornești (Hadicfalva)", "Дорнешть", "Q2680034"),
     "siret_17": (48.0897, 25.9292, "UA", "Adâncata (Hliboca)", "Глибока", "Q1020031"),
-    "siret_21": (47.9597, 26.0486, "RO", "Mănăstioara (Sf. Onufrei)", "Менестіоара", "Q12736064"),
+    "siret_21": (47.9428, 26.0325, "RO", "Mănăstioara (Sf. Onufrei)", "Менестіоара", "Q12122601"),
     "siret_23": (48.0489, 26.1006, "UA", "Poieni-Bucovina (Bukivka)", "Буківка", "Q4098620"),
-    "siret_26": (47.9794, 26.1353, "RO", "Sinăuții de Jos", "Нижні Синівці", "Q12740821"),
-    "siret_27": (47.9978, 26.1264, "UA", "Sinăuții de Sus", "Верхні Синівці", "Q4108596"),
+    "siret_26": (47.9794, 26.1353, "RO", "Sinăuții de Jos", "Нижні Синівці", ""),
+    "siret_27": (47.9978, 26.1264, "UA", "Sinăuții de Sus", "Верхні Синівці", ""),
     "siret_28": (48.0344, 26.1097, "UA", "Slobozia Berlincei", "Слобідка", "Q4423523"),
     "siret_29": (48.0788, 26.0658, "UA", "Stăneștii de Jos (Siret)", "Станівці", "Q4439512"),
     "siret_30": (48.0915, 26.0585, "UA", "Stăneștii de Sus (Siret)", "Станівці", "Q4439512"),
-    "siret_34": (48.0065, 26.0595, "UA", "Tereblecea (română)", "Тереблече", "Q4455586"),
-    "siret_35": (48.0155, 26.0520, "UA", "Tereblecea (nemțească)", "Німецьке Тереблече", "Q4455586"),
+    "siret_32": (47.8286, 26.1369, "RO", "Șerbăuți", "Шербеуць", "Q2720682"),
+    "siret_34": (48.0065, 26.0595, "UA", "Tereblecea (română)", "Тереблече", ""),
+    "siret_35": (48.0155, 26.0520, "UA", "Tereblecea (nemțească)", "Німецьке Тереблече", ""),
     "siret_36": (47.7889, 26.0125, "RO", "Țibeni (Istensegits)", "Цибень", "Q12744181"),
-    "siret_37": (47.9917, 26.0408, "RO", "Vășcăuți (Mușenița)", "Вашківці", "Q12743519"),
+    "siret_37": (47.9675, 26.0231, "RO", "Vășcăuți (Mușenița)", "Вашківці", "Q12088092"),
 
     # Storojineț disambiguations
-    "storojinet_00": (48.1636, 25.7161, "UA", "Storojineț", "Сторожинець", "Q149166"),
+    "storojinet_00": (48.1606, 25.7219, "UA", "Storojineț", "Сторожинець", "Q147747"),
     "storojinet_01": (48.0750, 25.5250, "UA", "Augustendorf (Bănila pe Siret)", "Банилів-Підгірний", "Q2576268"),
     "storojinet_02": (48.0932, 25.4937, "UA", "Bănila pe Siret (Bănila Moldovenească)", "Банилів-Підгірний", "Q2576268"),
     "storojinet_07": (48.0841, 25.8384, "UA", "Carapciu pe Siret", "Карапчів", "Q4214165"),
-    "storojinet_09": (48.0506, 25.6194, "UA", "Ciudei", "Чудей", "Q4517638"),
+    "storojinet_09": (48.0506, 25.6194, "UA", "Ciudei", "Чудей", ""),
     "storojinet_12": (47.9978, 25.5986, "UA", "Crasna Ilschi", "Красноїльськ", "Q1786741"),
     "storojinet_13": (48.0210, 25.5630, "UA", "Crasna Putnei", "Красна Путна", "Q1786741"),
     "storojinet_16": (48.0615, 25.6350, "UA", "Huta Nouă (Crăsnoșoara Nouă)", "Нова Красношора", "Q4322098"),
@@ -153,23 +157,24 @@ KNOWN_COORDS_OVERRIDE = {
 
     # Suceava disambiguations
     "suceava_00": (47.6475, 26.2556, "RO", "Suceava", "Сучава", "Q181210"),
-    "suceava_04": (47.6694, 26.1856, "RO", "Buninți (Mihoveni)", "Бунінць", "Q12735584"),
+    "suceava_04": (47.6797, 26.1819, "RO", "Mihoveni (Buninți)", "Бунінць", "Q12131804"),
     "suceava_05": (47.8025, 26.1535, "RO", "Călinești-Cuparencu", "Келінешть-Купаренку", "Q12107817"),
     "suceava_06": (47.7758, 26.1356, "RO", "Călinești-Enache", "Келінешть", "Q12109531"),
     "suceava_07": (47.5625, 26.4792, "RO", "Chilișeni", "Кілішень", "Q12116439"),
-    "suceava_12": (47.7417, 26.1353, "RO", "Dărmănești (Hatna)", "Дерменешть", "Q2680088"),
-    "suceava_13": (47.7689, 26.0964, "RO", "Iacobești (Fogadjisten)", "Якобешть", "Q12730350"),
-    "suceava_16": (47.6745, 26.2355, "RO", "Ițcani (gară)", "Іцкань", "Q6103667"),
-    "suceava_17": (47.6850, 26.2240, "RO", "Ițcanii Noi", "Нові Іцкань", "Q6103667"),
-    "suceava_18": (47.7319, 26.2044, "RO", "Lipoveni", "Ліповень", "Q12732304"),
-    "suceava_20": (47.5697, 26.1786, "RO", "Liteni (Moara)", "Літень", "Q12732346"),
-    "suceava_21": (47.6119, 25.9839, "RO", "Liteni / Liuzii Humorului", "Люзій-Гуморулуй", "Q12732346"),
-    "suceava_26": (47.7219, 26.1894, "RO", "Pătrăuți", "Петреуць", "Q2680115"),
+    "suceava_12": (47.7417, 26.1353, "RO", "Dărmănești (Hatna)", "Дерменешть", "Q1041659"),
+    "suceava_13": (47.7653, 26.0853, "RO", "Iacobești (Fogadjisten)", "Якобешть", "Q740037"),
+    "suceava_16": (47.6745, 26.2355, "RO", "Ițcani (gară)", "Іцкань", "Q12731261"),
+    "suceava_17": (47.6850, 26.2240, "RO", "Ițcanii Noi", "Нові Іцкань", "Q12731261"),
+    "suceava_18": (47.7244, 26.2256, "RO", "Lipoveni", "Ліповень", "Q12119782"),
+    "suceava_20": (47.5708, 26.1817, "RO", "Liteni (Moara)", "Літень", "Q12119909"),
+    "suceava_21": (47.6119, 25.9839, "RO", "Humoreni (Liuzii Humorului)", "Гуморень", "Q12168015"),
+    "suceava_26": (47.7219, 26.1894, "RO", "Pătrăuți", "Петреуць", "Q977735"),
     "suceava_31": (47.5745, 26.4627, "RO", "Poieni-Suceava (Ruși-Poieni)", "Поєнь-Сучава", "Q12143175"),
-    "suceava_34": (47.7700, 26.0850, "RO", "Slobozia Sucevei (Slobozia Milișăuțului)", "Слобозія-Сучевей", "Q12741008"),
+    "suceava_34": (47.7700, 26.0850, "RO", "Slobozia Sucevei (Slobozia Milișăuțului)", "Слобозія-Сучевей", "Q12153675"),
 
     # Vășcăuți disambiguations
-    "vascauti_00": (48.3811, 25.5078, "UA", "Vășcăuți pe Ceremuș", "Вашківці", "Q149162"),
+    "vascauti_00": (48.3811, 25.5078, "UA", "Vășcăuți pe Ceremuș", "Вашківці", "Q149054"),
+    "vascauti_01": (48.3522, 25.6056, "UA", "Berbești (Brusnîțea)", "Брусниця", "Q4097254"),
     "vascauti_02": (48.3580, 25.3434, "UA", "Bănila pe Ceremuș (Bănila Rusească)", "Банилів", "Q4077323"),
     "vascauti_04": (48.3419, 25.5794, "UA", "Călinești pe Ceremuș", "Кальнівці", "Q4210557"),
     "vascauti_05": (48.3278, 25.4564, "UA", "Carapciu pe Ceremuș", "Карапчів", "Q4214167"),
@@ -180,24 +185,25 @@ KNOWN_COORDS_OVERRIDE = {
     "vascauti_15": (48.3357, 25.5302, "UA", "Voloca pe Ceremuș", "Волока", "Q4123843"),
 
     # Vijnița disambiguations
-    "vijnita_00": (48.2481, 25.1944, "UA", "Vijnița", "Вижниця", "Q149154"),
+    "vijnita_00": (48.2481, 25.1944, "UA", "Vijnița", "Вижниця", "Q149118"),
     "vijnita_02": (48.1819, 25.3489, "UA", "Berhomet pe Siret", "Берегомет", "Q1020038"),
     "vijnita_04": (48.0489, 25.0519, "UA", "Chiselița", "Киселиці", "Q4222083"),
-    "vijnita_07": (48.0653, 24.9711, "UA", "Câmpulung Rusesc (Dovhopillea)", "Довгопілля", "Q4165359"),
-    "vijnita_10": (48.1986, 25.4308, "UA", "Lucavăț pe Siret", "Лукавці", "Q4268536"),
-    "vijnita_18": (48.0686, 25.0258, "UA", "Gura Putilei (Ust-Putyla)", "Усть-Путила", "Q4478355"),
-    "vijnita_20": (48.2342, 25.1586, "UA", "Rivna (Vijnița)", "Рівня", "Q4395237"),
-    "vijnita_23": (47.9936, 25.0878, "UA", "Putila (Storonețul Putilei)", "Путила", "Q1020066"),
+    "vijnita_07": (48.0653, 24.9711, "UA", "Câmpulung pe Ceremuș (Dovhopillea)", "Довгопілля", "Q4164675"),
+    "vijnita_10": (48.1986, 25.4308, "UA", "Lucavăț pe Siret", "Лукавці", "Q989848"),
+    "vijnita_18": (48.0686, 25.0258, "UA", "Gura Putilei (Ust-Putyla)", "Усть-Путила", ""),
+    "vijnita_20": (48.2342, 25.1586, "UA", "Rivna (Vijnița)", "Рівня", ""),
+    "vijnita_23": (47.9936, 25.0878, "UA", "Putila (Storonețul Putilei)", "Путила", "Q1512167"),
     "vijnita_24": (48.0460, 25.3370, "UA", "Șipotul Privat (Șepit pe Siret)", "Шепіт", "Q4522959"),
-    "vijnita_26": (48.2136, 25.1764, "UA", "Vijenca", "Виженка", "Q4110855"),
+    "vijnita_26": (48.2136, 25.1764, "UA", "Vijenca", "Виженка", "Q4110832"),
 
     # Zastavna disambiguations
-    "zastavna_00": (48.5231, 25.8439, "UA", "Zastavna", "Заставна", "Q149152"),
+    "zastavna_00": (48.5231, 25.8439, "UA", "Zastavna", "Заставна", "Q149035"),
     "zastavna_03": (48.5822, 25.6493, "UA", "Borăuți", "Борівці", "Q4094450"),
-    "zastavna_06": (48.5808, 25.6808, "UA", "Chiseleu", "Киселів", "Q4222085"),
-    "zastavna_10": (48.6347, 25.8294, "UA", "Culeuți", "Кулівці", "Q4246281"),
-    "zastavna_15": (48.5992, 26.0219, "UA", "Mitcău", "Митків", "Q4296712"),
-    "zastavna_17": (48.5739, 25.9714, "UA", "Ocna Bucovinei (Vikno)", "Вікно", "Q4332589"),
+    "zastavna_06": (48.5808, 25.6808, "UA", "Chiseleu", "Киселів", "Q4222101"),
+    "zastavna_10": (48.6347, 25.8294, "UA", "Culeuți", "Кулівці", "Q4246068"),
+    "zastavna_11": (48.5972, 25.8878, "UA", "Doroșăuți", "Дорошівці", "Q4167088"),
+    "zastavna_15": (48.5992, 26.0219, "UA", "Mitcău", "Митків", "Q4309617"),
+    "zastavna_17": (48.5739, 25.9714, "UA", "Ocna Bucovinei (Vikno)", "Вікно", "Q4332587"),
 }
 
 
@@ -343,6 +349,7 @@ CURATED_NOTES_RO = {
     "cernauti_rural_33": "Sadagura — târg istoric întemeiat în timpul războiului ruso-turc (monetăria baronului Gartenberg, 1771), devenit în secolul al XIX-lea renumit centru al hasidismului (dinastia rabinică Ruzhin-Sadgora).",
     "cernauti_rural_02": "Boian — mare așezare românească pe valea Prutului, punct strategic de frontieră la triplexul istoric dintre Bucovina (Austro-Ungaria), Basarabia (Imperiul Rus) și Regatul României.",
     "campulung_14": "Iacobeni — principalul centru minier și metalurgic din Carpații Bucovinei habsburgice (mine de mangan și fier exploatate de familia Manz și apoi de Fondul Bisericesc Ortodox, colonizate cu mineri țipțeri germani din Zips).",
+    "campulung_21": "Rușii pe Boul (astăzi Paltinu, în germană Russ pe Boul / Ochsenthal) — așezare montană huțulă pe valea pârâului Boul (afluent al Moldoviței), în comuna Vatra Moldoviței, județul Suceava, colonizată la sfârșitul secolului al XVIII-lea cu familii huțule din Carpații Nordici.",
     "vijnita_00": "Vijnița — poartă de intrare în Carpații Huțulilor la ieșirea Ceremușului din munți, important centru comercial al plutăritului, al meșteșugurilor huțule și al dinastiei hasidice Vizhnitz.",
     "vijnita_23": "Storonețul Putilei (Putila) — inima etnografică a Huțulșcinei bucovinene pe valea râului Putila, asociată cu legenda haiducului Lukian Kobîlițea și cu scriitorul Iurii Fedkovîci.",
 }
@@ -463,8 +470,12 @@ def main():
         if ctry == "RO":
             ro_count += 1
             ctry_ro, ctry_de = "România", "Rumänien"
-            admin_ro = "Județul Suceava, România"
-            admin_de = "Kreis Suceava, Rumänien"
+            if rid in ("siret_08", "siret_25", "siret_26"):
+                admin_ro = "Județul Botoșani (istoric Bucovina), România"
+                admin_de = "Kreis Botoșani (hist. Bukowina), Rumänien"
+            else:
+                admin_ro = "Județul Suceava, România"
+                admin_de = "Kreis Suceava, Rumänien"
         else:
             ua_count += 1
             ctry_ro, ctry_de = "Ucraina", "Ukraine"
@@ -472,6 +483,28 @@ def main():
             admin_de = "Oblast Tscherniwzi, Ukraine"
 
         wdi = wd_info.get(wd, {})
+        raw_ext = ro_extracts.get(wdi.get("rowiki", ""), "")
+
+        # Domain sanity filter: reject any Wikidata/Wikipedia match that is not a settlement/locality in Bucovina!
+        desc_blob = f"{wdi.get('desc_ro', '')} {wdi.get('desc_en', '')} {raw_ext}".lower()
+        is_disambig = ("se poate referi" in desc_blob) or ("disambiguation" in desc_blob) or ("dezambiguizare" in (wdi.get("rowiki", "").lower()))
+        has_place_signal = any(kw in desc_blob for kw in [
+            "sat ", "satul ", "comună", "comuna", "oraș", "municipiu", "cartier", "localitate",
+            "village", "town", "city", "commune", "urban-type settlement", "suburb", "neighborhood", "locality", "human settlement",
+            "județul suceava", "județul botoșani", "regiunea cernăuți", "chernivtsi", "suceava county", "bucovina", "bukovina",
+        ])
+        wrong_region = False
+        if ctry == "RO" and raw_ext and not any(ok_r in raw_ext.lower() for ok_r in ["suceava", "botoșani", "bucovina", "rădăuți", "câmpulung", "siret"]):
+            wrong_region = True
+        if ctry == "UA" and raw_ext and not any(ok_u in raw_ext.lower() for ok_u in ["cernăuți", "bucovina", "raionul", "ucraina", "huțul", "prut", "nistru", "ceremuș", "siret"]):
+            wrong_region = True
+
+        if wd and (is_disambig or wrong_region or (not has_place_signal and (raw_ext or wdi.get("desc_en") or wdi.get("desc_ro")))):
+            print(f"  [FILTERED NON-PLACE WIKI] {rid} ({r['name_ro']}): dropped {wd} ({wdi.get('rowiki') or wdi.get('ukwiki')})")
+            wd = ""
+            wdi = {}
+            raw_ext = ""
+
         if wdi.get("label_ro") and ctry == "UA" and rid not in KNOWN_COORDS_OVERRIDE:
             m_ro = wdi["label_ro"]
         if wdi.get("label_uk") and not m_uk:
@@ -487,8 +520,6 @@ def main():
             wiki_url = f"https://ro.wikipedia.org/wiki/{urllib.parse.quote(rowiki_title.replace(' ', '_'))}"
         elif ukwiki_title:
             wiki_url = f"https://uk.wikipedia.org/wiki/{urllib.parse.quote(ukwiki_title.replace(' ', '_'))}"
-
-        raw_ext = ro_extracts.get(rowiki_title, "")
         # Clean & trim Wikipedia extract to 2-3 crisp sentences
         if raw_ext:
             raw_ext = re.sub(r"\s+", " ", raw_ext).strip()
