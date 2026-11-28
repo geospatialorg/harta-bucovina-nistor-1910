@@ -4,12 +4,80 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă | geo-spatial.org</title>
-  <meta name="description" content="Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910 (MapLibre GL JS, PMTiles, GeoParquet, uPlot)." />
+  <meta name="description" content="Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910, hărți originale georeferențiate, studiu istoric și date deschise (MapLibre GL JS, PMTiles, GeoParquet, GPKG, uPlot)." />
+  <meta name="keywords" content="Bucovina, Harta Etnografică a Bucovinei, Ion I. Nistor, recensământ 1910, recensământ 1900, I. E. Torouțiu, cartografie istorică, Cernăuți, Suceava, Rădăuți, Câmpulung, geo-spatial.org, MapLibre, PMTiles, GeoParquet" />
+  <meta name="author" content="Vasile Crăciunescu · geo-spatial.org" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f6f2e6" />
+  <link rel="canonical" href="https://bucovina-1910.geo-spatial.org/" />
+
+  <!-- Icons & Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="alternate icon" type="image/png" href="./favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <!-- Open Graph / Facebook / LinkedIn / WhatsApp / Discord -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="geo-spatial.org" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:locale:alternate" content="de_AT" />
+  <meta property="og:url" content="https://bucovina-1910.geo-spatial.org/" />
+  <meta property="og:title" content="Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă | geo-spatial.org" />
+  <meta property="og:description" content="Reconstituire cartografică 100% vectorială a celor 341 de localități bucovinene la 1900 și 1910, cu diagrame interactive, hărți originale georeferențiate, studiu istoric și date deschise." />
+  <meta property="og:image" content="https://bucovina-1910.geo-spatial.org/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://bucovina-1910.geo-spatial.org/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Harta Etnografică a Bucovinei (1910) după Ion I. Nistor — Ediție cartografică interactivă realizată pentru geo-spatial.org, cu stema Bucovinei, chenarul Ferro/Paris și diagramele etnice ale celor 341 de localități." />
+
+  <!-- Twitter / X Large Image Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@geospatialorg" />
+  <meta name="twitter:creator" content="@geospatialorg" />
+  <meta name="twitter:url" content="https://bucovina-1910.geo-spatial.org/" />
+  <meta name="twitter:title" content="Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă" />
+  <meta name="twitter:description" content="Reconstituire cartografică 100% vectorială a celor 341 de localități bucovinene la 1900 și 1910, cu diagrame interactive, hărți originale georeferențiate, studiu istoric și date deschise." />
+  <meta name="twitter:image" content="https://bucovina-1910.geo-spatial.org/og-preview.jpg" />
+  <meta name="twitter:image:alt" content="Harta Etnografică a Bucovinei (1910) după Ion I. Nistor — Ediție cartografică interactivă geo-spatial.org" />
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă",
+    "url": "https://bucovina-1910.geo-spatial.org/",
+    "image": "https://bucovina-1910.geo-spatial.org/og-preview.jpg",
+    "description": "Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910.",
+    "applicationCategory": "CartographyApplication",
+    "inLanguage": ["ro", "de"],
+    "author": {
+      "@type": "Person",
+      "name": "Vasile Crăciunescu",
+      "url": "https://www.linkedin.com/in/vasilecraciunescu/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "geo-spatial.org",
+      "url": "https://geo-spatial.org"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-68DEKWGBTM"></script>
+  <script>
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    ((window.dataLayer = window.dataLayer || []), gtag("js", new Date()), gtag("config", "G-68DEKWGBTM", { anonymize_ip: !0 }));
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"19aa04aee38546f7877f450069534fb2","r":1,"spa":2}' crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="app" class="app-shell is-classic-mode">
