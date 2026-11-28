@@ -28,7 +28,7 @@ function getRadiusAndRing(loc, effPop) {
 function getSlicesForLocality(loc, mode, expandSuburbs) {
   const useMetro = !expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_breakdown_1910;
 
-  if (mode === 'nistor_1910' || mode === 'country_today') {
+  if (mode === 'nistor_1910') {
     const src = useMetro ? loc.cernauti_metro_breakdown_1910 : null;
     return ETHNIC_GROUPS.map((g) => ({
       key: g.key,
@@ -164,7 +164,7 @@ export function renderLocalitySprite(loc, {
   // Check if whole symbol should be dimmed when filtering by one or more ethnic groups
   let hasHighlighted = true;
   if (hasFilter) {
-    const testSlices = (mode === 'compare_1900_1910' || mode === 'country_today')
+    const testSlices = mode === 'compare_1900_1910'
       ? getSlicesForLocality(loc, 'nistor_1910', expandSuburbs)
       : getSlicesForLocality(loc, mode, expandSuburbs);
     hasHighlighted = testSlices.some((s) => highlightGroups.has(s.key) && s.val > 0);
@@ -205,26 +205,6 @@ export function renderLocalitySprite(loc, {
     ctx.arc(cx, cy, rMid, 0, Math.PI * 2);
     ctx.strokeStyle = '#1f1815';
     ctx.lineWidth = 0.9;
-    ctx.stroke();
-  } else if (mode === 'country_today') {
-    const stateColor = loc.country_today === 'RO' ? '#1d4ed8' : '#0284c7';
-    const stateAccent = loc.country_today === 'RO' ? '#dc2626' : '#eab308';
-    // Outer modern country ring
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = stateColor;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2);
-    ctx.fillStyle = stateAccent;
-    ctx.fill();
-
-    const slices = getSlicesForLocality(loc, 'nistor_1910', expandSuburbs);
-    drawPie(ctx, cx, cy, r * 0.74, 0, slices, highlightGroups);
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * 0.74, 0, Math.PI * 2);
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.1;
     ctx.stroke();
   } else {
     const slices = getSlicesForLocality(loc, mode, expandSuburbs);

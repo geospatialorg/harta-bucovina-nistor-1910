@@ -12,13 +12,12 @@ Reconstituire cartografică 100% vectorială, georeferențiată și interactivă
   - **Modul Clasic**: reconstruiește strict vectorial estetica litografiei originale — hârtie velină crem, banda portocalie a hotarului Bucovinei, hidrografia extrasă din OpenStreetMap etichetată curbat, inscripțiile teritoriilor vecine (`GALIȚIA / GALIZIEN`, `UNGARIA / SIEBENBÜRGEN`), precum și un **cadru `SVG` calculat dinamic la 60 FPS** cu dublul sistem de longitudine (**`la est de Ferro`** sus / **`la Est de Paris`** jos), stema vectorială a Bucovinei (`RO` / `DE`), cartușul titlului, explicația culorilor, legenda și scara grafică vie.
   - **Modul Modern**: fundal vectorial **OpenFreeMap Positron**, legendă structurată modernă, suprapunere la cerere a hărților istorice scanate georeferențiate (tile-uri statice WebP `z = 7..12`) și afișarea frontierei actuale România–Ucraina.
 - **Comutare bilingvă `RO` / `DE`** după ambele ediții istorice (1915 și 1918/1919).
-- **6 moduri tematice & filtrare multiplă pe grupuri etnice**:
-  1. `1910 · Etnografic (Ion I. Nistor)` (cele 8 grupuri etnografice în 6 trepte de mărime);
-  2. `1900 · Etnografic (Gemeindelexikon)`;
-  3. `1900 ↔ 1910 · Comparație & Dinamică` (inele concentrice interior `1900` / exterior `1910` + halou de creștere demografică);
-  4. `1910 · Limba oficială (Umgangssprache)` (statistica vieneză înaintea disocierii evreilor vorbitori de idiș, a huțanilor și a lipovenilor);
-  5. `1900 · Structura confesională`;
-  6. `Prezent · România vs. Ucraina` (`149` localități astăzi în România / jud. Suceava vs. `192` localități astăzi în Ucraina / reg. Cernăuți).
+- **5 moduri tematice & filtrare multiplă pe grupuri**:
+  1. `1910 Etnografic` (cele 8 grupuri etnografice în 6 trepte de mărime conform hărții lui Ion I. Nistor);
+  2. `1900 Etnografic` (*Gemeindelexikon der Bukowina*);
+  3. `1900 ↔ 1910` (inele concentrice interior `1900` / exterior `1910` + halou de creștere demografică);
+  4. `1900 Limba oficială` (statistica vieneză *Umgangssprache* înaintea disocierii evreilor vorbitori de idiș, a huțanilor și a lipovenilor);
+  5. `1900 Structura confesională`.
 - **Analiză interactivă `uPlot` la mouseover și clic**, tabel explorator sortabil și filtrabil pentru toate cele 341 de localități, studiu istoric-cartografic (inclusiv episodul opririi hărții la **9/22 mai 1915** ca *„favorabilă tezei rusești”*) și descărcare directă de date deschise (`CSV`, `GeoParquet 1.1`, `PMTiles`, `GeoJSON`).
 
 ---

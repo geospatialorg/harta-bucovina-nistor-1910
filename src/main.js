@@ -48,6 +48,7 @@ const state = {
   showModernBorder: false,
   showRailways: false,
   expandSuburbs: false,
+  showPies: true,
   showLabels: true,
   selectedLocalityId: null,
   hoveredLocalityId: null,
@@ -655,6 +656,7 @@ function updateUITexts() {
   document.getElementById('lbl-modern-border').textContent = t.modernBorderToggle;
   document.getElementById('lbl-railways').textContent = t.railwaysToggle;
   document.getElementById('lbl-suburbs').textContent = t.suburbsToggle;
+  document.getElementById('lbl-pies').textContent = t.piesToggle;
   document.getElementById('lbl-labels').textContent = t.labelsToggle;
   document.getElementById('hc-footer').textContent = t.clickForMore;
 
@@ -786,15 +788,6 @@ function renderModernLegend() {
         </div>
       </div>
     `;
-  } else if (state.viewMode === 'country_today') {
-    specialModeHtml = `
-      <div class="mleg-special-box">
-        <div class="mleg-country-row">
-          <span><i class="mleg-ring-ro"></i> 🇷🇴 ${state.lang === 'de' ? 'Rumänien (149 Orte)' : 'România azi (149 loc.)'}</span>
-          <span><i class="mleg-ring-ua"></i> 🇺🇦 ${state.lang === 'de' ? 'Ukraine (192 Orte)' : 'Ucraina azi (192 loc.)'}</span>
-        </div>
-      </div>
-    `;
   }
 
   panel.classList.toggle('is-collapsed', state.modernLegendCollapsed);
@@ -911,11 +904,6 @@ function initControlsUI() {
   document.getElementById('select-view-mode').addEventListener('change', (e) => {
     state.viewMode = e.target.value;
     state.selectedEthnics.clear();
-    if (state.viewMode === 'country_today' && !state.showModernBorder) {
-      state.showModernBorder = true;
-      document.getElementById('sw-modern-border').checked = true;
-      map.setLayoutProperty('border-modern-ro-ua', 'visibility', 'visible');
-    }
     updateUITexts();
     refreshSpritesAndSource();
     if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
@@ -982,9 +970,16 @@ function initControlsUI() {
     refreshSpritesAndSource();
   });
 
+  document.getElementById('sw-pies').addEventListener('change', (e) => {
+    state.showPies = e.target.checked;
+    map.setLayoutProperty('localities-pies', 'visibility', state.showPies ? 'visible' : 'none');
+    if (!state.showPies && !state.showLabels) hideHoverCard();
+  });
+
   document.getElementById('sw-labels').addEventListener('change', (e) => {
     state.showLabels = e.target.checked;
     map.setLayoutProperty('localities-labels', 'visibility', state.showLabels ? 'visible' : 'none');
+    if (!state.showPies && !state.showLabels) hideHoverCard();
   });
 
   // Search box autocomplete
@@ -1356,9 +1351,20 @@ function openLocalityInspector(loc) {
 }
 
 function initMapInteractions() {
-  const hitLayers = ['localities-pies', 'localities-labels'];
+  const getActiveHitLayers = () => {
+    const layers = [];
+    if (state.showPies && map.getLayer('localities-pies')) layers.push('localities-pies');
+    if (state.showLabels && map.getLayer('localities-labels')) layers.push('localities-labels');
+    return layers;
+  };
 
   map.on('mousemove', (e) => {
+    const hitLayers = getActiveHitLayers();
+    if (hitLayers.length === 0) {
+      map.getCanvas().style.cursor = '';
+      hideHoverCard();
+      return;
+    }
     const feats = map.queryRenderedFeatures(e.point, { layers: hitLayers });
     if (feats.length > 0) {
       map.getCanvas().style.cursor = 'pointer';
@@ -1374,6 +1380,8 @@ function initMapInteractions() {
   map.getCanvas().addEventListener('mouseleave', () => hideHoverCard());
 
   map.on('click', (e) => {
+    const hitLayers = getActiveHitLayers();
+    if (hitLayers.length === 0) return;
     const feats = map.queryRenderedFeatures(e.point, { layers: hitLayers });
     if (feats.length > 0) {
       const loc = localitiesById.get(feats[0].properties.id);

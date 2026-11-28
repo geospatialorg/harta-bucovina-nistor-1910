@@ -71,13 +71,6 @@ export const VIEW_MODES = [
     desc_ro: 'Distribuția confesională oficială la 31 dec. 1900 din Gemeindelexikon (ortodocși, greco-catolici, romano-/armeano-catolici, mozaici, evanghelici și lipoveni).',
     desc_de: 'Konfessionelle Gliederung am 31. Dez. 1900 laut Gemeindelexikon (Orthodoxe, Griechisch-Katholische, Römisch-Katholische, Israeliten, Evangelische, Lippowaner).',
   },
-  {
-    id: 'country_today',
-    ro: 'Prezent · România vs. Ucraina',
-    de: 'Heute · Rumänien vs. Ukraine',
-    desc_ro: 'Împărțirea geopolitică actuală a celor 341 de localități bucovinene din 1910: 149 în România (jud. Suceava) și 192 în Ucraina (reg. Cernăuți), cu linia frontierei actuale.',
-    desc_de: 'Heutige staatliche Zugehörigkeit der 341 Gemeinden von 1910: 149 in Rumänien (Kreis Suceava) und 192 in der Ukraine (Oblast Tscherniwzi).',
-  },
 ];
 
 export const I18N = {
@@ -104,6 +97,7 @@ export const I18N = {
     modernBorderToggle: 'Frontiera actuală RO–UA',
     railwaysToggle: 'Căi ferate istorice (OSM)',
     suburbsToggle: 'Suburbiile Cernăuților separat',
+    piesToggle: 'Afișează cercurile (diagramele)',
     labelsToggle: 'Denumiri localități în hartă',
     searchPlaceholder: 'Caută sat, oraș, nume german/ucrainean…',
     resetFilter: 'Toate etniile',
@@ -165,6 +159,7 @@ export const I18N = {
     modernBorderToggle: 'Heutige Grenze RO–UA',
     railwaysToggle: 'Eisenbahnnetz (OSM)',
     suburbsToggle: 'Vororte von Czernowitz einzeln',
+    piesToggle: 'Kreisdiagramme anzeigen',
     labelsToggle: 'Ortsnamen anzeigen',
     searchPlaceholder: 'Ort, deutscher/ukrainischer Name suchen…',
     resetFilter: 'Alle Gruppen',
