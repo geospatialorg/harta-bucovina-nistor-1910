@@ -87,6 +87,226 @@ img, video {
   overflow: clip;
 }
 
+/* ==========================================================================
+   INITIAL LOADING OVERLAY & NATIVE <progress> SPINNER (Desktop, Tablet & Mobile)
+   ========================================================================== */
+
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 2.6s ease-in-out infinite;
+}
+
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(circle at 50% 42%, #fbf8ef 0%, #f1ead9 100%);
+  opacity: 1;
+  transition:
+    display,
+    opacity ease-out;
+  transition-duration: 0.34s;
+  transition-behavior: allow-discrete;
+}
+
+.app-loader:where([hidden], [data-closing]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-loader[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-loader {
+    transition-duration: 0.1s;
+  }
+}
+
+.app-loader-card {
+  width: min(410px, calc(100dvw - 32px));
+  padding: 26px 24px 22px;
+  border-radius: 16px;
+  background: rgba(252, 250, 245, 0.96);
+  border: 1px solid rgba(35, 28, 24, 0.18);
+  box-shadow: 0 18px 46px rgba(28, 22, 18, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.app-loader-spinner-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.app-loader-crest {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --size: 68px;
+  --thickness: 4.5px;
+  --spinner-color: #b83728;
+  --track-color: rgba(35, 28, 24, 0.12);
+  --spinner-duration: 1.35s;
+  --_used-spinner-duration: var(--spinner-duration);
+
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  border: 0;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+
+  @supports (background-clip: border-area) {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+
+  @supports not (background-clip: border-area) {
+    --clip-boundary: calc(100% - var(--thickness));
+    -webkit-mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+
+  animation:
+    progress-spin var(--_used-spinner-duration) linear infinite
+    var(--progress-dash-animation, );
+
+  @media (prefers-reduced-motion: reduce) {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 6deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 356deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 366deg;
+  }
+}
+
+.app-loader-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+.app-loader-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 0.95rem + 0.6vw, 1.24rem);
+  color: var(--ink-dark);
+}
+
+.app-loader-step {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  min-block-size: 2.4em;
+}
+
+.app-loader-retry {
+  margin-top: 8px;
+  max-width: 220px;
+}
+
+.app-loader-retry[hidden] {
+  display: none;
+}
+
+@media (width < 768px) {
+  .app-loader-card {
+    padding: 22px 18px 18px;
+  }
+}
+
 .map-canvas {
   position: absolute;
   inset: 0;

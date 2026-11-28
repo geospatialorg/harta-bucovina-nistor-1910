@@ -71,6 +71,65 @@ const isMobileLayout = () => window.innerWidth < 768;
 const isSheetLayout = () => window.innerWidth < 900;
 const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function setLoaderStep(message) {
+  const stepEl = document.getElementById('app-loader-step');
+  if (stepEl && message) stepEl.textContent = message;
+}
+
+async function dismissAppLoader() {
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.setAttribute('aria-busy', 'false');
+  const loader = document.getElementById('app-loader');
+  if (!loader || loader.hidden) return;
+
+  if (canTransitionDisplay()) {
+    loader.hidden = true;
+  } else {
+    loader.setAttribute('data-closing', '');
+  }
+
+  const animations = loader.getAnimations();
+  if (animations.length > 0) {
+    await Promise.race([
+      Promise.allSettled(animations.map((a) => a.finished)),
+      new Promise((r) => setTimeout(r, 600)),
+    ]);
+  }
+
+  if (loader.hasAttribute('data-closing')) {
+    loader.removeAttribute('data-closing');
+    loader.hidden = true;
+  }
+}
+
+function showAppLoaderError() {
+  const stepEl = document.getElementById('app-loader-step');
+  const retryBtn = document.getElementById('app-loader-retry');
+  if (stepEl) {
+    stepEl.textContent = 'Eroare la încărcarea datelor cartografice. Verificați conexiunea și reîncercați.';
+  }
+  if (retryBtn) {
+    retryBtn.hidden = false;
+    retryBtn.onclick = () => window.location.reload();
+  }
+}
+
 function getResponsiveBoundsPadding() {
   const w = window.innerWidth;
   const h = window.innerHeight;
@@ -153,11 +212,13 @@ function getPrimaryFontStack(styleObj) {
 async function initApp() {
   installModernWebFallbacks();
 
+  setLoaderStep('Se încarcă recensămintele din 1900 și 1910 (GeoParquet · 341 localități)…');
   const datasets = await loadAppDatasets();
   localities = datasets.localities;
   districts = datasets.districts;
   localitiesById = new Map(localities.map((l) => [l.id, l]));
 
+  setLoaderStep('Se inițializează motorul vectorial MapLibre GL și arhiva PMTiles…');
   const positronStyle = await fetchBasePositronStyle();
   positronLayerIds = (positronStyle.layers || []).map((l) => l.id);
   const baseFont = getPrimaryFontStack(positronStyle);
@@ -185,6 +246,7 @@ async function initApp() {
   );
 
   await new Promise((resolve) => map.once('load', resolve));
+  setLoaderStep('Se desenează cele 341 de diagrame etnografice și straturile istorice…');
 
   // Collapse MapLibre's compact attribution pill by default on mobile & tablet so it stays a neat `ⓘ` button
   const collapseCompactAttribution = () => {
@@ -595,6 +657,13 @@ async function initApp() {
   // Apply initial state (Classic Mode, Romanian)
   applyMapMode();
   classicFrame.updateNeatlineAndScale();
+
+  // Wait briefly for initial PMTiles vector tiles & sprites to render, then smoothly dismiss loader
+  await Promise.race([
+    new Promise((resolve) => map.once('idle', resolve)),
+    new Promise((resolve) => setTimeout(resolve, 900)),
+  ]);
+  await dismissAppLoader();
 }
 
 function setVis(layerId, visible) {
@@ -2152,4 +2221,5 @@ function populateSortableTable() {
 
 initApp().catch((err) => {
   console.error('Initialization error:', err);
+  showAppLoaderError();
 });

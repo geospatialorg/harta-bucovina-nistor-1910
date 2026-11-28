@@ -69,6 +69,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
 
+  <!-- Critical instant-paint styles so the loading spinner renders at 0ms on both desktop & mobile -->
+  <style>
+    .app-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #f6f2e6;
+      color: #231c18;
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    }
+    .app-loader[hidden] { display: none; }
+  </style>
+
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-68DEKWGBTM"></script>
   <script>
@@ -80,7 +97,21 @@
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"19aa04aee38546f7877f450069534fb2","r":1,"spa":2}' crossorigin="anonymous"></script>
 </head>
 <body>
-  <div id="app" class="app-shell is-classic-mode">
+  <div id="app" class="app-shell is-classic-mode" aria-busy="true">
+    <!-- Initial Data Loading Overlay & Spinner (Desktop, Tablet & Mobile) -->
+    <div id="app-loader" class="app-loader" role="status" aria-live="polite">
+      <div class="app-loader-card">
+        <div class="app-loader-spinner-wrap">
+          <progress aria-label="Se încarcă datele cartografice" class="loading-spinner"></progress>
+          <img src="./favicon.svg" width="34" height="34" alt="" aria-hidden="true" class="app-loader-crest" />
+        </div>
+        <p class="app-loader-eyebrow">Ziua Bucovinei · geo-spatial.org</p>
+        <h2 class="app-loader-title">Harta Etnografică a Bucovinei (1910)</h2>
+        <p id="app-loader-step" class="app-loader-step">Se încarcă datele cartografice și statistice…</p>
+        <button type="button" id="app-loader-retry" class="mob-action-full-btn app-loader-retry" hidden>Reîncarcă aplicația</button>
+      </div>
+    </div>
+
     <!-- MapLibre GL JS Canvas -->
     <main id="map" class="map-canvas" aria-label="Harta etnografică interactivă a Bucovinei (1910)"></main>
 
