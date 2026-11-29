@@ -524,7 +524,106 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Spânu, Alin; Șperlea, Florin (ред.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, București, Док. 87 (за щоденником <strong>Раду Р. Росетті</strong>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Цифрова бібліотека ISPAIM ↗</a></li>
     <li><strong>Жуковський, Аркадій</strong> (1991–1994), <em>Історія Буковини</em>, ч. 1–2, Чернівці; <strong>Добржанський, Олександр</strong> (1999), <em>Національний рух українців Буковини другої половини XIX — початку XX ст.</em>, Чернівці.</li>
     <li><strong>Скорейко, Ганна</strong> (2002), <em>Населення Буковини за австрійськими урядовими переписами другої половини XIX — початку XX ст.</em>, Чернівці; <strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Wien.</li>
-    <li><strong>Відкриті геопросторові та енциклопедичні дані:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://uk.wikipedia.org" target="_blank" rel="noopener noreferrer">Вікіпедія (UK / RO / DE / EN / PL) ↗</a>.</li>
+    <li><strong>Відкриті геопросторові та енциклопедичні дані:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://uk.wikipedia.org" target="_blank" rel="noopener noreferrer">Вікіпедія (UK / RO / DE / EN / PL / HU) ↗</a>.</li>
+  </ol>
+`,
+
+  hu: `
+  <h2>1. Az 1910-es év történelmi háttere és Ion I. Nistor történész (1876–1962)</h2>
+
+  <figure class="study-portrait">
+    <img src="./assets/ion-nistor-1914.jpg" alt="Ion I. Nistor történész 1914 áprilisában, a csernovici egyetem professzora" loading="lazy" />
+    <figcaption>
+      <strong>Ion I. Nistor (1876–1962)</strong> 1914 tavaszán, a csernovici egyetem professzoraként.<br/>
+      <small>Forrás: <em>Luceafărul</em> folyóirat (Nagyszeben, 1914. április) · Wikimedia Commons (közkincs).</small>
+    </figcaption>
+  </figure>
+
+  <p>
+    <strong>1909–1910</strong> fordulóján a Bukovinai Hercegség (<em>Herzogtum Bukowina</em>, 1849-től az Osztrák–Magyar Monarchia ciszlajtániai felének önálló koronatartománya, 10 441 km²)
+    a Monarchia legösszetettebb etnikai és felekezeti mozaikja volt: egyetlen népcsoport sem rendelkezett abszolút többséggel (50%), az éppen életbe lépett
+    <strong>bukovinai kiegyezés</strong> (<em>Bukowiner Ausgleich</em>, 1909–1910) pedig nemzeti kataszterek alapján nemzeti kúriákra osztotta a választópolgárokat.
+    Ilyen körülmények között az utolsó császári népszámlálásnak (<strong>1910. december 31.</strong>) hatalmas politikai súlya volt a tartományi mandátumok, az iskolarendszer, a csernovici Ferenc József Tudományegyetem és a vagyonos Görögkeleti Vallásalap igazgatása szempontjából.
+  </p>
+  <p>
+    Az 1876. augusztus 4./16-án a radóci járásbeli <strong>Felsővikón</strong> (<em>Vicovu de Sus</em>, Bivolărie telep) született <strong>Ion I. Nistor</strong> a szigorú bécsi történeti iskolában nevelkedett
+    (doktori fokozatát 1909-ben a Bécsi Egyetemen szerezte Constantin Jireček és Alfons Dopsch tanítványaként, 1911-ben Bécsben habilitált, 1912-től pedig Délkelet-Európa történetének professzora volt a csernovici egyetemen).
+    A Román Akadémia levelező (1911), majd <strong>rendes tagjává (1915. június 4.)</strong> választott történész 1914 őszén — Csernovic cári orosz megszállása után — Bukarestbe menekült,
+    ahol megjelentette <em>Românii și rutenii în Bucovina</em> (1915. május) című monográfiáját, és elkészítette <strong>Bukovina 1910. évi hivatalos népszámláláson alapuló néprajzi térképét</strong>.
+    Három évvel később, <strong>1918. november 15./28-án</strong> ő fogalmazta meg Bukovina Romániával való egyesülésének okmányát, majd miniszterként és a párizsi békekonferencia (1919) szakértőjeként tevékenykedett; a kommunista diktatúra idején ítélet nélkül a máramarosszigeti börtönbe zárták (1950–1955).
+  </p>
+
+  <h2>2. A térkép titkos története (1915. május 9./22.): betiltott kiadás, mert „az orosz álláspontnak kedvezett”</h2>
+  <p>
+    1915 április–májusában Ion I. C. Brătianu miniszterelnök kormánya feszült titkos tárgyalásokat folytatott <strong>Szergej Szazonov</strong> cári külügyminiszterrel Románia antant-oldali hadba lépéséről.
+    Petrográd a Prut folyóig követelte Észak-Bukovinát (Csernoviccal együtt), a Prut és a Dnyeszter közötti rutén többségre hivatkozva. <strong>Radu R. Rosetti</strong> őrnagy (később tábornok és akadémikus) — a román vezérkar hadműveleti főnöke, <strong>Ion Bianu</strong> akadémiai könyvtárigazgató unokaöccse — háborús emlékiratai (<em>Românii în „Marele Război”. Anul 1915</em>, ISPAIM, 2015, <strong>87. sz. dokumentum</strong>, 205–211. o.) rendkívüli epizódot tárnak fel:
+  </p>
+  <blockquote>
+    „[A vezérkari térképeket] 1915. május 14./27-én nyomtatták ki. Néhány nappal korábban, 1915. május 9./22-én leállítottam a Román Akadémia részéről (I. Bianuval folytatott megbeszélésem nyomán)
+    I. I. Nistor Bukovináról szóló néprajzi térképének közzétételét, mivel az az orosz tézisnek kedvezett.”
+    <br/>— <strong>Radu R. Rosetti</strong>, <em>Mărturisiri (1914–1919)</em> (87. dok., 208. o., 226. jegyzet)
+  </blockquote>
+  <p>
+    Nistor tudományos pontossággal szerkesztett térképe ugyanis világosan kirajzolta a Pruttól északra fekvő járások tömör zöld rutén kördiagramjait (<strong>Zasztavna 90,7%</strong>, <strong>Kocmán 89,0%</strong>, <strong>Vaskóc 84,2%</strong>).
+    Ez a diplomáciai közbelépés magyarázza meg, miért jelent meg Nistor 1915. májusi akadémiai kötete <strong>mellékelt térkép nélkül</strong>, miért különálló kőnyomatként terjedt a román kiadás (<code>1:300 000</code>, <em>Lito Göbl-Rasidescu București</em>), és miért csak az Orosz Birodalom összeomlása után, az 1918/1919-es német kiadásban (<em>Der nationale Kampf in der Bukowina</em>, 6:7 arányban <code>1:350 000</code> méretarányra kicsinyítve) jelenhetett meg könyvmellékletként.
+  </p>
+
+  <h2>3. Az 1900. és 1910. évi népszámlálások: forráskritika, matematikai korrekciók és a bukovinai székelyek</h2>
+  <p>
+    Az első világháború kitörése megakasztotta Bécsben a <em>Spezialortsrepertorium XIII: Bukowina (1910)</em> kinyomtatását, ezért a nagy nemzetközi adatbázisok (például a <em>European Peoples Atlas</em>) csak az <strong>1900. december 31-i</strong> <em>Gemeindelexikon der Bukowina</em> adatait tartalmazzák (728 252 polgári lakos / 730 195 katonasággal).
+    Az <strong>1910. december 31-i</strong> hivatalos községenkénti eredményeket a csernovici Tartományi Statisztikai Hivatal adta közre a <strong><em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina, Heft XVII</em> (1913)</strong> kötetben, majd mind a <strong>341 községre és elővárosra</strong> hiánytalanul közölte <strong>I. E. Torouțiu</strong> <em>Poporația și clasele sociale din Bucovina</em> (Bukarest, 1916, 61–82. és 121–125. o.) című művében.
+  </p>
+  <p>
+    A projekt során elvégzett teljes sor- és oszlopellenőrzés 100%-os egyezést igazolt a tartományi polgári összlétszámmal (<strong>794 869 fő</strong>; helyőrséggel és külföldiekkel 800 098 fő), egyúttal feltárt és kijavított <strong>három 1916-os nyomdai szedési hibát</strong> (köztük <strong>Rohozna</strong> elővárosi községben az ezres számjegy felcserélését: a nyomtatott <code>1 428</code> rutén és <code>2 279</code> zsidó helyett a valós adat <strong><code>2 428</code> rutén és <code>1 279</code> zsidó</strong>, amit Torouțiu 121. oldali segédtáblája és Nistor térképének kördiagramja egyaránt megerősít!).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Néprajzi csoport (Nistor-kulcs)</th>
+        <th>1900 Umgangssprache (Bécs)</th>
+        <th>1900 Néprajzi</th>
+        <th>1910 Néprajzi (Nistor / Torouțiu)</th>
+        <th>Arány 1910</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Románok</strong></td><td>229 018</td><td>229 018 (31,45%)</td><td><strong>273 254</strong></td><td><strong>34,38%</strong></td></tr>
+      <tr><td><strong>Rutének (Nistornál huculok nélkül)</strong></td><td>297 928 <em>(huculokkal és lip.)</em></td><td>252 043 (34,61%)</td><td><strong>253 557</strong></td><td><strong>31,90%</strong></td></tr>
+      <tr><td><strong>Huculok (Bukovinai-Kárpátok)</strong></td><td>— <em>(rutén nyelv alatt)</em></td><td>42 905 (5,89%)</td><td><strong>48 312</strong></td><td><strong>6,08%</strong></td></tr>
+      <tr><td><strong>Zsidók (izraelita vallásúak)</strong></td><td>— <em>(jiddis nem elismert; ~93% német alatt)</em></td><td>96 150 (13,20%)</td><td><strong>102 919</strong></td><td><strong>12,95%</strong></td></tr>
+      <tr><td><strong>Németek (keresztény németek)</strong></td><td>159 486 <em>(jiddis zsidókkal együtt)</em></td><td>63 336 (8,70%)</td><td><strong>73 073</strong></td><td><strong>9,19%</strong></td></tr>
+      <tr><td><strong>Lengyelek (lengyel nyelvű örményekkel)</strong></td><td>26 857</td><td>26 857 (3,69%)</td><td><strong>30 580</strong></td><td><strong>3,85%</strong></td></tr>
+      <tr><td><strong>Magyarok (bukovinai székelyek)</strong></td><td>9 516</td><td>9 516 (1,31%)</td><td><strong>10 391</strong></td><td><strong>1,31%</strong></td></tr>
+      <tr><td><strong>Lipovánok (orosz óhitűek)</strong></td><td>— <em>(rutén/egyéb alatt)</em></td><td>2 980 (0,41%)</td><td><strong>3 232</strong></td><td><strong>0,41%</strong></td></tr>
+      <tr><td><strong>POLGÁRI NÉPESSÉG ÖSSZESEN</strong></td><td><strong>728 252</strong> <em>(730 195 össz.)</em></td><td><strong>728 252</strong></td><td><strong>794 869</strong> <em>(800 098 össz.)</em></td><td><strong>100,00%</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Térképészeti elemzés, kettős kezdőmeridián (Ferro / Párizs), a bukovinai székely falvak és a mai határ (RO / UA)</h2>
+  <ul>
+    <li>
+      <strong>Kettős fokhálózati keret (Ferro és Párizs):</strong> A felső keret <em>„Ferrótól keletre”</em> (42°30′ … 44°) méri a földrajzi hosszúságot az osztrák MGI katonai felmérés szerint (Bessel 1841 ellipszoid, Hermannskogel dátum), míg az alsó keret <em>„Párizstól keletre”</em> (22°30′ … 24°), mivel a Ferro-meridiánt pontosan a Párizsi Obszervatóriumtól <strong>20°00′00″-cel nyugatra</strong> rögzítették (<code>43° Ferro = 23° Párizs = 25°19′54″ K Greenwich</code>). A georeferálás kiváló litográfiai pontosságot igazolt: az affin RMSE-hiba mindössze <strong>371,7 m</strong> a román és <strong>380,7 m</strong> a német szelvényen.
+    </li>
+    <li>
+      <strong>Az öt bukovinai székely falu 1910-ben:</strong> Nistor térképén jellegzetes sötétbordó színnel különül el a <strong>10 391 bukovinai magyar (1,31%)</strong>, akik az 1764-es <em>madéfalvi veszedelem</em> után Moldvába menekült, majd gróf <strong>Hadik András</strong> tábornagy és II. József császár támogatásával 1776 és 1786 között letelepített székelyek leszármazottai voltak öt tömbfaluban: <strong>Hadikfalva</strong> (<em>Dornești</em> — 4 633 magyar 1910-ben), <strong>Istensegíts</strong> (<em>Țibeni</em> — 2 909 magyar), <strong>Andrásfalva</strong> (<em>Măneuți</em> — 2 457 magyar), <strong>Józseffalva</strong> (<em>Vornicenii Mari / Tolova</em>) és <strong>Fogadjisten</strong> (<em>Iacobești</em>). (Az 1918-as német kiadáson a délnyugati szomszédos terület felirata <em>UNGARIA</em> helyett <em>SIEBENBÜRGEN</em>-re változott.)
+    </li>
+    <li>
+      <strong>Módszertani korlátok és a mai Románia–Ukrajna megoszlás:</strong> Az osztrák <em>Umgangssprache</em> nem ismerte el a jiddis nyelvet, így a zsidó lakosságot a németekhez számította; Nistor felekezeti alapon különválasztotta a zsidókat (102 919 fő) és a lipovánokat (3 232 fő), néprajzi alapon pedig a huculokat (48 312 fő), ugyanakkor az örmények (998 fő) és a romák nem szerepelnek külön színnel. Az 1910-es <strong>341 településből</strong> ma <strong>149 település</strong> (1910-ben 295 446 lakos — 37,2%, köztük mind az öt egykori székely falu) <strong>Romániában</strong> (Suceava és Botoșani megye), <strong>192 település és előváros</strong> (1910-ben 499 423 lakos — 62,8%) pedig <strong>Ukrajnában</strong> (Csernyivci terület) fekszik.
+    </li>
+  </ul>
+
+  <h2>5. Adatforrások, elsődleges történeti források és irodalom</h2>
+  <ol class="study-refs-list">
+    <li><strong>Nistor, Ion I.</strong> (1915 k.), <em>Harta etnografică a Bucovinei întocmită pe temeiul recenzământului oficial din 1910</em>, 1:300 000, Lito Göbl-Rasidescu, Bukarest — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnic_Distribution_1910_Romanian.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (RO szken) ↗</a></li>
+    <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350 000, Lito Göbl-Rasidescu, Bukarest — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (DE szken) ↗</a></li>
+    <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
+    <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Bukarest — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Cernăuți digitális kiadás (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Bécs — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Spânu, Alin; Șperlea, Florin (szerk.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, Bukarest, 87. dok. (<strong>Radu R. Rosetti</strong> emlékiratai nyomán) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">ISPAIM Digitális Könyvtár ↗</a></li>
+    <li><strong>Sebestyén Ádám</strong> (1972), <em>A bukovinai andrásfalvi székelyek élete és története Madéfalvától napjainkig</em>, Szekszárd; <strong>Kósa László</strong> (2009), <em>A bukovinai székelyek</em>, Budapest.</li>
+    <li><strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Böhlau, Bécs; <strong>Kaindl, Raimund Friedrich</strong> (1915), „Das Ansiedlungswesen in der Bukowina”, <em>Petermanns Mitteilungen</em>, Gotha.</li>
+    <li><strong>Nyílt téradatok és enciklopédikus források:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://hu.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipédia (HU / RO / DE / EN / PL / UK) ↗</a>.</li>
   </ol>
 `,
 };
@@ -1029,6 +1128,106 @@ export const DATA_HTML_BY_LANG = {
     </a>
   </div>
 `,
+
+  hu: `
+  <h2>Nyílt adatok letöltése (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
+  <p>
+    A projekt keretében rekonstruált valamennyi statisztikai adatsor (1900. és 1910. évi népszámlálás) és térinformatikai réteg nyílt licenc alatt érhető el, közvetlenül használható <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> vagy <code>R</code> környezetben.
+  </p>
+
+  <h3>1. Táblázatos népszámlálási adatsorok (CSV · UTF-8)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-unificat.csv" download="bukovina-1900-1910-unificat.csv">
+      <span class="dl-badge dl-csv">CSV · Egyesített</span>
+      <strong>Összehasonlító táblázat 1900 ↔ 1910 (341 település)</strong>
+      <span>Minden Nistor-féle néprajzi sor, 1900-as Umgangssprache, felekezetek, WGS84 koordináták, mai RO/UA státusz, Wikidata és Wikipédia (~380 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1910</span>
+      <strong>1910. december 31-i népszámlálás (Torouțiu / Heft XVII)</strong>
+      <span>Mind a 341 község és előváros digitalizálva, sor- és oszlopösszegekkel 100%-ban ellenőrizve (~115 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1900-recensamant.csv" download="bukovina-1900-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1900</span>
+      <strong>1900. december 31-i népszámlálás (Gemeindelexikon)</strong>
+      <span>Az 1907-es bécsi kiadás mind a 817 alaprekordja: községek (Ortsgemeinden) és uradalmi területek (Gutsgebiete) (~172 KB)</span>
+    </a>
+  </div>
+
+  <h3>2. Szabványos asztali GIS csomagok — GeoPackage (GPKG · EPSG:4326) és GeoJSON</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-complet.gpkg" download="bukovina-1900-1910-complet.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326 · Többrétegű</span>
+      <strong>Teljes Bukovina 1910 csomag (mind a 7 réteg)</strong>
+      <span>Települések, 11 járás, tartományi határ, történeti határok + mai RO–UA határ, OSM folyók, vasutak és fokhálózat (~1,7 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-1900-1910.gpkg" download="bukovina-localities-1900-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Települések 1900–1910 (Pontok)</strong>
+      <span>Mind a 341 település és előváros teljes demográfiai, felekezeti és hatnyelvű történeti attribútumokkal (~1,3 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-districts-1910.gpkg" download="bukovina-districts-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>1910-es kerületi kapitányságok (Poligonok)</strong>
+      <span>A Bukovinai Hercegség 11 politikai járása összesített 1900–1910-es népszámlálási adatokkal (~128 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-borders-1910.gpkg" download="bukovina-borders-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Történeti határhierarchia és RO–UA határ (Vonalak)</strong>
+      <span>Birodalmi határ, tartományi határ, járási és járásbírósági határok, valamint a mai államhatár (~136 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-outline-1910.gpkg" download="bukovina-outline-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Bukovina 1910-es közigazgatási körvonala (Poligon)</strong>
+      <span>Ion I. Nistor georeferált térképéről vektorizált külső tartományi határ (~108 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-rivers-railways-osm.gpkg" download="bukovina-rivers-railways-osm.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Történeti vízrajz és vasúthálózat (OSM)</strong>
+      <span>137 egyesített vízfolyás történeti RO/DE víznevekkel és a fő vasútvonalak (~268 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-enriched.geojson" download="bukovina-localities-1900-1910.geojson">
+      <span class="dl-badge dl-geojson">GeoJSON · EPSG:4326</span>
+      <strong>Bővített településréteg (GeoJSON RFC 7946)</strong>
+      <span>Interoperábilis szöveges formátum webes térképekhez és asztali GIS szoftverekhez (~1,7 MB)</span>
+    </a>
+  </div>
+
+  <h3>3. Cloud-Native térinformatikai formátumok (GeoParquet 1.1 és PMTiles v3)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/localities.parquet" download="bukovina-localities-1900-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Települések (localities.parquet · EPSG:4326)</strong>
+      <span>Oszloporientált WKB bináris formátum, közvetlenül böngészőben (hyparquet) vagy DuckDB / QGIS alatt olvasható (~295 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/districts.parquet" download="bukovina-districts-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Történeti járások (districts.parquet · EPSG:4326)</strong>
+      <span>1910-es járási poligonok tömörített Apache Parquet formátumban (~44 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/borders.parquet" download="bukovina-borders-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Történeti határok (borders.parquet · EPSG:4326)</strong>
+      <span>1910-es közigazgatási határhierarchia GeoParquet formátumban (~37 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910.pmtiles" download="bukovina-1910.pmtiles">
+      <span class="dl-badge dl-pmtiles">PMTiles v3</span>
+      <strong>Vektoros csempearchívum (10 réteg, z=5..13)</strong>
+      <span>Egyfájlos, szerver nélküli HTTP 206 Byte-Range kérésekkel közvetlenül a MapLibre GL JS-be streamelt archívum (~4,0 MB)</span>
+    </a>
+  </div>
+`,
 };
 
 export const IMPLEMENTATION_HTML_BY_LANG = {
@@ -1344,6 +1543,69 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
     <strong>Автор:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
     <span>· Проєкт створено для <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+  </div>
+`,
+
+  hu: `
+  <h2>1. Hogyan készült az alkalmazás — architektúra és reprodukálható feldolgozási folyamat</h2>
+  <p>
+    A két szkennelt történeti kőnyomat, valamint az 1907-es és 1916-os nyomtatott népszámlálási kötetek szerver nélküli (<em>zero-backend</em>) interaktív webes térképalkalmazássá alakítása hat reprodukálható lépésben történt, amelyek teljes egészében elérhetők a <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a> GitHub-tárhelyen:
+  </p>
+  <ol>
+    <li>
+      <strong>A népszámlálások digitalizálása, összekapcsolása és matematikai ellenőrzése (<a href="${GITHUB_SCRIPTS}/build_1910_census.py" target="_blank" rel="noopener noreferrer"><code>build_1910_census.py</code> ↗</a>):</strong>
+      I. E. Torouțiu 1916-os kötetének táblázatos oldalait (61–82. és 121–125. o.) <code>PyMuPDF</code> segítségével rendereltük, relációs adatbázisba rendeztük, majd automatikus vízszintes (községenkénti) és függőleges (járásonkénti) ellenőrzőösszegekkel vizsgáltuk, kiszűrve és javítva 3 darab 1916-os nyomdai szedési hibát (köztük <em>Rohozna</em> felcserélt ezres számjegyét). Ezt követően az 1900-as <em>Gemeindelexikon</em> mind a 817 tételét (községek + <em>Gutsgebiete</em> uradalmak, beleértve az <em>Umgangssprache</em> és a felekezeti adatokat) 1:1 arányban (341/341 = 100%) összekapcsoltuk az 1910-es településjegyzékkel.
+    </li>
+    <li>
+      <strong>Határon átnyúló térbeli azonosítás és hatnyelvű enciklopédikus bővítés (<a href="${GITHUB_SCRIPTS}/fetch_osm_data.py" target="_blank" rel="noopener noreferrer"><code>fetch_osm_data.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/spatialize_and_enrich.py" target="_blank" rel="noopener noreferrer"><code>spatialize_and_enrich.py</code> ↗</a>):</strong>
+      Mind a 341 településmagot az <strong>OpenStreetMap</strong> településpontjai alapján geokódoltuk (Overpass API) Suceava és Botoșani megyében, valamint a Csernyivci területen, mai állami hovatartozás szerint besorolva (<code>149 RO</code> / <code>192 UA</code>) és automatikusan kiegészítve a <strong>Wikidata</strong> és a <strong>Wikipédia (RO / DE / EN / PL / UK / HU)</strong> API-k segítségével (mivel a leírások automatikusan származnak nyílt forrásokból, esetenként kisebb pontatlanságok előfordulhatnak).
+    </li>
+    <li>
+      <strong>Habsburg MGI geodézia (Ferro / Párizs), georeferálás és statikus WebP csempék (<a href="${GITHUB_SCRIPTS}/georeference_and_tile.py" target="_blank" rel="noopener noreferrer"><code>georeference_and_tile.py</code> ↗</a>):</strong>
+      A fokhálózati metszéspontokat (<code>22°30′ … 24°00′ K Párizs × 47°30′ … 48°30′ É</code>) szubpixeles pontossággal detektáltuk mindkét eredeti szelvényen, az osztrák <strong>MGI / Hermannskogel dátumból (Bessel 1841 ellipszoid, <code>EPSG:4312</code>, ahol <code>λ<sub>Ferro</sub> = λ<sub>Párizs</sub> + 20°00′00″</code>)</strong> <code>PyProj</code> segítségével <code>EPSG:3857</code>-be transzformáltuk, majd <code>Rasterio / GDAL</code> másodfokú polinommal (affin RMSE ~372–381 m) helyi <code>WebP</code> csempepiramisokká alakítottuk (<code>7–12</code> zoomszintek).
+    </li>
+    <li>
+      <strong>Történeti határok kinyerése és <code>PMTiles</code>, <code>GeoParquet</code>, <code>GeoPackage</code> előállítása (<a href="${GITHUB_SCRIPTS}/extract_boundaries.py" target="_blank" rel="noopener noreferrer"><code>extract_boundaries.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/build_vector_tiles_and_parquet.py" target="_blank" rel="noopener noreferrer"><code>build_vector_tiles_and_parquet.py</code> ↗</a>):</strong>
+      Bukovina narancssárga határsávját RGB színtérben szegmentáltuk, <code>SciPy ndimage</code> morfológiai zárással tisztítottuk és <code>Shapely</code>-vel topológiailag vektorizáltuk. A járási poligonokkal, a 137 egyesített OSM vízfolyással, a vasúthálózattal és a mai Románia–Ukrajna államhatárral együtt mindent <code>GDAL / OGR 3.11</code> segítségével exportáltunk <strong>PMTiles v3</strong>, <strong>GeoParquet 1.1</strong> és <strong>GeoPackage (GPKG · EPSG:4326)</strong> formátumba.
+    </li>
+    <li>
+      <strong>Vektoros rekonstrukció <code>MapLibre GL JS</code>-ben, dinamikus <code>SVG</code> és <code>uPlot</code> grafikonok (<a href="${GITHUB_SCRIPTS}/vectorize_coat_of_arms.py" target="_blank" rel="noopener noreferrer"><code>vectorize_coat_of_arms.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/generate_og_preview.py" target="_blank" rel="noopener noreferrer"><code>generate_og_preview.py</code> ↗</a>, <a href="${GITHUB_REPO}/tree/main/src" target="_blank" rel="noopener noreferrer"><code>src/</code> ↗</a>):</strong>
+      Bukovina címerét (az őstulokfejet és a három hatágú aranycsillagot a kék–vörös hasított pajzson) közvetlenül a litográfiából vektorizáltuk <em>Chaikin</em>-görbékkel tiszta SVG fájlokká (<code>stema-ro.svg</code>, <code>stema-de.svg</code>). A böngészőben a <code>hyparquet</code> közvetlenül olvassa a bináris <code>localities.parquet</code> fájlt, a Retina <code>Canvas 2D</code> motor kirajzolja a 341 arányos kördiagramot, a <code>ClassicCartographicFrame</code> pedig 60 FPS sebességgel vetíti a kettős Ferro/Párizs fokhálózati keretet asztali gépen, táblagépen és okostelefonon, hat nyelven.
+    </li>
+    <li>
+      <strong>Docker konténerizáció és CI/CD (<a href="${GITHUB_REPO}/blob/main/Dockerfile" target="_blank" rel="noopener noreferrer"><code>Dockerfile</code> ↗</a>, <a href="${GITHUB_REPO}/blob/main/nginx.conf" target="_blank" rel="noopener noreferrer"><code>nginx.conf</code> ↗</a>, <a href="${GITHUB_REPO}/blob/main/.github/workflows/ci-cd.yml" target="_blank" rel="noopener noreferrer"><code>ci-cd.yml</code> ↗</a>):</strong>
+      Többlépcsős Docker build (<code>node:22-alpine</code> + <code>pnpm</code> → <code>nginx:1.27-alpine</code>) <code>Accept-Ranges: bytes</code>, CORS fejlécek és dedikált MIME-típusok beállításával a <code>PMTiles</code> és <code>GeoParquet</code> HTTP <code>206 Partial Content</code> kiszolgálásához, automatikus GitHub Actions közzététellel.
+    </li>
+  </ol>
+
+  <h2>2. Felhasznált nyílt forráskódú technológiák</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Komponens / Könyvtár</th>
+        <th>Szerep a rendszerarchitektúrában</th>
+        <th>Licenc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong><a href="https://maplibre.org" target="_blank" rel="noopener noreferrer">MapLibre GL JS v5 ↗</a></strong></td><td>WebGL2 vektoros térképmotor (Klasszikus Nistor-mód, Modern Positron alaptérkép, diagramok és interakció)</td><td>BSD-3-Clause</td></tr>
+      <tr><td><strong><a href="https://docs.protomaps.com/pmtiles/" target="_blank" rel="noopener noreferrer">PMTiles v4 (Protomaps) ↗</a></strong></td><td>Szerver nélküli egyfájlos vektorcsempe-archívum HTTP Range (206) kéréseken keresztül</td><td>BSD-3-Clause</td></tr>
+      <tr><td><strong><a href="https://geoparquet.org" target="_blank" rel="noopener noreferrer">GeoParquet 1.1</a> + <a href="https://github.com/hyparam/hyparquet" target="_blank" rel="noopener noreferrer">hyparquet ↗</a></strong></td><td>Tömörített oszlopos tárolás és a 341 település közvetlen böngészőbeli WKB dekódolása</td><td>Apache-2.0 / MIT</td></tr>
+      <tr><td><strong><a href="https://www.geopackage.org" target="_blank" rel="noopener noreferrer">OGC GeoPackage (GPKG) ↗</a></strong></td><td>Szabványos SQLite térinformatikai konténer (EPSG:4326) asztali GIS szoftverekhez</td><td>OGC Open Standard</td></tr>
+      <tr><td><strong><a href="https://github.com/leeoniya/uPlot" target="_blank" rel="noopener noreferrer">uPlot v1.6 ↗</a></strong></td><td>Ultragyors interaktív Canvas grafikonok a lebegő kártyákhoz, adatlapokhoz és az 1900↔1910-es összesítéshez</td><td>MIT</td></tr>
+      <tr><td><strong><a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a></strong></td><td>Nyílt vektoros alaptérkép a Modern módhoz (OpenMapTiles / OpenStreetMap séma)</td><td>MIT / ODbL</td></tr>
+      <tr><td><strong><a href="https://vite.dev" target="_blank" rel="noopener noreferrer">Vite v6 ↗</a></strong></td><td>Modern ESNext bundler és fejlesztői szerver</td><td>MIT</td></tr>
+      <tr><td><strong><a href="https://gdal.org" target="_blank" rel="noopener noreferrer">GDAL / OGR 3.11</a> és <a href="https://rasterio.readthedocs.io" target="_blank" rel="noopener noreferrer">Rasterio ↗</a></strong></td><td>Polinomiális MGI georeferálás, rasztertranszformáció, WebP csempék és PMTiles / GPKG export</td><td>MIT / BSD</td></tr>
+      <tr><td><strong><a href="https://geopandas.org" target="_blank" rel="noopener noreferrer">GeoPandas</a>, <a href="https://shapely.readthedocs.io" target="_blank" rel="noopener noreferrer">Shapely</a>, <a href="https://pyproj4.github.io/pyproj/" target="_blank" rel="noopener noreferrer">PyProj</a>, <a href="https://arrow.apache.org/docs/python/" target="_blank" rel="noopener noreferrer">PyArrow ↗</a></strong></td><td>Bessel 1841 geodéziai transzformációk (Ferro/Párizs → WGS84), vektortopológia és GeoParquet írás</td><td>BSD / Apache-2.0</td></tr>
+      <tr><td><strong><a href="https://scipy.org" target="_blank" rel="noopener noreferrer">SciPy</a>, <a href="https://python-pillow.org" target="_blank" rel="noopener noreferrer">Pillow</a> és <a href="https://pymupdf.readthedocs.io" target="_blank" rel="noopener noreferrer">PyMuPDF ↗</a></strong></td><td>Szubpixeles rácsdetektálás, szín- és morfológiai szegmentálás (SVG címer és határok) és PDF renderelés</td><td>BSD / MIT / AGPL</td></tr>
+      <tr><td><strong><a href="https://www.docker.com" target="_blank" rel="noopener noreferrer">Docker</a> és <a href="https://nginx.org" target="_blank" rel="noopener noreferrer">Nginx 1.27 Alpine ↗</a></strong></td><td>Reprodukálható többlépcsős konténerizáció és statikus HTTP-szerver Byte-Range támogatással</td><td>Apache-2.0 / BSD-2</td></tr>
+    </tbody>
+  </table>
+
+  <div class="author-credit-box">
+    <strong>Szerző:</strong>
+    <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
+    <span>· Készült a <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a> számára</span>
   </div>
 `,
 };

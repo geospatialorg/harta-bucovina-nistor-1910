@@ -256,7 +256,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
         url = (
             "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
             f"&ids={'|'.join(batch)}&props=labels|descriptions|sitelinks"
-            "&languages=ro|uk|de|en|pl&sitefilter=rowiki|ukwiki|dewiki|enwiki|plwiki"
+            "&languages=ro|uk|de|en|pl|hu&sitefilter=rowiki|ukwiki|dewiki|enwiki|plwiki|huwiki"
         )
         try:
             req = urllib.request.Request(url, headers=headers)
@@ -271,6 +271,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
                         "label_uk": (lbls.get("uk") or {}).get("value", ""),
                         "label_de": (lbls.get("de") or {}).get("value", ""),
                         "label_pl": (lbls.get("pl") or {}).get("value", ""),
+                        "label_hu": (lbls.get("hu") or {}).get("value", ""),
                         "desc_ro": (descs.get("ro") or {}).get("value", ""),
                         "desc_en": (descs.get("en") or {}).get("value", ""),
                         "rowiki": (slinks.get("rowiki") or {}).get("title", ""),
@@ -278,6 +279,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
                         "dewiki": (slinks.get("dewiki") or {}).get("title", ""),
                         "enwiki": (slinks.get("enwiki") or {}).get("title", ""),
                         "plwiki": (slinks.get("plwiki") or {}).get("title", ""),
+                        "huwiki": (slinks.get("huwiki") or {}).get("title", ""),
                     }
         except Exception as e:
             print(f"Wikidata batch {i} error: {e}")
@@ -325,12 +327,13 @@ def fetch_wikidata_and_wikipedia(wd_ids):
     en_extracts = fetch_wiki_extracts("en", {v.get("enwiki", "") for v in wd_info.values()})
     pl_extracts = fetch_wiki_extracts("pl", {v.get("plwiki", "") for v in wd_info.values()})
     uk_extracts = fetch_wiki_extracts("uk", {v.get("ukwiki", "") for v in wd_info.values()})
+    hu_extracts = fetch_wiki_extracts("hu", {v.get("huwiki", "") for v in wd_info.values()})
 
     print(
         f"Fetched {len(wd_info)} Wikidata entities and Wikipedia extracts: "
-        f"RO={len(ro_extracts)}, DE={len(de_extracts)}, EN={len(en_extracts)}, PL={len(pl_extracts)}, UK={len(uk_extracts)}"
+        f"RO={len(ro_extracts)}, DE={len(de_extracts)}, EN={len(en_extracts)}, PL={len(pl_extracts)}, UK={len(uk_extracts)}, HU={len(hu_extracts)}"
     )
-    return wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts
+    return wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts, hu_extracts
 
 
 # Curated historical notes for notable Bukovinian landmarks, colonies, monasteries & towns
@@ -529,6 +532,54 @@ DISTRICT_PL_MAP = {
     "zastavna": "Zastawna",
 }
 
+CURATED_NOTES_HU = {
+    "cernauti_urban_00": "Csernovic (Cernăuți) — a Bukovinai Hercegség fővárosa, első okleveles említése 1408. október 8-ról származik Jó Sándor moldvai fejedelem kereskedelmi kiváltságlevelében; a Ferenc József Tudományegyetem (1875, ahol Ion I. Nistor professzorként és rektorként működött) és a bukovinai ortodox metropólia (Josef Hlávka főműve) székhelye.",
+    "radauti_00": "Radóc (Rădăuți) — történelmi városi központ és a középkori Moldva legrégebbi püspöki székhelye; itt található a Bogdana-kolostor (az első Mușat-házi vajdák temetkezési helye) és az 1792-ben alapított híres császári ménesbirtok.",
+    "suceava_00": "Szucsáva (Suceava) — a Moldvai Fejedelemség fejedelmi székvárosa 1388 és 1564 között; 1918-ig a Bukovinai Hercegség határvárosa a Román Királyság határán (az Ițcani–Burdujeni vasúti határállomásnál).",
+    "campulung_00": "Moldvahosszúmező (Câmpulung Moldovenesc) — az ősi szabad havasi kerület központja, amely önkormányzati autonómiájáról vált híressé a moldvai krónikákban (Dimitrie Cantemir a Descriptio Moldaviae-ben «parasztköztársaságként» írta le).",
+    "campulung_27": "Dornavátra (Vatra Dornei) — az Osztrák–Magyar Monarchia neves gyógyfürdő- és üdülőhelye; 1913. október 1-jétől Bukovina tizenkettedik kerületi kapitányságának (Bezirkshauptmannschaft Dorna-Watra) székhelye.",
+    "siret_00": "Szeretvásár (Siret) — a középkori Moldva egyik legrégebbi városa, a 14. században fejedelmi székhely és középkori katolikus püspökség (1371) központja.",
+    "gura_humorului_00": "Gurahumora (Gura Humorului) — üdülő- és járási székhely a Humor és a Moldva folyók összefolyásánál; 1893-tól önálló kerületi kapitányság központja.",
+    "gura_humorului_31": "Voroneț — a Nagy István vajda által 1488-ban alapított világhírű Voroneț-kolostor helyszíne, amelyet az Utolsó ítélet külső freskója és a jellegzetes «voroneți kék» szín miatt a «Kelet Sixtus-kápolnájának» neveznek (UNESCO világörökség).",
+    "gura_humorului_20": "Mănăstirea Humorului — a Toader Bubuiog főlogofăt által 1530-ban alapított Humor-kolostor történelmi települése, 16. századi külső falfestményekkel díszített UNESCO világörökségi emlék.",
+    "radauti_17": "Putna — a Nagy István vajda által 1466–1469-ben alapított Putnai kolostor és fejedelmi sírhely otthona; az 1871. augusztusi nagy nemzeti ünnepség (Mihai Eminescu, Ioan Slavici és Ciprian Porumbescu) helyszíne.",
+    "radauti_22": "Sucevița — a Movilă család által a 16. század végén alapított erődített Sucevița-kolostor települése, az utolsó teljes külső freskóciklussal fennmaradt moldvai kolostoregyüttes (UNESCO világörökség).",
+    "campulung_28": "Vatra Moldoviței — a Petru Rareș által 1532-ben alapított és 1537-ben kifestett Moldovița-kolostor otthona, a középkori moldvai művészet kiemelkedő UNESCO világörökségi emléke.",
+    "gura_humorului_01": "Arbore — régi bojárfalu, amely Luca Arbore hetman 1502-ben épült Keresztelő Szent János-templomáról nevezetes (UNESCO világörökség).",
+    "suceava_24": "Mitocu Dragomirnei — az Anastasie Crimca metropolita által 1609-ben alapított erődített Dragomirna-kolostor körül kialakult település, 1787-ben alapított sváb német teleppel.",
+    "suceava_26": "Pătrăuți — Nagy István vajda legrégebbi, eredeti formájában fennmaradt alapításának, az 1487-es Szent Kereszt-templomnak az otthona (UNESCO világörökség).",
+    "gura_humorului_08": "Kacsika (Cacica) — a Habsburg-kori Bukovina legfontosabb kősóbányászati központja (az 1791-ben megnyitott sóbánya), amelyet Bochnia és Wieliczka vidékéről érkezett lengyel, valamint rutén és német bányászok népesítettek be.",
+    "siret_12": "Fehérkút (Fântâna Albă / Bila Krinicja) — óhitű lipovánok által 1784-ben alapított település, 1846-tól az óhitű ortodox egyház világközpontja (metropóliája); az 1941. április 1-jei tragikus vérengzés helyszíne.",
+    "siret_16": "Hadikfalva (ma Dornești) — az öt bukovinai székely falu közül a legnagyobb, amelyet 1785-ben alapítottak és gróf Hadik András tábornagyról, Bukovina katonai kormányzójáról neveztek el (1910-ben 4633 magyar lakossal).",
+    "radauti_01": "Andrásfalva (ma Măneuți) — gróf Hadik András támogatásával 1786-ban alapított bukovinai székely község a Szucsáva folyó völgyében (1910-ben 2457 magyar lakossal).",
+    "siret_36": "Istensegíts (ma Țibeni) — az 1764-es madéfalvi veszedelem után Moldvába menekült székelyek által 1776/1777-ben alapított egyik legelső bukovinai székely település.",
+    "suceava_13": "Fogadjisten (ma Iacobești) — 1776-ban Szucsáva közelében alapított történelmi bukovinai székely falu.",
+    "gura_humorului_18": "Józseffalva (ma Vornicenii Mari / Tolova) — 1785-ben alapított és II. József császárról elnevezett bukovinai székely település.",
+    "gura_humorului_29": "Stupca (ma Ciprian Porumbescu) — Ciprian Porumbescu (1853–1883) zeneszerző gyermekkorának és nyughelyének falva.",
+    "radauti_25": "Felsővikó (Vicovu de Sus) — Ion I. Nistor történész (szül. 1876. augusztus 4./16., Bivolărie), Bukovina 1910-es néprajzi térképe szerzőjének szülőfaluja.",
+    "cernauti_rural_33": "Szadagóra (Sadagura) — az orosz–török háború idején Gartenberg báró pénzverdéje (1771) körül kialakult mezőváros, a 19. században a haszid judaizmus híres központja.",
+    "cernauti_rural_02": "Boján (Boian) — nagy román település a Prut völgyében, Bukovina (Osztrák–Magyar Monarchia), Besszarábia (Orosz Birodalom) és a Román Királyság történelmi hármashatáránál.",
+    "campulung_14": "Jakobény (Iacobeni) — a Bukovinai-Kárpátok legjelentősebb bányászati és kohászati központja (cipszer német bányászok által művelt mangán- és vasércbányák).",
+    "campulung_21": "Rușii pe Boul (ma Paltinu, németül Russ pe Boul / Ochsenthal) — magashegyi hucul település a Boul-patak völgyében (Vatra Moldoviței község, Suceava megye), amelyet a 18. század végén észak-kárpáti hucul családok telepítettek be.",
+    "vijnita_00": "Vizsnica (Vijnița) — a Hucul-Kárpátok kapuja a Cseremos hegységből való kilépésénél, a tutajozás, a hucul népművészet és a vizsnicai haszid dinasztia központja.",
+    "vijnita_23": "Putilla (Storonețul Putilei / Putila) — a bukovinai Huculföld néprajzi központja a Putila völgyében, Lukjan Kobilicja és Jurij Fedkovics emlékhelye.",
+}
+
+DISTRICT_HU_MAP = {
+    "cernauti_urban": "Csernovic (város és elővárosok)",
+    "cernauti_rural": "Csernovic (vidéki járás)",
+    "campulung": "Moldvahosszúmező (Câmpulung)",
+    "cotman": "Kocmán",
+    "gura_humorului": "Gurahumora",
+    "radauti": "Radóc",
+    "siret": "Szeretvásár",
+    "storojinet": "Sztorozsinec",
+    "suceava": "Szucsáva",
+    "vascauti": "Vaskóc a Cseremoson",
+    "vijnita": "Vizsnica",
+    "zastavna": "Zasztavna",
+}
+
 DISTRICT_UK_MAP = {
     "cernauti_urban": "Чернівці (місто та передмістя)",
     "cernauti_rural": "Чернівці (сільський повіт)",
@@ -553,7 +604,7 @@ def main():
         osm_places_raw = json.load(f)["elements"]
 
     # Cache Wikidata/Wikipedia results locally so re-runs are instant
-    cache_file = os.path.join(SCRATCH, "wiki_cache_5lang.json")
+    cache_file = os.path.join(SCRATCH, "wiki_cache_6lang.json")
 
     # Index OSM places
     places = []
@@ -651,13 +702,14 @@ def main():
             en_extracts = cached.get("en_extracts", {})
             pl_extracts = cached.get("pl_extracts", {})
             uk_extracts = cached.get("uk_extracts", {})
+            hu_extracts = cached.get("hu_extracts", {})
         print(
             f"Loaded cached {len(wd_info)} Wikidata & "
-            f"RO={len(ro_extracts)}/DE={len(de_extracts)}/EN={len(en_extracts)}/PL={len(pl_extracts)}/UK={len(uk_extracts)} Wikipedia extracts"
+            f"RO={len(ro_extracts)}/DE={len(de_extracts)}/EN={len(en_extracts)}/PL={len(pl_extracts)}/UK={len(uk_extracts)}/HU={len(hu_extracts)} Wikipedia extracts"
         )
     else:
         wd_list = [x[7] for x in prelim]
-        wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts = fetch_wikidata_and_wikipedia(wd_list)
+        wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts, hu_extracts = fetch_wikidata_and_wikipedia(wd_list)
         with open(cache_file, "w", encoding="utf-8") as cf:
             json.dump({
                 "wd_info": wd_info,
@@ -666,6 +718,7 @@ def main():
                 "en_extracts": en_extracts,
                 "pl_extracts": pl_extracts,
                 "uk_extracts": uk_extracts,
+                "hu_extracts": hu_extracts,
             }, cf, ensure_ascii=False)
 
     def trim_extract(txt):
@@ -699,29 +752,33 @@ def main():
         dist_en = DISTRICT_EN_MAP.get(r["district_code"], r["district_ro"])
         dist_pl = DISTRICT_PL_MAP.get(r["district_code"], r["district_ro"])
         dist_uk = DISTRICT_UK_MAP.get(r["district_code"], r["district_ro"])
+        dist_hu = DISTRICT_HU_MAP.get(r["district_code"], r["district_ro"])
         if ctry == "RO":
             ro_count += 1
-            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk = "România", "Rumänien", "Romania", "Rumunia", "Румунія"
+            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk, ctry_hu = "România", "Rumänien", "Romania", "Rumunia", "Румунія", "Románia"
             if rid in ("siret_08", "siret_25", "siret_26"):
                 admin_ro = "Județul Botoșani (istoric Bucovina), România"
                 admin_de = "Kreis Botoșani (hist. Bukowina), Rumänien"
                 admin_en = "Botoșani County (hist. Bukovina), Romania"
                 admin_pl = "Okręg Botoszany (hist. Bukowina), Rumunia"
                 admin_uk = "повіт Ботошань (істор. Буковина), Румунія"
+                admin_hu = "Botoșani megye (tört. Bukovina), Románia"
             else:
                 admin_ro = "Județul Suceava, România"
                 admin_de = "Kreis Suceava, Rumänien"
                 admin_en = "Suceava County, Romania"
                 admin_pl = "Okręg Suczawa, Rumunia"
                 admin_uk = "повіт Сучава, Румунія"
+                admin_hu = "Suceava megye, Románia"
         else:
             ua_count += 1
-            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk = "Ucraina", "Ukraine", "Ukraine", "Ukraina", "Україна"
+            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk, ctry_hu = "Ucraina", "Ukraine", "Ukraine", "Ukraina", "Україна", "Ukrajna"
             admin_ro = "Regiunea Cernăuți, Ucraina"
             admin_de = "Oblast Tscherniwzi, Ukraine"
             admin_en = "Chernivtsi Oblast, Ukraine"
             admin_pl = "Obwód czerniowiecki, Ukraina"
             admin_uk = "Чернівецька область, Україна"
+            admin_hu = "Csernyivci terület, Ukrajna"
 
         wdi = wd_info.get(wd, {})
         raw_ext = ro_extracts.get(wdi.get("rowiki", ""), "")
@@ -729,6 +786,7 @@ def main():
         raw_en_ext = en_extracts.get(wdi.get("enwiki", ""), "")
         raw_pl_ext = pl_extracts.get(wdi.get("plwiki", ""), "")
         raw_uk_ext = uk_extracts.get(wdi.get("ukwiki", ""), "")
+        raw_hu_ext = hu_extracts.get(wdi.get("huwiki", ""), "")
 
         # Domain sanity filter: reject any Wikidata/Wikipedia match that is not a settlement/locality in Bucovina!
         desc_blob = f"{wdi.get('desc_ro', '')} {wdi.get('desc_en', '')} {raw_ext} {raw_en_ext} {raw_de_ext} {raw_pl_ext} {raw_uk_ext}".lower()
@@ -762,8 +820,9 @@ def main():
             raw_en_ext = ""
             raw_pl_ext = ""
             raw_uk_ext = ""
+            raw_hu_ext = ""
 
-        # Extra per-language guard on DE / EN / PL / UK extracts against disambiguation pages
+        # Extra per-language guard on DE / EN / PL / UK / HU extracts against disambiguation pages
         if any(bad_de in raw_de_ext.lower() for bad_de in ["steht für:", "bezeichnet:", "ist der familienname"]):
             raw_de_ext = ""
         if any(bad_en in raw_en_ext.lower() for bad_en in ["may refer to:", "can refer to:"]):
@@ -772,6 +831,8 @@ def main():
             raw_pl_ext = ""
         if any(bad_uk in raw_uk_ext.lower() for bad_uk in ["термін, який має кілька значень", "багатозначний термін"]):
             raw_uk_ext = ""
+        if any(bad_hu in raw_hu_ext.lower() for bad_hu in ["egyértelműsítő lap", "jelentheti a következőket"]):
+            raw_hu_ext = ""
 
         if wdi.get("label_ro") and ctry == "UA" and rid not in KNOWN_COORDS_OVERRIDE:
             m_ro = wdi["label_ro"]
@@ -786,6 +847,7 @@ def main():
         enwiki_title = wdi.get("enwiki", "")
         plwiki_title = wdi.get("plwiki", "")
         ukwiki_title = wdi.get("ukwiki", "")
+        huwiki_title = wdi.get("huwiki", "")
 
         def make_wurl(lang_code, title):
             return f"https://{lang_code}.wikipedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}" if title else ""
@@ -795,6 +857,7 @@ def main():
         wurl_en = make_wurl("en", enwiki_title) or make_wurl("de", dewiki_title) or make_wurl("ro", rowiki_title) or make_wurl("uk", ukwiki_title)
         wurl_pl = make_wurl("pl", plwiki_title) or make_wurl("en", enwiki_title) or make_wurl("uk", ukwiki_title) or make_wurl("ro", rowiki_title)
         wurl_uk = make_wurl("uk", ukwiki_title) or make_wurl("en", enwiki_title) or make_wurl("pl", plwiki_title) or make_wurl("ro", rowiki_title)
+        wurl_hu = make_wurl("hu", huwiki_title) or make_wurl("en", enwiki_title) or make_wurl("de", dewiki_title) or make_wurl("ro", rowiki_title)
         wiki_url = wurl_ro
 
         court_clean = r["court_1900"].split(",")[0].replace("I. ", "").replace("II. ", "").replace("III. ", "").strip()
@@ -823,12 +886,18 @@ def main():
             + (f", судовий округ {court_clean}" if court_clean else "")
             + f"), нині розташований у: {admin_uk}."
         )
+        fallback_hu = (
+            f"Történelmi település a Bukovinai Hercegségben (1910-ben a(z) {dist_hu} kerületi kapitányságban"
+            + (f", {court_clean} járásbírósági kerület" if court_clean else "")
+            + f"), ma itt található: {admin_hu}."
+        )
 
         hist_summary = compose_history(CURATED_NOTES_RO.get(rid, ""), raw_ext, fallback_ro)
         hist_summary_de = compose_history(CURATED_NOTES_DE.get(rid, ""), raw_de_ext, fallback_de)
         hist_summary_en = compose_history(CURATED_NOTES_EN.get(rid, ""), raw_en_ext, fallback_en)
         hist_summary_pl = compose_history(CURATED_NOTES_PL.get(rid, ""), raw_pl_ext, fallback_pl)
         hist_summary_uk = compose_history(CURATED_NOTES_UK.get(rid, ""), raw_uk_ext, fallback_uk)
+        hist_summary_hu = compose_history(CURATED_NOTES_HU.get(rid, ""), raw_hu_ext, fallback_hu)
 
         # Numeric conversions & dominant ethnicity calculation for 1910 and 1900
         t1910 = int(r["total_1910"])
@@ -900,6 +969,7 @@ def main():
             "district_en": dist_en,
             "district_pl": dist_pl,
             "district_uk": dist_uk,
+            "district_hu": dist_hu,
             "nr": int(r["nr"]),
             "name_1910_ro": r["name_ro"],
             "name_1910_de": m_de,
@@ -914,11 +984,13 @@ def main():
             "country_today_en": ctry_en,
             "country_today_pl": ctry_pl,
             "country_today_uk": ctry_uk,
+            "country_today_hu": ctry_hu,
             "admin_today_ro": admin_ro,
             "admin_today_de": admin_de,
             "admin_today_en": admin_en,
             "admin_today_pl": admin_pl,
             "admin_today_uk": admin_uk,
+            "admin_today_hu": admin_hu,
             "lat": round(lat, 5),
             "lon": round(lon, 5),
             "area_ha": int(r["area_ha"]),
@@ -970,18 +1042,20 @@ def main():
             "rel1900_other_col": int(r["rel1900_other_col"]),
             "pop_diff_1900_1910": t1910 - t1900,
             "pop_pct_change_1900_1910": pct_change_1900_1910,
-            # Historical & Wiki enrichment (RO / DE / EN / PL / UK)
+            # Historical & Wiki enrichment (RO / DE / EN / PL / UK / HU)
             "wikidata_id": wd,
             "wikipedia_url": wiki_url,
             "wikipedia_url_de": wurl_de,
             "wikipedia_url_en": wurl_en,
             "wikipedia_url_pl": wurl_pl,
             "wikipedia_url_uk": wurl_uk,
+            "wikipedia_url_hu": wurl_hu,
             "history_ro": hist_summary,
             "history_de": hist_summary_de,
             "history_en": hist_summary_en,
             "history_pl": hist_summary_pl,
             "history_uk": hist_summary_uk,
+            "history_hu": hist_summary_hu,
         }
         features.append({
             "type": "Feature",

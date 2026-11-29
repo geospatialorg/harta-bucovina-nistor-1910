@@ -83,6 +83,7 @@ export class ClassicCartographicFrame {
       en: 'Coat of Arms of the Duchy of Bukovina',
       pl: 'Herb Księstwa Bukowiny',
       uk: 'Герб Герцогства Буковина',
+      hu: 'A Bukovinai Hercegség címere',
     };
     this.coatImgEl.alt = altByLang[lang] || altByLang.ro;
     this.renderStaticCartouches();
@@ -195,6 +196,22 @@ export class ClassicCartographicFrame {
             <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
           </svg>
           <div class="nt-scale">Масштаб 1 : 300 000</div>
+          <div class="nt-en-note">${t.enEditionNote}</div>
+        </div>
+      `;
+    } else if (this.lang === 'hu') {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap">
+          <div class="nt-line1">BUKOVINA</div>
+          <div class="nt-main" style="font-size:1.34rem">NÉPRAJZI TÉRKÉPE</div>
+          <div class="nt-sub">AZ 1910. ÉVI HIVATALOS</div>
+          <div class="nt-sub2">NÉPSZÁMLÁLÁS ALAPJÁN</div>
+          <div class="nt-small">SZERKESZTETTE</div>
+          <div class="nt-author">I. Nistor</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale">Méretarány 1 : 300 000</div>
           <div class="nt-en-note">${t.enEditionNote}</div>
         </div>
       `;

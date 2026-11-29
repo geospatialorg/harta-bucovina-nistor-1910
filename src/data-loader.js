@@ -80,6 +80,7 @@ export async function loadAppDatasets() {
       district_en: row.district_en || row.district_ro,
       district_pl: row.district_pl || row.district_ro,
       district_uk: row.district_uk || row.district_ro,
+      district_hu: row.district_hu || row.district_ro,
       nr: toNum(row.nr),
       name_1910_ro: row.name_1910_ro,
       name_1910_de: row.name_1910_de,
@@ -94,11 +95,13 @@ export async function loadAppDatasets() {
       country_today_en: row.country_today_en || (row.country_today === 'RO' ? 'Romania' : 'Ukraine'),
       country_today_pl: row.country_today_pl || (row.country_today === 'RO' ? 'Rumunia' : 'Ukraina'),
       country_today_uk: row.country_today_uk || (row.country_today === 'RO' ? 'Румунія' : 'Україна'),
+      country_today_hu: row.country_today_hu || (row.country_today === 'RO' ? 'Románia' : 'Ukrajna'),
       admin_today_ro: row.admin_today_ro,
       admin_today_de: row.admin_today_de,
       admin_today_en: row.admin_today_en || row.admin_today_ro,
       admin_today_pl: row.admin_today_pl || row.admin_today_ro,
       admin_today_uk: row.admin_today_uk || row.admin_today_ro,
+      admin_today_hu: row.admin_today_hu || row.admin_today_ro,
       lon,
       lat,
       area_ha: toNum(row.area_ha),
@@ -167,11 +170,13 @@ export async function loadAppDatasets() {
       wikipedia_url_en: row.wikipedia_url_en || row.wikipedia_url || '',
       wikipedia_url_pl: row.wikipedia_url_pl || row.wikipedia_url_en || row.wikipedia_url || '',
       wikipedia_url_uk: row.wikipedia_url_uk || row.wikipedia_url_en || row.wikipedia_url || '',
+      wikipedia_url_hu: row.wikipedia_url_hu || row.wikipedia_url_en || row.wikipedia_url || '',
       history_ro: row.history_ro || '',
       history_de: row.history_de || row.history_ro || '',
       history_en: row.history_en || row.history_ro || '',
       history_pl: row.history_pl || row.history_en || row.history_ro || '',
       history_uk: row.history_uk || row.history_en || row.history_ro || '',
+      history_hu: row.history_hu || row.history_en || row.history_ro || '',
     };
   });
 
@@ -223,6 +228,22 @@ export async function loadAppDatasets() {
     zastavna: 'Заставна',
   };
 
+  const DISTRICT_HU_NAMES = {
+    cernauti_all: 'Csernovic (város és járás)',
+    cernauti_urban: 'Csernovic (város és elővárosok)',
+    cernauti_rural: 'Csernovic (vidéki járás)',
+    campulung: 'Moldvahosszúmező',
+    cotman: 'Kocmán',
+    gura_humorului: 'Gurahumora',
+    radauti: 'Radóc',
+    siret: 'Szeretvásár',
+    storojinet: 'Sztorozsinec',
+    suceava: 'Szucsáva',
+    vascauti: 'Vaskóc a Cseremoson',
+    vijnita: 'Vizsnica',
+    zastavna: 'Zasztavna',
+  };
+
   const districts = rawDists.map((d) => ({
     district_key: d.district_key,
     name_ro: d.name_ro,
@@ -230,6 +251,7 @@ export async function loadAppDatasets() {
     name_en: DISTRICT_EN_NAMES[d.district_key] || d.name_ro,
     name_pl: DISTRICT_PL_NAMES[d.district_key] || d.name_ro,
     name_uk: DISTRICT_UK_NAMES[d.district_key] || d.name_ro,
+    name_hu: DISTRICT_HU_NAMES[d.district_key] || d.name_ro,
     localities_count: toNum(d.localities_count),
     total_1910: toNum(d.total_1910),
     total_1900: toNum(d.total_1900),
@@ -344,6 +366,33 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
     storojinet_09: 'ЧУДЕЙ',
   };
 
+  const CLASSIC_HU_LABELS = {
+    cernauti_urban_00: 'CSERNOVIC',
+    cotman_00: 'KOCMÁN',
+    vascauti_00: 'VASKÓC',
+    vijnita_00: 'VIZSNICA',
+    storojinet_00: 'SZTOROZSINEC',
+    siret_00: 'SZERETVÁSÁR',
+    radauti_00: 'RADÓC',
+    suceava_00: 'SZUCSÁVA',
+    gura_humorului_00: 'GURAHUMORA',
+    campulung_00: 'MOLDVAHOSSZÚMEZŐ',
+    campulung_27: 'DORNAVÁTRA',
+    cernauti_rural_33: 'SZADAGÓRA',
+    zastavna_00: 'ZASZTAVNA',
+    cernauti_rural_02: 'BOJÁN',
+    radauti_20: 'SZELETIN',
+    gura_humorului_27: 'SZOLKA',
+    campulung_24: 'STULPICANI',
+    storojinet_09: 'CSUDEJ',
+    // Historic Bukovina Székely villages
+    siret_16: 'Hadikfalva',
+    radauti_01: 'Andrásfalva',
+    siret_36: 'Istensegíts',
+    suceava_13: 'Fogadjisten',
+    gura_humorului_18: 'Józseffalva',
+  };
+
   const features = [];
   const sorted = [...localities].sort((a, b) => a.total_1910 - b.total_1910);
 
@@ -360,6 +409,8 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
       label = CLASSIC_PL_CAPITALS[loc.id] || cleanRo;
     } else if (lang === 'uk') {
       label = CLASSIC_UK_CAPITALS[loc.id] || loc.name_modern_uk || cleanRo;
+    } else if (lang === 'hu') {
+      label = CLASSIC_HU_LABELS[loc.id] || cleanRo;
     }
 
     const effTotal1910 = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_1910)

@@ -98,22 +98,40 @@ const isSheetLayout = () => window.innerWidth < 900;
 const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 
 const getLocDistrict = (loc, lang = state.lang) => (
-  ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk })[lang] || loc.district_ro
+  ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk, hu: loc.district_hu })[lang] || loc.district_ro
 );
 const getLocAdmin = (loc, lang = state.lang) => (
-  ({ ro: loc.admin_today_ro, de: loc.admin_today_de, en: loc.admin_today_en, pl: loc.admin_today_pl, uk: loc.admin_today_uk })[lang] || loc.admin_today_ro
+  ({ ro: loc.admin_today_ro, de: loc.admin_today_de, en: loc.admin_today_en, pl: loc.admin_today_pl, uk: loc.admin_today_uk, hu: loc.admin_today_hu })[lang] || loc.admin_today_ro
 );
 const getLocHistory = (loc, lang = state.lang) => (
-  ({ ro: loc.history_ro, de: loc.history_de, en: loc.history_en, pl: loc.history_pl, uk: loc.history_uk })[lang] || loc.history_ro
+  ({ ro: loc.history_ro, de: loc.history_de, en: loc.history_en, pl: loc.history_pl, uk: loc.history_uk, hu: loc.history_hu })[lang] || loc.history_ro
 );
-const getLocWikiUrl = (loc, lang = state.lang) => (
-  ({ ro: loc.wikipedia_url, de: loc.wikipedia_url_de, en: loc.wikipedia_url_en, pl: loc.wikipedia_url_pl, uk: loc.wikipedia_url_uk })[lang] || loc.wikipedia_url
-);
+const SZEKELY_VILLAGES_HU = {
+  siret_16: { hu: 'Hadikfalva', wiki_hu: 'https://hu.wikipedia.org/wiki/Hadikfalva' },
+  radauti_01: { hu: 'Andrásfalva', wiki_hu: 'https://hu.wikipedia.org/wiki/Andr%C3%A1sfalva' },
+  siret_36: { hu: 'Istensegíts', wiki_hu: 'https://hu.wikipedia.org/wiki/Istenseg%C3%ADts' },
+  suceava_13: { hu: 'Fogadjisten', wiki_hu: 'https://hu.wikipedia.org/wiki/Fogadjisten' },
+  gura_humorului_18: { hu: 'Józseffalva', wiki_hu: 'https://hu.wikipedia.org/wiki/J%C3%B3zseffalva_(Suceava_megye)' },
+};
+
+const cleanModernRoName = (loc) => {
+  const mod = (loc.name_modern_ro || '').trim();
+  if (!mod) return '';
+  const esc = (loc.name_1910_ro || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return esc ? mod.replace(new RegExp(`\\s*\\(${esc}\\)`, 'i'), '').trim() : mod;
+};
+
+const getLocWikiUrl = (loc, lang = state.lang) => {
+  if (lang === 'hu' && !loc.wikipedia_url_hu && SZEKELY_VILLAGES_HU[loc.id]) {
+    return SZEKELY_VILLAGES_HU[loc.id].wiki_hu;
+  }
+  return ({ ro: loc.wikipedia_url, de: loc.wikipedia_url_de, en: loc.wikipedia_url_en, pl: loc.wikipedia_url_pl, uk: loc.wikipedia_url_uk, hu: loc.wikipedia_url_hu })[lang] || loc.wikipedia_url;
+};
 const getVmDesc = (vm, lang = state.lang) => (
-  ({ ro: vm.desc_ro, de: vm.desc_de, en: vm.desc_en, pl: vm.desc_pl, uk: vm.desc_uk })[lang] || vm.desc_ro
+  ({ ro: vm.desc_ro, de: vm.desc_de, en: vm.desc_en, pl: vm.desc_pl, uk: vm.desc_uk, hu: vm.desc_hu })[lang] || vm.desc_ro
 );
 const getNeighborField = (lang = state.lang) => (
-  ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk' })[lang] || 'label_ro'
+  ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk', hu: 'label_hu' })[lang] || 'label_ro'
 );
 
 function syncInitialLoaderTexts() {
@@ -578,17 +596,17 @@ async function initApp() {
     },
   });
 
-  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN / PL / UK)
+  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN / PL / UK / HU)
   map.addSource('neighbor-labels-pts', {
     type: 'geojson',
     data: {
       type: 'FeatureCollection',
       features: [
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', label_pl: 'G  A  L  I  C  J  A', label_uk: 'Г  А  Л  И  Ч  И  Н  А', angle: -34 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', label_pl: 'B E S A R A B I A', label_uk: 'Б Е С С А Р А Б І Я', angle: 36 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', angle: 55 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', angle: -24 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', label_pl: 'W  Ę  G  R  Y', label_uk: 'У  Г  О  Р  Щ  И  Н  А', angle: -86 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', label_pl: 'G  A  L  I  C  J  A', label_uk: 'Г  А  Л  И  Ч  И  Н  А', label_hu: 'G  A  L  Í  C  I  A', angle: -34 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', label_pl: 'B E S A R A B I A', label_uk: 'Б Е С С А Р А Б І Я', label_hu: 'B E S S Z A R Á B I A', angle: 36 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', label_hu: 'R  O  M  Á  N  I  A', angle: 55 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', label_hu: 'R  O  M  Á  N  I  A', angle: -24 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', label_pl: 'W  Ę  G  R  Y', label_uk: 'У  Г  О  Р  Щ  И  Н  А', label_hu: 'M A G Y A R O R S Z Á G', angle: -86 } },
       ],
     },
   });
@@ -848,17 +866,35 @@ function updateUITexts() {
   // Top bar (Desktop & Tablet)
   setTxt('btn-mode-classic', t.modeClassic);
   setTxt('btn-mode-modern', t.modeModern);
+  const modeGrp = document.getElementById('dock-mode-group');
+  if (modeGrp) {
+    const modeAriaByLang = {
+      ro: 'Mod de afișare',
+      de: 'Anzeigemodus',
+      en: 'Display mode',
+      pl: 'Tryb wyświetlania',
+      uk: 'Режим відображення',
+      hu: 'Megjelenítési mód',
+    };
+    modeGrp.setAttribute('aria-label', modeAriaByLang[state.lang] || 'Display mode');
+  }
+  const langGrp = document.getElementById('dock-lang-group');
+  if (langGrp && t.langSelectAria) {
+    langGrp.setAttribute('aria-label', t.langSelectAria);
+  }
 
   const btnRo = document.getElementById('btn-lang-ro');
   const btnDe = document.getElementById('btn-lang-de');
   const btnEn = document.getElementById('btn-lang-en');
   const btnPl = document.getElementById('btn-lang-pl');
   const btnUk = document.getElementById('btn-lang-uk');
+  const btnHu = document.getElementById('btn-lang-hu');
   if (btnRo) btnRo.title = t.langBtnTitleRo;
   if (btnDe) btnDe.title = t.langBtnTitleDe;
   if (btnEn) btnEn.title = t.langBtnTitleEn;
   if (btnPl) btnPl.title = t.langBtnTitlePl;
   if (btnUk) btnUk.title = t.langBtnTitleUk;
+  if (btnHu) btnHu.title = t.langBtnTitleHu;
 
   const drawerToggleBtn = document.getElementById('btn-toggle-drawer');
   if (drawerToggleBtn) {
@@ -1285,6 +1321,7 @@ function renderMobileLegendSheet() {
     en: 'Scale 1:300,000',
     pl: 'Skala 1:300 000',
     uk: 'Масштаб 1:300 000',
+    hu: 'Méretarány 1:300 000',
   };
   const scaleLabel = scaleByLang[state.lang] || scaleByLang.ro;
   if (subEl) {
@@ -1300,6 +1337,7 @@ function renderMobileLegendSheet() {
     en: 'ETHNOGRAPHIC MAP OF BUKOVINA (I. Nistor · 1910)',
     pl: 'MAPA ETNOGRAFICZNA BUKOWINY (I. Nistor · 1910)',
     uk: 'ЕТНОГРАФІЧНА КАРТА БУКОВИНИ (І. Ністор · 1910)',
+    hu: 'BUKOVINA NÉPRAJZI TÉRKÉPE (I. Nistor · 1910)',
   };
   const bannerTitle = bannerTitleByLang[state.lang] || bannerTitleByLang.ro;
 
@@ -1627,7 +1665,7 @@ function initControlsUI() {
         return;
       }
       const hits = localities.filter((l) => {
-        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_1900_trilingual}`);
+        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_1900_trilingual} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''}`);
         return hay.includes(q);
       }).slice(0, 12);
 
@@ -1636,14 +1674,18 @@ function initControlsUI() {
         return;
       }
       listEl.hidden = false;
-      listEl.innerHTML = hits.map((l) => `
+      listEl.innerHTML = hits.map((l) => {
+        const dispPrimary = (state.lang === 'hu' && SZEKELY_VILLAGES_HU[l.id]) ? SZEKELY_VILLAGES_HU[l.id].hu : l.name_1910_ro;
+        const modClean = cleanModernRoName(l);
+        return `
         <li>
           <button type="button" data-id="${l.id}">
-            <span><strong>${l.name_1910_ro}</strong> <small>(${l.country_today === 'RO' ? '🇷🇴' : '🇺🇦'} ${l.name_modern_ro})</small></span>
+            <span><strong>${dispPrimary}</strong> <small>(${l.country_today === 'RO' ? '🇷🇴' : '🇺🇦'} ${modClean || l.name_modern_ro})</small></span>
             <span style="font-family:var(--font-mono);font-size:0.74rem">${formatNum(l.total_1910, state.lang)}</span>
           </button>
         </li>
-      `).join('');
+      `;
+      }).join('');
 
       listEl.querySelectorAll('button').forEach((b) => {
         b.addEventListener('click', () => {
@@ -1850,7 +1892,9 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   cBadge.textContent = isRo ? t.inspRoToday : t.inspUaToday;
   document.getElementById('insp-district-badge').textContent = `${t.districtPrefix}: ${getLocDistrict(loc)}`;
 
-  document.getElementById('insp-title').textContent = `${loc.name_1910_ro}${loc.name_modern_ro && loc.name_modern_ro !== loc.name_1910_ro ? ` (${loc.name_modern_ro})` : ''}`;
+  const inspPrimary = (state.lang === 'hu' && SZEKELY_VILLAGES_HU[loc.id]) ? SZEKELY_VILLAGES_HU[loc.id].hu : loc.name_1910_ro;
+  const inspModern = cleanModernRoName(loc);
+  document.getElementById('insp-title').textContent = `${inspPrimary}${inspModern && inspModern !== inspPrimary ? ` (${inspModern})` : ''}`;
   document.getElementById('insp-names').textContent = [
     loc.name_1910_de ? `DE: ${loc.name_1910_de}` : '',
     loc.name_modern_uk ? `UA: ${loc.name_modern_uk}` : '',
@@ -2359,14 +2403,15 @@ function populateSortableTable() {
     tr.dataset.id = l.id;
     tr.dataset.district = l.district_code;
     tr.dataset.country = l.country_today;
-    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk}`.toLowerCase();
+    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu}`.toLowerCase();
 
     const magLip = l.maghiari_1910 + l.lipoveni_1910;
     const pct = l.pop_pct_change_1900_1910;
     const distName = getLocDistrict(l, state.lang);
+    const modClean = cleanModernRoName(l);
 
     tr.innerHTML = `
-      <th scope="row" data-value="${l.name_1910_ro}">${l.name_1910_ro}${l.name_modern_ro !== l.name_1910_ro ? ` <small style="color:#6b5e51">(${l.name_modern_ro})</small>` : ''}</th>
+      <th scope="row" data-value="${l.name_1910_ro}">${l.name_1910_ro}${modClean && modClean !== l.name_1910_ro ? ` <small style="color:#6b5e51">(${modClean})</small>` : ''}</th>
       <td data-value="${distName}">${distName}</td>
       <td data-value="${l.country_today}">${l.country_today === 'RO' ? '🇷🇴 RO' : '🇺🇦 UA'}</td>
       <td data-value="${l.total_1910}" style="font-family:var(--font-mono);font-weight:600">${formatNum(l.total_1910, state.lang)}</td>
