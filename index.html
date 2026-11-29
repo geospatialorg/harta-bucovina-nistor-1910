@@ -149,8 +149,8 @@
     <!-- Compact Top Floating Control Bar (Desktop & Tablet) -->
     <header class="top-control-dock" role="toolbar" aria-label="Comenzi principale ale hărții">
       <div class="dock-segment" role="group" aria-label="Mod de afișare">
-        <button type="button" id="btn-mode-classic" class="seg-btn is-active" aria-pressed="true">Clasic (Nistor 1910)</button>
-        <button type="button" id="btn-mode-modern" class="seg-btn" aria-pressed="false">Modern (Positron)</button>
+        <button type="button" id="btn-mode-classic" class="seg-btn is-active" aria-pressed="true">Clasic</button>
+        <button type="button" id="btn-mode-modern" class="seg-btn" aria-pressed="false">Modern</button>
       </div>
 
       <div class="dock-segment" role="group" id="dock-lang-group" aria-label="Limba aplicației">
@@ -184,7 +184,6 @@
       <div class="drawer-head">
         <div>
           <h2 id="drawer-title" class="drawer-title">Control cartografic</h2>
-          <p id="drawer-subtitle" class="drawer-subtitle">Ducatul Bucovinei · 341 localități (1900 & 1910)</p>
         </div>
         <button type="button" id="btn-close-drawer" class="icon-close-btn" aria-label="Închide panoul">✕</button>
       </div>
@@ -196,15 +195,6 @@
           <div class="search-box-wrap">
             <input type="search" id="locality-search" class="search-input" placeholder="Ex: Cernăuți, Rădăuți, Vijnița, Sadagura, Fântâna Albă…" autocomplete="off" />
             <ul id="search-results" class="search-results" hidden></ul>
-          </div>
-        </div>
-
-        <!-- Active View Mode Description -->
-        <div class="control-block mode-info-card">
-          <p id="view-mode-desc" class="mode-desc-text"></p>
-          <div id="active-filter-pill" class="active-filter-pill" hidden>
-            <span id="active-filter-text"></span>
-            <button type="button" id="btn-clear-ethnic-filter" class="pill-clear-btn">✕</button>
           </div>
         </div>
 
@@ -268,6 +258,10 @@
             <span class="block-label" id="lbl-interactive-legend">Filtru pe grupuri</span>
             <button type="button" id="btn-reset-ethnic" class="link-mini-btn" hidden>Resetează</button>
           </div>
+          <div id="active-filter-pill" class="active-filter-pill" hidden>
+            <span id="active-filter-text"></span>
+            <button type="button" id="btn-clear-ethnic-filter" class="pill-clear-btn">✕</button>
+          </div>
           <div id="drawer-ethnic-grid" class="drawer-ethnic-grid"></div>
         </div>
 
@@ -276,30 +270,6 @@
           <button type="button" id="mob-btn-fit-bounds" class="mob-action-full-btn">
             <span id="lbl-mob-fit">Reîncadrează întreaga Bucovină</span>
           </button>
-        </div>
-
-        <!-- Summary KPIs -->
-        <div class="control-block kpi-mini-grid drawer-desktop-only">
-          <div class="kpi-mini">
-            <span class="kpi-mini-lbl" id="kpi-1910-lbl">Populație civilă 1910</span>
-            <strong class="kpi-mini-val" id="kpi-1910-val">794.869</strong>
-            <small class="kpi-mini-sub" id="kpi-1910-sub">800.098 cu garnizoana</small>
-          </div>
-          <div class="kpi-mini">
-            <span class="kpi-mini-lbl" id="kpi-1900-lbl">Populație civilă 1900</span>
-            <strong class="kpi-mini-val" id="kpi-1900-val">728.252</strong>
-            <small class="kpi-mini-sub" id="kpi-1900-sub">730.195 cu garnizoana</small>
-          </div>
-          <div class="kpi-mini" id="kpi-ro-card" title="149 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul României (județul Suceava), însumând 295.446 locuitori la 1910.">
-            <span class="kpi-mini-lbl" id="kpi-ro-lbl">Azi în România 🇷🇴</span>
-            <strong class="kpi-mini-val" id="kpi-ro-val">149 localități</strong>
-            <small class="kpi-mini-sub" id="kpi-ro-sub">295.446 loc. (1910) · Jud. Suceava</small>
-          </div>
-          <div class="kpi-mini" id="kpi-ua-card" title="192 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul Ucrainei (regiunea Cernăuți), însumând 499.423 locuitori la 1910.">
-            <span class="kpi-mini-lbl" id="kpi-ua-lbl">Azi în Ucraina 🇺🇦</span>
-            <strong class="kpi-mini-val" id="kpi-ua-val">192 localități</strong>
-            <small class="kpi-mini-sub" id="kpi-ua-sub">499.423 loc. (1910) · Reg. Cernăuți</small>
-          </div>
         </div>
       </div>
     </aside>
@@ -456,8 +426,8 @@
 
         <div class="tabs-container">
           <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Secțiuni de analiză și documentare">
-            <button type="button" role="tab" id="tab-btn-compare" aria-selected="true" focusgroupstart>Comparație 1900 ↔ 1910 & Căpitănii</button>
-            <button type="button" role="tab" id="tab-btn-table" aria-selected="false">Tabel complet (341 localități)</button>
+            <button type="button" role="tab" id="tab-btn-compare" aria-selected="true" focusgroupstart>Comparație 1900 ↔ 1910</button>
+            <button type="button" role="tab" id="tab-btn-table" aria-selected="false">Tabel localități</button>
             <button type="button" role="tab" id="tab-btn-study" aria-selected="false">Studiu istoric & analiză cartografică</button>
             <button type="button" role="tab" id="tab-btn-data" aria-selected="false">Date</button>
             <button type="button" role="tab" id="tab-btn-impl" aria-selected="false">Implementare</button>

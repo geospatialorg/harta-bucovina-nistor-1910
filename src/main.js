@@ -940,13 +940,10 @@ function updateUITexts() {
 
   // Control Drawer
   setTxt('drawer-title', t.drawerTitle);
-  setTxt('drawer-subtitle', t.drawerSubtitle);
   setTxt('lbl-search', t.searchLabel);
   const deskSearchIn = document.getElementById('locality-search');
   if (deskSearchIn) deskSearchIn.placeholder = t.searchPlaceholder;
 
-  const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
-  setTxt('view-mode-desc', getVmDesc(vm, state.lang));
   setTxt('lbl-raster', t.rasterOverlayLabel);
   setTxt('lbl-opacity-txt', t.opacityLabel);
 
@@ -968,26 +965,6 @@ function updateUITexts() {
   setTxt('lbl-cartouches', t.cartouchesToggle);
   setTxt('lbl-admin-borders', t.adminBordersToggle);
   setTxt('lbl-rivers', t.riversToggle);
-
-  // Control Drawer KPI Summary Cards
-  setTxt('kpi-1910-lbl', t.kpiPop1910Lbl);
-  setTxt('kpi-1910-val', formatNum(794869, state.lang));
-  setTxt('kpi-1910-sub', t.kpiPop1910Sub);
-  setTxt('kpi-1900-lbl', t.kpiPop1900Lbl);
-  setTxt('kpi-1900-val', formatNum(728252, state.lang));
-  setTxt('kpi-1900-sub', t.kpiPop1900Sub);
-
-  const kpiRoCard = document.getElementById('kpi-ro-card');
-  if (kpiRoCard) kpiRoCard.title = t.kpiRoTitle;
-  setTxt('kpi-ro-lbl', t.kpiRoLbl);
-  setTxt('kpi-ro-val', t.kpiRoVal);
-  setTxt('kpi-ro-sub', t.kpiRoSub);
-
-  const kpiUaCard = document.getElementById('kpi-ua-card');
-  if (kpiUaCard) kpiUaCard.title = t.kpiUaTitle;
-  setTxt('kpi-ua-lbl', t.kpiUaLbl);
-  setTxt('kpi-ua-val', t.kpiUaVal);
-  setTxt('kpi-ua-sub', t.kpiUaSub);
 
   // Hovercard & Inspector Disclaimers
   setTxt('hc-footer', t.clickForMore);
