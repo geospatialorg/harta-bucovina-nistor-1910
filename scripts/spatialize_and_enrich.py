@@ -256,7 +256,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
         url = (
             "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
             f"&ids={'|'.join(batch)}&props=labels|descriptions|sitelinks"
-            "&languages=ro|uk|de|en&sitefilter=rowiki|ukwiki|dewiki|enwiki"
+            "&languages=ro|uk|de|en|pl&sitefilter=rowiki|ukwiki|dewiki|enwiki|plwiki"
         )
         try:
             req = urllib.request.Request(url, headers=headers)
@@ -270,12 +270,14 @@ def fetch_wikidata_and_wikipedia(wd_ids):
                         "label_ro": (lbls.get("ro") or {}).get("value", ""),
                         "label_uk": (lbls.get("uk") or {}).get("value", ""),
                         "label_de": (lbls.get("de") or {}).get("value", ""),
+                        "label_pl": (lbls.get("pl") or {}).get("value", ""),
                         "desc_ro": (descs.get("ro") or {}).get("value", ""),
                         "desc_en": (descs.get("en") or {}).get("value", ""),
                         "rowiki": (slinks.get("rowiki") or {}).get("title", ""),
                         "ukwiki": (slinks.get("ukwiki") or {}).get("title", ""),
                         "dewiki": (slinks.get("dewiki") or {}).get("title", ""),
                         "enwiki": (slinks.get("enwiki") or {}).get("title", ""),
+                        "plwiki": (slinks.get("plwiki") or {}).get("title", ""),
                     }
         except Exception as e:
             print(f"Wikidata batch {i} error: {e}")
@@ -321,12 +323,14 @@ def fetch_wikidata_and_wikipedia(wd_ids):
     ro_extracts = fetch_wiki_extracts("ro", {v.get("rowiki", "") for v in wd_info.values()})
     de_extracts = fetch_wiki_extracts("de", {v.get("dewiki", "") for v in wd_info.values()})
     en_extracts = fetch_wiki_extracts("en", {v.get("enwiki", "") for v in wd_info.values()})
+    pl_extracts = fetch_wiki_extracts("pl", {v.get("plwiki", "") for v in wd_info.values()})
+    uk_extracts = fetch_wiki_extracts("uk", {v.get("ukwiki", "") for v in wd_info.values()})
 
     print(
         f"Fetched {len(wd_info)} Wikidata entities and Wikipedia extracts: "
-        f"RO={len(ro_extracts)}, DE={len(de_extracts)}, EN={len(en_extracts)}"
+        f"RO={len(ro_extracts)}, DE={len(de_extracts)}, EN={len(en_extracts)}, PL={len(pl_extracts)}, UK={len(uk_extracts)}"
     )
-    return wd_info, ro_extracts, de_extracts, en_extracts
+    return wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts
 
 
 # Curated historical notes for notable Bukovinian landmarks, colonies, monasteries & towns
@@ -429,6 +433,72 @@ CURATED_NOTES_EN = {
     "vijnita_23": "Storonețul Putilei (Putyla) — ethnographic heartland of Bukovinian Hutsulshchyna in the Putyla valley, associated with peasant leader Lukian Kobylytsia and writer Yurii Fedkovych.",
 }
 
+CURATED_NOTES_PL = {
+    "cernauti_urban_00": "Stolica Księstwa Bukowiny, po raz pierwszy wzmiankowana 8 października 1408 r. w przywileju handlowym hospodara Aleksandra Dobrego; siedziba Uniwersytetu Franciszka Józefa (zał. 1875, gdzie wykładał i pełnił funkcję rektora Ion I. Nistor) oraz prawosławnej Metropolii Bukowiny i Dalmacji (rezydencja proj. Josefa Hlávki).",
+    "radauti_00": "Historyczny ośrodek miejski i najstarsze biskupstwo średniowiecznej Mołdawii; siedziba klasztoru Bogdana (nekropolii pierwszych hospodarów z dynastii Muszatowiczów) oraz słynnej cesarskiej stadniny koni założonej w 1792 r.",
+    "suceava_00": "Stołeczny gród Hospodarstwa Mołdawskiego w latach 1388–1564; do 1918 r. miasto graniczne Księstwa Bukowiny na granicy z Królestwem Rumunii (kolejowy punkt celny Itzkany–Burdujeni).",
+    "campulung_00": "Ośrodek dawnego wolnego okręgu Kimpulungu Mołdawskiego, słynącego w kronikach mołdawskich z samorządu wspólnot górskich (opisanego przez Dymitra Kantemira w Descriptio Moldaviae jako «republika chłopska»).",
+    "campulung_27": "Słynne uzdrowisko w monarchii austro-węgierskiej; od 1 października 1913 r. siedziba dwunastego starostwa powiatowego (Bezirkshauptmannschaft Dorna-Watra) Bukowiny.",
+    "siret_00": "Jedno z najstarszych miast średniowiecznej Mołdawii, dawna rezydencja hospodarska w XIV w. (za Lațcu i Piotra Muszata) oraz siedziba katolickiego biskupstwa z 1371 r.",
+    "gura_humorului_00": "Miasto uzdrowiskowe i powiatowe u ujścia rzeki Humor do Mołdawy, dynamicznie rozwinięte w drugiej połowie XIX w.; siedziba starostwa powiatowego od 1893 r.",
+    "gura_humorului_31": "Siedziba słynnego klasztoru Voroneț (fundacji Stefana Wielkiego z 1488 r.), zwanego «Kaplicą Sykstyńską Wschodu» dzięki freskowi Sądu Ostatecznego i charakterystycznemu «błękitowi z Voroneț».",
+    "gura_humorului_20": "Historyczna osada wokół klasztoru Humor (ufundowanego w 1530 r. przez wielkiego logotetę Toadera Bubuioga), zabytku z listy UNESCO z XVI-wiecznymi freskami zewnętrznymi.",
+    "radauti_17": "Siedziba klasztoru Putna (1466–1469), pierwszej fundacji i nekropolii Stefana Wielkiego; miejsce wielkich obchodów narodowych w sierpniu 1871 r. zorganizowanych przez Mihaia Eminescu, Ioana Slavicia i Cipriana Porumbescu.",
+    "radauti_22": "Siedziba warownego klasztoru Sucevița (fundacji rodu Mohyłów z końca XVI w., mocno związanego z historią Rzeczypospolitej), ostatniego wielkiego zespołu klasztornego z w pełni zachowanymi freskami zewnętrznymi (UNESCO).",
+    "campulung_28": "Siedziba klasztoru Moldovița (ufundowanego przez Piotra Raresza w 1532 r., polichromowanego w 1537 r.), perły średniowiecznej sztuki mołdawskiej z listy UNESCO.",
+    "gura_humorului_01": "Dawna wieś bojarska słynąca z cerkwi Ścięcia św. Jana Chrzciciela w Arbore (1502, fundacji hetmana Luki Arborego, zabytek UNESCO).",
+    "suceava_24": "Miejscowość rozwinięta wokół warownego klasztoru Dragomirna (1609, fundacji metropolity Anastazego Crimki) wraz ze szwabską kolonią niemiecką założoną w 1787 r.",
+    "suceava_26": "Siedziba cerkwi Podwyższenia Krzyża Świętego w Pătrăuți (1487), najstarszej zachowanej w oryginalnej formie świątyni ufundowanej przez Stefana Wielkiego (UNESCO).",
+    "gura_humorului_08": "Kaczyka (Cacica) — główny ośrodek wydobycia soli kamiennej w habsburskiej Bukowinie (kopalnia otwarta w 1791 r.) oraz historyczne centrum Polonii bukowińskiej, zasiedlone przez polskich górników z Bochni i Wieliczki (sanktuarium maryjne z 1904 r.).",
+    "siret_12": "Fântâna Albă (Biała Krynica) — założona w 1784 r. przez staroobrzędowców (lipowan), od 1846 r. światowa stolica metropolitalna Cerkwi Staroobrzędowej; miejsce tragicznej masakry z 1 kwietnia 1941 r.",
+    "siret_16": "Hadikfalva (dziś Dornești) — największa z pięciu kolonii Szeklerów bukowińskich, założona w 1785 r. i nazwana na cześć feldmarszałka hrabiego Andrása Hadika.",
+    "radauti_01": "Andrásfalva (dziś Măneuți) — kolonia Szeklerów bukowińskich założona w 1786 r. w dolinie Suczawy.",
+    "siret_36": "Istensegíts (dziś Țibeni) — jedna z najstarszych kolonii Szeklerów na Bukowinie (1776/1777); węgierska nazwa oznacza «Boże dopomóż».",
+    "suceava_13": "Fogadjisten (dziś Iacobești) — kolonia Szeklerów bukowińskich założona w 1776 r. w pobliżu Suczawy.",
+    "gura_humorului_18": "Józseffalva (dziś Vornicenii Mari / Tolova) — kolonia Szeklerów bukowińskich założona w 1785 r. i nazwana na cześć cesarza Józefa II.",
+    "gura_humorului_29": "Stupca (dziś Ciprian Porumbescu) — wieś rodzinna i miejsce spoczynku kompozytora Cipriana Porumbescu (1853–1883).",
+    "radauti_25": "Vicovu de Sus — rodzinna miejscowość historyka Iona I. Nistora (ur. 4/16 sierpnia 1876 r. w przysiółku Bivolărie), autora Mapy Etnograficznej Bukowiny.",
+    "cernauti_rural_33": "Sadagóra (Sadagura) — historyczne miasteczko założone wokół mennicy barona Gartenberga podczas wojny rosyjsko-tureckiej (1771), w XIX w. słynny ośrodek chasydyzmu (dynastia cadyków z Rużyna i Sadagóry).",
+    "cernauti_rural_02": "Bojany (Boian) — duża osada rumuńska w dolinie Prutu u historycznego trójstyku granic Bukowiny (Austro-Węgry), Besarabii (Imperium Rosyjskie) i Królestwa Rumunii, z silnym skupiskiem Polaków bukowińskich.",
+    "campulung_14": "Jakobeny (Iacobeni) — główny ośrodek górniczo-hutniczy w Karpatach Bukowińskich (kopalnie manganu i żelaza zasiedlone przez niemieckich górników spiskich — cypserów).",
+    "campulung_21": "Rușii pe Boul (dziś Paltinu, niem. Russ pe Boul / Ochsenthal) — górska osada huculska nad potokiem Boul w gminie Vatra Moldoviței (okręg Suczawa), zasiedlona pod koniec XVIII w. przez rodziny huculskie.",
+    "vijnita_00": "Wyżnica (Vijnița) — brama w Karpaty Huculskie u wyjścia Czeremoszu z gór, ważny ośrodek spławu drewna, rzemiosła huculskiego oraz dynastii chasydzkiej Wizhnitz.",
+    "vijnita_23": "Storoniec-Putilla (Putila) — etnograficzne serce Huculszczyzny bukowińskiej w dolinie Putyły, związane z postacią Łukjana Kobyłyci i pisarza Jurija Fedkowycza.",
+}
+
+CURATED_NOTES_UK = {
+    "cernauti_urban_00": "Столиця Герцогства Буковина, вперше згадана у грамоті молдавського господаря Олександра Доброго від 8 жовтня 1408 року; осередок Чернівецького університету імені Франца Йосифа (засн. 1875, де викладав і був ректором Йон Ністор) та резиденції митрополитів Буковини і Далмації (архітектор Йозеф Главка).",
+    "radauti_00": "Давній міський осередок і перша єпископська кафедра середньовічної Молдавії; місце розташування монастиря Богдана (усипальниці перших господарів династії Мушатів) та знаменитого цісарського кінного заводу (1792).",
+    "suceava_00": "Княжа столиця Молдавського князівства у 1388–1564 роках; до 1918 року — прикордонне місто Герцогства Буковина на межі з Румунським королівством (митний і залізничний вузол Іцкани–Бурдужень).",
+    "campulung_00": "Історичний центр давнього «Довгопільського околу» (Кимполунг), відомого в молдавських літописах своєю гірською громадською автономією (описаною Дмитром Кантеміром у Descriptio Moldaviae).",
+    "campulung_27": "Відомий бальнеологічний і гірський курорт Австро-Угорщини; з 1 жовтня 1913 року — центр дванадцятого повітового староства (Дорна-Ватра) Буковини.",
+    "siret_00": "Одне з найдавніших міст середньовічної Молдавії, господарська резиденція XIV століття та осередок середньовічного католицького єпископства (1371).",
+    "gura_humorului_00": "Кліматичний курорт і повітове місто біля злиття річок Гумор і Молдова, що швидко розвинулося наприкінці XIX століття; центр повітового староства з 1893 року.",
+    "gura_humorului_31": "Осередок славетного монастиря Воронець (заснованого Штефаном Великим у 1488 році), прозваного «Сікстинською капелою Сходу» за фреску Страшного суду та унікальний «воронецький синій» колір.",
+    "gura_humorului_20": "Історичне поселення навколо монастиря Гумор (заснованого 1530 року великим логофетом Тоадером Бубуйогом), пам’ятки Світової спадщини ЮНЕСКО з фресками XVI століття.",
+    "radauti_17": "Місце розташування Путнянського монастиря (1466–1469) — першої фундації та усипальниці Штефана Великого, де у серпні 1871 року відбулося велике національне свято за участі Міхая Емінеску, Йоана Славіча та Чіпріана Порумбеску.",
+    "radauti_22": "Місце розташування укріпленого монастиря Сучевиця (фундація родини Могил кінця XVI століття), останнього великого монастирського ансамблю з повністю збереженими зовнішніми фресками (ЮНЕСКО).",
+    "campulung_28": "Місце розташування монастиря Молдовіца (заснованого Петру Рарешем у 1532 році, розписаного 1537 року) — шедевра середньовічного мистецтва зі списку ЮНЕСКО.",
+    "gura_humorului_01": "Давнє село, славетне церквою Усікновіння глави Івана Хрестителя в Арборе (1502, фундація гетьмана Луки Арборе, пам’ятка ЮНЕСКО).",
+    "suceava_24": "Поселення навколо укріпленого монастиря Драгомірна (1609, заснованого митрополитом Анастасієм Кримкою) поруч із німецькою швабською колонією 1787 року.",
+    "suceava_26": "Осередок церкви Чесного Хреста у Петреуць (1487) — найдавнішої збереженої в первісному вигляді фундації Штефана Великого (ЮНЕСКО).",
+    "gura_humorului_08": "Качика — головний центр видобутку кам’яної солі в габсбурзькій Буковині (соляна копальня відкрита 1791 року), заселений польськими гірниками з Бохні та Велички, українцями й німцями.",
+    "siret_12": "Біла Криниця (Финтина-Албе) — заснована 1784 року липованами-старообрядцями, з 1846 року — світовий митрополичий центр старообрядницької церкви; місце трагічного розстрілу 1 квітня 1941 року.",
+    "siret_16": "Гадікфалва (нині Дорнешть) — найбільша з п’яти колоній буковинських секеїв, заснована 1785 року і названа на честь фельдмаршала графа Андраша Гадіка.",
+    "radauti_01": "Андрашфалва (нині Менеуць) — колонія буковинських секеїв, заснована 1786 року в долині Сучави.",
+    "siret_36": "Іштеншегітш (нині Цибень) — одна з перших секейських колоній Буковини (1776/1777), угорська назва якої означає «Боже, допоможи».",
+    "suceava_13": "Фогадьїштен (нині Якобешть) — секейська колонія, заснована 1776 року поблизу Сучави.",
+    "gura_humorului_18": "Йожеффалва (нині Ворнічень-Марь / Толова) — колонія буковинських секеїв, заснована 1785 року на честь цісаря Йосифа II.",
+    "gura_humorului_29": "Ступка (нині Чіпріан-Порумбеску) — рідне село та місце поховання композитора Чіпріана Порумбеску (1853–1883).",
+    "radauti_25": "Вікову-де-Сус (Верхній Віков) — мала батьківщина історика Йона Ністора (нар. 4/16 серпня 1876 року на хуторі Біволеріє), автора Етнографічної карти Буковини 1910 року.",
+    "cernauti_rural_33": "Садгора (Садагура) — історичне містечко, засноване навколо монетного двору барона Гартенберга під час російсько-турецької війни (1771), у XIX столітті — всесвітньо відомий осередок хасидизму (Ружинсько-Садгірська династія).",
+    "cernauti_rural_02": "Бояни — велике буковинське поселення в долині Пруту біля історичного стику трьох кордонів: Буковини (Австро-Угорщина), Бессарабії (Російська імперія) та Румунського королівства.",
+    "campulung_14": "Якобень — головний гірничо-металургійний осередок Буковинських Карпат (марганцеві та залізні рудні, заселені німецькими гірниками-ціпсерами).",
+    "campulung_21": "Рушій-пе-Боул (нині Палтіну, нім. Russ pe Boul / Ochsenthal) — гірське гуцульське поселення над потоком Боул у комуні Ватра-Молдовіцей (повіт Сучава, Румунія), засноване наприкінці XVIII століття гуцульськими родинами.",
+    "vijnita_00": "Вижниця — ворота до Гуцульських Карпат при виході Черемошу з гір, важливий центр лісосплаву, гуцульських художніх промислів та Вижницької хасидської династії.",
+    "vijnita_23": "Сторонець-Путилів (нині Путила) — етнографічне серце буковинської Гуцульщини в долині річки Путили, пов’язане з народним ватажком Лук’яном Кобилицею та письменником Юрієм Федьковичем.",
+}
+
 DISTRICT_EN_MAP = {
     "cernauti_urban": "Cernăuți (City & Suburbs)",
     "cernauti_rural": "Cernăuți (Rural District)",
@@ -444,6 +514,36 @@ DISTRICT_EN_MAP = {
     "zastavna": "Zastavna",
 }
 
+DISTRICT_PL_MAP = {
+    "cernauti_urban": "Czerniowce (miasto i przedmieścia)",
+    "cernauti_rural": "Czerniowce (powiat wiejski)",
+    "campulung": "Kimpulung Mołdawski",
+    "cotman": "Kocmań",
+    "gura_humorului": "Gura Humora",
+    "radauti": "Radowce",
+    "siret": "Seret",
+    "storojinet": "Storożyniec",
+    "suceava": "Suczawa",
+    "vascauti": "Waszkowce nad Czeremoszem",
+    "vijnita": "Wyżnica",
+    "zastavna": "Zastawna",
+}
+
+DISTRICT_UK_MAP = {
+    "cernauti_urban": "Чернівці (місто та передмістя)",
+    "cernauti_rural": "Чернівці (сільський повіт)",
+    "campulung": "Кимполунг",
+    "cotman": "Кіцмань",
+    "gura_humorului": "Ґура-Гумора",
+    "radauti": "Радівці",
+    "siret": "Сірет",
+    "storojinet": "Сторожинець",
+    "suceava": "Сучава",
+    "vascauti": "Вашківці на Черемоші",
+    "vijnita": "Вижниця",
+    "zastavna": "Заставна",
+}
+
 
 def main():
     with open("data/bukovina-1910.csv", encoding="utf-8") as f:
@@ -453,7 +553,7 @@ def main():
         osm_places_raw = json.load(f)["elements"]
 
     # Cache Wikidata/Wikipedia results locally so re-runs are instant
-    cache_file = os.path.join(SCRATCH, "wiki_cache_multilang.json")
+    cache_file = os.path.join(SCRATCH, "wiki_cache_5lang.json")
 
     # Index OSM places
     places = []
@@ -549,16 +649,23 @@ def main():
             ro_extracts = cached["ro_extracts"]
             de_extracts = cached.get("de_extracts", {})
             en_extracts = cached.get("en_extracts", {})
-        print(f"Loaded cached {len(wd_info)} Wikidata & RO={len(ro_extracts)}/DE={len(de_extracts)}/EN={len(en_extracts)} Wikipedia extracts")
+            pl_extracts = cached.get("pl_extracts", {})
+            uk_extracts = cached.get("uk_extracts", {})
+        print(
+            f"Loaded cached {len(wd_info)} Wikidata & "
+            f"RO={len(ro_extracts)}/DE={len(de_extracts)}/EN={len(en_extracts)}/PL={len(pl_extracts)}/UK={len(uk_extracts)} Wikipedia extracts"
+        )
     else:
         wd_list = [x[7] for x in prelim]
-        wd_info, ro_extracts, de_extracts, en_extracts = fetch_wikidata_and_wikipedia(wd_list)
+        wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts = fetch_wikidata_and_wikipedia(wd_list)
         with open(cache_file, "w", encoding="utf-8") as cf:
             json.dump({
                 "wd_info": wd_info,
                 "ro_extracts": ro_extracts,
                 "de_extracts": de_extracts,
                 "en_extracts": en_extracts,
+                "pl_extracts": pl_extracts,
+                "uk_extracts": uk_extracts,
             }, cf, ensure_ascii=False)
 
     def trim_extract(txt):
@@ -590,31 +697,41 @@ def main():
     for r, lat, lon, ctry, m_ro, m_uk, m_de, wd in prelim:
         rid = r["id"]
         dist_en = DISTRICT_EN_MAP.get(r["district_code"], r["district_ro"])
+        dist_pl = DISTRICT_PL_MAP.get(r["district_code"], r["district_ro"])
+        dist_uk = DISTRICT_UK_MAP.get(r["district_code"], r["district_ro"])
         if ctry == "RO":
             ro_count += 1
-            ctry_ro, ctry_de, ctry_en = "România", "Rumänien", "Romania"
+            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk = "România", "Rumänien", "Romania", "Rumunia", "Румунія"
             if rid in ("siret_08", "siret_25", "siret_26"):
                 admin_ro = "Județul Botoșani (istoric Bucovina), România"
                 admin_de = "Kreis Botoșani (hist. Bukowina), Rumänien"
                 admin_en = "Botoșani County (hist. Bukovina), Romania"
+                admin_pl = "Okręg Botoszany (hist. Bukowina), Rumunia"
+                admin_uk = "повіт Ботошань (істор. Буковина), Румунія"
             else:
                 admin_ro = "Județul Suceava, România"
                 admin_de = "Kreis Suceava, Rumänien"
                 admin_en = "Suceava County, Romania"
+                admin_pl = "Okręg Suczawa, Rumunia"
+                admin_uk = "повіт Сучава, Румунія"
         else:
             ua_count += 1
-            ctry_ro, ctry_de, ctry_en = "Ucraina", "Ukraine", "Ukraine"
+            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk = "Ucraina", "Ukraine", "Ukraine", "Ukraina", "Україна"
             admin_ro = "Regiunea Cernăuți, Ucraina"
             admin_de = "Oblast Tscherniwzi, Ukraine"
             admin_en = "Chernivtsi Oblast, Ukraine"
+            admin_pl = "Obwód czerniowiecki, Ukraina"
+            admin_uk = "Чернівецька область, Україна"
 
         wdi = wd_info.get(wd, {})
         raw_ext = ro_extracts.get(wdi.get("rowiki", ""), "")
         raw_de_ext = de_extracts.get(wdi.get("dewiki", ""), "")
         raw_en_ext = en_extracts.get(wdi.get("enwiki", ""), "")
+        raw_pl_ext = pl_extracts.get(wdi.get("plwiki", ""), "")
+        raw_uk_ext = uk_extracts.get(wdi.get("ukwiki", ""), "")
 
         # Domain sanity filter: reject any Wikidata/Wikipedia match that is not a settlement/locality in Bucovina!
-        desc_blob = f"{wdi.get('desc_ro', '')} {wdi.get('desc_en', '')} {raw_ext} {raw_en_ext} {raw_de_ext}".lower()
+        desc_blob = f"{wdi.get('desc_ro', '')} {wdi.get('desc_en', '')} {raw_ext} {raw_en_ext} {raw_de_ext} {raw_pl_ext} {raw_uk_ext}".lower()
         is_disambig = (
             ("se poate referi" in desc_blob)
             or ("disambiguation" in desc_blob)
@@ -626,7 +743,9 @@ def main():
             "sat ", "satul ", "comună", "comuna", "oraș", "municipiu", "cartier", "localitate",
             "village", "town", "city", "commune", "urban-type settlement", "suburb", "neighborhood", "locality", "human settlement",
             "dorf", "stadt", "gemeinde", "siedlung", "stadtteil", "ortschaft",
-            "județul suceava", "județul botoșani", "regiunea cernăuți", "chernivtsi", "suceava county", "bucovina", "bukovina", "bukowina",
+            "wieś", "miasto", "gmina", "osiedle", "dzielnica",
+            "село", "місто", "селище", "громада", "район",
+            "județul suceava", "județul botoșani", "regiunea cernăuți", "chernivtsi", "suceava county", "bucovina", "bukovina", "bukowina", "буковин",
         ])
         wrong_region = False
         if ctry == "RO" and raw_ext and not any(ok_r in raw_ext.lower() for ok_r in ["suceava", "botoșani", "bucovina", "rădăuți", "câmpulung", "siret"]):
@@ -634,19 +753,25 @@ def main():
         if ctry == "UA" and raw_ext and not any(ok_u in raw_ext.lower() for ok_u in ["cernăuți", "bucovina", "raionul", "ucraina", "huțul", "prut", "nistru", "ceremuș", "siret"]):
             wrong_region = True
 
-        if wd and (is_disambig or wrong_region or (not has_place_signal and (raw_ext or raw_en_ext or raw_de_ext or wdi.get("desc_en") or wdi.get("desc_ro")))):
+        if wd and (is_disambig or wrong_region or (not has_place_signal and (raw_ext or raw_en_ext or raw_de_ext or raw_pl_ext or raw_uk_ext or wdi.get("desc_en") or wdi.get("desc_ro")))):
             print(f"  [FILTERED NON-PLACE WIKI] {rid} ({r['name_ro']}): dropped {wd} ({wdi.get('rowiki') or wdi.get('ukwiki')})")
             wd = ""
             wdi = {}
             raw_ext = ""
             raw_de_ext = ""
             raw_en_ext = ""
+            raw_pl_ext = ""
+            raw_uk_ext = ""
 
-        # Extra per-language guard on DE / EN extracts against disambiguation pages
+        # Extra per-language guard on DE / EN / PL / UK extracts against disambiguation pages
         if any(bad_de in raw_de_ext.lower() for bad_de in ["steht für:", "bezeichnet:", "ist der familienname"]):
             raw_de_ext = ""
         if any(bad_en in raw_en_ext.lower() for bad_en in ["may refer to:", "can refer to:"]):
             raw_en_ext = ""
+        if any(bad_pl in raw_pl_ext.lower() for bad_pl in ["strona ujednoznaczniająca", "może odnosić się do"]):
+            raw_pl_ext = ""
+        if any(bad_uk in raw_uk_ext.lower() for bad_uk in ["термін, який має кілька значень", "багатозначний термін"]):
+            raw_uk_ext = ""
 
         if wdi.get("label_ro") and ctry == "UA" and rid not in KNOWN_COORDS_OVERRIDE:
             m_ro = wdi["label_ro"]
@@ -659,6 +784,7 @@ def main():
         rowiki_title = wdi.get("rowiki", "")
         dewiki_title = wdi.get("dewiki", "")
         enwiki_title = wdi.get("enwiki", "")
+        plwiki_title = wdi.get("plwiki", "")
         ukwiki_title = wdi.get("ukwiki", "")
 
         def make_wurl(lang_code, title):
@@ -667,6 +793,8 @@ def main():
         wurl_ro = make_wurl("ro", rowiki_title) or make_wurl("en", enwiki_title) or make_wurl("de", dewiki_title) or make_wurl("uk", ukwiki_title)
         wurl_de = make_wurl("de", dewiki_title) or make_wurl("en", enwiki_title) or make_wurl("ro", rowiki_title) or make_wurl("uk", ukwiki_title)
         wurl_en = make_wurl("en", enwiki_title) or make_wurl("de", dewiki_title) or make_wurl("ro", rowiki_title) or make_wurl("uk", ukwiki_title)
+        wurl_pl = make_wurl("pl", plwiki_title) or make_wurl("en", enwiki_title) or make_wurl("uk", ukwiki_title) or make_wurl("ro", rowiki_title)
+        wurl_uk = make_wurl("uk", ukwiki_title) or make_wurl("en", enwiki_title) or make_wurl("pl", plwiki_title) or make_wurl("ro", rowiki_title)
         wiki_url = wurl_ro
 
         court_clean = r["court_1900"].split(",")[0].replace("I. ", "").replace("II. ", "").replace("III. ", "").strip()
@@ -685,10 +813,22 @@ def main():
             + (f", judicial district of {court_clean}" if court_clean else "")
             + f"), located today in {admin_en}."
         )
+        fallback_pl = (
+            f"Historyczna miejscowość w Księstwie Bukowiny (w 1910 r. w starostwie powiatowym {dist_pl}"
+            + (f", okręg sądowy {court_clean}" if court_clean else "")
+            + f"), położona obecnie w: {admin_pl}."
+        )
+        fallback_uk = (
+            f"Історичний населений пункт у Герцогстві Буковина (у 1910 р. у повітовому старостві {dist_uk}"
+            + (f", судовий округ {court_clean}" if court_clean else "")
+            + f"), нині розташований у: {admin_uk}."
+        )
 
         hist_summary = compose_history(CURATED_NOTES_RO.get(rid, ""), raw_ext, fallback_ro)
         hist_summary_de = compose_history(CURATED_NOTES_DE.get(rid, ""), raw_de_ext, fallback_de)
         hist_summary_en = compose_history(CURATED_NOTES_EN.get(rid, ""), raw_en_ext, fallback_en)
+        hist_summary_pl = compose_history(CURATED_NOTES_PL.get(rid, ""), raw_pl_ext, fallback_pl)
+        hist_summary_uk = compose_history(CURATED_NOTES_UK.get(rid, ""), raw_uk_ext, fallback_uk)
 
         # Numeric conversions & dominant ethnicity calculation for 1910 and 1900
         t1910 = int(r["total_1910"])
@@ -758,6 +898,8 @@ def main():
             "district_ro": r["district_ro"],
             "district_de": r["district_de"],
             "district_en": dist_en,
+            "district_pl": dist_pl,
+            "district_uk": dist_uk,
             "nr": int(r["nr"]),
             "name_1910_ro": r["name_ro"],
             "name_1910_de": m_de,
@@ -770,9 +912,13 @@ def main():
             "country_today_ro": ctry_ro,
             "country_today_de": ctry_de,
             "country_today_en": ctry_en,
+            "country_today_pl": ctry_pl,
+            "country_today_uk": ctry_uk,
             "admin_today_ro": admin_ro,
             "admin_today_de": admin_de,
             "admin_today_en": admin_en,
+            "admin_today_pl": admin_pl,
+            "admin_today_uk": admin_uk,
             "lat": round(lat, 5),
             "lon": round(lon, 5),
             "area_ha": int(r["area_ha"]),
@@ -824,14 +970,18 @@ def main():
             "rel1900_other_col": int(r["rel1900_other_col"]),
             "pop_diff_1900_1910": t1910 - t1900,
             "pop_pct_change_1900_1910": pct_change_1900_1910,
-            # Historical & Wiki enrichment (RO / DE / EN)
+            # Historical & Wiki enrichment (RO / DE / EN / PL / UK)
             "wikidata_id": wd,
             "wikipedia_url": wiki_url,
             "wikipedia_url_de": wurl_de,
             "wikipedia_url_en": wurl_en,
+            "wikipedia_url_pl": wurl_pl,
+            "wikipedia_url_uk": wurl_uk,
             "history_ro": hist_summary,
             "history_de": hist_summary_de,
             "history_en": hist_summary_en,
+            "history_pl": hist_summary_pl,
+            "history_uk": hist_summary_uk,
         }
         features.append({
             "type": "Feature",

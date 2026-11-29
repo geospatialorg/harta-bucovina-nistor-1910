@@ -323,7 +323,208 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Kaindl, Raimund Friedrich</strong> (1894), <em>Die Huzulen</em>, Vienna; <strong>idem</strong> (1915), "Das Ansiedlungswesen in der Bukowina", in <em>Petermanns Geographische Mitteilungen</em>, vol. 61, Gotha.</li>
     <li><strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich zwischen Agitation und Assimilation (1880–1910)</em>, Böhlau, Vienna–Cologne–Graz.</li>
     <li><strong>Ungureanu, Constantin</strong> (2003), <em>Bucovina în perioada stăpânirii austriece (1774–1918)</em>, Chișinău; <strong>Iacobescu, Mihai</strong> (1993), <em>Din istoria Bucovinei, vol. I (1774–1862)</em>, Romanian Academy Publishing House, Bucharest.</li>
-    <li><strong>Open Geospatial, Encyclopedic & Iconographic Data:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron style) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia (EN / DE / RO) ↗</a> · Ion I. Nistor portrait: <a href="https://commons.wikimedia.org/wiki/File:Ion_Nistor_Luceaferul_Apr_1914.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons (Luceafărul, April 1914) ↗</a>.</li>
+    <li><strong>Open Geospatial, Encyclopedic & Iconographic Data:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron style) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia (RO / DE / EN / PL / UK) ↗</a> · Ion I. Nistor portrait: <a href="https://commons.wikimedia.org/wiki/File:Ion_Nistor_Luceaferul_Apr_1914.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons (Luceafărul, April 1914) ↗</a>.</li>
+  </ol>
+`,
+
+  pl: `
+  <h2>1. Kontekst historyczny roku 1910 i postać historyka Iona I. Nistora (1876–1962)</h2>
+
+  <figure class="study-portrait">
+    <img src="./assets/ion-nistor-1914.jpg" alt="Historyk Ion I. Nistor w kwietniu 1914 r., profesor Uniwersytetu w Czerniowcach" loading="lazy" />
+    <figcaption>
+      <strong>Ion I. Nistor (1876–1962)</strong> wiosną 1914 r., profesor Uniwersytetu w Czerniowcach.<br/>
+      <small>Źródło: czasopismo <em>Luceafărul</em> (Sybin, kwiecień 1914) · Wikimedia Commons (domena publiczna).</small>
+    </figcaption>
+  </figure>
+
+  <p>
+    Na przełomie lat <strong>1909 i 1910</strong> Księstwo Bukowiny (<em>Herzogtum Bukowina</em>, autonomiczny kraj koronny monarchii habsburskiej od 1849 r., o powierzchni 10 441 km²)
+    stanowiło najbardziej złożoną mozaikę etniczno-wyznaniową austriackiej Przedlitawii: żadna z narodowości nie posiadała większości bezwzględnej (50%), a zawarta właśnie
+    <strong>ugoda bukowińska</strong> (<em>Bukowiner Ausgleich</em>, 1909–1910) podzieliła elektorat na kurie narodowe (w tym osobną kurię polską, rumuńską, rusińską i niemiecką) na podstawie katastrów narodowościowych.
+    W tych warunkach ostatni austriacki spis powszechny z <strong>31 grudnia 1910 roku</strong> miał kluczowe znaczenie polityczne dla podziału mandatów, szkolnictwa, Uniwersytetu w Czerniowcach oraz zarządu zasobnego Prawosławnego Funduszu Religijnego.
+  </p>
+  <p>
+    Urodzony 4/16 sierpnia 1876 r. w przysiółku Bivolărie we wsi <strong>Vicovu de Sus</strong> (powiat Radowce) <strong>Ion I. Nistor</strong> kształcił się w wiedeńskiej szkole historycznej
+    (doktorat na Uniwersytecie Wiedeńskim w 1909 r. pod kierunkiem Constantina Jirečka i Alfonsa Dopscha, habilitacja w Wiedniu w 1911 r., katedra historii Europy Południowo-Wschodniej na Uniwersytecie w Czerniowcach od 1912 r.).
+    Wybrany członkiem korespondentem (1911) i <strong>członkiem rzeczywistym Akademii Rumuńskiej (4 czerwca 1915 r.)</strong>, jesienią 1914 r. — po zajęciu Czerniowiec przez wojska rosyjskie — schronił się w Bukareszcie,
+    gdzie opublikował monografię <em>Românii și rutenii în Bucovina</em> (maj 1915) i opracował <strong>Mapę Etnograficzną Bukowiny na podstawie urzędowego spisu z 1910 roku</strong>.
+    Trzy lata później, <strong>15/28 listopada 1918 r.</strong>, zredagował Akt Zjednoczenia Bukowiny z Rumunią, a następnie pełnił funkcję ministra i eksperta na konferencji pokojowej w Paryżu (1919); w okresie reżimu komunistycznego był więziony bez wyroku w więzieniu w Sygiecie Marmaroskim (1950–1955).
+  </p>
+
+  <h2>2. Tajna historia mapy (9/22 maja 1915 r.): wstrzymanie publikacji jako „korzystnej dla tezy rosyjskiej”</h2>
+  <p>
+    W kwietniu i maju 1915 r. rząd premiera Iona I. C. Brătianu prowadził poufne rokowania z carskim ministrem spraw zagranicznych <strong>Siergiejem Sazonowem</strong> w sprawie przystąpienia Rumunii do I wojny światowej po stronie Ententy.
+    Piotrogród domagał się północnej Bukowiny aż po Prut (wraz z Czerniowcami), powołując się na przewagę ludności rusińskiej między Prutem a Dniestrem. Wspomnienia majora (późniejszego generała i akademika) <strong>Radu R. Rosettiego</strong> — szefa Biura Operacyjnego rumuńskiego Sztabu Generalnego i siostrzeńca dyrektora Biblioteki Akademii Rumuńskiej <strong>Iona Bianu</strong> — opublikowane w tomie <em>Românii în „Marele Război”. Anul 1915</em> (ISPAIM, 2015, <strong>Dok. nr 87</strong>, s. 205–211) ujawniają niezwykły epizod:
+  </p>
+  <blockquote>
+    „[Mapy Sztabu Generalnego] zostały wydrukowane 14/27 maja 1915 r. Kilka dni wcześniej, 9/22 maja 1915 r., wstrzymałem publikację przez Akademię Rumuńską (po rozmowie z I. Bianu)
+    mapy etnograficznej Bukowiny opracowanej przez I. I. Nistora, ponieważ była korzystna dla tezy rosyjskiej.”
+    <br/>— <strong>Radu R. Rosetti</strong>, <em>Mărturisiri (1914–1919)</em> (Dok. 87, s. 208, przyp. 226)
+  </blockquote>
+  <p>
+    Rzetelność naukowa, z jaką Nistor naniósł wyniki spisu z 1910 r., ukazywała bowiem wyraźnie zwarty obszar zielonych kół rusińskich na północ od Prutu (<strong>Zastawna 90,7%</strong>, <strong>Kocmań 89,0%</strong>, <strong>Waszkowce 84,2%</strong>).
+    Wstrzymanie publikacji tłumaczy, dlaczego tom akademicki z maja 1915 r. ukazał się <strong>bez załączonej mapy</strong>, dlaczego plansza rumuńska (<code>Skala 1:300 000</code>) krążyła jako osobna litografia z zakładu <em>Lito Göbl-Rasidescu București</em>, oraz dlaczego do wydania książkowego (zmniejszonego fotolitograficznie w stosunku 6:7 do skali <code>1:350 000</code>) włączono ją dopiero w niemieckiej edycji <em>Der nationale Kampf in der Bukowina</em> (1918/1919), już po upadku Imperium Rosyjskiego.
+  </p>
+
+  <h2>3. Spisy z lat 1900 i 1910: krytyka źródeł i korekty matematyczne</h2>
+  <p>
+    Wybuch I wojny światowej przerwał w Wiedniu druk tomu <em>Spezialortsrepertorium XIII: Bukowina (1910)</em>, dlatego wielkie kolekcje cyfrowe (jak <em>European Peoples Atlas</em>) obejmują dla Bukowiny wyłącznie <em>Gemeindelexikon</em> ze spisu z <strong>31 grudnia 1900 r.</strong> (728 252 ludności cywilnej / 730 195 z wojskiem).
+    Oficjalne wyniki spisu z <strong>31 grudnia 1910 r.</strong> według gmin opublikowało Krajowe Biuro Statystyczne w Czerniowcach w tomie <strong><em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina, Heft XVII</em> (1913)</strong>, a w całości dla wszystkich <strong>341 gmin i przedmieść</strong> przedrukował je <strong>I. E. Torouțiu</strong> w pracy <em>Poporația și clasele sociale din Bucovina</em> (Bukareszt, 1916, s. 61–82 i 121–125).
+  </p>
+  <p>
+    Pełna weryfikacja krzyżowa wierszy i kolumn potwierdziła 100% zgodności z sumą krajową (<strong>794 869 mieszkańców cywilnych</strong>; 800 098 z garnizonem i cudzoziemcami) oraz pozwoliła wykryć i skorygować <strong>trzy błędy zecerskie z 1916 r.</strong>, w tym w podmiejskiej gminie <strong>Rohozna</strong> (s. 63, poz. 32), gdzie przestawiono cyfrę tysięcy między sąsiednimi kolumnami (wydrukowano <code>1 428</code> Rusinów i <code>2 279</code> Żydów zamiast prawidłowych <strong><code>2 428</code> Rusinów i <code>1 279</code> Żydów</strong>, potwierdzonych zarówno w tabeli pomocniczej Torouțiu na s. 121, jak i w proporcjach koła na mapie Nistora!), a także w <em>Gropanie</em> (<code>4</code> Polaków zamiast <code>40</code>) i <em>Șchei</em>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Grupa etnograficzna (klucz Nistora)</th>
+        <th>1900 Umgangssprache (Wiedeń)</th>
+        <th>1900 Etnograficznie</th>
+        <th>1910 Etnograficznie (Nistor / Torouțiu)</th>
+        <th>Udział 1910</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Rumuni</strong></td><td>229 018</td><td>229 018 (31,45%)</td><td><strong>273 254</strong></td><td><strong>34,38%</strong></td></tr>
+      <tr><td><strong>Rusini (bez Hucułów u Nistora)</strong></td><td>297 928 <em>(z Hucułami i Lip.)</em></td><td>252 043 (34,61%)</td><td><strong>253 557</strong></td><td><strong>31,90%</strong></td></tr>
+      <tr><td><strong>Huculi (Karpaty Bukowińskie)</strong></td><td>— <em>(wliczeni do j. rusińskiego)</em></td><td>42 905 (5,89%)</td><td><strong>48 312</strong></td><td><strong>6,08%</strong></td></tr>
+      <tr><td><strong>Żydzi (wyznanie mojżeszowe)</strong></td><td>— <em>(jidysz nieuznawany; ~93% pod niem.)</em></td><td>96 150 (13,20%)</td><td><strong>102 919</strong></td><td><strong>12,95%</strong></td></tr>
+      <tr><td><strong>Niemcy (chrześcijanie)</strong></td><td>159 486 <em>(wraz z Żydami jidysz)</em></td><td>63 336 (8,70%)</td><td><strong>73 073</strong></td><td><strong>9,19%</strong></td></tr>
+      <tr><td><strong>Polacy (w tym Ormianie polskojęzyczni)</strong></td><td>26 857</td><td>26 857 (3,69%)</td><td><strong>30 580</strong></td><td><strong>3,85%</strong></td></tr>
+      <tr><td><strong>Węgrzy (Szeklerzy bukowińscy)</strong></td><td>9 516</td><td>9 516 (1,31%)</td><td><strong>10 391</strong></td><td><strong>1,31%</strong></td></tr>
+      <tr><td><strong>Lipowanie (rosyjscy staroobrzędowcy)</strong></td><td>— <em>(pod rusińskim/innymi)</em></td><td>2 980 (0,41%)</td><td><strong>3 232</strong></td><td><strong>0,41%</strong></td></tr>
+      <tr><td><strong>OGÓŁEM LUDNOŚĆ CYWILNA</strong></td><td><strong>728 252</strong> <em>(730 195 całk.)</em></td><td><strong>728 252</strong></td><td><strong>794 869</strong> <em>(800 098 całk.)</em></td><td><strong>100,00%</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Analiza kartograficzna, podwójny południk (Ferro / Paryż), ograniczenia i współczesny podział (RO / UA)</h2>
+  <ul>
+    <li>
+      <strong>Podwójna ramka stopniowa i geodezja MGI:</strong> Górna ramka podaje długość geograficzną <em>„na wschód od Ferro”</em> (42°30′ … 44°) zgodnie z austriackimi mapami wojskowymi MGI (elipsoida Bessela 1841, układ Hermannskogel), natomiast dolna <em>„na wschód od Paryża”</em> (22°30′ … 24°), gdyż południk Ferro zdefiniowano dokładnie <strong>20°00′00″ na zachód od Obserwatorium Paryskiego</strong> (<code>43° Ferro = 23° Paryż = 25°19′54″ E Greenwich</code>). Georeferencja potwierdza wysoką dokładność litografii: błąd RMSE wynosi <strong>371,7 m</strong> (1,24 mm w skali mapy) dla wydania rumuńskiego i <strong>380,7 m</strong> (1,08 mm) dla niemieckiego.
+    </li>
+    <li>
+      <strong>Wspólny kamień litograficzny i Polonia bukowińska:</strong> Oryginalne plansze wydano po rumuńsku (<code>1:300 000</code>) i po niemiecku (<code>1:350 000</code>; wersja polska w tej aplikacji stanowi tłumaczenie redakcyjne edycji cyfrowej). Spis z 1910 r. odnotował <strong>30 580 Polaków (3,85%)</strong>, skupionych zwłaszcza w Czerniowcach (14 893 z przedmieściami — trzecia co do wielkości społeczność stolicy kraju!), w górniczej <strong>Kaczyce</strong>, a także we wsiach górali czadeckich (<em>Pojanamikuli / Poiana Micului</em>, <em>Nowy Sołoniec</em>, <em>Plesza</em>, <em>Paltynosa</em>, <em>Stara Huta</em>, <em>Tereblecze</em>, <em>Bojany</em>).
+    </li>
+    <li>
+      <strong>Ograniczenia metodologiczne:</strong> Austriacka kategoria <em>Umgangssprache</em> nie uznawała języka jidysz, sztucznie zawyżając odsetek „niemieckojęzycznych” z ~9% do ponad 21%. Nistor wyodrębnił wyznaniowo Żydów i Lipowan oraz etnograficznie Hucułów (~48 312), natomiast <strong>Ormianie</strong> (998 wyznaniowo w 1910 r., w większości posługujący się językiem polskim) i <strong>Romowie</strong> nie zostali wydzieleni osobną barwą w legendzie.
+    </li>
+    <li>
+      <strong>Współczesny podział między Rumunię i Ukrainę:</strong> Spośród <strong>341 jednostek</strong> z 1910 r., <strong>149 miejscowości</strong> (295 446 mieszk. w 1910 r. — 37,2%) leży dziś w <strong>Rumunii</strong> (okręgi Suczawa i Botoszany), a <strong>192 miejscowości i przedmieścia</strong> (499 423 mieszk. w 1910 r. — 62,8%) należą obecnie do <strong>Ukrainy</strong> (obwód czerniowiecki).
+    </li>
+  </ul>
+
+  <h2>5. Źródła archiwalne, kartograficzne i bibliografia</h2>
+  <ol class="study-refs-list">
+    <li><strong>Nistor, Ion I.</strong> (ok. 1915), <em>Harta etnografică a Bucovinei întocmită pe temeiul recenzământului oficial din 1910</em>, 1:300 000, Lito Göbl-Rasidescu, Bukareszt — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnic_Distribution_1910_Romanian.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (skan RO) ↗</a></li>
+    <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350 000, Lito Göbl-Rasidescu, Bukareszt — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (skan DE) ↗</a></li>
+    <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
+    <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Bukareszt — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Cernăuți (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Wiedeń — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Spânu, Alin; Șperlea, Florin (red.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, Bukareszt, Dok. 87 (według <strong>Radu R. Rosetti</strong>, <em>Mărturisiri 1914–1919</em>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Biblioteka Cyfrowa ISPAIM ↗</a></li>
+    <li><strong>Biedrzycki, Emil</strong> (1973), <em>Historia Polaków na Bukowinie</em>, PWN, Warszawa–Kraków; <strong>Feleszko, Kazimierz</strong> (2002), <em>Bukowina moja miłość. Język polski na Bukowinie Karpackiej do 1945 roku</em>, Warszawa.</li>
+    <li><strong>Kaindl, Raimund Friedrich</strong> (1894), <em>Die Huzulen</em>, Wiedeń; <strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Böhlau, Wiedeń.</li>
+    <li><strong>Otwarte dane przestrzenne i encyklopedyczne:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://pl.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia (PL / RO / DE / EN / UK) ↗</a>.</li>
+  </ol>
+`,
+
+  uk: `
+  <h2>1. Історичний контекст 1910 року та постать історика Йона Ністора (1876–1962)</h2>
+
+  <figure class="study-portrait">
+    <img src="./assets/ion-nistor-1914.jpg" alt="Історик Йон Ністор у квітні 1914 р., професор Чернівецького університету" loading="lazy" />
+    <figcaption>
+      <strong>Йон Ністор (1876–1962)</strong> навесні 1914 р., професор Чернівецького університету.<br/>
+      <small>Джерело: журнал <em>Luceafărul</em> (Сібіу, квітень 1914) · Wikimedia Commons (суспільне надбання).</small>
+    </figcaption>
+  </figure>
+
+  <p>
+    На зламі <strong>1909–1910 років</strong> Герцогство Буковина (<em>Herzogtum Bukowina</em>, автономний коронний край Австро-Угорської монархії з 1849 р., площею 10 441 км²)
+    було найбільш строкатою етноконфесійною мозаїкою австрійської Цислейтанії: жодна спільнота не мала абсолютної більшості (50%), а щойно ухвалений
+    <strong>Буковинський компроміс</strong> (<em>Bukowiner Ausgleich</em>, 1909–1910) розподілив виборців на національні курії на основі етнічних виборчих кадастрів (за участі українських діячів Миколи Василька і Степана Смаль-Стоцького, румунського політика Аурела Ончула, німецьких, польських та єврейських представників).
+    У цих умовах останній австрійський перепис населення від <strong>31 грудня 1910 року</strong> мав величезне політичне значення для представництва в сеймі, шкільництва, Чернівецького університету та управління Православним релігійним фондом.
+  </p>
+  <p>
+    Народжений 4/16 серпня 1876 р. на хуторі Біволеріє у <strong>Вікову-де-Сус</strong> (Радівецький повіт) <strong>Йон Ністор</strong> здобув освіту у віденській історичній школі
+    (докторат у Віденському університеті 1909 р. під керівництвом Константіна Їречека та Альфонса Допша, габілітація у Відні 1911 р., професор кафедри історії Південно-Східної Європи Чернівецького університету з 1912 р.).
+    Обраний членом-кореспондентом (1911) та <strong>дійсним членом Румунської академії (4 червня 1915 р.)</strong>, восени 1914 р. — після вступу російських військ до Чернівців — він виїхав до Бухареста,
+    де опублікував монографію <em>Românii și rutenii în Bucovina</em> (травень 1915 р.) і уклав <strong>Етнографічну карту Буковини за офіційним переписом 1910 року</strong>.
+    У листопаді 1918 р. брав участь у подіях приєднання Буковини до Румунії та був експертом на Паризькій мирній конференції (1919); за комуністичного режиму був ув’язнений без суду в тюрмі Сигет (1950–1955).
+  </p>
+
+  <h2>2. Невідома історія карти (9/22 травня 1915 р.): заборона друку як «вигідної для російської тези»</h2>
+  <p>
+    У квітні–травні 1915 р. уряд прем’єр-міністра Йона І. К. Бретіану вів таємні переговори з міністром закордонних справ Російської імперії <strong>Сергієм Сазоновим</strong> щодо вступу Румунії у Першу світову війну на боці Антанти.
+    Петроград вимагав північну Буковину до річки Прут (включно з Чернівцями), посилаючись на більшість українського (русинського) населення у межиріччі Пруту й Дністра. Спогади майора (згодом генерала й академіка) <strong>Раду Р. Росетті</strong> — начальника оперативного відділу румунського Генерального штабу — опубліковані у збірнику <em>Românii în „Marele Război”. Anul 1915</em> (ISPAIM, 2015, <strong>Док. № 87</strong>, с. 205–211), розкривають показовий факт:
+  </p>
+  <blockquote>
+    «[Карти Генерального штабу] були надруковані 14/27 травня 1915 р. Кількома днями раніше, 9/22 травня 1915 р., я зупинив публікацію Румунською академією (після розмови з І. Біану)
+    етнографічної карти Буковини, укладеної Й. І. Ністором, оскільки вона була вигідною для російської тези.»
+    <br/>— <strong>Раду Р. Росетті</strong>, <em>Mărturisiri (1914–1919)</em> (Док. 87, с. 208, прим. 226)
+  </blockquote>
+  <p>
+    Наукова точність, з якою Ністор наніс дані перепису 1910 р. по кожній громаді, наочно демонструвала суцільний масив зелених кіл українських (русинських) громад на північ від Пруту (<strong>Заставнівський повіт — 90,7%</strong>, <strong>Кіцманський — 89,0%</strong>, <strong>Вашківецький — 84,2%</strong>).
+    Саме це дипломатичне втручання пояснює, чому академічний том травня 1915 р. вийшов <strong>без доданої карти</strong>, чому румунський аркуш (<code>Масштаб 1:300 000</code>) поширювався окремою літографією закладу <em>Lito Göbl-Rasidescu București</em>, а офіційне книжкове видання карти (зменшене фотолітографічно 6:7 до масштабу <code>1:350 000</code>) з’явилося лише в німецькій праці <em>Der nationale Kampf in der Bukowina</em> (1918/1919) після розпаду Російської імперії.
+  </p>
+
+  <h2>3. Переписи 1900 і 1910 років: джерелознавча перевірка та математичні виправлення</h2>
+  <p>
+    Початок Першої світової війни зупинив у Відні друк тому <em>Spezialortsrepertorium XIII: Bukowina (1910)</em>, тому великі цифрові каталоги (зокрема <em>European Peoples Atlas</em>) містять лише дані <em>Gemeindelexikon</em> від <strong>31 грудня 1900 р.</strong> (728 252 цивільного населення / 730 195 з військовими).
+    Офіційні погромадні підсумки перепису від <strong>31 грудня 1910 р.</strong> були опубліковані в Чернівцях Крайовим статистичним управлінням у випуску <strong><em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina, Heft XVII</em> (1913)</strong> і повністю відтворені для всіх <strong>341 громад і передмість</strong> у праці <strong>І. Е. Тороуціу</strong> <em>Poporația și clasele sociale din Bucovina</em> (Бухарест, 1916, с. 61–82 та 121–125).
+  </p>
+  <p>
+    Суцільна перехресна перевірка рядків і стовпців у межах цього проєкту підтвердила 100% збіг із крайовим підсумком (<strong>794 869 цивільних жителів</strong>; 800 098 з гарнізоном та іноземцями) і виявила <strong>три друкарські помилки набору 1916 р.</strong>, передусім у приміській громаді <strong>Рогозна</strong> (с. 63, № 32), де складач переставляв цифру тисяч між сусідніми стовпцями (надруковано <code>1 428</code> русинів та <code>2 279</code> євреїв замість справжніх <strong><code>2 428</code> русинів та <code>1 279</code> євреїв</strong>, що підтверджується як допоміжною таблицею Тороуціу на с. 121, так і секторною діаграмою на самій карті Ністора!), а також у <em>Гропані</em> та <em>Шкеї</em>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Етнографічна група (ключ Ністора)</th>
+        <th>1900 Umgangssprache (Відень)</th>
+        <th>1900 Етнографічно</th>
+        <th>1910 Етнографічно (Ністор / Тороуціу)</th>
+        <th>Частка 1910</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Румуни</strong></td><td>229 018</td><td>229 018 (31,45%)</td><td><strong>273 254</strong></td><td><strong>34,38%</strong></td></tr>
+      <tr><td><strong>Русини / українці (без гуцулів у Ністора)</strong></td><td>297 928 <em>(разом із гуц. і лип.)</em></td><td>252 043 (34,61%)</td><td><strong>253 557</strong></td><td><strong>31,90%</strong></td></tr>
+      <tr><td><strong>Гуцули (Буковинські Карпати)</strong></td><td>— <em>(записані до русинської мови)</em></td><td>42 905 (5,89%)</td><td><strong>48 312</strong></td><td><strong>6,08%</strong></td></tr>
+      <tr><td><strong>Євреї (іудейське віросповідання)</strong></td><td>— <em>(їдиш не визнавався; ~93% під нім.)</em></td><td>96 150 (13,20%)</td><td><strong>102 919</strong></td><td><strong>12,95%</strong></td></tr>
+      <tr><td><strong>Німці (християнське населення)</strong></td><td>159 486 <em>(разом із євреями їдиш)</em></td><td>63 336 (8,70%)</td><td><strong>73 073</strong></td><td><strong>9,19%</strong></td></tr>
+      <tr><td><strong>Поляки (вкл. польськомовних вірмен)</strong></td><td>26 857</td><td>26 857 (3,69%)</td><td><strong>30 580</strong></td><td><strong>3,85%</strong></td></tr>
+      <tr><td><strong>Угорці (буковинські секеї)</strong></td><td>9 516</td><td>9 516 (1,31%)</td><td><strong>10 391</strong></td><td><strong>1,31%</strong></td></tr>
+      <tr><td><strong>Липовани (старообрядці)</strong></td><td>— <em>(під русинською/іншими)</em></td><td>2 980 (0,41%)</td><td><strong>3 232</strong></td><td><strong>0,41%</strong></td></tr>
+      <tr><td><strong>УСЬОГО ЦИВІЛЬНЕ НАСЕЛЕННЯ</strong></td><td><strong>728 252</strong> <em>(730 195 заг.)</em></td><td><strong>728 252</strong></td><td><strong>794 869</strong> <em>(800 098 заг.)</em></td><td><strong>100,00%</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Картографічний аналіз, подвійний меридіан (Ферро / Париж), методологічні особливості та сучасний кордон (RO / UA)</h2>
+  <ul>
+    <li>
+      <strong>Подвійна градусна рамка і геодезія MGI:</strong> Верхня рамка подає довготу <em>«на схід від Ферро»</em> (42°30′ … 44°) за австрійською військово-топографічною системою MGI (еліпсоїд Бесселя 1841, датум Германскогель), а нижня — <em>«на схід від Парижа»</em> (22°30′ … 24°), оскільки меридіан Ферро умовно визначався рівно на <strong>20°00′00″ на захід від Паризької обсерваторії</strong> (<code>43° Ферро = 23° Париж = 25°19′54″ сх. д. Гринвіча</code>). Геоприв’язка засвідчила високу точність літографії: похибка RMSE становить лише <strong>371,7 м</strong> для румунського аркуша і <strong>380,7 м</strong> для німецького.
+    </li>
+    <li>
+      <strong>Методологічне розрізнення груп (русини та гуцули, їдиш, вірмени, роми):</strong> В офіційному австрійському переписі 1910 р. за розмовною мовою (<em>Umgangssprache</em>) українськомовне населення краю становило сукупно <strong>305 101 особу (38,38%)</strong> проти <strong>273 254 румуномовних (34,38%)</strong>. На своїй карті Йон Ністор окремо позначив жовто-зеленим кольором карпатських <strong>гуцулів</strong> (48 312 осіб — 6,08%, субетнічну групу українців Вижницького, Путильського, Селятинського та Кимполунзького гірських округів), внаслідок чого решта русинів (253 557 — 31,90%) візуально поступалася румунам (34,38%), хоча сумарна частка українського та гуцульського населення сягала <strong>37,98% (301 869 осіб без липован)</strong>. Водночас Ністор слушно виокремив євреїв (102 919 — 12,95%, яких віденська статистика записувала під німецькою мовою через невизнання їдишу) та липован (3 232), тоді як вірмени (998) і роми окремими кольорами не виділені.
+    </li>
+    <li>
+      <strong>Сучасний розподіл між Румунією та Україною:</strong> Із <strong>341 статистичної одиниці</strong> 1910 р. <strong>149 населених пунктів</strong> (295 446 жителів у 1910 р. — 37,2%) розташовані нині в <strong>Румунії</strong> (повіти Сучава і Ботошань), а <strong>192 населені пункти та передмістя</strong> (499 423 жителі у 1910 р. — 62,8%) входять сьогодні до складу <strong>України</strong> (Чернівецька область).
+    </li>
+  </ul>
+
+  <h2>5. Джерела даних, першоджерела та бібліографія</h2>
+  <ol class="study-refs-list">
+    <li><strong>Nistor, Ion I.</strong> (бл. 1915), <em>Harta etnografică a Bucovinei întocmită pe temeiul recenzământului oficial din 1910</em>, 1:300 000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnic_Distribution_1910_Romanian.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (скан RO) ↗</a></li>
+    <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350 000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (скан DE) ↗</a></li>
+    <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
+    <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, București — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Цифрова бібліотека Чернівців (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Wien — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Spânu, Alin; Șperlea, Florin (ред.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, București, Док. 87 (за щоденником <strong>Раду Р. Росетті</strong>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Цифрова бібліотека ISPAIM ↗</a></li>
+    <li><strong>Жуковський, Аркадій</strong> (1991–1994), <em>Історія Буковини</em>, ч. 1–2, Чернівці; <strong>Добржанський, Олександр</strong> (1999), <em>Національний рух українців Буковини другої половини XIX — початку XX ст.</em>, Чернівці.</li>
+    <li><strong>Скорейко, Ганна</strong> (2002), <em>Населення Буковини за австрійськими урядовими переписами другої половини XIX — початку XX ст.</em>, Чернівці; <strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Wien.</li>
+    <li><strong>Відкриті геопросторові та енциклопедичні дані:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://uk.wikipedia.org" target="_blank" rel="noopener noreferrer">Вікіпедія (UK / RO / DE / EN / PL) ↗</a>.</li>
   </ol>
 `,
 };
@@ -628,6 +829,206 @@ export const DATA_HTML_BY_LANG = {
     </a>
   </div>
 `,
+
+  pl: `
+  <h2>Pobieranie otwartych danych (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
+  <p>
+    Wszystkie zbiory statystyczne (spisy z lat 1900 i 1910) oraz warstwy geoprzestrzenne zrekonstruowane w ramach projektu są udostępniane jako otwarte dane, gotowe do użycia w programach <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> oraz <code>R</code>.
+  </p>
+
+  <h3>1. Tabelaryczne dane spisowe (CSV · UTF-8)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-unificat.csv" download="bukovina-1900-1910-unificat.csv">
+      <span class="dl-badge dl-csv">CSV · Zintegrowany</span>
+      <strong>Tabela porównawcza 1900 ↔ 1910 (341 miejscowości)</strong>
+      <span>Wszystkie serie etniczne Nistora, Umgangssprache 1900, wyznania, współrzędne WGS84, przynależność RO/UA dziś, Wikidata i Wikipedia (~350 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1910</span>
+      <strong>Spis z 31 grudnia 1910 r. (Torouțiu / Heft XVII)</strong>
+      <span>Wszystkie 341 gmin i przedmieść zdigitalizowane i w 100% zweryfikowane matematycznie w wierszach i kolumnach (~115 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1900-recensamant.csv" download="bukovina-1900-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1900</span>
+      <strong>Spis z 31 grudnia 1900 r. (Gemeindelexikon)</strong>
+      <span>Wszystkie 817 rekordów źródłowych: gminy (Ortsgemeinden) i obszary dworskie (Gutsgebiete) z wydania wiedeńskiego z 1907 r. (~172 KB)</span>
+    </a>
+  </div>
+
+  <h3>2. Standardowe pakiety Desktop GIS — GeoPackage (GPKG · EPSG:4326) i GeoJSON</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-complet.gpkg" download="bukovina-1900-1910-complet.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326 · Wielowarstwowy</span>
+      <strong>Pełny pakiet Bukowina 1910 (wszystkie 7 warstw)</strong>
+      <span>Miejscowości, 11 powiatów, granica Księstwa, hierarchia granic + granica RO–UA, rzeki OSM, koleje i siatka kartograficzna (~1,5 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-1900-1910.gpkg" download="bukovina-localities-1900-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Miejscowości 1900–1910 (Punkty)</strong>
+      <span>Wszystkie 341 miejscowości i przedmieść z pełnymi atrybutami demograficznymi, wyznaniowymi i opisami w 5 językach (~1,1 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-districts-1910.gpkg" download="bukovina-districts-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Starostwa powiatowe z 1910 r. (Poligony)</strong>
+      <span>11 historycznych powiatów Księstwa Bukowiny z agregowanymi danymi spisów z lat 1900 i 1910 (~128 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-borders-1910.gpkg" download="bukovina-borders-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Historyczna hierarchia granic i granica RO–UA (Linie)</strong>
+      <span>Granica Cesarstwa, granica kraju koronnego, granice powiatów/sądów oraz współczesna granica państwowa (~136 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-outline-1910.gpkg" download="bukovina-outline-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Granica administracyjna Bukowiny 1910 (Poligon)</strong>
+      <span>Zewnętrzny obrys Księstwa zwektoryzowany z georeferencyjnej mapy Iona I. Nistora (~108 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-rivers-railways-osm.gpkg" download="bukovina-rivers-railways-osm.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Sieć hydrograficzna i linie kolejowe (OSM)</strong>
+      <span>137 połączonych cieków wodnych z historycznymi hydronimami RO/DE oraz główne linie kolejowe (~268 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-enriched.geojson" download="bukovina-localities-1900-1910.geojson">
+      <span class="dl-badge dl-geojson">GeoJSON · EPSG:4326</span>
+      <strong>Wzbogacone miejscowości (GeoJSON RFC 7946)</strong>
+      <span>Interoperacyjny format tekstowy do map internetowych i systemów GIS (~1,5 MB)</span>
+    </a>
+  </div>
+
+  <h3>3. Formaty Cloud-Native GIS (GeoParquet 1.1 i PMTiles v3)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/localities.parquet" download="bukovina-localities-1900-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Miejscowości (localities.parquet · EPSG:4326)</strong>
+      <span>Kolumnowy format binarny WKB odczytywany bezpośrednio w przeglądarce przez hyparquet lub w DuckDB / QGIS (~280 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/districts.parquet" download="bukovina-districts-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Historyczne powiaty (districts.parquet · EPSG:4326)</strong>
+      <span>Poligony powiatów z 1910 r. w skompresowanym formacie Apache Parquet (~44 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/borders.parquet" download="bukovina-borders-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Historyczne granice (borders.parquet · EPSG:4326)</strong>
+      <span>Hierarchia granic administracyjnych z 1910 r. w formacie GeoParquet (~37 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910.pmtiles" download="bukovina-1910.pmtiles">
+      <span class="dl-badge dl-pmtiles">PMTiles v3</span>
+      <strong>Archiwum kafli wektorowych (10 warstw, z=5..13)</strong>
+      <span>Jednoplikowe archiwum strumieniowane bezserwerowo przez zapytania HTTP 206 Byte-Range do MapLibre GL JS (~3,8 MB)</span>
+    </a>
+  </div>
+`,
+
+  uk: `
+  <h2>Завантаження відкритих даних (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
+  <p>
+    Усі статистичні набори даних (переписи 1900 та 1910 років) і геопросторові шари, реконструйовані в межах проєкту, публікуються під відкритою ліцензією та готові до використання у <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> або <code>R</code>.
+  </p>
+
+  <h3>1. Табличні дані переписів (CSV · UTF-8)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-unificat.csv" download="bukovina-1900-1910-unificat.csv">
+      <span class="dl-badge dl-csv">CSV · Уніфікований</span>
+      <strong>Порівняльна таблиця 1900 ↔ 1910 (341 населений пункт)</strong>
+      <span>Усі етнічні ряди Ністора, Umgangssprache 1900, конфесії, координати WGS84, приналежність RO/UA нині, Wikidata та Вікіпедія (~350 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1910</span>
+      <strong>Перепис від 31 грудня 1910 р. (Torouțiu / Heft XVII)</strong>
+      <span>Усі 341 громада й передмістя, оцифровані та на 100% математично звірені за рядками і стовпцями (~115 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1900-recensamant.csv" download="bukovina-1900-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1900</span>
+      <strong>Перепис від 31 грудня 1900 р. (Gemeindelexikon)</strong>
+      <span>Усі 817 первинних записів: громади (Ortsgemeinden) та фільваркові території (Gutsgebiete) віденського видання 1907 р. (~172 KB)</span>
+    </a>
+  </div>
+
+  <h3>2. Стандартні пакети настільних ГІС — GeoPackage (GPKG · EPSG:4326) і GeoJSON</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-complet.gpkg" download="bukovina-1900-1910-complet.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326 · Багатошаровий</span>
+      <strong>Повний пакет Буковина 1910 (усі 7 шарів)</strong>
+      <span>Містить населені пункти, 11 повітів, межу Герцогства, ієрархію кордонів + RO–UA, річки OSM, залізниці та градусну сітку (~1,5 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-1900-1910.gpkg" download="bukovina-localities-1900-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Населені пункти 1900–1910 (Точки)</strong>
+      <span>Усі 341 населений пункт і передмістя з повними демографічними, конфесійними та п’ятимовними історичними атрибутами (~1,1 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-districts-1910.gpkg" download="bukovina-districts-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Повітові староства 1910 р. (Полігони)</strong>
+      <span>11 політичних повітів Герцогства Буковина з агрегованими підсумками переписів 1900 та 1910 років (~128 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-borders-1910.gpkg" download="bukovina-borders-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Історична ієрархія кордонів і межа RO–UA (Лінії)</strong>
+      <span>Імперський кордон, межа коронного краю, межі повітів і судових округів та сучасний державний кордон (~136 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-outline-1910.gpkg" download="bukovina-outline-1910.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Адміністративний контур Буковини 1910 р. (Полігон)</strong>
+      <span>Зовнішня межа коронного краю, векторизована з геоприв’язаної карти Йона Ністора (~108 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-rivers-railways-osm.gpkg" download="bukovina-rivers-railways-osm.gpkg">
+      <span class="dl-badge dl-gpkg">GPKG · EPSG:4326</span>
+      <strong>Історична гідрографія та залізниці (OSM)</strong>
+      <span>137 об’єднаних водотоків з історичними гідронімами RO/DE та головні залізничні магістралі (~268 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-enriched.geojson" download="bukovina-localities-1900-1910.geojson">
+      <span class="dl-badge dl-geojson">GeoJSON · EPSG:4326</span>
+      <strong>Збагачені населені пункти (GeoJSON RFC 7946)</strong>
+      <span>Сумісний текстовий формат для вебкарт і настільних ГІС (~1,5 MB)</span>
+    </a>
+  </div>
+
+  <h3>3. Хмарні геопросторові формати (GeoParquet 1.1 і PMTiles v3)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/localities.parquet" download="bukovina-localities-1900-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Населені пункти (localities.parquet · EPSG:4326)</strong>
+      <span>Стовпчиковий бінарний формат WKB для прямого читання у браузері через hyparquet або у DuckDB / QGIS (~280 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/districts.parquet" download="bukovina-districts-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Історичні повіти (districts.parquet · EPSG:4326)</strong>
+      <span>Полігони повітів 1910 р. у стисненому форматі Apache Parquet (~44 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/borders.parquet" download="bukovina-borders-1910.parquet">
+      <span class="dl-badge dl-parquet">GeoParquet 1.1</span>
+      <strong>Історичні межі (borders.parquet · EPSG:4326)</strong>
+      <span>Ієрархія адміністративних меж 1910 р. у форматі GeoParquet (~37 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910.pmtiles" download="bukovina-1910.pmtiles">
+      <span class="dl-badge dl-pmtiles">PMTiles v3</span>
+      <strong>Архів векторних тайлів (10 шарів, z=5..13)</strong>
+      <span>Однофайловий архів із безсерверним потоковим завантаженням через HTTP 206 Byte-Range у MapLibre GL JS (~3,8 MB)</span>
+    </a>
+  </div>
+`,
 };
 
 export const IMPLEMENTATION_HTML_BY_LANG = {
@@ -817,6 +1218,132 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
     <strong>Author:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
     <span>· Built for <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+  </div>
+`,
+
+  pl: `
+  <h2>1. Jak powstała aplikacja — architektura i odtwarzalny potok danych</h2>
+  <p>
+    Przekształcenie dwóch zeskanowanych litografii historycznych oraz drukowanych tomów spisowych z lat 1907 i 1916 w bezserwerową (<em>zero-backend</em>) interaktywną aplikację kartograficzną obejmowało sześć odtwarzalnych etapów, udokumentowanych w repozytorium GitHub <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a>:
+  </p>
+  <ol>
+    <li>
+      <strong>Digitalizacja, uzgodnienie i matematyczny audyt spisów (<a href="${GITHUB_SCRIPTS}/build_1910_census.py" target="_blank" rel="noopener noreferrer"><code>build_1910_census.py</code> ↗</a>):</strong>
+      Karty tabelaryczne z dzieła I. E. Torouțiu (1916, s. 61–82 i 121–125) wyrenderowano za pomocą <code>PyMuPDF</code>, zdigitalizowano do struktury relacyjnej i zweryfikowano automatycznie sumami kontrolnymi poziomymi (dla każdej gminy) i pionowymi (dla każdego powiatu), wykrywając i korygując 3 błędy zecerskie z 1916 r. (w tym przestawioną cyfrę tysięcy w <em>Rohoznej</em>). Następnie wszystkie 817 rekordów z <em>Gemeindelexikon 1900</em> (gminy + obszary dworskie <em>Gutsgebiete</em> wraz z <em>Umgangssprache</em> i wyznaniami) połączono w relacji 1:1 (341/341 = 100%) ze skorowidzem z 1910 r.
+    </li>
+    <li>
+      <strong>Transgraniczna lokalizacja przestrzenna i wzbogacenie w 5 językach (<a href="${GITHUB_SCRIPTS}/fetch_osm_data.py" target="_blank" rel="noopener noreferrer"><code>fetch_osm_data.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/spatialize_and_enrich.py" target="_blank" rel="noopener noreferrer"><code>spatialize_and_enrich.py</code> ↗</a>):</strong>
+      Wszystkie 341 ośrodki osadnicze zgeokodowano względem węzłów miejscowości z <strong>OpenStreetMap</strong> (Overpass API) w okręgach Suczawa i Botoszany oraz w obwodzie czerniowieckim, sklasyfikowano według współczesnej przynależności państwowej (<code>149 RO</code> / <code>192 UA</code>) i automatycznie wzbogacono przez API <strong>Wikidata</strong> oraz <strong>Wikipedii (RO / DE / EN / PL / UK)</strong> (ponieważ opisy są pobierane automatycznie z otwartych źródeł, sporadycznie mogą występować nieścisłości).
+    </li>
+    <li>
+      <strong>Habsburska geodezja MGI (Ferro / Paryż), georeferencja i kafle WebP (<a href="${GITHUB_SCRIPTS}/georeference_and_tile.py" target="_blank" rel="noopener noreferrer"><code>georeference_and_tile.py</code> ↗</a>):</strong>
+      Przecięcia siatki kartograficznej (<code>22°30′ … 24°00′ E Paryż × 47°30′ … 48°30′ N</code>) wykryto z dokładnością subpikselową na obu skanach, przetransformowano z austriackiego układu <strong>MGI / Hermannskogel na elipsoidzie Bessela 1841</strong> (<code>EPSG:4312</code>, gdzie <code>λ<sub>Ferro</sub> = λ<sub>Paryż</sub> + 20°00′00″</code>) do <code>EPSG:3857</code> w <code>PyProj</code> i przeprojektowano w <code>Rasterio / GDAL</code> (wielomian II stopnia; RMSE ~372–381 m) do lokalnych piramid kafli <code>WebP</code> dla poziomów powiększenia <code>7–12</code>.
+    </li>
+    <li>
+      <strong>Ekstrakcja historycznych granic i generowanie pakietów <code>PMTiles</code>, <code>GeoParquet</code> i <code>GeoPackage</code> (<a href="${GITHUB_SCRIPTS}/extract_boundaries.py" target="_blank" rel="noopener noreferrer"><code>extract_boundaries.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/build_vector_tiles_and_parquet.py" target="_blank" rel="noopener noreferrer"><code>build_vector_tiles_and_parquet.py</code> ↗</a>):</strong>
+      Pomarańczową wstęgę granicy Bukowiny wydzielono barwnie w przestrzeni RGB, domknięto morfologicznie w <code>SciPy ndimage</code> i zwektoryzowano topologicznie w <code>Shapely</code>. Wraz z poligonami powiatów, historycznie sklasyfikowaną hydrografią OSM (137 rzek), kolejami i współczesną granicą Rumunia–Ukraina wyeksportowano je przez <code>GDAL / OGR 3.11</code> do formatów <strong>PMTiles v3</strong>, <strong>GeoParquet 1.1</strong> i <strong>GeoPackage (GPKG · EPSG:4326)</strong>.
+    </li>
+    <li>
+      <strong>Rekonstrukcja wektorowa w <code>MapLibre GL JS</code>, dynamiczny <code>SVG</code> i wykresy <code>uPlot</code> (<a href="${GITHUB_SCRIPTS}/vectorize_coat_of_arms.py" target="_blank" rel="noopener noreferrer"><code>vectorize_coat_of_arms.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/generate_og_preview.py" target="_blank" rel="noopener noreferrer"><code>generate_og_preview.py</code> ↗</a>, <a href="${GITHUB_REPO}/tree/main/src" target="_blank" rel="noopener noreferrer"><code>src/</code> ↗</a>):</strong>
+      Herb Księstwa Bukowiny (głowa tura i trzy sześcioramienne złote gwiazdy na dwudzielnej błękitno-czerwonej tarczy) zwektoryzowano bezpośrednio z litografii za pomocą krzywych <em>Chaikina</em> do plików <code>stema-ro.svg</code> i <code>stema-de.svg</code>. W przeglądarce <code>hyparquet</code> dekoduje binarnie <code>localities.parquet</code>, silnik <code>Canvas 2D</code> (2x DPR) rysuje 341 diagramów kołowych, a <code>ClassicCartographicFrame</code> wyświetla z płynnością 60 FPS podwójną ramkę stopniową Ferro/Paryż na komputerach, tabletach i smartfonach w 5 językach.
+    </li>
+    <li>
+      <strong>Konteneryzacja Docker i CI/CD (<a href="${GITHUB_REPO}/blob/main/Dockerfile" target="_blank" rel="noopener noreferrer"><code>Dockerfile</code> ↗</a>, <a href="${GITHUB_REPO}/blob/main/nginx.conf" target="_blank" rel="noopener noreferrer"><code>nginx.conf</code> ↗</a>, <a href="${GITHUB_REPO}/blob/main/.github/workflows/ci-cd.yml" target="_blank" rel="noopener noreferrer"><code>ci-cd.yml</code> ↗</a>):</strong>
+      Wieloetapowy obraz Docker (<code>node:22-alpine</code> + <code>pnpm</code> → <code>nginx:1.27-alpine</code>) skonfigurowany z obsługą <code>Accept-Ranges: bytes</code>, nagłówków CORS i typów MIME dla zapytań HTTP <code>206 Partial Content</code> do <code>PMTiles</code> i <code>GeoParquet</code>, wdrażany automatycznie przez GitHub Actions.
+    </li>
+  </ol>
+
+  <h2>2. Wykorzystane technologie Open Source</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Komponent / Biblioteka</th>
+        <th>Rola w architekturze projektu</th>
+        <th>Licencja</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong><a href="https://maplibre.org" target="_blank" rel="noopener noreferrer">MapLibre GL JS v5 ↗</a></strong></td><td>Wektorowy silnik kartograficzny WebGL2 (tryb klasyczny Nistora, podkład Positron, diagramy i interakcja)</td><td>BSD-3-Clause</td></tr>
+      <tr><td><strong><a href="https://docs.protomaps.com/pmtiles/" target="_blank" rel="noopener noreferrer">PMTiles v4 (Protomaps) ↗</a></strong></td><td>Bezserwerowe jednoplikowe archiwum kafli wektorowych przez zapytania HTTP Range (206)</td><td>BSD-3-Clause</td></tr>
+      <tr><td><strong><a href="https://geoparquet.org" target="_blank" rel="noopener noreferrer">GeoParquet 1.1</a> + <a href="https://github.com/hyparam/hyparquet" target="_blank" rel="noopener noreferrer">hyparquet ↗</a></strong></td><td>Skompresowany zapis kolumnowy i bezpośrednie dekodowanie WKB 341 miejscowości w przeglądarce</td><td>Apache-2.0 / MIT</td></tr>
+      <tr><td><strong><a href="https://www.geopackage.org" target="_blank" rel="noopener noreferrer">OGC GeoPackage (GPKG) ↗</a></strong></td><td>Standardowy kontener geoprzestrzenny SQLite (EPSG:4326) dla systemów Desktop GIS</td><td>OGC Open Standard</td></tr>
+      <tr><td><strong><a href="https://github.com/leeoniya/uPlot" target="_blank" rel="noopener noreferrer">uPlot v1.6 ↗</a></strong></td><td>Szybkie interaktywne wykresy Canvas dla dymków, kart miejscowości i porównania powiatów 1900↔1910</td><td>MIT</td></tr>
+      <tr><td><strong><a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a></strong></td><td>Otwarty wektorowy podkład kartograficzny dla trybu nowoczesnego (OpenMapTiles / OSM)</td><td>MIT / ODbL</td></tr>
+      <tr><td><strong><a href="https://vite.dev" target="_blank" rel="noopener noreferrer">Vite v6 ↗</a></strong></td><td>Nowoczesny bundler ESNext i serwer deweloperski</td><td>MIT</td></tr>
+      <tr><td><strong><a href="https://gdal.org" target="_blank" rel="noopener noreferrer">GDAL / OGR 3.11</a> i <a href="https://rasterio.readthedocs.io" target="_blank" rel="noopener noreferrer">Rasterio ↗</a></strong></td><td>Georeferencja wielomianowa MGI, reprojekcja rastrów, kafle WebP oraz eksport PMTiles / GPKG</td><td>MIT / BSD</td></tr>
+      <tr><td><strong><a href="https://geopandas.org" target="_blank" rel="noopener noreferrer">GeoPandas</a>, <a href="https://shapely.readthedocs.io" target="_blank" rel="noopener noreferrer">Shapely</a>, <a href="https://pyproj4.github.io/pyproj/" target="_blank" rel="noopener noreferrer">PyProj</a>, <a href="https://arrow.apache.org/docs/python/" target="_blank" rel="noopener noreferrer">PyArrow ↗</a></strong></td><td>Transformacje geodezyjne Bessela 1841 (Ferro/Paryż → WGS84), topologia wektorowa i zapis GeoParquet</td><td>BSD / Apache-2.0</td></tr>
+      <tr><td><strong><a href="https://scipy.org" target="_blank" rel="noopener noreferrer">SciPy</a>, <a href="https://python-pillow.org" target="_blank" rel="noopener noreferrer">Pillow</a> i <a href="https://pymupdf.readthedocs.io" target="_blank" rel="noopener noreferrer">PyMuPDF ↗</a></strong></td><td>Detekcja siatki, segmentacja barwna/morfologiczna (herb SVG i granice) oraz renderowanie PDF</td><td>BSD / MIT / AGPL</td></tr>
+      <tr><td><strong><a href="https://www.docker.com" target="_blank" rel="noopener noreferrer">Docker</a> i <a href="https://nginx.org" target="_blank" rel="noopener noreferrer">Nginx 1.27 Alpine ↗</a></strong></td><td>Wieloetapowa konteneryzacja i statyczny serwer HTTP z obsługą Byte-Range i kompresji</td><td>Apache-2.0 / BSD-2</td></tr>
+    </tbody>
+  </table>
+
+  <div class="author-credit-box">
+    <strong>Autor:</strong>
+    <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
+    <span>· Projekt zrealizowany dla <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+  </div>
+`,
+
+  uk: `
+  <h2>1. Як створено застосунок — архітектура та відтворюваний конвеєр даних</h2>
+  <p>
+    Перетворення двох відсканованих історичних літографій і друкованих статистичних збірників 1907 та 1916 років на безсерверний (<em>zero-backend</em>) інтерактивний картографічний вебзастосунок охопило шість відтворюваних етапів, повністю відкритих у репозиторії GitHub <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a>:
+  </p>
+  <ol>
+    <li>
+      <strong>Оцифрування, узгодження та математичний аудит переписів (<a href="${GITHUB_SCRIPTS}/build_1910_census.py" target="_blank" rel="noopener noreferrer"><code>build_1910_census.py</code> ↗</a>):</strong>
+      Табличні сторінки з книги І. Е. Тороуціу (1916, с. 61–82 та 121–125) відрендерено за допомогою <code>PyMuPDF</code>, оцифровано в реляційну структуру й автоматично перевірено горизонтальними (по кожній громаді) та вертикальними (по кожному повіту) контрольними сумами, що дозволило виявити і виправити 3 друкарські помилки 1916 р. (зокрема переставлену цифру тисяч у <em>Рогозні</em>). Далі всі 817 первинних записів <em>Gemeindelexikon 1900</em> (громади + фільварки <em>Gutsgebiete</em> включно з <em>Umgangssprache</em> та конфесіями) агреговано і зв’язано 1-до-1 (341/341 = 100%) із номенклатурою 1910 року.
+    </li>
+    <li>
+      <strong>Транскордонна просторова прив’язка та п’ятимовне енциклопедичне збагачення (<a href="${GITHUB_SCRIPTS}/fetch_osm_data.py" target="_blank" rel="noopener noreferrer"><code>fetch_osm_data.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/spatialize_and_enrich.py" target="_blank" rel="noopener noreferrer"><code>spatialize_and_enrich.py</code> ↗</a>):</strong>
+      Усі 341 центри поселень геокодовано за вузлами населених пунктів <strong>OpenStreetMap</strong> (через Overpass API) у Чернівецькій області та повітах Сучава і Ботошань, класифіковано за сучасною державною належністю (<code>149 RO</code> / <code>192 UA</code>) і автоматично доповнено через API <strong>Wikidata</strong> та <strong>Вікіпедії (UK / RO / DE / EN / PL)</strong> (оскільки енциклопедичні анотації завантажуються автоматично з відкритих джерел, подекуди можливі окремі неточності).
+    </li>
+    <li>
+      <strong>Габсбурзька геодезія MGI (Ферро / Париж), геоприв’язка та статичні тайли WebP (<a href="${GITHUB_SCRIPTS}/georeference_and_tile.py" target="_blank" rel="noopener noreferrer"><code>georeference_and_tile.py</code> ↗</a>):</strong>
+      Перетини градусної сітки (<code>22°30′ … 24°00′ сх. д. Парижа × 47°30′ … 48°30′ пн. ш.</code>) визначено із субпіксельною точністю на обох сканах, трансформовано з австрійського датуму <strong>MGI / Hermannskogel на еліпсоїді Бесселя 1841</strong> (<code>EPSG:4312</code>, де <code>λ<sub>Ферро</sub> = λ<sub>Париж</sub> + 20°00′00″</code>) у <code>EPSG:3857</code> через <code>PyProj</code> і перепроєктовано за допомогою <code>Rasterio / GDAL</code> (поліном 2-го порядку; RMSE ~372–381 м) у локальні піраміди тайлів <code>WebP</code> для рівнів масштабування <code>7–12</code>.
+    </li>
+    <li>
+      <strong>Виділення історичних кордонів і побудова пакетів <code>PMTiles</code>, <code>GeoParquet</code> та <code>GeoPackage</code> (<a href="${GITHUB_SCRIPTS}/extract_boundaries.py" target="_blank" rel="noopener noreferrer"><code>extract_boundaries.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/build_vector_tiles_and_parquet.py" target="_blank" rel="noopener noreferrer"><code>build_vector_tiles_and_parquet.py</code> ↗</a>):</strong>
+      Помаранчеву смугу межі Буковини колірно сегментовано в просторі RGB, морфологічно замкнено через <code>SciPy ndimage</code> і топологічно векторизовано у <code>Shapely</code>. Разом із полігонами повітів, історично класифікованою гідрографією OSM (137 річок), залізницями та сучасним державним кордоном Румунія–Україна шари експортовано через <code>GDAL / OGR 3.11</code> у формати <strong>PMTiles v3</strong>, <strong>GeoParquet 1.1</strong> і <strong>GeoPackage (GPKG · EPSG:4326)</strong>.
+    </li>
+    <li>
+      <strong>Векторна реконструкція у <code>MapLibre GL JS</code>, динамічний <code>SVG</code> і графіки <code>uPlot</code> (<a href="${GITHUB_SCRIPTS}/vectorize_coat_of_arms.py" target="_blank" rel="noopener noreferrer"><code>vectorize_coat_of_arms.py</code> ↗</a>, <a href="${GITHUB_SCRIPTS}/generate_og_preview.py" target="_blank" rel="noopener noreferrer"><code>generate_og_preview.py</code> ↗</a>, <a href="${GITHUB_REPO}/tree/main/src" target="_blank" rel="noopener noreferrer"><code>src/</code> ↗</a>):</strong>
+      Герб Герцогства Буковина (голова тура і три шестипроменеві золоті зірки на розсіченому синьо-червоному щиті) векторизовано безпосередньо з літографії за допомогою кривих <em>Чайкіна</em> у масштабовані файли <code>stema-ro.svg</code> і <code>stema-de.svg</code>. У браузері <code>hyparquet</code> декодує бінарний <code>localities.parquet</code>, генератор <code>Canvas 2D</code> (2x DPR) будує 341 секторну діаграму, а <code>ClassicCartographicFrame</code> із частотою 60 FPS відтворює подвійну градусну рамку Ферро/Париж на комп’ютерах, планшетах і смартфонах п’ятьма мовами.
+    </li>
+    <li>
+      <strong>Контейнеризація Docker і CI/CD (<a href="${GITHUB_REPO}/blob/main/Dockerfile" target="_blank" rel="noopener noreferrer"><code>Dockerfile</code> ↗</a>, <a href="${GITHUB_REPO}/blob/main/nginx.conf" target="_blank" rel="noopener noreferrer"><code>nginx.conf</code> ↗</a>, <a href="${GITHUB_REPO}/blob/main/.github/workflows/ci-cd.yml" target="_blank" rel="noopener noreferrer"><code>ci-cd.yml</code> ↗</a>):</strong>
+      Багатоетапна збірка Docker (<code>node:22-alpine</code> + <code>pnpm</code> → <code>nginx:1.27-alpine</code>) із підтримкою <code>Accept-Ranges: bytes</code>, заголовків CORS і спеціальних MIME-типів для запитів HTTP <code>206 Partial Content</code> до <code>PMTiles</code> та <code>GeoParquet</code>, з автоматичним розгортанням через GitHub Actions.
+    </li>
+  </ol>
+
+  <h2>2. Використані технології з відкритим кодом</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Компонент / Бібліотека</th>
+        <th>Роль в архітектурі проєкту</th>
+        <th>Ліцензія</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong><a href="https://maplibre.org" target="_blank" rel="noopener noreferrer">MapLibre GL JS v5 ↗</a></strong></td><td>Векторний картографічний рушій WebGL2 (класичний режим Ністора, сучасна основа Positron, діаграми та взаємодія)</td><td>BSD-3-Clause</td></tr>
+      <tr><td><strong><a href="https://docs.protomaps.com/pmtiles/" target="_blank" rel="noopener noreferrer">PMTiles v4 (Protomaps) ↗</a></strong></td><td>Безсерверний однофайловий архів векторних тайлів через запити HTTP Range (206)</td><td>BSD-3-Clause</td></tr>
+      <tr><td><strong><a href="https://geoparquet.org" target="_blank" rel="noopener noreferrer">GeoParquet 1.1</a> + <a href="https://github.com/hyparam/hyparquet" target="_blank" rel="noopener noreferrer">hyparquet ↗</a></strong></td><td>Стиснене стовпчикове зберігання та пряме декодування WKB 341 населеного пункту у браузері</td><td>Apache-2.0 / MIT</td></tr>
+      <tr><td><strong><a href="https://www.geopackage.org" target="_blank" rel="noopener noreferrer">OGC GeoPackage (GPKG) ↗</a></strong></td><td>Стандартизований геопросторовий контейнер SQLite (EPSG:4326) для настільних ГІС</td><td>OGC Open Standard</td></tr>
+      <tr><td><strong><a href="https://github.com/leeoniya/uPlot" target="_blank" rel="noopener noreferrer">uPlot v1.6 ↗</a></strong></td><td>Надшвидкі інтерактивні графіки Canvas для підказок, карток поселень і огляду повітів 1900↔1910</td><td>MIT</td></tr>
+      <tr><td><strong><a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a></strong></td><td>Відкрита векторна картографічна основа для сучасного режиму (схема OpenMapTiles / OSM)</td><td>MIT / ODbL</td></tr>
+      <tr><td><strong><a href="https://vite.dev" target="_blank" rel="noopener noreferrer">Vite v6 ↗</a></strong></td><td>Сучасний бандлер ESNext і швидкий сервер розробки</td><td>MIT</td></tr>
+      <tr><td><strong><a href="https://gdal.org" target="_blank" rel="noopener noreferrer">GDAL / OGR 3.11</a> та <a href="https://rasterio.readthedocs.io" target="_blank" rel="noopener noreferrer">Rasterio ↗</a></strong></td><td>Поліноміальна геоприв’язка MGI, перепроєктування растрів, тайли WebP та експорт PMTiles / GPKG</td><td>MIT / BSD</td></tr>
+      <tr><td><strong><a href="https://geopandas.org" target="_blank" rel="noopener noreferrer">GeoPandas</a>, <a href="https://shapely.readthedocs.io" target="_blank" rel="noopener noreferrer">Shapely</a>, <a href="https://pyproj4.github.io/pyproj/" target="_blank" rel="noopener noreferrer">PyProj</a>, <a href="https://arrow.apache.org/docs/python/" target="_blank" rel="noopener noreferrer">PyArrow ↗</a></strong></td><td>Геодезичні перетворення Бесселя 1841 (Ферро/Париж → WGS84), векторна топологія і GeoParquet</td><td>BSD / Apache-2.0</td></tr>
+      <tr><td><strong><a href="https://scipy.org" target="_blank" rel="noopener noreferrer">SciPy</a>, <a href="https://python-pillow.org" target="_blank" rel="noopener noreferrer">Pillow</a> та <a href="https://pymupdf.readthedocs.io" target="_blank" rel="noopener noreferrer">PyMuPDF ↗</a></strong></td><td>Субпіксельне розпізнавання сітки, колірна/морфологічна сегментація (герб SVG і межі) та рендеринг PDF</td><td>BSD / MIT / AGPL</td></tr>
+      <tr><td><strong><a href="https://www.docker.com" target="_blank" rel="noopener noreferrer">Docker</a> та <a href="https://nginx.org" target="_blank" rel="noopener noreferrer">Nginx 1.27 Alpine ↗</a></strong></td><td>Багатоетапна контейнеризація та статичний HTTP-сервер із підтримкою Byte-Range і стиснення</td><td>Apache-2.0 / BSD-2</td></tr>
+    </tbody>
+  </table>
+
+  <div class="author-credit-box">
+    <strong>Автор:</strong>
+    <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
+    <span>· Проєкт створено для <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
   </div>
 `,
 };

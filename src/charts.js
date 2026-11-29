@@ -92,7 +92,8 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
 
   const maxVal = Math.max(...y1900, ...y1910, 10);
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#9ca3af', '#c2410c'] });
-  const grpLbl = lang === 'de' ? 'Gruppe' : (lang === 'en' ? 'Group' : 'Grup');
+  const grpLblMap = { ro: 'Grup', de: 'Gruppe', en: 'Group', pl: 'Grupa', uk: 'Група' };
+  const grpLbl = grpLblMap[lang] || 'Grup';
 
   const opts = {
     width,
@@ -141,14 +142,14 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
   const mLng = useMetro ? loc.cernauti_metro_lang1900 : null;
 
   const cats = [
-    { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  eth: mEth ? mEth.romani : loc.romani_1900,     umg: mLng ? mLng.lang1900_romanian : loc.lang1900_romanian },
-    { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', eth: mEth ? mEth.ruteni : loc.ruteni_1900,     umg: mLng ? mLng.lang1900_ruthenian : loc.lang1900_ruthenian },
-    { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', eth: mEth ? mEth.hutani : loc.hutani_1900,     umg: 0 },
-    { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    eth: mEth ? mEth.evrei : loc.evrei_1900,       umg: 0 },
-    { ro: 'Germană',  de: 'Deutsch', en: 'German',  eth: mEth ? mEth.germani : loc.germani_1900,   umg: mLng ? mLng.lang1900_german : loc.lang1900_german },
-    { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  eth: mEth ? mEth.poloni : loc.poloni_1900,     umg: mLng ? mLng.lang1900_polish : loc.lang1900_polish },
-    { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   eth: mEth ? mEth.maghiari : loc.maghiari_1900, umg: mLng ? mLng.lang1900_magyar : loc.lang1900_magyar },
-    { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  eth: mEth ? mEth.lipoveni : loc.lipoveni_1900, umg: 0 },
+    { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  pl: 'Rumuń.',  uk: 'Румун.',  eth: mEth ? mEth.romani : loc.romani_1900,     umg: mLng ? mLng.lang1900_romanian : loc.lang1900_romanian },
+    { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', pl: 'Rusiń.',  uk: 'Русин.',  eth: mEth ? mEth.ruteni : loc.ruteni_1900,     umg: mLng ? mLng.lang1900_ruthenian : loc.lang1900_ruthenian },
+    { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', pl: 'Huculi',  uk: 'Гуцули',  eth: mEth ? mEth.hutani : loc.hutani_1900,     umg: 0 },
+    { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    pl: 'Żydzi',   uk: 'Євреї',   eth: mEth ? mEth.evrei : loc.evrei_1900,       umg: 0 },
+    { ro: 'Germană',  de: 'Deutsch', en: 'German',  pl: 'Niem.',   uk: 'Нім.',    eth: mEth ? mEth.germani : loc.germani_1900,   umg: mLng ? mLng.lang1900_german : loc.lang1900_german },
+    { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  pl: 'Polska',  uk: 'Польс.',  eth: mEth ? mEth.poloni : loc.poloni_1900,     umg: mLng ? mLng.lang1900_polish : loc.lang1900_polish },
+    { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   pl: 'Węgier.', uk: 'Угор.',   eth: mEth ? mEth.maghiari : loc.maghiari_1900, umg: mLng ? mLng.lang1900_magyar : loc.lang1900_magyar },
+    { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  pl: 'Lipow.',  uk: 'Липов.',  eth: mEth ? mEth.lipoveni : loc.lipoveni_1900, umg: 0 },
   ].filter((c) => c.eth > 0 || c.umg > 0);
 
   if (cats.length === 0) return null;
@@ -163,9 +164,21 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
   const maxVal = Math.max(...yEth, ...yUmg, 10);
 
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#2563eb', '#df5643'] });
-  const catLbl = lang === 'de' ? 'Kategorie' : (lang === 'en' ? 'Category' : 'Categorie');
-  const s1Lbl = lang === 'de' ? 'Umgangssprache (1900)' : (lang === 'en' ? 'Official Lang. (1900)' : 'Limba oficială (1900)');
-  const s2Lbl = lang === 'de' ? 'Ethnographisch (1900)' : (lang === 'en' ? 'Ethnographic (1900)' : 'Etnografic (1900)');
+  const catLbl = ({ ro: 'Categorie', de: 'Kategorie', en: 'Category', pl: 'Kategoria', uk: 'Категорія' })[lang] || 'Categorie';
+  const s1Lbl = ({
+    ro: 'Limba oficială (1900)',
+    de: 'Umgangssprache (1900)',
+    en: 'Official Lang. (1900)',
+    pl: 'Język urzędowy (1900)',
+    uk: 'Розмовна мова (1900)',
+  })[lang] || 'Limba oficială (1900)';
+  const s2Lbl = ({
+    ro: 'Etnografic (1900)',
+    de: 'Ethnographisch (1900)',
+    en: 'Ethnographic (1900)',
+    pl: 'Etnograficznie (1900)',
+    uk: 'Етнографічно (1900)',
+  })[lang] || 'Etnografic (1900)';
 
   const opts = {
     width,
@@ -213,11 +226,11 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
   const mRel = useMetro ? loc.cernauti_metro_rel1900 : null;
 
   const shortMap = {
-    rel1900_orthodox: { ro: 'Ortodocși', de: 'Orthod.', en: 'Orthodox' },
-    rel1900_greek_catholic: { ro: 'Gr.-Cat.', de: 'Gr.-Kath.', en: 'Gr.-Cath.' },
-    evrei_1900: { ro: 'Mozaici', de: 'Israelit.', en: 'Jewish' },
-    rel1900_rom_cath_only: { ro: 'Rom.-Cat.', de: 'Röm.-K.', en: 'Rom.-Cath.' },
-    rel1900_other_est: { ro: 'Evang./Lip.', de: 'Ev./Lip.', en: 'Luth./Lip.' },
+    rel1900_orthodox: { ro: 'Ortodocși', de: 'Orthod.', en: 'Orthodox', pl: 'Prawosł.', uk: 'Правосл.' },
+    rel1900_greek_catholic: { ro: 'Gr.-Cat.', de: 'Gr.-Kath.', en: 'Gr.-Cath.', pl: 'Gr.-kat.', uk: 'Гр.-кат.' },
+    evrei_1900: { ro: 'Mozaici', de: 'Israelit.', en: 'Jewish', pl: 'Mojżesz.', uk: 'Іудеї' },
+    rel1900_rom_cath_only: { ro: 'Rom.-Cat.', de: 'Röm.-K.', en: 'Rom.-Cath.', pl: 'Rzym.-kat.', uk: 'Рим.-кат.' },
+    rel1900_other_est: { ro: 'Evang./Lip.', de: 'Ev./Lip.', en: 'Luth./Lip.', pl: 'Ewang./Lip.', uk: 'Єванг./Лип.' },
   };
 
   const items = CONFESSION_1900_GROUPS.map((g) => ({
@@ -260,8 +273,14 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
     },
   };
 
-  const confLbl = lang === 'de' ? 'Konfession' : (lang === 'en' ? 'Confession' : 'Confesiune');
-  const adhLbl = lang === 'de' ? 'Gläubige (1900)' : (lang === 'en' ? 'Adherents (1900)' : 'Credincioși (1900)');
+  const confLbl = ({ ro: 'Confesiune', de: 'Konfession', en: 'Confession', pl: 'Wyznanie', uk: 'Конфесія' })[lang] || 'Confesiune';
+  const adhLbl = ({
+    ro: 'Credincioși (1900)',
+    de: 'Gläubige (1900)',
+    en: 'Adherents (1900)',
+    pl: 'Wierni (1900)',
+    uk: 'Віряни (1900)',
+  })[lang] || 'Credincioși (1900)';
 
   const opts = {
     width,
@@ -305,7 +324,7 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
   const y1900 = sorted.map((d) => d.total_1900);
   const y1910 = sorted.map((d) => d.total_1910);
   const maxChars = width < 440 ? 4 : (width < 640 ? 6 : 10);
-  const nameKey = lang === 'de' ? 'name_de' : (lang === 'en' ? 'name_en' : 'name_ro');
+  const nameKey = ({ ro: 'name_ro', de: 'name_de', en: 'name_en', pl: 'name_pl', uk: 'name_uk' })[lang] || 'name_ro';
   const labels = sorted.map((d) => {
     const raw = (d[nameKey] || d.name_ro).replace(/\s*\([^)]*\)/g, '');
     return raw.length > maxChars ? `${raw.slice(0, maxChars - 1)}.` : raw;
@@ -318,9 +337,21 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
     xAxis.font = '600 9px "Public Sans", system-ui, sans-serif';
   }
 
-  const distLbl = lang === 'de' ? 'Bezirk' : (lang === 'en' ? 'District' : 'Căpitănie');
-  const c1900Lbl = lang === 'de' ? 'Volkszählung 1900' : (lang === 'en' ? '1900 Census' : 'Recensământ 1900');
-  const c1910Lbl = lang === 'de' ? 'Volkszählung 1910' : (lang === 'en' ? '1910 Census' : 'Recensământ 1910');
+  const distLbl = ({ ro: 'Căpitănie', de: 'Bezirk', en: 'District', pl: 'Powiat', uk: 'Повіт' })[lang] || 'Căpitănie';
+  const c1900Lbl = ({
+    ro: 'Recensământ 1900',
+    de: 'Volkszählung 1900',
+    en: '1900 Census',
+    pl: 'Spis 1900',
+    uk: 'Перепис 1900',
+  })[lang] || 'Recensământ 1900';
+  const c1910Lbl = ({
+    ro: 'Recensământ 1910',
+    de: 'Volkszählung 1910',
+    en: '1910 Census',
+    pl: 'Spis 1910',
+    uk: 'Перепис 1910',
+  })[lang] || 'Recensământ 1910';
 
   const opts = {
     width,

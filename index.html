@@ -22,6 +22,8 @@
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:locale:alternate" content="de_AT" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="uk_UA" />
   <meta property="og:url" content="https://bucovina-1910.geo-spatial.org/" />
   <meta property="og:title" content="Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă | geo-spatial.org" />
   <meta property="og:description" content="Reconstituire cartografică 100% vectorială a celor 341 de localități bucovinene la 1900 și 1910, cu diagrame interactive, hărți originale georeferențiate, studiu istoric și date deschise." />
@@ -52,7 +54,7 @@
     "image": "https://bucovina-1910.geo-spatial.org/og-preview.jpg",
     "description": "Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910.",
     "applicationCategory": "CartographyApplication",
-    "inLanguage": ["ro", "de", "en"],
+    "inLanguage": ["ro", "de", "en", "pl", "uk"],
     "author": {
       "@type": "Person",
       "name": "Vasile Crăciunescu",
@@ -132,10 +134,15 @@
       <button type="button" id="mobile-btn-mode" class="mob-chip-btn is-classic" aria-label="Comută între harta clasică Nistor și harta modernă Positron">
         <span id="mobile-lbl-mode">Clasic</span>
       </button>
-      <div class="mob-lang-seg" role="group" id="mob-lang-group" aria-label="Limba aplicației">
-        <button type="button" id="mob-lang-ro" class="mob-lang-seg-btn is-active" aria-pressed="true" title="Română">RO</button>
-        <button type="button" id="mob-lang-de" class="mob-lang-seg-btn" aria-pressed="false" title="Deutsch">DE</button>
-        <button type="button" id="mob-lang-en" class="mob-lang-seg-btn" aria-pressed="false" title="English">EN</button>
+      <div class="mob-lang-select-wrap">
+        <label for="mobile-select-lang" class="sr-only">Limba aplicației</label>
+        <select id="mobile-select-lang" class="mobile-lang-select" aria-label="Limba aplicației">
+          <option value="ro">RO</option>
+          <option value="de">DE</option>
+          <option value="en">EN</option>
+          <option value="pl">PL</option>
+          <option value="uk">UA</option>
+        </select>
       </div>
     </header>
 
@@ -150,6 +157,8 @@
         <button type="button" id="btn-lang-ro" class="seg-btn is-active" aria-pressed="true" title="Afișează întreaga aplicație și harta în limba română (ediția originală 1:300.000)">RO</button>
         <button type="button" id="btn-lang-de" class="seg-btn" aria-pressed="false" title="Gesamte Anwendung und Karte auf Deutsch anzeigen (Originalausgabe 1:350.000)">DE</button>
         <button type="button" id="btn-lang-en" class="seg-btn" aria-pressed="false" title="Display the entire application in English (editorial translation; original plates were RO & DE)">EN</button>
+        <button type="button" id="btn-lang-pl" class="seg-btn" aria-pressed="false" title="Wyświetl całą aplikację w języku polskim (tłumaczenie redakcyjne; oryginalne plansze: RO i DE)">PL</button>
+        <button type="button" id="btn-lang-uk" class="seg-btn" aria-pressed="false" title="Відобразити весь застосунок українською мовою (редакційний переклад; оригінальні аркуші: RO та DE)">UA</button>
       </div>
 
       <div class="dock-select-wrap">
@@ -222,6 +231,10 @@
           <label class="switch-row">
             <span id="lbl-labels">Afișează denumirile (localități & țări)</span>
             <input type="checkbox" id="sw-labels" switch checked />
+          </label>
+          <label class="switch-row drawer-desktop-only" id="row-sw-cartouches">
+            <span id="lbl-cartouches">Cartușe și legendă</span>
+            <input type="checkbox" id="sw-cartouches" switch checked />
           </label>
           <label class="switch-row">
             <span id="lbl-admin-borders">Limite administrative (1910)</span>

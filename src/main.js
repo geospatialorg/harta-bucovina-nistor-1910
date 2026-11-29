@@ -44,13 +44,15 @@ const BUKOVINA_BOUNDS = [
 
 function detectInitialLanguage() {
   try {
-    const qLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    let qLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    if (qLang === 'ua') qLang = 'uk';
     if (qLang && SUPPORTED_LANGS.includes(qLang)) return qLang;
   } catch {
     // ignore URL errors
   }
   try {
-    const saved = localStorage.getItem('bukovina1910_lang')?.toLowerCase();
+    let saved = localStorage.getItem('bukovina1910_lang')?.toLowerCase();
+    if (saved === 'ua') saved = 'uk';
     if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
   } catch {
     // ignore storage errors
@@ -60,7 +62,7 @@ function detectInitialLanguage() {
 
 const state = {
   mapMode: 'classic',               // 'classic' | 'modern'
-  lang: detectInitialLanguage(),    // 'ro' | 'de' | 'en'
+  lang: detectInitialLanguage(),    // 'ro' | 'de' | 'en' | 'pl' | 'uk'
   viewMode: 'nistor_1910',          // see VIEW_MODES
   selectedEthnics: new Set(),       // multi-select ethnic/group filter!
   modernLegendCollapsed: false,
@@ -72,6 +74,7 @@ const state = {
   expandSuburbs: false,
   showPies: true,
   showLabels: true,
+  showCartouches: true,
   showAdminBorders: true,
   showRivers: true,
   selectedLocalityId: null,
@@ -95,22 +98,22 @@ const isSheetLayout = () => window.innerWidth < 900;
 const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 
 const getLocDistrict = (loc, lang = state.lang) => (
-  lang === 'de' ? loc.district_de : (lang === 'en' ? loc.district_en : loc.district_ro)
+  ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk })[lang] || loc.district_ro
 );
 const getLocAdmin = (loc, lang = state.lang) => (
-  lang === 'de' ? loc.admin_today_de : (lang === 'en' ? loc.admin_today_en : loc.admin_today_ro)
+  ({ ro: loc.admin_today_ro, de: loc.admin_today_de, en: loc.admin_today_en, pl: loc.admin_today_pl, uk: loc.admin_today_uk })[lang] || loc.admin_today_ro
 );
 const getLocHistory = (loc, lang = state.lang) => (
-  lang === 'de' ? loc.history_de : (lang === 'en' ? loc.history_en : loc.history_ro)
+  ({ ro: loc.history_ro, de: loc.history_de, en: loc.history_en, pl: loc.history_pl, uk: loc.history_uk })[lang] || loc.history_ro
 );
 const getLocWikiUrl = (loc, lang = state.lang) => (
-  lang === 'de' ? loc.wikipedia_url_de : (lang === 'en' ? loc.wikipedia_url_en : loc.wikipedia_url)
+  ({ ro: loc.wikipedia_url, de: loc.wikipedia_url_de, en: loc.wikipedia_url_en, pl: loc.wikipedia_url_pl, uk: loc.wikipedia_url_uk })[lang] || loc.wikipedia_url
 );
 const getVmDesc = (vm, lang = state.lang) => (
-  lang === 'de' ? vm.desc_de : (lang === 'en' ? vm.desc_en : vm.desc_ro)
+  ({ ro: vm.desc_ro, de: vm.desc_de, en: vm.desc_en, pl: vm.desc_pl, uk: vm.desc_uk })[lang] || vm.desc_ro
 );
 const getNeighborField = (lang = state.lang) => (
-  lang === 'de' ? 'label_de' : (lang === 'en' ? 'label_en' : 'label_ro')
+  ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk' })[lang] || 'label_ro'
 );
 
 function syncInitialLoaderTexts() {
@@ -575,17 +578,17 @@ async function initApp() {
     },
   });
 
-  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN)
+  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN / PL / UK)
   map.addSource('neighbor-labels-pts', {
     type: 'geojson',
     data: {
       type: 'FeatureCollection',
       features: [
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', angle: -34 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', angle: 36 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', angle: 55 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', angle: -24 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', angle: -86 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', label_pl: 'G  A  L  I  C  J  A', label_uk: 'Г  А  Л  И  Ч  И  Н  А', angle: -34 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', label_pl: 'B E S A R A B I A', label_uk: 'Б Е С С А Р А Б І Я', angle: 36 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', angle: 55 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', angle: -24 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', label_pl: 'W  Ę  G  R  Y', label_uk: 'У  Г  О  Р  Щ  И  Н  А', angle: -86 } },
       ],
     },
   });
@@ -687,6 +690,7 @@ async function initApp() {
     onToggleEthnicGroup: (key) => toggleEthnicFilter(key),
   });
   classicFrame.setLanguage(state.lang);
+  classicFrame.setCartouchesVisible(state.showCartouches);
 
   // 5. Wire UI Controls, Hovercards, Click Inspector, Explorer Modal & Sortable Table
   initExplorerModal();
@@ -782,11 +786,10 @@ function syncLangButtons(lang) {
       dBtn.classList.toggle('is-active', isAct);
       dBtn.setAttribute('aria-pressed', String(isAct));
     }
-    const mBtn = document.getElementById(`mob-lang-${code}`);
-    if (mBtn) {
-      mBtn.classList.toggle('is-active', isAct);
-      mBtn.setAttribute('aria-pressed', String(isAct));
-    }
+  }
+  const mobLangSel = document.getElementById('mobile-select-lang');
+  if (mobLangSel) {
+    mobLangSel.value = lang;
   }
 }
 
@@ -849,9 +852,13 @@ function updateUITexts() {
   const btnRo = document.getElementById('btn-lang-ro');
   const btnDe = document.getElementById('btn-lang-de');
   const btnEn = document.getElementById('btn-lang-en');
+  const btnPl = document.getElementById('btn-lang-pl');
+  const btnUk = document.getElementById('btn-lang-uk');
   if (btnRo) btnRo.title = t.langBtnTitleRo;
   if (btnDe) btnDe.title = t.langBtnTitleDe;
   if (btnEn) btnEn.title = t.langBtnTitleEn;
+  if (btnPl) btnPl.title = t.langBtnTitlePl;
+  if (btnUk) btnUk.title = t.langBtnTitleUk;
 
   const drawerToggleBtn = document.getElementById('btn-toggle-drawer');
   if (drawerToggleBtn) {
@@ -918,7 +925,7 @@ function updateUITexts() {
   setAria('mobile-top-bar', t.ariaMobTopBar);
   setAria('mobile-bottom-bar', t.ariaMobBotBar);
   setAria('dock-lang-group', t.ariaLangGroup);
-  setAria('mob-lang-group', t.ariaLangGroup);
+  setAria('mobile-select-lang', t.ariaLangGroup);
   setAria('select-view-mode', t.ariaViewSelect);
   setAria('mobile-select-view-mode', t.ariaViewSelect);
   setAria('control-drawer', t.ariaDrawer);
@@ -958,6 +965,7 @@ function updateUITexts() {
   setTxt('lbl-suburbs', t.suburbsToggle);
   setTxt('lbl-pies', t.piesToggle);
   setTxt('lbl-labels', t.labelsToggle);
+  setTxt('lbl-cartouches', t.cartouchesToggle);
   setTxt('lbl-admin-borders', t.adminBordersToggle);
   setTxt('lbl-rivers', t.riversToggle);
 
@@ -1122,7 +1130,7 @@ function renderDrawerEthnicGrid() {
 function renderModernLegend() {
   const panel = document.getElementById('modern-legend-panel');
   if (!panel) return;
-  if (state.mapMode === 'classic') {
+  if (state.mapMode === 'classic' || !state.showCartouches) {
     panel.hidden = true;
     return;
   }
@@ -1294,9 +1302,14 @@ function renderMobileLegendSheet() {
 
   const t = I18N[state.lang];
   const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
-  const scaleLabel = state.lang === 'de'
-    ? 'Maßstab 1:350.000'
-    : (state.lang === 'en' ? 'Scale 1:300,000' : 'Scara 1:300.000');
+  const scaleByLang = {
+    ro: 'Scara 1:300.000',
+    de: 'Maßstab 1:350.000',
+    en: 'Scale 1:300,000',
+    pl: 'Skala 1:300 000',
+    uk: 'Масштаб 1:300 000',
+  };
+  const scaleLabel = scaleByLang[state.lang] || scaleByLang.ro;
   if (subEl) {
     subEl.textContent = `${vm[state.lang]} · ${scaleLabel}`;
   }
@@ -1304,11 +1317,14 @@ function renderMobileLegendSheet() {
   const palette = getActivePaletteForMode(state.viewMode);
   const hasFilter = state.selectedEthnics.size > 0;
   const coatSrc = state.lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
-  const bannerTitle = state.lang === 'de'
-    ? 'ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (I. Nistor)'
-    : (state.lang === 'en'
-      ? 'ETHNOGRAPHIC MAP OF BUKOVINA (I. Nistor · 1910)'
-      : 'HARTA ETNOGRAFICĂ A BUCOVINEI (I. Nistor · 1910)');
+  const bannerTitleByLang = {
+    ro: 'HARTA ETNOGRAFICĂ A BUCOVINEI (I. Nistor · 1910)',
+    de: 'ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (I. Nistor)',
+    en: 'ETHNOGRAPHIC MAP OF BUKOVINA (I. Nistor · 1910)',
+    pl: 'MAPA ETNOGRAFICZNA BUKOWINY (I. Nistor · 1910)',
+    uk: 'ЕТНОГРАФІЧНА КАРТА БУКОВИНИ (І. Ністор · 1910)',
+  };
+  const bannerTitle = bannerTitleByLang[state.lang] || bannerTitleByLang.ro;
 
   let specialModeHtml = '';
   if (state.viewMode === 'compare_1900_1910') {
@@ -1428,8 +1444,10 @@ function initControlsUI() {
 
   for (const code of SUPPORTED_LANGS) {
     document.getElementById(`btn-lang-${code}`)?.addEventListener('click', () => setLanguage(code));
-    document.getElementById(`mob-lang-${code}`)?.addEventListener('click', () => setLanguage(code));
   }
+  document.getElementById('mobile-select-lang')?.addEventListener('change', (e) => {
+    setLanguage(e.target.value);
+  });
 
   document.getElementById('select-view-mode').addEventListener('change', (e) => {
     applyViewModeSelection(e.target.value);
@@ -1603,6 +1621,12 @@ function initControlsUI() {
     state.showLabels = e.target.checked;
     syncLayerVisibilities();
     if (!state.showPies && !state.showLabels) hideHoverCard();
+  });
+
+  document.getElementById('sw-cartouches')?.addEventListener('change', (e) => {
+    state.showCartouches = e.target.checked;
+    if (classicFrame) classicFrame.setCartouchesVisible(state.showCartouches);
+    renderModernLegend();
   });
 
   document.getElementById('sw-admin-borders').addEventListener('change', (e) => {
@@ -2358,7 +2382,7 @@ function populateSortableTable() {
     tr.dataset.id = l.id;
     tr.dataset.district = l.district_code;
     tr.dataset.country = l.country_today;
-    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.district_ro} ${l.district_de} ${l.district_en}`.toLowerCase();
+    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk}`.toLowerCase();
 
     const magLip = l.maghiari_1910 + l.lipoveni_1910;
     const pct = l.pop_pct_change_1900_1910;

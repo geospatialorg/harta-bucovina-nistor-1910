@@ -78,6 +78,8 @@ export async function loadAppDatasets() {
       district_ro: row.district_ro,
       district_de: row.district_de,
       district_en: row.district_en || row.district_ro,
+      district_pl: row.district_pl || row.district_ro,
+      district_uk: row.district_uk || row.district_ro,
       nr: toNum(row.nr),
       name_1910_ro: row.name_1910_ro,
       name_1910_de: row.name_1910_de,
@@ -90,9 +92,13 @@ export async function loadAppDatasets() {
       country_today_ro: row.country_today_ro,
       country_today_de: row.country_today_de,
       country_today_en: row.country_today_en || (row.country_today === 'RO' ? 'Romania' : 'Ukraine'),
+      country_today_pl: row.country_today_pl || (row.country_today === 'RO' ? 'Rumunia' : 'Ukraina'),
+      country_today_uk: row.country_today_uk || (row.country_today === 'RO' ? 'Румунія' : 'Україна'),
       admin_today_ro: row.admin_today_ro,
       admin_today_de: row.admin_today_de,
       admin_today_en: row.admin_today_en || row.admin_today_ro,
+      admin_today_pl: row.admin_today_pl || row.admin_today_ro,
+      admin_today_uk: row.admin_today_uk || row.admin_today_ro,
       lon,
       lat,
       area_ha: toNum(row.area_ha),
@@ -159,9 +165,13 @@ export async function loadAppDatasets() {
       wikipedia_url: row.wikipedia_url || '',
       wikipedia_url_de: row.wikipedia_url_de || row.wikipedia_url || '',
       wikipedia_url_en: row.wikipedia_url_en || row.wikipedia_url || '',
+      wikipedia_url_pl: row.wikipedia_url_pl || row.wikipedia_url_en || row.wikipedia_url || '',
+      wikipedia_url_uk: row.wikipedia_url_uk || row.wikipedia_url_en || row.wikipedia_url || '',
       history_ro: row.history_ro || '',
       history_de: row.history_de || row.history_ro || '',
       history_en: row.history_en || row.history_ro || '',
+      history_pl: row.history_pl || row.history_en || row.history_ro || '',
+      history_uk: row.history_uk || row.history_en || row.history_ro || '',
     };
   });
 
@@ -181,11 +191,45 @@ export async function loadAppDatasets() {
     zastavna: 'Zastavna',
   };
 
+  const DISTRICT_PL_NAMES = {
+    cernauti_all: 'Czerniowce (miasto i powiat)',
+    cernauti_urban: 'Czerniowce (miasto i przedmieścia)',
+    cernauti_rural: 'Czerniowce (powiat wiejski)',
+    campulung: 'Kimpulung Mołdawski',
+    cotman: 'Kocmań',
+    gura_humorului: 'Gura Humora',
+    radauti: 'Radowce',
+    siret: 'Seret',
+    storojinet: 'Storożyniec',
+    suceava: 'Suczawa',
+    vascauti: 'Waszkowce nad Czeremoszem',
+    vijnita: 'Wyżnica',
+    zastavna: 'Zastawna',
+  };
+
+  const DISTRICT_UK_NAMES = {
+    cernauti_all: 'Чернівці (місто та повіт)',
+    cernauti_urban: 'Чернівці (місто та передмістя)',
+    cernauti_rural: 'Чернівці (сільський повіт)',
+    campulung: 'Кимполунг',
+    cotman: 'Кіцмань',
+    gura_humorului: 'Ґура-Гумора',
+    radauti: 'Радівці',
+    siret: 'Сірет',
+    storojinet: 'Сторожинець',
+    suceava: 'Сучава',
+    vascauti: 'Вашківці на Черемоші',
+    vijnita: 'Вижниця',
+    zastavna: 'Заставна',
+  };
+
   const districts = rawDists.map((d) => ({
     district_key: d.district_key,
     name_ro: d.name_ro,
     name_de: d.name_de,
     name_en: DISTRICT_EN_NAMES[d.district_key] || d.name_ro,
+    name_pl: DISTRICT_PL_NAMES[d.district_key] || d.name_ro,
+    name_uk: DISTRICT_UK_NAMES[d.district_key] || d.name_ro,
     localities_count: toNum(d.localities_count),
     total_1910: toNum(d.total_1910),
     total_1900: toNum(d.total_1900),
@@ -258,9 +302,49 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
     storojinet_09: 'CIUDEIU',
   };
 
+  const CLASSIC_PL_CAPITALS = {
+    cernauti_urban_00: 'CZERNIOWCE',
+    cotman_00: 'KOCMAŃ',
+    vascauti_00: 'WASZKOWCE',
+    vijnita_00: 'WYŻNICA',
+    storojinet_00: 'STOROŻYNIEC',
+    siret_00: 'SERET',
+    radauti_00: 'RADOWCE',
+    suceava_00: 'SUCZAWA',
+    gura_humorului_00: 'GURA HUMORA',
+    campulung_00: 'KIMPULUNG',
+    campulung_27: 'WATRA DORNA',
+    cernauti_rural_33: 'SADAGÓRA',
+    zastavna_00: 'ZASTAWNA',
+    cernauti_rural_02: 'BOJANY',
+    radauti_20: 'SELETYN',
+    gura_humorului_27: 'SOLKA',
+    campulung_24: 'STULPICANI',
+    storojinet_09: 'CZUDEJ',
+  };
+
+  const CLASSIC_UK_CAPITALS = {
+    cernauti_urban_00: 'ЧЕРНІВЦІ',
+    cotman_00: 'КІЦМАНЬ',
+    vascauti_00: 'ВАШКІВЦІ',
+    vijnita_00: 'ВИЖНИЦЯ',
+    storojinet_00: 'СТОРОЖИНЕЦЬ',
+    siret_00: 'СІРЕТ',
+    radauti_00: 'РАДІВЦІ',
+    suceava_00: 'СУЧАВА',
+    gura_humorului_00: 'ҐУРА-ГУМОРА',
+    campulung_00: 'КИМПОЛУНГ',
+    campulung_27: 'ВАТРА-ДОРНЕЙ',
+    cernauti_rural_33: 'САДГОРА',
+    zastavna_00: 'ЗАСТАВНА',
+    cernauti_rural_02: 'БОЯНИ',
+    radauti_20: 'СЕЛЯТИН',
+    gura_humorului_27: 'СОЛКА',
+    campulung_24: 'СТУЛПІКАНЬ',
+    storojinet_09: 'ЧУДЕЙ',
+  };
+
   const features = [];
-  // Sort smaller populations LAST or FIRST? In MapLibre symbol-sort-key, larger cities rendered underneath or with priority!
-  // Let's set sort_key = -total_1910 so larger cities get label priority, while pie icons all show (icon-allow-overlap: true)
   const sorted = [...localities].sort((a, b) => a.total_1910 - b.total_1910);
 
   for (const loc of sorted) {
@@ -268,9 +352,15 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
 
     const isCap = DISTRICT_CAPITALS.has(loc.id);
     const isSubCap = SUBDISTRICT_CAPITALS.has(loc.id);
-    let label = lang === 'de'
-      ? (CLASSIC_DE_CAPITALS[loc.id] || loc.name_1910_ro.replace(/\s*\([^)]*\)/g, ''))
-      : (CLASSIC_RO_CAPITALS[loc.id] || loc.name_1910_ro.replace(/\s*\([^)]*\)/g, ''));
+    const cleanRo = loc.name_1910_ro.replace(/\s*\([^)]*\)/g, '');
+    let label = CLASSIC_RO_CAPITALS[loc.id] || cleanRo;
+    if (lang === 'de') {
+      label = CLASSIC_DE_CAPITALS[loc.id] || loc.name_1910_de || cleanRo;
+    } else if (lang === 'pl') {
+      label = CLASSIC_PL_CAPITALS[loc.id] || cleanRo;
+    } else if (lang === 'uk') {
+      label = CLASSIC_UK_CAPITALS[loc.id] || loc.name_modern_uk || cleanRo;
+    }
 
     const effTotal1910 = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_1910)
       ? loc.cernauti_metro_1910

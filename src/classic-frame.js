@@ -30,10 +30,7 @@ export class ClassicCartographicFrame {
     this.viewMode = 'nistor_1910';
     this.visible = true;
     this.selectedEthnics = new Set();
-    this.compactCartouches = typeof window !== 'undefined' && (
-      (window.innerWidth >= 768 && window.innerWidth < 960) ||
-      window.innerHeight < 540
-    );
+    this.compactCartouches = false;
 
     this._buildDOM();
     this._bindEvents();
@@ -56,11 +53,6 @@ export class ClassicCartographicFrame {
 
       <!-- Bottom-Right Vector Legend + Live Graphic Scale Bar -->
       <div class="classic-cartouche classic-legend-box" id="classic-legend-box"></div>
-
-      <!-- Subtle toggle to collapse/restore corner cartouches when inspecting corners -->
-      <button type="button" class="classic-cartouche-toggle" id="classic-cartouche-toggle" title="Ascunde/afișează cartușele și legenda clasică">
-        Cartușe & Legendă
-      </button>
     `;
 
     this.svgEl = this.container.querySelector('#classic-neatline-svg');
@@ -68,12 +60,7 @@ export class ClassicCartographicFrame {
     this.coatImgEl = this.container.querySelector('#classic-coat-img');
     this.colorsEl = this.container.querySelector('#classic-colors-box');
     this.legendEl = this.container.querySelector('#classic-legend-box');
-    this.toggleBtn = this.container.querySelector('#classic-cartouche-toggle');
 
-    this.toggleBtn.addEventListener('click', () => {
-      this.compactCartouches = !this.compactCartouches;
-      this.container.classList.toggle('cartouches-minimized', this.compactCartouches);
-    });
     this.container.classList.toggle('cartouches-minimized', this.compactCartouches);
 
     this.renderStaticCartouches();
@@ -90,11 +77,21 @@ export class ClassicCartographicFrame {
   setLanguage(lang) {
     this.lang = lang;
     this.coatImgEl.src = lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
-    this.coatImgEl.alt = lang === 'de'
-      ? 'Wappen des Herzogtums Bukowina'
-      : (lang === 'en' ? 'Coat of Arms of the Duchy of Bukovina' : 'Stema Ducatului Bucovinei');
+    const altByLang = {
+      ro: 'Stema Ducatului Bucovinei',
+      de: 'Wappen des Herzogtums Bukowina',
+      en: 'Coat of Arms of the Duchy of Bukovina',
+      pl: 'Herb Księstwa Bukowiny',
+      uk: 'Герб Герцогства Буковина',
+    };
+    this.coatImgEl.alt = altByLang[lang] || altByLang.ro;
     this.renderStaticCartouches();
     this.updateNeatlineAndScale();
+  }
+
+  setCartouchesVisible(visible) {
+    this.compactCartouches = !visible;
+    this.container.classList.toggle('cartouches-minimized', this.compactCartouches);
   }
 
   setVisible(visible) {
@@ -118,11 +115,8 @@ export class ClassicCartographicFrame {
 
   renderStaticCartouches() {
     const t = I18N[this.lang];
-    if (this.toggleBtn && t.cartoucheToggle) {
-      this.toggleBtn.textContent = t.cartoucheToggle;
-    }
 
-    // 1. Title Cartouche (faithful to RO 1:300.000 & DE 1:350.000 lithographic plates, plus editorial EN translation)
+    // 1. Title Cartouche (faithful to RO 1:300.000 & DE 1:350.000 lithographic plates, plus editorial EN/PL/UK translations)
     if (this.lang === 'ro') {
       this.titleEl.innerHTML = `
         <div class="nistor-title-wrap">
@@ -170,6 +164,38 @@ export class ClassicCartographicFrame {
             <line x1="60" y1="3" x2="88" y2="3" stroke="#231c18" stroke-width="1"/>
             <line x1="60" y1="6.5" x2="88" y2="6.5" stroke="#231c18" stroke-width="1"/>
           </svg>
+        </div>
+      `;
+    } else if (this.lang === 'pl') {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap">
+          <div class="nt-line1">MAPA ETNOGRAFICZNA</div>
+          <div class="nt-main">BUKOWINY</div>
+          <div class="nt-sub">NA PODSTAWIE URZĘDOWEGO SPISU</div>
+          <div class="nt-sub2">Z 1910 ROKU</div>
+          <div class="nt-small">OPRACOWAŁ</div>
+          <div class="nt-author">I. Nistor</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale">Skala 1 : 300 000</div>
+          <div class="nt-en-note">${t.enEditionNote}</div>
+        </div>
+      `;
+    } else if (this.lang === 'uk') {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap">
+          <div class="nt-line1">ЕТНОГРАФІЧНА КАРТА</div>
+          <div class="nt-main">БУКОВИНИ</div>
+          <div class="nt-sub">ЗА ОФІЦІЙНИМ ПЕРЕПИСОМ</div>
+          <div class="nt-sub2">1910 РОКУ</div>
+          <div class="nt-small">УКЛАВ</div>
+          <div class="nt-author">І. Ністор</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale">Масштаб 1 : 300 000</div>
+          <div class="nt-en-note">${t.enEditionNote}</div>
         </div>
       `;
     } else {
@@ -395,7 +421,7 @@ export class ClassicCartographicFrame {
           const lblY = isPhone ? iy0 - 5.5 : iy0 - 8;
           parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
           const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), nw.lat]).x;
-          const minSpan = isPhone ? 76 : 94;
+          const minSpan = (isPhone ? 24 : 30) + (t.ferroLabel || '').length * (isPhone ? 5.1 : 6.0);
           if (isWhole && Math.round(ferroDeg) === 43 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
             parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.ferroLabel}</text>`);
           }
@@ -425,7 +451,7 @@ export class ClassicCartographicFrame {
           const lblY = isPhone ? iy1 + 13 : iy1 + 17;
           parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
           const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), sw.lat]).x;
-          const minSpan = isPhone ? 76 : 94;
+          const minSpan = (isPhone ? 24 : 30) + (t.parisLabel || '').length * (isPhone ? 5.1 : 6.0);
           if (isWhole && Math.round(p0) === 23 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
             parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.parisLabel}</text>`);
           }

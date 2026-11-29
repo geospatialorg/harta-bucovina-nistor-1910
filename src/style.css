@@ -579,32 +579,6 @@ progress.loading-spinner:indeterminate {
   margin-bottom: 1px;
 }
 
-.classic-cartouche-toggle {
-  position: absolute;
-  bottom: 54px;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  appearance: none;
-  background: rgba(246, 242, 230, 0.92);
-  border: 1px solid rgba(35, 28, 24, 0.24);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--ink-dark);
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(35, 28, 24, 0.12);
-}
-
-.classic-cartouche-toggle:hover {
-  background: #efe8d6;
-}
-
 /* Compact classic corner cartouches on tablets; hide on smartphones (accessible via Legend sheet) */
 @media (width < 1100px) and (width >= 768px) {
   .classic-title-box { top: 96px; left: 42px; padding: 7px 10px; transform: scale(0.84); transform-origin: top left; }
@@ -615,8 +589,7 @@ progress.loading-spinner:indeterminate {
 }
 
 @media (width < 768px) {
-  .classic-cartouche,
-  .classic-cartouche-toggle {
+  .classic-cartouche {
     display: none !important;
   }
 }
@@ -2177,7 +2150,7 @@ th[aria-sort="descending"] .sort-icon::after {
   }
 }
 
-@media (width >= 768px) and (width < 940px) {
+@media (width >= 768px) and (width < 1040px) {
   .top-control-dock {
     flex-wrap: wrap;
     border-radius: 18px;
@@ -2360,39 +2333,23 @@ th[aria-sort="descending"] .sort-icon::after {
     border-color: var(--ink-dark);
   }
 
-  .mob-lang-seg {
+  .mob-lang-select-wrap {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    background: #f3ede0;
-    border: 1px solid rgba(35, 28, 24, 0.24);
-    border-radius: 9px;
-    padding: 1px;
   }
 
-  .mob-lang-seg-btn {
-    appearance: none;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
+  /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
+  .mobile-lang-select {
+    height: 40px;
+    min-block-size: 40px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    background: #f3ede0;
     color: var(--ink-dark);
     font-family: var(--font-sans);
-    font-size: 0.74rem;
+    font-size: 1rem;
     font-weight: 700;
-    min-block-size: 38px;
-    padding: 2px 7px;
     cursor: pointer;
-    line-height: 1;
-  }
-
-  .mob-lang-seg-btn.is-active {
-    background: var(--ink-dark);
-    color: #faf7ef;
-  }
-
-  .mob-lang-seg-btn:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 1px;
   }
 
   @media (width < 375px) {
