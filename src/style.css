@@ -1482,15 +1482,57 @@ dialog::backdrop {
 /* Sortable & Responsive Table (per modern-web-guidance `responsive-table` & `sortable-table`) */
 .table-controls-bar {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr auto;
-  gap: 10px;
+  grid-template-columns: auto minmax(190px, 1.35fr) minmax(165px, 0.95fr) minmax(160px, 0.9fr) auto;
+  gap: 8px;
   align-items: center;
   margin-bottom: 12px;
 }
 
-@media (width < 820px) {
+.table-census-switch {
+  background: #e8e0ce;
+  border: 1px solid rgba(35, 28, 24, 0.18);
+  padding: 3px;
+  gap: 2px;
+}
+
+.table-census-switch .seg-btn {
+  min-block-size: 32px;
+  padding: 5px 11px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.table-census-switch .seg-btn.is-active {
+  background: var(--accent-red);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(35, 28, 24, 0.2);
+}
+
+@media (width < 1060px) and (width >= 680px) {
+  .table-controls-bar {
+    grid-template-columns: auto 1fr auto;
+  }
+  #table-filter-district {
+    grid-column: 1 / 2;
+  }
+  #table-filter-country {
+    grid-column: 2 / 4;
+  }
+}
+
+@media (width < 680px) {
   .table-controls-bar {
     grid-template-columns: 1fr;
+  }
+  .table-census-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .table-census-switch .seg-btn {
+    text-align: center;
+    justify-content: center;
   }
 }
 
@@ -1619,15 +1661,53 @@ th[aria-sort="descending"] .sort-icon::after {
   background: #faf3e3;
 }
 
+#loc-table thead th.is-active-census-col {
+  background: #e6dcc6;
+}
+
+#loc-table tbody td.is-active-census-col {
+  font-weight: 700;
+  background: rgba(184, 55, 40, 0.045);
+}
+
+#loc-table tfoot {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+  background: #efe7d5;
+  font-weight: 700;
+}
+
+#loc-table tfoot th,
+#loc-table tfoot td {
+  border-top: 2px solid rgba(35, 28, 24, 0.24);
+  border-bottom: none;
+  background: #efe7d5;
+  padding: 7px 6px;
+}
+
+#loc-table tfoot th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 3;
+}
+
 @container (width < 560px) {
   #loc-table {
     min-inline-size: 0;
   }
-  #loc-table, #loc-table thead, #loc-table tbody, #loc-table tr, #loc-table th, #loc-table td {
+  #loc-table, #loc-table thead, #loc-table tbody, #loc-table tfoot, #loc-table tr, #loc-table th, #loc-table td {
     display: block;
     text-align: left !important;
   }
   #loc-table thead {
+    display: none;
+  }
+  #loc-table tfoot {
+    position: static;
+  }
+  #loc-table tfoot td:nth-child(2),
+  #loc-table tfoot td:nth-child(3) {
     display: none;
   }
   #loc-table tr {

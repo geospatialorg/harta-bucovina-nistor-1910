@@ -450,6 +450,10 @@
           <div role="tabpanel" id="panel-table" aria-labelledby="tab-btn-table" hidden="until-found">
             <div class="tabpanel-inner">
               <div class="table-controls-bar">
+                <div id="table-census-group" class="dock-segment table-census-switch" role="group" aria-label="Recensământ afișat în tabel">
+                  <button type="button" id="btn-tbl-1910" class="seg-btn is-active" aria-pressed="true" data-year="1910">Recensământ 1910</button>
+                  <button type="button" id="btn-tbl-1900" class="seg-btn" aria-pressed="false" data-year="1900">Recensământ 1900</button>
+                </div>
                 <input type="search" id="table-filter-input" class="search-input" placeholder="Filtrează după nume român, german, ucrainean sau căpitănie…" aria-label="Filtrează localitățile în tabel" />
                 <select id="table-filter-district" class="panel-select" aria-label="Filtrează după căpitănia din 1910">
                   <option value="all">Toate cele 12 unități (1910)</option>
@@ -485,6 +489,7 @@
                     </tr>
                   </thead>
                   <tbody id="loc-table-body"></tbody>
+                  <tfoot id="loc-table-foot"></tfoot>
                 </table>
               </div>
             </div>

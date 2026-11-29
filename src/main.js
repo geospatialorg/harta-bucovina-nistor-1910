@@ -77,6 +77,7 @@ const state = {
   showCartouches: true,
   showAdminBorders: true,
   showRivers: true,
+  tableCensusYear: '1910',          // '1910' | '1900'
   selectedLocalityId: null,
   hoveredLocalityId: null,
 };
@@ -2252,19 +2253,107 @@ function renderModalArticles() {
   if (implBox) implBox.innerHTML = IMPLEMENTATION_HTML_BY_LANG[state.lang] || IMPLEMENTATION_HTML_BY_LANG.ro;
 }
 
-function syncSortableTableLanguage() {
+function reorderSortableRows(container, orderedRows) {
+  const canMoveBefore = typeof container.moveBefore === 'function';
+  for (const row of orderedRows) {
+    if (canMoveBefore) container.moveBefore(row, null);
+    else container.appendChild(row);
+  }
+}
+
+function updateSortableTableFooter() {
+  const tbody = document.getElementById('loc-table-body');
+  const tfoot = document.getElementById('loc-table-foot');
+  if (!tbody || !tfoot) return;
+
+  const t = I18N[state.lang];
+  const yr = state.tableCensusYear;
+  const is1900 = yr === '1900';
+
+  let visCount = 0;
+  let sum1910 = 0;
+  let sum1900 = 0;
+  let sumRom = 0;
+  let sumRut = 0;
+  let sumHut = 0;
+  let sumEvr = 0;
+  let sumGer = 0;
+  let sumPol = 0;
+  let sumMagLip = 0;
+
+  for (const row of tbody.rows) {
+    if (row.hidden) continue;
+    const loc = localitiesById.get(row.dataset.id);
+    if (!loc) continue;
+    visCount++;
+    sum1910 += loc.total_1910;
+    sum1900 += loc.total_1900;
+    sumRom += is1900 ? loc.romani_1900 : loc.romani_1910;
+    sumRut += is1900 ? loc.ruteni_1900 : loc.ruteni_1910;
+    sumHut += is1900 ? loc.hutani_1900 : loc.hutani_1910;
+    sumEvr += is1900 ? loc.evrei_1900 : loc.evrei_1910;
+    sumGer += is1900 ? loc.germani_1900 : loc.germani_1910;
+    sumPol += is1900 ? loc.poloni_1900 : loc.poloni_1910;
+    sumMagLip += is1900 ? (loc.maghiari_1900 + loc.lipoveni_1900) : (loc.maghiari_1910 + loc.lipoveni_1910);
+  }
+
+  const pct = sum1900 > 0 ? Number((((sum1910 - sum1900) / sum1900) * 100).toFixed(1)) : 0;
+
+  tfoot.innerHTML = `
+    <tr>
+      <th scope="row">${t.tblTotalLabel} (${yr} · ${visCount})</th>
+      <td>—</td>
+      <td>—</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sum1910, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sum1900, state.lang)}</td>
+      <td style="font-family:var(--font-mono);color:${pct >= 0 ? '#15803d' : '#b91c1c'}">${sum1900 > 0 ? `${pct >= 0 ? '+' : ''}${pct}%` : '—'}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumRom, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumRut, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumHut, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumEvr, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumGer, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumPol, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${formatNum(sumMagLip, state.lang)}</td>
+    </tr>
+  `;
+}
+
+function syncSortableTableLanguage({ resort = false } = {}) {
   const table = document.getElementById('loc-table');
   const tbody = document.getElementById('loc-table-body');
+  const statusEl = document.getElementById('table-sort-status');
   const distSelect = document.getElementById('table-filter-district');
   const countrySelect = document.getElementById('table-filter-country');
   const filterInput = document.getElementById('table-filter-input');
   const countBadge = document.getElementById('table-count-badge');
   const captionEl = document.getElementById('loc-table-caption');
+  const censusGrp = document.getElementById('table-census-group');
+  const btn1910 = document.getElementById('btn-tbl-1910');
+  const btn1900 = document.getElementById('btn-tbl-1900');
   if (!table || !tbody || localities.length === 0) return;
 
   const t = I18N[state.lang];
+  const yr = state.tableCensusYear;
+  const is1900 = yr === '1900';
 
-  if (filterInput) filterInput.placeholder = t.tblSearchPlaceholder;
+  if (censusGrp && t.tblSwitchAria) censusGrp.setAttribute('aria-label', t.tblSwitchAria);
+  if (btn1910) {
+    btn1910.textContent = t.tblSwitch1910;
+    btn1910.classList.toggle('is-active', !is1900);
+    btn1910.setAttribute('aria-pressed', String(!is1900));
+  }
+  if (btn1900) {
+    btn1900.textContent = t.tblSwitch1900;
+    btn1900.classList.toggle('is-active', is1900);
+    btn1900.setAttribute('aria-pressed', String(is1900));
+  }
+
+  if (filterInput) {
+    filterInput.placeholder = t.tblSearchPlaceholder;
+    if (t.tblFilterInputAria) filterInput.setAttribute('aria-label', t.tblFilterInputAria);
+  }
+  if (distSelect && t.tblFilterDistrictAria) distSelect.setAttribute('aria-label', t.tblFilterDistrictAria);
+  if (countrySelect && t.tblFilterCountryAria) countrySelect.setAttribute('aria-label', t.tblFilterCountryAria);
   if (captionEl) captionEl.textContent = t.tblCaption;
 
   // Update district dropdown preserving active selection
@@ -2290,6 +2379,11 @@ function syncSortableTableLanguage() {
     countrySelect.options[2].textContent = t.tblCountryUaOpt;
   }
 
+  // Highlight active census population header (Pop. 1910 vs Pop. 1900)
+  const headCells = table.tHead.rows[0].cells;
+  if (headCells[3]) headCells[3].classList.toggle('is-active-census-col', !is1900);
+  if (headCells[4]) headCells[4].classList.toggle('is-active-census-col', is1900);
+
   // Update 13 sortable column headers & mobile stacked-card CSS variables (--label-2 .. --label-13)
   const thKeys = [
     'thLocality', 'thDistrict', 'thCountry', 'thPop1910', 'thPop1900', 'thDelta',
@@ -2300,7 +2394,8 @@ function syncSortableTableLanguage() {
     const span = document.getElementById(`th-lbl-${colNum}`);
     if (span) span.textContent = t[key];
     if (colNum >= 2) {
-      table.style.setProperty(`--label-${colNum}`, JSON.stringify(t[key]));
+      const mobileLbl = colNum >= 7 ? `${t[key]} (${yr})` : t[key];
+      table.style.setProperty(`--label-${colNum}`, JSON.stringify(mobileLbl));
     }
   });
 
@@ -2311,22 +2406,66 @@ function syncSortableTableLanguage() {
     const loc = localitiesById.get(row.dataset.id);
     if (!loc) continue;
     const distName = getLocDistrict(loc, state.lang);
+    const rom = is1900 ? loc.romani_1900 : loc.romani_1910;
+    const rut = is1900 ? loc.ruteni_1900 : loc.ruteni_1910;
+    const hut = is1900 ? loc.hutani_1900 : loc.hutani_1910;
+    const evr = is1900 ? loc.evrei_1900 : loc.evrei_1910;
+    const ger = is1900 ? loc.germani_1900 : loc.germani_1910;
+    const pol = is1900 ? loc.poloni_1900 : loc.poloni_1910;
+    const magLip = is1900 ? (loc.maghiari_1900 + loc.lipoveni_1900) : (loc.maghiari_1910 + loc.lipoveni_1910);
+
     row.cells[1].dataset.value = distName;
     row.cells[1].textContent = distName;
     row.cells[3].textContent = formatNum(loc.total_1910, state.lang);
     row.cells[4].textContent = formatNum(loc.total_1900, state.lang);
-    row.cells[6].textContent = formatNum(loc.romani_1910, state.lang);
-    row.cells[7].textContent = formatNum(loc.ruteni_1910, state.lang);
-    row.cells[8].textContent = formatNum(loc.hutani_1910, state.lang);
-    row.cells[9].textContent = formatNum(loc.evrei_1910, state.lang);
-    row.cells[10].textContent = formatNum(loc.germani_1910, state.lang);
-    row.cells[11].textContent = formatNum(loc.poloni_1910, state.lang);
-    row.cells[12].textContent = formatNum(loc.maghiari_1910 + loc.lipoveni_1910, state.lang);
+    row.cells[3].classList.toggle('is-active-census-col', !is1900);
+    row.cells[4].classList.toggle('is-active-census-col', is1900);
+
+    const ethVals = [rom, rut, hut, evr, ger, pol, magLip];
+    for (let i = 0; i < ethVals.length; i++) {
+      const c = row.cells[6 + i];
+      c.dataset.value = String(ethVals[i]);
+      c.textContent = formatNum(ethVals[i], state.lang);
+    }
+  }
+
+  if (resort) {
+    let activeTh = table.tHead.rows[0].querySelector('th[aria-sort]');
+    if (activeTh) {
+      const dir = activeTh.getAttribute('aria-sort');
+      if (is1900 && activeTh.cellIndex === 3 && headCells[4]) {
+        activeTh.removeAttribute('aria-sort');
+        headCells[4].setAttribute('aria-sort', dir);
+        activeTh = headCells[4];
+      } else if (!is1900 && activeTh.cellIndex === 4 && headCells[3]) {
+        activeTh.removeAttribute('aria-sort');
+        headCells[3].setAttribute('aria-sort', dir);
+        activeTh = headCells[3];
+      }
+
+      const colIdx = activeTh.cellIndex;
+      const isNum = activeTh.dataset.type === 'number';
+      const factor = dir === 'ascending' ? 1 : -1;
+      const collator = new Intl.Collator(LOCALE_BY_LANG[state.lang] || 'ro-RO', { numeric: true, sensitivity: 'base' });
+      const rowsWithKey = [...tbody.rows].map((row) => {
+        const raw = row.cells[colIdx].dataset.value ?? row.cells[colIdx].textContent.trim();
+        return { row, key: isNum ? Number(raw) : raw };
+      });
+      rowsWithKey.sort((a, b) => (
+        factor * (isNum ? (a.key - b.key) : collator.compare(a.key, b.key))
+      ));
+      reorderSortableRows(tbody, rowsWithKey.map((x) => x.row));
+      if (statusEl) {
+        const colLabel = activeTh.querySelector('.th-lbl')?.textContent.trim() || activeTh.textContent.trim();
+        statusEl.textContent = `${yr} · ${t.sortStatusWord} ${colLabel}, ${dir === 'ascending' ? t.sortAscWord : t.sortDescWord}, ${visCount} ${t.tblCountSuffix}`;
+      }
+    }
   }
 
   if (countBadge) {
     countBadge.textContent = `${visCount} ${t.tblCountSuffix}`;
   }
+  updateSortableTableFooter();
 }
 
 function initExplorerModal() {
@@ -2414,7 +2553,7 @@ function populateSortableTable() {
       <th scope="row" data-value="${l.name_1910_ro}">${l.name_1910_ro}${modClean && modClean !== l.name_1910_ro ? ` <small style="color:#6b5e51">(${modClean})</small>` : ''}</th>
       <td data-value="${distName}">${distName}</td>
       <td data-value="${l.country_today}">${l.country_today === 'RO' ? '🇷🇴 RO' : '🇺🇦 UA'}</td>
-      <td data-value="${l.total_1910}" style="font-family:var(--font-mono);font-weight:600">${formatNum(l.total_1910, state.lang)}</td>
+      <td data-value="${l.total_1910}" style="font-family:var(--font-mono)">${formatNum(l.total_1910, state.lang)}</td>
       <td data-value="${l.total_1900}" style="font-family:var(--font-mono)">${formatNum(l.total_1900, state.lang)}</td>
       <td data-value="${pct}" style="font-family:var(--font-mono);color:${pct >= 0 ? '#15803d' : '#b91c1c'}">${pct >= 0 ? '+' : ''}${pct}%</td>
       <td data-value="${l.romani_1910}" style="font-family:var(--font-mono)">${formatNum(l.romani_1910, state.lang)}</td>
@@ -2434,13 +2573,16 @@ function populateSortableTable() {
   tbody.appendChild(frag);
   syncSortableTableLanguage();
 
-  const reorderRows = (container, orderedRows) => {
-    const canMoveBefore = typeof container.moveBefore === 'function';
-    for (const row of orderedRows) {
-      if (canMoveBefore) container.moveBefore(row, null);
-      else container.appendChild(row);
-    }
+  const btn1910 = document.getElementById('btn-tbl-1910');
+  const btn1900 = document.getElementById('btn-tbl-1900');
+  const setTableCensusYear = (yr) => {
+    if (yr !== '1910' && yr !== '1900') return;
+    if (state.tableCensusYear === yr) return;
+    state.tableCensusYear = yr;
+    syncSortableTableLanguage({ resort: true });
   };
+  if (btn1910) btn1910.addEventListener('click', () => setTableCensusYear('1910'));
+  if (btn1900) btn1900.addEventListener('click', () => setTableCensusYear('1900'));
 
   const sortBy = (button) => {
     const t = I18N[state.lang];
@@ -2463,7 +2605,7 @@ function populateSortableTable() {
       factor * (isNum ? (a.key - b.key) : collator.compare(a.key, b.key))
     ));
 
-    reorderRows(tbody, rowsWithKey.map((x) => x.row));
+    reorderSortableRows(tbody, rowsWithKey.map((x) => x.row));
     const colLabel = button.querySelector('.th-lbl')?.textContent.trim() || button.textContent.trim();
     statusEl.textContent = `${t.sortStatusWord} ${colLabel}, ${direction === 'ascending' ? t.sortAscWord : t.sortDescWord}, ${rowsWithKey.length} ${t.tblCountSuffix}`;
   };
@@ -2493,6 +2635,7 @@ function populateSortableTable() {
       if (show) vis++;
     }
     countBadge.textContent = `${vis} ${t.tblCountSuffix}`;
+    updateSortableTableFooter();
   };
 
   filterInput.addEventListener('input', applyTableFilter);
