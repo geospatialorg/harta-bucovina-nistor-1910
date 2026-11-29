@@ -1232,6 +1232,10 @@ export const DATA_HTML_BY_LANG = {
 
 export const IMPLEMENTATION_HTML_BY_LANG = {
   ro: `
+  <p class="repo-banner">
+    Această aplicație face parte din proiectul colaborativ de prezervare a documentelor cartografice vechi <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong>, coordonat de comunitatea <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>.
+  </p>
+
   <h2>1. Cum a fost realizată aplicația — arhitectura și pipeline-ul tehnic</h2>
   <p>
     Transformarea celor două litografii istorice scanate și a tabelelor statistice tipărite în 1907 și 1916 într-o aplicație cartografică web interactivă, de tip <em>zero-backend</em>, a parcurs șase etape reproductibile, disponibile integral în depozitul GitHub <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a>:
@@ -1290,11 +1294,15 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
   <div class="author-credit-box">
     <strong>Autor:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
-    <span>· Proiect realizat pentru <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+    <span>· Proiect realizat în cadrul inițiativei <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 
   de: `
+  <p class="repo-banner">
+    Diese Anwendung ist Teil von <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong> — dem kollaborativen Projekt zur Bewahrung historischer kartographischer Dokumente der Gemeinschaft <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>.
+  </p>
+
   <h2>1. Technische Umsetzung — Architektur und reproduzierbare Datenpipeline</h2>
   <p>
     Die Überführung der beiden historischen Lithographien sowie der gedruckten Volkszählungswerke von 1907 und 1916 in eine serverlose (<em>Zero-Backend</em>) interaktive Web-Anwendung erfolgte in sechs reproduzierbaren Schritten, die vollständig im GitHub-Repository <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a> dokumentiert sind:
@@ -1353,11 +1361,15 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
   <div class="author-credit-box">
     <strong>Autor:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
-    <span>· Projekt realisiert für <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+    <span>· Realisiert im Rahmen der Initiative <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 
   en: `
+  <p class="repo-banner">
+    This application is part of <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong> — the collaborative project for preserving historical cartographic documents, coordinated by the <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a> community.
+  </p>
+
   <h2>1. How the Application Was Built — Architecture & Reproducible Technical Pipeline</h2>
   <p>
     Transforming two historical lithographic scans and the printed census volumes of 1907 and 1916 into a serverless (<em>zero-backend</em>) interactive cartographic web application followed six reproducible stages, available in full in the GitHub repository <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a>:
@@ -1416,11 +1428,15 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
   <div class="author-credit-box">
     <strong>Author:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
-    <span>· Built for <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+    <span>· Built as part of the <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> initiative (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 
   pl: `
+  <p class="repo-banner">
+    Ta aplikacja jest częścią <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong> — wspólnego projektu ochrony i cyfrowego udostępniania dawnych dokumentów kartograficznych społeczności <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>.
+  </p>
+
   <h2>1. Jak powstała aplikacja — architektura i odtwarzalny potok danych</h2>
   <p>
     Przekształcenie dwóch zeskanowanych litografii historycznych oraz drukowanych tomów spisowych z lat 1907 i 1916 w bezserwerową (<em>zero-backend</em>) interaktywną aplikację kartograficzną obejmowało sześć odtwarzalnych etapów, udokumentowanych w repozytorium GitHub <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a>:
@@ -1479,11 +1495,15 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
   <div class="author-credit-box">
     <strong>Autor:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
-    <span>· Projekt zrealizowany dla <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+    <span>· Projekt zrealizowany w ramach inicjatywy <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 
   uk: `
+  <p class="repo-banner">
+    Цей застосунок є частиною <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong> — спільного проєкту зі збереження давніх картографічних документів спільноти <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>.
+  </p>
+
   <h2>1. Як створено застосунок — архітектура та відтворюваний конвеєр даних</h2>
   <p>
     Перетворення двох відсканованих історичних літографій і друкованих статистичних збірників 1907 та 1916 років на безсерверний (<em>zero-backend</em>) інтерактивний картографічний вебзастосунок охопило шість відтворюваних етапів, повністю відкритих у репозиторії GitHub <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a>:
@@ -1542,11 +1562,15 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
   <div class="author-credit-box">
     <strong>Автор:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
-    <span>· Проєкт створено для <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a></span>
+    <span>· Створено в межах ініціативи <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 
   hu: `
+  <p class="repo-banner">
+    Ez az alkalmazás az <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong> — a régi térképészeti dokumentumok megőrzését célzó közösségi projekt — részeként készült a <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a> keretében.
+  </p>
+
   <h2>1. Hogyan készült az alkalmazás — architektúra és reprodukálható feldolgozási folyamat</h2>
   <p>
     A két szkennelt történeti kőnyomat, valamint az 1907-es és 1916-os nyomtatott népszámlálási kötetek szerver nélküli (<em>zero-backend</em>) interaktív webes térképalkalmazássá alakítása hat reprodukálható lépésben történt, amelyek teljes egészében elérhetők a <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">geospatialorg/harta-bucovina-nistor-1910 ↗</a> GitHub-tárhelyen:
@@ -1605,7 +1629,7 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
   <div class="author-credit-box">
     <strong>Szerző:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
-    <span>· Készült a <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a> számára</span>
+    <span>· Készült az <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> kezdeményezés keretében (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 };

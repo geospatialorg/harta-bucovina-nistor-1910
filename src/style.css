@@ -1872,12 +1872,15 @@ th[aria-sort="descending"] .sort-icon::after {
 }
 
 .repo-banner {
+  margin: 0 0 18px;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
   background: #f3ede0;
   border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-red);
   border-radius: 8px;
-  padding: 10px 14px;
+  padding: 11px 15px;
 }
 
 /* ==========================================================================
