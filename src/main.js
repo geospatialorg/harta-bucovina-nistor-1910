@@ -9,8 +9,10 @@ import * as pmtiles from 'pmtiles';
 
 import './style.css';
 import {
+  SUPPORTED_LANGS,
+  LOCALE_BY_LANG,
+  formatNum,
   ETHNIC_GROUPS,
-  ETHNIC_BY_KEY,
   UMGANGSSPRACHE_1900_GROUPS,
   CONFESSION_1900_GROUPS,
   VIEW_MODES,
@@ -25,7 +27,11 @@ import {
   renderConfession1900Chart,
   renderDistrictOverviewChart,
 } from './charts.js';
-import { STUDY_HTML, DATA_HTML, IMPLEMENTATION_HTML } from './study-content.js';
+import {
+  STUDY_HTML_BY_LANG,
+  DATA_HTML_BY_LANG,
+  IMPLEMENTATION_HTML_BY_LANG,
+} from './study-content.js';
 
 // Register PMTiles protocol globally for MapLibre GL JS
 const pmtilesProtocol = new pmtiles.Protocol();
@@ -36,13 +42,29 @@ const BUKOVINA_BOUNDS = [
   [26.52, 48.71],
 ];
 
+function detectInitialLanguage() {
+  try {
+    const qLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    if (qLang && SUPPORTED_LANGS.includes(qLang)) return qLang;
+  } catch {
+    // ignore URL errors
+  }
+  try {
+    const saved = localStorage.getItem('bukovina1910_lang')?.toLowerCase();
+    if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'ro';
+}
+
 const state = {
-  mapMode: 'classic',         // 'classic' | 'modern'
-  lang: 'ro',                 // 'ro' | 'de'
-  viewMode: 'nistor_1910',    // see VIEW_MODES
-  selectedEthnics: new Set(), // multi-select ethnic/group filter!
+  mapMode: 'classic',               // 'classic' | 'modern'
+  lang: detectInitialLanguage(),    // 'ro' | 'de' | 'en'
+  viewMode: 'nistor_1910',          // see VIEW_MODES
+  selectedEthnics: new Set(),       // multi-select ethnic/group filter!
   modernLegendCollapsed: false,
-  rasterOverlay: 'none',      // 'none' | 'ro' | 'de'
+  rasterOverlay: 'none',            // 'none' | 'ro' | 'de'
   rasterOpacity: 0.78,
   showDistrictChoro: false,
   showModernBorder: false,
@@ -66,10 +88,42 @@ let hoverChartInst = null;
 let inspDecadeChart = null;
 let inspMethodChart = null;
 let overviewChartInst = null;
+let modalInitialized = false;
 
 const isMobileLayout = () => window.innerWidth < 768;
 const isSheetLayout = () => window.innerWidth < 900;
 const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
+
+const getLocDistrict = (loc, lang = state.lang) => (
+  lang === 'de' ? loc.district_de : (lang === 'en' ? loc.district_en : loc.district_ro)
+);
+const getLocAdmin = (loc, lang = state.lang) => (
+  lang === 'de' ? loc.admin_today_de : (lang === 'en' ? loc.admin_today_en : loc.admin_today_ro)
+);
+const getLocHistory = (loc, lang = state.lang) => (
+  lang === 'de' ? loc.history_de : (lang === 'en' ? loc.history_en : loc.history_ro)
+);
+const getLocWikiUrl = (loc, lang = state.lang) => (
+  lang === 'de' ? loc.wikipedia_url_de : (lang === 'en' ? loc.wikipedia_url_en : loc.wikipedia_url)
+);
+const getVmDesc = (vm, lang = state.lang) => (
+  lang === 'de' ? vm.desc_de : (lang === 'en' ? vm.desc_en : vm.desc_ro)
+);
+const getNeighborField = (lang = state.lang) => (
+  lang === 'de' ? 'label_de' : (lang === 'en' ? 'label_en' : 'label_ro')
+);
+
+function syncInitialLoaderTexts() {
+  const t = I18N[state.lang];
+  document.documentElement.lang = state.lang;
+  document.title = t.pageTitle;
+  const eye = document.getElementById('app-loader-eyebrow');
+  const ttl = document.getElementById('app-loader-title');
+  const retry = document.getElementById('app-loader-retry');
+  if (eye) eye.textContent = t.loaderEyebrow;
+  if (ttl) ttl.textContent = t.loaderTitle;
+  if (retry) retry.textContent = t.loaderRetry;
+}
 
 let supportsDisplayTransition;
 function canTransitionDisplay() {
@@ -119,12 +173,14 @@ async function dismissAppLoader() {
 }
 
 function showAppLoaderError() {
+  const t = I18N[state.lang];
   const stepEl = document.getElementById('app-loader-step');
   const retryBtn = document.getElementById('app-loader-retry');
   if (stepEl) {
-    stepEl.textContent = 'Eroare la încărcarea datelor cartografice. Verificați conexiunea și reîncercați.';
+    stepEl.textContent = t.loaderError;
   }
   if (retryBtn) {
+    retryBtn.textContent = t.loaderRetry;
     retryBtn.hidden = false;
     retryBtn.onclick = () => window.location.reload();
   }
@@ -199,7 +255,6 @@ async function fetchBasePositronStyle() {
 }
 
 function getPrimaryFontStack(styleObj) {
-  // Detect available font stack from OpenFreeMap glyphs so text layers always render cleanly
   for (const lyr of styleObj.layers || []) {
     const tf = lyr.layout && lyr.layout['text-font'];
     if (Array.isArray(tf) && tf.length > 0 && typeof tf[0] === 'string') {
@@ -210,20 +265,20 @@ function getPrimaryFontStack(styleObj) {
 }
 
 async function initApp() {
+  syncInitialLoaderTexts();
   installModernWebFallbacks();
 
-  setLoaderStep('Se încarcă recensămintele din 1900 și 1910 (GeoParquet · 341 localități)…');
+  setLoaderStep(I18N[state.lang].loaderStepParquet);
   const datasets = await loadAppDatasets();
   localities = datasets.localities;
   districts = datasets.districts;
   localitiesById = new Map(localities.map((l) => [l.id, l]));
 
-  setLoaderStep('Se inițializează motorul vectorial MapLibre GL și arhiva PMTiles…');
+  setLoaderStep(I18N[state.lang].loaderStepEngine);
   const positronStyle = await fetchBasePositronStyle();
   positronLayerIds = (positronStyle.layers || []).map((l) => l.id);
   const baseFont = getPrimaryFontStack(positronStyle);
 
-  // Build PMTiles absolute URL (pmtiles protocol requires full URL or relative path resolved against origin)
   const pmtilesUrl = new URL('./data/bukovina-1910.pmtiles', window.location.href).href;
 
   map = new maplibregl.Map({
@@ -246,9 +301,8 @@ async function initApp() {
   );
 
   await new Promise((resolve) => map.once('load', resolve));
-  setLoaderStep('Se desenează cele 341 de diagrame etnografice și straturile istorice…');
+  setLoaderStep(I18N[state.lang].loaderStepDraw);
 
-  // Collapse MapLibre's compact attribution pill by default on mobile & tablet so it stays a neat `ⓘ` button
   const collapseCompactAttribution = () => {
     if (window.innerWidth < 1080) {
       const attribEl = document.querySelector('.maplibregl-ctrl-attrib');
@@ -286,7 +340,6 @@ async function initApp() {
     maxzoom: 12,
   });
 
-  // Register all 341 initial lithographic pie-diagram sprites
   syncAllPieSprites(map, localities, {
     mode: state.viewMode,
     highlightGroups: state.selectedEthnics,
@@ -300,7 +353,6 @@ async function initApp() {
   });
 
   // 2. Add Classic Paper & Thematic Vector Layers
-  // Warm lithographic paper background (Classic Mode only)
   map.addLayer({
     id: 'classic-paper-bg',
     type: 'background',
@@ -309,7 +361,6 @@ async function initApp() {
     },
   });
 
-  // Subtle brighter cream inside the Duchy of Bukovina (Classic Mode)
   map.addLayer({
     id: 'classic-bukovina-fill',
     type: 'fill',
@@ -321,7 +372,6 @@ async function initApp() {
     },
   });
 
-  // District Choropleth Layer (optional toggle in both Classic & Modern modes)
   map.addLayer({
     id: 'districts-choropleth',
     type: 'fill',
@@ -351,7 +401,6 @@ async function initApp() {
     },
   });
 
-  // Georeferenced Historical Scan Layers (Local Static WebP Tiles!)
   map.addLayer({
     id: 'raster-nistor-ro-layer',
     type: 'raster',
@@ -368,7 +417,6 @@ async function initApp() {
     paint: { 'raster-opacity': state.rasterOpacity, 'raster-resampling': 'linear' },
   });
 
-  // Nistor's Lithographic Peach-Orange Territorial Halo Band around Bukovina (Classic Mode)
   map.addLayer({
     id: 'classic-bukovina-halo',
     type: 'fill',
@@ -380,7 +428,6 @@ async function initApp() {
     },
   });
 
-  // Vector Ferro/Paris Graticule Hairlines (Classic Mode)
   map.addLayer({
     id: 'classic-graticule',
     type: 'line',
@@ -393,7 +440,6 @@ async function initApp() {
     },
   });
 
-  // Vector OSM Hydrography (Classic Mode — lithographic sepia-black rivers tapering by tier)
   map.addLayer({
     id: 'classic-rivers-line',
     type: 'line',
@@ -411,7 +457,6 @@ async function initApp() {
     },
   });
 
-  // Vector OSM River Labels (Classic Mode — curved along watercourses just like Nistor's plate)
   map.addLayer({
     id: 'classic-rivers-label',
     type: 'symbol',
@@ -421,7 +466,7 @@ async function initApp() {
     layout: {
       'symbol-placement': 'line',
       'symbol-spacing': 260,
-      'text-field': ['get', 'name_ro'],
+      'text-field': ['get', state.lang === 'de' ? 'name_de' : 'name_ro'],
       'text-font': baseFont,
       'text-size': ['match', ['get', 'tier'], 1, 10.5, 2, 9.2, 8.2],
       'text-max-angle': 35,
@@ -434,7 +479,6 @@ async function initApp() {
     },
   });
 
-  // Optional OSM Historical Railways
   map.addLayer({
     id: 'osm-railways',
     type: 'line',
@@ -449,8 +493,6 @@ async function initApp() {
     },
   });
 
-  // Historical Borders (4 Nistor classes: Imperial, Bukovina Crownland, District, Subdistrict)
-  // Soft subtle halo in Modern Mode so Bukovina's 1910 outline stands out clearly over Positron!
   map.addLayer({
     id: 'borders-modern-glow',
     type: 'line',
@@ -506,7 +548,6 @@ async function initApp() {
     },
   });
 
-  // Cross-ticks along Imperial & Crownland borders matching Nistor's lithographic border symbol!
   map.addLayer({
     id: 'borders-outer-ticks',
     type: 'line',
@@ -520,7 +561,6 @@ async function initApp() {
     },
   });
 
-  // Modern Romania - Ukraine Border Layer (toggleable!)
   map.addLayer({
     id: 'border-modern-ro-ua',
     type: 'line',
@@ -535,17 +575,17 @@ async function initApp() {
     },
   });
 
-  // Neighboring Territory Inscriptions (Classic Mode: GALIȚIA / GALIZIEN, BASARABIA, ROMÂNIA, UNGARIA / SIEBENBÜRGEN)
+  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN)
   map.addSource('neighbor-labels-pts', {
     type: 'geojson',
     data: {
       type: 'FeatureCollection',
       features: [
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', angle: -34 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', angle: 36 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', angle: 55 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', angle: -24 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', angle: -86 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', angle: -34 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', angle: 36 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', angle: 55 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', angle: -24 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', angle: -86 } },
       ],
     },
   });
@@ -556,7 +596,7 @@ async function initApp() {
     source: 'neighbor-labels-pts',
     layout: {
       'symbol-placement': 'point',
-      'text-field': ['get', 'label_ro'],
+      'text-field': ['get', getNeighborField(state.lang)],
       'text-font': baseFont,
       'text-size': ['interpolate', ['linear'], ['zoom'], 6.8, 12, 8.5, 15.5, 10.5, 18.5],
       'text-rotate': ['get', 'angle'],
@@ -572,7 +612,6 @@ async function initApp() {
   });
 
   // 3. Locality Labels & Nistor Proportional Pie-Chart Diagrams!
-  //Pie Diagrams Layer (all 341/336 localities visible simultaneously, just like Nistor's map!)
   map.addLayer({
     id: 'localities-pies',
     type: 'symbol',
@@ -593,7 +632,6 @@ async function initApp() {
     },
   });
 
-  // Locality Labels Layer (prioritizing district & subdistrict capitals at overview zooms, revealing all villages seamlessly)
   map.addLayer({
     id: 'localities-labels',
     type: 'symbol',
@@ -648,17 +686,16 @@ async function initApp() {
     container: document.getElementById('classic-overlay'),
     onToggleEthnicGroup: (key) => toggleEthnicFilter(key),
   });
+  classicFrame.setLanguage(state.lang);
 
   // 5. Wire UI Controls, Hovercards, Click Inspector, Explorer Modal & Sortable Table
+  initExplorerModal();
   initControlsUI();
   initMapInteractions();
-  initExplorerModal();
 
-  // Apply initial state (Classic Mode, Romanian)
   applyMapMode();
   classicFrame.updateNeatlineAndScale();
 
-  // Wait briefly for initial PMTiles vector tiles & sprites to render, then smoothly dismiss loader
   await Promise.race([
     new Promise((resolve) => map.once('idle', resolve)),
     new Promise((resolve) => setTimeout(resolve, 900)),
@@ -675,7 +712,6 @@ function setVis(layerId, visible) {
 function syncLayerVisibilities() {
   const isClassic = state.mapMode === 'classic';
 
-  // 1. Positron basemap layers (respecting rivers, borders, and place/country label toggles in Modern Mode too!)
   for (const id of positronLayerIds) {
     if (!map.getLayer(id)) continue;
     if (isClassic) {
@@ -684,22 +720,19 @@ function syncLayerVisibilities() {
     }
     const lid = id.toLowerCase();
     let showPosLayer = true;
-    if (!state.showRivers && (lid.includes('water'))) showPosLayer = false;
+    if (!state.showRivers && lid.includes('water')) showPosLayer = false;
     if (!state.showAdminBorders && (lid.includes('boundary') || lid.includes('admin'))) showPosLayer = false;
     if (!state.showLabels && (lid.includes('label') || lid.includes('place') || lid.includes('country') || lid.includes('state'))) showPosLayer = false;
     map.setLayoutProperty(id, 'visibility', showPosLayer ? 'visible' : 'none');
   }
 
-  // 2. Classic paper & graticule
   setVis('classic-paper-bg', isClassic);
   setVis('classic-bukovina-fill', isClassic);
   setVis('classic-graticule', isClassic);
 
-  // 3. Hydrography (lines + curved river labels)
   setVis('classic-rivers-line', isClassic && state.showRivers);
   setVis('classic-rivers-label', isClassic && state.showRivers && state.showLabels);
 
-  // 4. Historical 1910 Administrative Borders & Territorial Halo
   setVis('classic-bukovina-halo', isClassic && state.showAdminBorders);
   setVis('borders-modern-glow', !isClassic && state.showAdminBorders);
   setVis('borders-subdistrict', state.showAdminBorders);
@@ -707,12 +740,10 @@ function syncLayerVisibilities() {
   setVis('borders-outer-base', state.showAdminBorders);
   setVis('borders-outer-ticks', state.showAdminBorders);
 
-  // 5. Optional Thematic Overlays
   setVis('districts-choropleth', state.showDistrictChoro);
   setVis('border-modern-ro-ua', state.showModernBorder);
   setVis('osm-railways', state.showRailways);
 
-  // 6. Pie Circles + Locality & Neighbor Country Labels
   setVis('localities-pies', state.showPies);
   setVis('localities-labels', state.showLabels);
   setVis('classic-neighbor-labels', isClassic && state.showLabels);
@@ -743,28 +774,58 @@ function applyMapMode() {
   refreshSpritesAndSource();
 }
 
+function syncLangButtons(lang) {
+  for (const code of SUPPORTED_LANGS) {
+    const isAct = code === lang;
+    const dBtn = document.getElementById(`btn-lang-${code}`);
+    if (dBtn) {
+      dBtn.classList.toggle('is-active', isAct);
+      dBtn.setAttribute('aria-pressed', String(isAct));
+    }
+    const mBtn = document.getElementById(`mob-lang-${code}`);
+    if (mBtn) {
+      mBtn.classList.toggle('is-active', isAct);
+      mBtn.setAttribute('aria-pressed', String(isAct));
+    }
+  }
+}
+
 function setLanguage(lang) {
+  if (!SUPPORTED_LANGS.includes(lang)) return;
   state.lang = lang;
   document.documentElement.lang = lang;
-  document.getElementById('btn-lang-ro').classList.toggle('is-active', lang === 'ro');
-  document.getElementById('btn-lang-ro').setAttribute('aria-pressed', String(lang === 'ro'));
-  document.getElementById('btn-lang-de').classList.toggle('is-active', lang === 'de');
-  document.getElementById('btn-lang-de').setAttribute('aria-pressed', String(lang === 'de'));
+  document.title = I18N[lang].pageTitle;
 
-  const mobLangLbl = document.getElementById('mobile-lbl-lang');
-  if (mobLangLbl) mobLangLbl.textContent = lang.toUpperCase();
-
-  // Update Neighbor Territory inscriptions language on map
-  if (map.getLayer('classic-neighbor-labels')) {
-    map.setLayoutProperty('classic-neighbor-labels', 'text-field', ['get', lang === 'de' ? 'label_de' : 'label_ro']);
+  try {
+    localStorage.setItem('bukovina1910_lang', lang);
+  } catch {
+    // ignore storage errors
   }
-  if (map.getLayer('classic-rivers-label')) {
-    map.setLayoutProperty('classic-rivers-label', 'text-field', ['get', lang === 'de' ? 'name_de' : 'name_ro']);
+  try {
+    const url = new URL(window.location.href);
+    if (lang === 'ro') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', lang);
+    window.history.replaceState(null, '', url);
+  } catch {
+    // ignore history errors
   }
 
-  classicFrame.setLanguage(lang);
+  syncLangButtons(lang);
+  hideHoverCard();
+
+  if (map) {
+    if (map.getLayer('classic-neighbor-labels')) {
+      map.setLayoutProperty('classic-neighbor-labels', 'text-field', ['get', getNeighborField(lang)]);
+    }
+    if (map.getLayer('classic-rivers-label')) {
+      map.setLayoutProperty('classic-rivers-label', 'text-field', ['get', lang === 'de' ? 'name_de' : 'name_ro']);
+    }
+  }
+
+  if (classicFrame) classicFrame.setLanguage(lang);
   updateUITexts();
-  refreshGeoJSONLabelsOnly();
+  if (map) refreshGeoJSONLabelsOnly();
+
   if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
     const wasExp = document.getElementById('locality-inspector').classList.contains('is-expanded');
     openLocalityInspector(localitiesById.get(state.selectedLocalityId), { keepExpanded: wasExp });
@@ -773,17 +834,51 @@ function setLanguage(lang) {
 
 function updateUITexts() {
   const t = I18N[state.lang];
-  document.getElementById('btn-mode-classic').textContent = t.modeClassic;
-  document.getElementById('btn-mode-modern').textContent = t.modeModern;
-  document.getElementById('btn-fit-bounds').querySelector('span').textContent = t.fitBukovina;
-  document.getElementById('btn-open-explorer').querySelector('span').textContent = t.openExplorerBtn;
+  document.title = t.pageTitle;
+  syncLangButtons(state.lang);
 
+  const setTxt = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null) el.textContent = val;
+  };
+
+  // Top bar (Desktop & Tablet)
+  setTxt('btn-mode-classic', t.modeClassic);
+  setTxt('btn-mode-modern', t.modeModern);
+
+  const btnRo = document.getElementById('btn-lang-ro');
+  const btnDe = document.getElementById('btn-lang-de');
+  const btnEn = document.getElementById('btn-lang-en');
+  if (btnRo) btnRo.title = t.langBtnTitleRo;
+  if (btnDe) btnDe.title = t.langBtnTitleDe;
+  if (btnEn) btnEn.title = t.langBtnTitleEn;
+
+  const drawerToggleBtn = document.getElementById('btn-toggle-drawer');
+  if (drawerToggleBtn) {
+    const sp = drawerToggleBtn.querySelector('span');
+    if (sp) sp.textContent = t.layersSearchBtn;
+    drawerToggleBtn.title = t.layersSearchTitle;
+  }
+  const openExpBtn = document.getElementById('btn-open-explorer');
+  if (openExpBtn) {
+    const sp = openExpBtn.querySelector('span');
+    if (sp) sp.textContent = t.openExplorerBtn;
+  }
+  const fitBtn = document.getElementById('btn-fit-bounds');
+  if (fitBtn) {
+    const sp = fitBtn.querySelector('span');
+    if (sp) sp.textContent = t.fitBukovina;
+    fitBtn.title = t.fitBukovinaTitle;
+  }
+
+  // Thematic View Mode Selectors (Desktop & Mobile)
   const optionsHtml = VIEW_MODES.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join('');
   const sel = document.getElementById('select-view-mode');
   const prevVal = state.viewMode;
-  sel.innerHTML = optionsHtml;
-  sel.value = prevVal;
-
+  if (sel) {
+    sel.innerHTML = optionsHtml;
+    sel.value = prevVal;
+  }
   const mobSel = document.getElementById('mobile-select-view-mode');
   if (mobSel) {
     mobSel.innerHTML = optionsHtml;
@@ -794,18 +889,14 @@ function updateUITexts() {
   if (mobModeLbl) {
     mobModeLbl.textContent = state.mapMode === 'classic' ? t.mobModeClassicShort : t.mobModeModernShort;
   }
-  const mobLangLbl = document.getElementById('mobile-lbl-lang');
-  if (mobLangLbl) mobLangLbl.textContent = state.lang.toUpperCase();
 
-  const setTxt = (id, val) => {
-    const el = document.getElementById(id);
-    if (el && val) el.textContent = val;
-  };
+  // Mobile Bottom Bar & Mobile Sheets
   setTxt('mob-lbl-search', t.mobNavSearch);
   setTxt('mob-lbl-legend', t.mobNavLegend);
   setTxt('mob-lbl-layers', t.mobNavLayers);
   setTxt('mob-lbl-details', t.mobNavDetails);
   setTxt('mob-search-title', t.mobSearchTitle);
+  setTxt('mob-search-sub', t.mobSearchSub);
   setTxt('mob-quick-label', t.mobQuickCities);
   setTxt('mob-legend-title', t.modLegHeader);
   setTxt('lbl-mob-fit', t.mobFitBukovina);
@@ -813,34 +904,103 @@ function updateUITexts() {
   const mobSearchIn = document.getElementById('mobile-locality-search');
   if (mobSearchIn) mobSearchIn.placeholder = t.searchPlaceholder;
 
+  for (const closeBtnId of ['btn-close-drawer', 'btn-close-inspector', 'btn-close-mob-search', 'btn-close-mob-legend', 'modal-close-btn']) {
+    const cb = document.getElementById(closeBtnId);
+    if (cb) cb.setAttribute('aria-label', t.closePanelAria);
+  }
+
+  const setAria = (selOrId, val) => {
+    const el = document.getElementById(selOrId) || document.querySelector(selOrId);
+    if (el && val) el.setAttribute('aria-label', val);
+  };
+  setAria('map', t.ariaMapCanvas);
+  setAria('.top-control-dock', t.ariaTopDock);
+  setAria('mobile-top-bar', t.ariaMobTopBar);
+  setAria('mobile-bottom-bar', t.ariaMobBotBar);
+  setAria('dock-lang-group', t.ariaLangGroup);
+  setAria('mob-lang-group', t.ariaLangGroup);
+  setAria('select-view-mode', t.ariaViewSelect);
+  setAria('mobile-select-view-mode', t.ariaViewSelect);
+  setAria('control-drawer', t.ariaDrawer);
+  setAria('modern-legend-panel', t.ariaModernLegend);
+  setAria('app-loader-progress', t.ariaLoaderProgress);
+
   const inspEl = document.getElementById('locality-inspector');
   const inspExpLbl = document.getElementById('lbl-insp-expand');
   if (inspEl && inspExpLbl) {
     inspExpLbl.textContent = inspEl.classList.contains('is-expanded') ? t.mobInspCollapse : t.mobInspExpand;
   }
 
+  // Control Drawer
+  setTxt('drawer-title', t.drawerTitle);
+  setTxt('drawer-subtitle', t.drawerSubtitle);
+  setTxt('lbl-search', t.searchLabel);
+  const deskSearchIn = document.getElementById('locality-search');
+  if (deskSearchIn) deskSearchIn.placeholder = t.searchPlaceholder;
+
   const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
-  document.getElementById('view-mode-desc').textContent = state.lang === 'de' ? vm.desc_de : vm.desc_ro;
-  document.getElementById('locality-search').placeholder = t.searchPlaceholder;
-  document.getElementById('lbl-raster').textContent = t.rasterOverlayLabel;
+  setTxt('view-mode-desc', getVmDesc(vm, state.lang));
+  setTxt('lbl-raster', t.rasterOverlayLabel);
+  setTxt('lbl-opacity-txt', t.opacityLabel);
+
   const rSel = document.getElementById('select-raster-overlay');
   if (rSel && rSel.options.length === 3) {
     rSel.options[0].textContent = t.rasterNone;
     rSel.options[1].textContent = t.rasterRo;
     rSel.options[2].textContent = t.rasterDe;
   }
-  document.getElementById('lbl-interactive-legend').textContent = t.filterGroupsLabel;
-  document.getElementById('lbl-district-choro').textContent = t.districtChoroLabel;
-  document.getElementById('lbl-modern-border').textContent = t.modernBorderToggle;
-  document.getElementById('lbl-railways').textContent = t.railwaysToggle;
-  document.getElementById('lbl-suburbs').textContent = t.suburbsToggle;
-  document.getElementById('lbl-pies').textContent = t.piesToggle;
-  document.getElementById('lbl-labels').textContent = t.labelsToggle;
-  document.getElementById('lbl-admin-borders').textContent = t.adminBordersToggle;
-  document.getElementById('lbl-rivers').textContent = t.riversToggle;
-  document.getElementById('hc-footer').textContent = t.clickForMore;
+
+  setTxt('lbl-interactive-legend', t.filterGroupsLabel);
+  setTxt('btn-reset-ethnic', t.resetBtnShort);
+  setTxt('lbl-district-choro', t.districtChoroLabel);
+  setTxt('lbl-modern-border', t.modernBorderToggle);
+  setTxt('lbl-railways', t.railwaysToggle);
+  setTxt('lbl-suburbs', t.suburbsToggle);
+  setTxt('lbl-pies', t.piesToggle);
+  setTxt('lbl-labels', t.labelsToggle);
+  setTxt('lbl-admin-borders', t.adminBordersToggle);
+  setTxt('lbl-rivers', t.riversToggle);
+
+  // Control Drawer KPI Summary Cards
+  setTxt('kpi-1910-lbl', t.kpiPop1910Lbl);
+  setTxt('kpi-1910-val', formatNum(794869, state.lang));
+  setTxt('kpi-1910-sub', t.kpiPop1910Sub);
+  setTxt('kpi-1900-lbl', t.kpiPop1900Lbl);
+  setTxt('kpi-1900-val', formatNum(728252, state.lang));
+  setTxt('kpi-1900-sub', t.kpiPop1900Sub);
+
+  const kpiRoCard = document.getElementById('kpi-ro-card');
+  if (kpiRoCard) kpiRoCard.title = t.kpiRoTitle;
+  setTxt('kpi-ro-lbl', t.kpiRoLbl);
+  setTxt('kpi-ro-val', t.kpiRoVal);
+  setTxt('kpi-ro-sub', t.kpiRoSub);
+
+  const kpiUaCard = document.getElementById('kpi-ua-card');
+  if (kpiUaCard) kpiUaCard.title = t.kpiUaTitle;
+  setTxt('kpi-ua-lbl', t.kpiUaLbl);
+  setTxt('kpi-ua-val', t.kpiUaVal);
+  setTxt('kpi-ua-sub', t.kpiUaSub);
+
+  // Hovercard & Inspector Disclaimers
+  setTxt('hc-footer', t.clickForMore);
   setTxt('hc-disclaimer', t.autoDescDisclaimerShort);
   setTxt('insp-disclaimer', t.autoDescDisclaimerFull);
+
+  // Explorer Modal Header & Tabs
+  setTxt('modal-eyebrow', t.modalEyebrow);
+  setTxt('explorer-dialog-title', t.modalTitle);
+  setTxt('modal-close-btn', t.modalCloseBtn);
+  setTxt('tab-btn-compare', t.tabCompare);
+  setTxt('tab-btn-table', t.tabTable);
+  setTxt('tab-btn-study', t.tabStudy);
+  setTxt('tab-btn-data', t.tabData);
+  setTxt('tab-btn-impl', t.tabImpl);
+
+  if (modalInitialized) {
+    renderCompareDashboard();
+    syncSortableTableLanguage();
+    renderModalArticles();
+  }
 
   if (classicFrame) classicFrame.setViewMode(state.viewMode);
   syncEthnicFilterUI();
@@ -877,6 +1037,7 @@ function refreshSpritesAndSource() {
 }
 
 function syncEthnicFilterUI() {
+  const t = I18N[state.lang];
   if (classicFrame) classicFrame.setSelectedEthnics(state.selectedEthnics);
   const pill = document.getElementById('active-filter-pill');
   const pillTxt = document.getElementById('active-filter-text');
@@ -890,13 +1051,12 @@ function syncEthnicFilterUI() {
       .join(' + ');
     pill.hidden = false;
     resetBtn.hidden = false;
-    pillTxt.textContent = `${state.lang === 'de' ? 'Filter' : 'Filtru'} (${state.selectedEthnics.size}): ${names}`;
+    pillTxt.textContent = `${t.filterPillPrefix} (${state.selectedEthnics.size}): ${names}`;
   } else {
     pill.hidden = true;
     resetBtn.hidden = true;
   }
 
-  // If user selected all items in current palette, clear back to "all"
   if (palette.length > 0 && state.selectedEthnics.size >= palette.length && palette.every((g) => state.selectedEthnics.has(g.key))) {
     state.selectedEthnics.clear();
     pill.hidden = true;
@@ -912,7 +1072,7 @@ function syncEthnicFilterUI() {
   }
   if (mobReset) {
     mobReset.hidden = state.selectedEthnics.size === 0;
-    mobReset.textContent = state.lang === 'de' ? 'Alle' : 'Reset';
+    mobReset.textContent = t.resetBtnShort;
   }
 }
 
@@ -942,6 +1102,7 @@ function clearEthnicFilters() {
 
 function renderDrawerEthnicGrid() {
   const grid = document.getElementById('drawer-ethnic-grid');
+  if (!grid) return;
   const palette = getActivePaletteForMode(state.viewMode);
   grid.innerHTML = palette.map((g) => {
     const sel = state.selectedEthnics.has(g.key);
@@ -975,7 +1136,7 @@ function renderModernLegend() {
   if (state.viewMode === 'compare_1900_1910') {
     specialModeHtml = `
       <div class="mleg-special-box">
-        <div class="mleg-subnote">${state.lang === 'de' ? 'Innenkreis = 1900 · Außenring = 1910' : 'Cerc interior = 1900 · Inel exterior = 1910'}</div>
+        <div class="mleg-subnote">${t.modLegCompareNote}</div>
         <div class="mleg-growth-row">
           <span><i style="border-color:#15803d"></i> ≥+15%</span>
           <span><i style="border-color:#65a30d"></i> +5..15%</span>
@@ -991,7 +1152,7 @@ function renderModernLegend() {
     <div class="mleg-head">
       <strong class="mleg-title">${t.modLegHeader}</strong>
       <div class="mleg-head-actions">
-        ${hasFilter ? `<button type="button" class="mleg-reset-btn" id="mleg-reset-btn">${state.lang === 'de' ? 'Alle' : 'Reset'}</button>` : ''}
+        ${hasFilter ? `<button type="button" class="mleg-reset-btn" id="mleg-reset-btn">${t.resetBtnShort}</button>` : ''}
         <button type="button" class="mleg-toggle-btn" id="mleg-toggle-btn" aria-expanded="${!state.modernLegendCollapsed}">
           ${state.modernLegendCollapsed ? t.modLegToggleShow : t.modLegToggleHide}
         </button>
@@ -1035,7 +1196,7 @@ function renderModernLegend() {
                 <circle cx="29" cy="8" r="3.2" fill="none" stroke="#231c18" stroke-width="1"/>
                 <circle cx="35.5" cy="8" r="2" fill="none" stroke="#231c18" stroke-width="1"/>
               </svg>
-              <span>${state.lang === 'de' ? 'Dorf (>5k..&lt;1k)' : 'Sat (>5k..&lt;1k)'}</span>
+              <span>${t.modLegVillageRange}</span>
             </span>
           </div>
         </div>
@@ -1057,7 +1218,7 @@ function renderModernLegend() {
             </span>
             <span class="mleg-bitem">
               <svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><line x1="1" y1="5" x2="31" y2="5" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4,2"/></svg>
-              <span>${state.lang === 'de' ? 'Grenze RO–UA heute' : 'Frontiera RO–UA azi'}</span>
+              <span>${t.modLegBorderToday}</span>
             </span>
           </div>
         </div>
@@ -1133,19 +1294,27 @@ function renderMobileLegendSheet() {
 
   const t = I18N[state.lang];
   const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
+  const scaleLabel = state.lang === 'de'
+    ? 'Maßstab 1:350.000'
+    : (state.lang === 'en' ? 'Scale 1:300,000' : 'Scara 1:300.000');
   if (subEl) {
-    subEl.textContent = `${vm[state.lang]} · ${state.lang === 'de' ? 'Maßstab 1:350.000' : 'Scara 1:300.000'}`;
+    subEl.textContent = `${vm[state.lang]} · ${scaleLabel}`;
   }
 
   const palette = getActivePaletteForMode(state.viewMode);
   const hasFilter = state.selectedEthnics.size > 0;
   const coatSrc = state.lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
+  const bannerTitle = state.lang === 'de'
+    ? 'ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (I. Nistor)'
+    : (state.lang === 'en'
+      ? 'ETHNOGRAPHIC MAP OF BUKOVINA (I. Nistor · 1910)'
+      : 'HARTA ETNOGRAFICĂ A BUCOVINEI (I. Nistor · 1910)');
 
   let specialModeHtml = '';
   if (state.viewMode === 'compare_1900_1910') {
     specialModeHtml = `
       <div class="mleg-special-box">
-        <div class="mleg-subnote">${state.lang === 'de' ? 'Innenkreis = 1900 · Außenring = 1910' : 'Cerc interior = 1900 · Inel exterior = 1910'}</div>
+        <div class="mleg-subnote">${t.modLegCompareNote}</div>
         <div class="mleg-growth-row">
           <span><i style="border-color:#15803d"></i> ≥+15%</span>
           <span><i style="border-color:#65a30d"></i> +5..15%</span>
@@ -1160,8 +1329,8 @@ function renderMobileLegendSheet() {
     <div class="mob-cartouche-banner">
       <img src="${coatSrc}" width="44" height="54" alt="" aria-hidden="true" />
       <div>
-        <strong>${state.lang === 'de' ? 'ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (I. Nistor)' : 'HARTA ETNOGRAFICĂ A BUCOVINEI (I. Nistor · 1910)'}</strong>
-        <p>${state.lang === 'de' ? vm.desc_de : vm.desc_ro}</p>
+        <strong>${bannerTitle}</strong>
+        <p>${getVmDesc(vm, state.lang)}</p>
       </div>
     </div>
 
@@ -1200,7 +1369,7 @@ function renderMobileLegendSheet() {
             <circle cx="29" cy="8" r="3.2" fill="none" stroke="#231c18" stroke-width="1"/>
             <circle cx="35.5" cy="8" r="2" fill="none" stroke="#231c18" stroke-width="1"/>
           </svg>
-          <span>${state.lang === 'de' ? 'Dorf (>5k..&lt;1k)' : 'Sat (>5k..&lt;1k)'}</span>
+          <span>${t.modLegVillageRange}</span>
         </span>
       </div>
     </div>
@@ -1222,7 +1391,7 @@ function renderMobileLegendSheet() {
         </span>
         <span class="mleg-bitem">
           <svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><line x1="1" y1="5" x2="31" y2="5" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4,2"/></svg>
-          <span>${state.lang === 'de' ? 'Grenze RO–UA heute' : 'Frontiera RO–UA azi'}</span>
+          <span>${t.modLegBorderToday}</span>
         </span>
       </div>
     </div>
@@ -1257,8 +1426,10 @@ function initControlsUI() {
     applyMapMode();
   });
 
-  document.getElementById('btn-lang-ro').addEventListener('click', () => setLanguage('ro'));
-  document.getElementById('btn-lang-de').addEventListener('click', () => setLanguage('de'));
+  for (const code of SUPPORTED_LANGS) {
+    document.getElementById(`btn-lang-${code}`)?.addEventListener('click', () => setLanguage(code));
+    document.getElementById(`mob-lang-${code}`)?.addEventListener('click', () => setLanguage(code));
+  }
 
   document.getElementById('select-view-mode').addEventListener('change', (e) => {
     applyViewModeSelection(e.target.value);
@@ -1272,10 +1443,6 @@ function initControlsUI() {
   document.getElementById('mobile-btn-mode')?.addEventListener('click', () => {
     state.mapMode = state.mapMode === 'classic' ? 'modern' : 'classic';
     applyMapMode();
-  });
-
-  document.getElementById('mobile-btn-lang')?.addEventListener('click', () => {
-    setLanguage(state.lang === 'ro' ? 'de' : 'ro');
   });
 
   const fitMapToBukovina = () => {
@@ -1472,7 +1639,7 @@ function initControlsUI() {
         <li>
           <button type="button" data-id="${l.id}">
             <span><strong>${l.name_1910_ro}</strong> <small>(${l.country_today === 'RO' ? '🇷🇴' : '🇺🇦'} ${l.name_modern_ro})</small></span>
-            <span style="font-family:var(--font-mono);font-size:0.74rem">${l.total_1910.toLocaleString('ro-RO')}</span>
+            <span style="font-family:var(--font-mono);font-size:0.74rem">${formatNum(l.total_1910, state.lang)}</span>
           </button>
         </li>
       `).join('');
@@ -1518,46 +1685,42 @@ function positionHoverCard(clientX, clientY) {
 
 function showHoverCard(loc, pointEvt) {
   const card = document.getElementById('hover-card');
+  const t = I18N[state.lang];
   const isRo = loc.country_today === 'RO';
   const cBadge = document.getElementById('hc-country-badge');
   cBadge.className = `country-badge ${isRo ? 'is-ro' : 'is-ua'}`;
-  cBadge.textContent = isRo
-    ? (state.lang === 'de' ? '🇷🇴 Heute Rumänien' : '🇷🇴 Azi în România')
-    : (state.lang === 'de' ? '🇺🇦 Heute Ukraine' : '🇺🇦 Azi în Ucraina');
+  cBadge.textContent = isRo ? t.hcRoToday : t.hcUaToday;
 
-  document.getElementById('hc-district-badge').textContent = state.lang === 'de' ? loc.district_de : loc.district_ro;
+  document.getElementById('hc-district-badge').textContent = getLocDistrict(loc);
 
   const isMetroCz = !state.expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_1910;
   const p1910 = isMetroCz ? loc.cernauti_metro_1910 : loc.total_1910;
   const p1900 = isMetroCz ? loc.cernauti_metro_1900 : loc.total_1900;
   const pct = p1900 > 0 ? (((p1910 - p1900) / p1900) * 100).toFixed(1) : '0.0';
 
-  document.getElementById('hc-title').textContent = isMetroCz
-    ? (state.lang === 'de' ? 'Czernowitz (mit Vororten)' : 'Cernăuți (cu suburbiile)')
-    : loc.name_1910_ro;
+  document.getElementById('hc-title').textContent = isMetroCz ? t.cernautiWithSuburbs : loc.name_1910_ro;
 
   const subParts = [];
   if (loc.name_1910_de && loc.name_1910_de !== loc.name_1910_ro) subParts.push(`DE: ${loc.name_1910_de}`);
   if (loc.name_modern_uk) subParts.push(`UA: ${loc.name_modern_uk}`);
-  subParts.push(state.lang === 'de' ? loc.admin_today_de : loc.admin_today_ro);
+  subParts.push(getLocAdmin(loc));
   document.getElementById('hc-subtitle').textContent = subParts.join(' · ');
 
   const is1900Focus = state.viewMode === 'nistor_1900' || state.viewMode === 'umgangssprache_1900' || state.viewMode === 'confession_1900';
   const popLblEl = card.querySelector('.hc-pop-lbl');
   if (popLblEl) popLblEl.textContent = is1900Focus ? '1900' : '1910';
   const activePop = is1900Focus ? p1900 : p1910;
-  document.getElementById('hc-pop-1910').textContent = activePop.toLocaleString('ro-RO');
+  document.getElementById('hc-pop-1910').textContent = formatNum(activePop, state.lang);
 
   const deltaEl = document.getElementById('hc-pop-delta');
   const numPct = Number(pct);
   deltaEl.className = `hc-pop-delta ${numPct >= 0 ? 'is-pos' : 'is-neg'}`;
   deltaEl.textContent = is1900Focus
-    ? `1910: ${p1910.toLocaleString('ro-RO')} (${numPct >= 0 ? '+' : ''}${pct}%)`
+    ? `1910: ${formatNum(p1910, state.lang)} (${numPct >= 0 ? '+' : ''}${pct}%)`
     : `${numPct >= 0 ? '+' : ''}${pct}% vs 1900`;
 
-  // Dynamic pills & dynamic chart title according to active thematic map!
   let pills = [];
-  let chartTitle = state.lang === 'de' ? 'Ethnischer Vergleich 1900 vs. 1910' : 'Comparație etnică 1900 vs. 1910';
+  let chartTitle = t.chartEthCompare;
 
   if (state.viewMode === 'umgangssprache_1900') {
     const srcLng = isMetroCz ? loc.cernauti_metro_lang1900 : null;
@@ -1565,18 +1728,14 @@ function showHoverCard(loc, pointEvt) {
       ...g,
       val: srcLng ? (srcLng[g.key] || 0) : (loc[g.key] || 0),
     })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
-    chartTitle = state.lang === 'de'
-      ? '1900: Umgangssprache (Wien) vs. Ethnographisch'
-      : '1900: Limba oficială (Viena) vs. Etnografic';
+    chartTitle = t.chartLang1900;
   } else if (state.viewMode === 'confession_1900') {
     const srcRel = isMetroCz ? loc.cernauti_metro_rel1900 : null;
     pills = CONFESSION_1900_GROUPS.map((g) => ({
       ...g,
       val: srcRel ? (srcRel[g.key] || 0) : (loc[g.key] || 0),
     })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
-    chartTitle = state.lang === 'de'
-      ? 'Konfessionelle Gliederung (1900)'
-      : 'Structura confesională (1900)';
+    chartTitle = t.chartConf1900;
   } else if (state.viewMode === 'nistor_1900') {
     const b00 = isMetroCz ? loc.cernauti_metro_breakdown_1900 : null;
     pills = ETHNIC_GROUPS.map((g) => ({
@@ -1594,10 +1753,10 @@ function showHoverCard(loc, pointEvt) {
   document.getElementById('hc-chart-title').textContent = chartTitle;
   document.getElementById('hc-breakdown-pills').innerHTML = pills.map((p) => {
     const share = ((p.val / Math.max(1, activePop)) * 100).toFixed(1);
-    return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p[state.lang]}: <strong>${p.val.toLocaleString('ro-RO')}</strong> (${share}%)</span>`;
+    return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p[state.lang]}: <strong>${formatNum(p.val, state.lang)}</strong> (${share}%)</span>`;
   }).join('');
 
-  document.getElementById('hc-history').textContent = loc.history_ro;
+  document.getElementById('hc-history').textContent = getLocHistory(loc);
 
   card.hidden = false;
   const hoverKey = `${loc.id}:${state.viewMode}:${state.lang}:${state.expandSuburbs}`;
@@ -1636,7 +1795,7 @@ function showHoverCard(loc, pointEvt) {
 
 function hideHoverCard() {
   const card = document.getElementById('hover-card');
-  card.hidden = true;
+  if (card) card.hidden = true;
   state.hoveredLocalityId = null;
 }
 
@@ -1687,28 +1846,26 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   const isRo = loc.country_today === 'RO';
   const cBadge = document.getElementById('insp-country-badge');
   cBadge.className = `country-badge ${isRo ? 'is-ro' : 'is-ua'}`;
-  cBadge.textContent = isRo
-    ? (state.lang === 'de' ? '🇷🇴 Heute Rumänien' : '🇷🇴 România astăzi')
-    : (state.lang === 'de' ? '🇺🇦 Heute Ukraine' : '🇺🇦 Ucraina astăzi');
-  document.getElementById('insp-district-badge').textContent = `${state.lang === 'de' ? 'Bezirk' : 'Căpitănia'}: ${state.lang === 'de' ? loc.district_de : loc.district_ro}`;
+  cBadge.textContent = isRo ? t.inspRoToday : t.inspUaToday;
+  document.getElementById('insp-district-badge').textContent = `${t.districtPrefix}: ${getLocDistrict(loc)}`;
 
   document.getElementById('insp-title').textContent = `${loc.name_1910_ro}${loc.name_modern_ro && loc.name_modern_ro !== loc.name_1910_ro ? ` (${loc.name_modern_ro})` : ''}`;
   document.getElementById('insp-names').textContent = [
     loc.name_1910_de ? `DE: ${loc.name_1910_de}` : '',
     loc.name_modern_uk ? `UA: ${loc.name_modern_uk}` : '',
-    state.lang === 'de' ? loc.admin_today_de : loc.admin_today_ro,
+    getLocAdmin(loc),
   ].filter(Boolean).join(' · ');
 
   const diffSign = loc.pop_diff_1900_1910 >= 0 ? '+' : '';
 
-  // Populate Mobile Peek Summary Bar (key population + top 4 colored pills)
+  // Populate Mobile Peek Summary Bar
   const is1900Focus = state.viewMode === 'nistor_1900' || state.viewMode === 'umgangssprache_1900' || state.viewMode === 'confession_1900';
   const peekBasePop = is1900Focus ? loc.total_1900 : loc.total_1910;
   const peekSummaryEl = document.getElementById('insp-peek-summary');
   const peekPillsEl = document.getElementById('insp-mobile-pills');
   if (peekSummaryEl) {
     peekSummaryEl.innerHTML = `
-      <span><strong>${is1900Focus ? '1900' : '1910'}:</strong> ${peekBasePop.toLocaleString('ro-RO')} loc.</span>
+      <span><strong>${is1900Focus ? '1900' : '1910'}:</strong> ${formatNum(peekBasePop, state.lang)} ${t.locShort}</span>
       <span class="${loc.pop_diff_1900_1910 >= 0 ? 'is-pos' : 'is-neg'}">${diffSign}${loc.pop_pct_change_1900_1910}% (1900→1910)</span>
     `;
   }
@@ -1731,18 +1888,19 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   }
 
   document.getElementById('insp-metrics').innerHTML = `
-    <div class="insp-metric-card"><span>${t.pop1910}</span><strong>${loc.total_1910.toLocaleString('ro-RO')}</strong></div>
-    <div class="insp-metric-card"><span>${t.pop1900}</span><strong>${loc.total_1900.toLocaleString('ro-RO')}</strong></div>
-    <div class="insp-metric-card"><span>${t.deltaDecade}</span><strong>${diffSign}${loc.pop_pct_change_1900_1910}% (${diffSign}${loc.pop_diff_1900_1910})</strong></div>
-    <div class="insp-metric-card"><span>${t.areaHa}</span><strong>${loc.area_ha ? `${loc.area_ha.toLocaleString('ro-RO')} ha` : '—'}</strong></div>
-    <div class="insp-metric-card"><span>${t.density}</span><strong>${loc.density_1910_km2 ? `${loc.density_1910_km2} loc/km²` : '—'}</strong></div>
-    <div class="insp-metric-card"><span>${t.houses1900}</span><strong>${loc.houses_1900 ? loc.houses_1900.toLocaleString('ro-RO') : '—'}</strong></div>
+    <div class="insp-metric-card"><span>${t.pop1910}</span><strong>${formatNum(loc.total_1910, state.lang)}</strong></div>
+    <div class="insp-metric-card"><span>${t.pop1900}</span><strong>${formatNum(loc.total_1900, state.lang)}</strong></div>
+    <div class="insp-metric-card"><span>${t.deltaDecade}</span><strong>${diffSign}${loc.pop_pct_change_1900_1910}% (${diffSign}${formatNum(loc.pop_diff_1900_1910, state.lang)})</strong></div>
+    <div class="insp-metric-card"><span>${t.areaHa}</span><strong>${loc.area_ha ? `${formatNum(loc.area_ha, state.lang)} ha` : '—'}</strong></div>
+    <div class="insp-metric-card"><span>${t.density}</span><strong>${loc.density_1910_km2 ? `${formatNum(loc.density_1910_km2, state.lang)} ${t.densityUnit}` : '—'}</strong></div>
+    <div class="insp-metric-card"><span>${t.houses1900}</span><strong>${loc.houses_1900 ? formatNum(loc.houses_1900, state.lang) : '—'}</strong></div>
   `;
 
-  document.getElementById('insp-history').textContent = loc.history_ro;
+  document.getElementById('insp-history').textContent = getLocHistory(loc);
   const links = [];
-  if (loc.wikipedia_url) {
-    links.push(`<a href="${loc.wikipedia_url}" target="_blank" rel="noopener noreferrer">Articol Wikipedia ↗</a>`);
+  const wikiUrl = getLocWikiUrl(loc);
+  if (wikiUrl) {
+    links.push(`<a href="${wikiUrl}" target="_blank" rel="noopener noreferrer">${t.wikiLinkLabel}</a>`);
   }
   if (loc.wikidata_id) {
     links.push(`<a href="https://www.wikidata.org/wiki/${loc.wikidata_id}" target="_blank" rel="noopener noreferrer">Wikidata (${loc.wikidata_id}) ↗</a>`);
@@ -1758,8 +1916,8 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   const chartW = Math.max(252, Math.min(356, (insp.clientWidth || Math.min(window.innerWidth - 16, 392)) - 30));
 
   if (state.viewMode === 'confession_1900') {
-    secTitle1.textContent = state.lang === 'de' ? 'Konfessionelle Gliederung (1900)' : 'Structura confesională la 1900';
-    secTitle2.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
+    secTitle1.textContent = t.chartConf1900;
+    secTitle2.textContent = t.inspSecEthEvolution;
     inspDecadeChart = renderConfession1900Chart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
       width: chartW,
@@ -1773,8 +1931,8 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
       expandSuburbs: true,
     });
   } else if (state.viewMode === 'umgangssprache_1900') {
-    secTitle1.textContent = state.lang === 'de' ? '1900: Umgangssprache (Wien) vs. Ethnographisch' : '1900: Limba oficială (Viena) vs. Etnografic';
-    secTitle2.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
+    secTitle1.textContent = t.chartLang1900;
+    secTitle2.textContent = t.inspSecEthEvolution;
     inspDecadeChart = renderMethodologyChart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
       width: chartW,
@@ -1788,8 +1946,8 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
       expandSuburbs: true,
     });
   } else {
-    secTitle1.textContent = state.lang === 'de' ? 'Ethnische Entwicklung: 1900 vs. 1910' : 'Evoluția pe grupuri etnice: 1900 vs. 1910';
-    secTitle2.textContent = state.lang === 'de' ? '1900: Umgangssprache (Wien) vs. Ethnographisch' : '1900: Limba oficială (Viena) vs. Etnografic';
+    secTitle1.textContent = t.inspSecEthEvolution;
+    secTitle2.textContent = t.chartLang1900;
     inspDecadeChart = renderLocalityComparisonChart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
       width: chartW,
@@ -1813,7 +1971,7 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
       return `
         <tr>
           <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-          <td><strong>${v.toLocaleString('ro-RO')}</strong></td>
+          <td><strong>${formatNum(v, state.lang)}</strong></td>
           <td>${pct}%</td>
         </tr>
       `;
@@ -1821,7 +1979,7 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
     document.getElementById('insp-breakdown-table').innerHTML = `
       <table class="insp-mini-table">
         <thead>
-          <tr><th>Confesiune (1900)</th><th>Credincioși</th><th>% (1900)</th></tr>
+          <tr><th>${t.tblColConf1900}</th><th>${t.tblColBelievers}</th><th>${t.tblColShare1900}</th></tr>
         </thead>
         <tbody>${confRows}</tbody>
       </table>
@@ -1834,7 +1992,7 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
       return `
         <tr>
           <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-          <td><strong>${v.toLocaleString('ro-RO')}</strong></td>
+          <td><strong>${formatNum(v, state.lang)}</strong></td>
           <td>${pct}%</td>
         </tr>
       `;
@@ -1842,7 +2000,7 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
     document.getElementById('insp-breakdown-table').innerHTML = `
       <table class="insp-mini-table">
         <thead>
-          <tr><th>Limba de conversație (1900)</th><th>Vorbitori</th><th>% (1900)</th></tr>
+          <tr><th>${t.tblColLang1900}</th><th>${t.tblColSpeakers}</th><th>${t.tblColShare1900}</th></tr>
         </thead>
         <tbody>${lngRows}</tbody>
       </table>
@@ -1857,10 +2015,10 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
       return `
         <tr>
           <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-          <td>${v00.toLocaleString('ro-RO')}</td>
-          <td><strong>${v10.toLocaleString('ro-RO')}</strong></td>
+          <td>${formatNum(v00, state.lang)}</td>
+          <td><strong>${formatNum(v10, state.lang)}</strong></td>
           <td>${pct}%</td>
-          <td style="color:${d >= 0 ? '#15803d' : '#b91c1c'}">${d >= 0 ? '+' : ''}${d.toLocaleString('ro-RO')}</td>
+          <td style="color:${d >= 0 ? '#15803d' : '#b91c1c'}">${d >= 0 ? '+' : ''}${formatNum(d, state.lang)}</td>
         </tr>
       `;
     }).join('');
@@ -1868,7 +2026,7 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
     document.getElementById('insp-breakdown-table').innerHTML = `
       <table class="insp-mini-table">
         <thead>
-          <tr><th>Grup etnografic</th><th>1900</th><th>1910</th><th>% (1910)</th><th>Δ</th></tr>
+          <tr><th>${t.tblColEthnic}</th><th>1900</th><th>1910</th><th>${t.tblColShare1910}</th><th>Δ</th></tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
@@ -1938,8 +2096,195 @@ function initMapInteractions() {
   });
 }
 
+function mountOrResizeOverviewChart() {
+  const dialog = document.getElementById('explorer-dialog');
+  if (!dialog || !dialog.open) return;
+  const comparePanel = document.getElementById('panel-compare');
+  if (comparePanel && comparePanel.hasAttribute('hidden')) return;
+  const chartBox = document.getElementById('overview-districts-chart');
+  if (chartBox && chartBox.clientWidth > 0) {
+    if (overviewChartInst) {
+      overviewChartInst.destroy();
+      overviewChartInst = null;
+    }
+    overviewChartInst = renderDistrictOverviewChart(chartBox, districts, {
+      lang: state.lang,
+      width: Math.min(960, Math.max(256, chartBox.clientWidth - 12)),
+      height: window.innerWidth < 600 ? 205 : 235,
+    });
+  }
+}
+
+function renderCompareDashboard() {
+  const dash = document.getElementById('compare-dashboard-content');
+  if (!dash || localities.length === 0) return;
+
+  const t = I18N[state.lang];
+  const tot1910 = localities.reduce((s, l) => s + l.total_1910, 0);
+  const tot1900 = localities.reduce((s, l) => s + l.total_1900, 0);
+  const roPop1910 = localities.filter((l) => l.country_today === 'RO').reduce((s, l) => s + l.total_1910, 0);
+  const uaPop1910 = tot1910 - roPop1910;
+
+  if (overviewChartInst) {
+    overviewChartInst.destroy();
+    overviewChartInst = null;
+  }
+
+  dash.innerHTML = `
+    <div class="compare-grid">
+      <div class="stat-card">
+        <div class="stat-card-lbl">${t.dashCard1Lbl}</div>
+        <div class="stat-card-val">${formatNum(tot1910, state.lang)}</div>
+        <div class="stat-card-sub">${t.dashCard1Sub}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-lbl">${t.dashCard2Lbl}</div>
+        <div class="stat-card-val">${formatNum(tot1900, state.lang)}</div>
+        <div class="stat-card-sub">${t.dashCard2SubPrefix} +${formatNum(tot1910 - tot1900, state.lang)} (+${(((tot1910 - tot1900) / tot1900) * 100).toFixed(1)}%)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-lbl">${t.dashCard3Lbl}</div>
+        <div class="stat-card-val">${formatNum(roPop1910, state.lang)}</div>
+        <div class="stat-card-sub">${((roPop1910 / tot1910) * 100).toFixed(1)}% ${t.dashCard3SubSuffix}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-lbl">${t.dashCard4Lbl}</div>
+        <div class="stat-card-val">${formatNum(uaPop1910, state.lang)}</div>
+        <div class="stat-card-sub">${((uaPop1910 / tot1910) * 100).toFixed(1)}% ${t.dashCard4SubSuffix}</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h2>${t.dashDistChartTitle}</h2>
+      <div id="overview-districts-chart"></div>
+    </div>
+
+    <div class="chart-card">
+      <h2>${t.dashEthTableTitle}</h2>
+      <table class="insp-mini-table" style="font-size:0.83rem">
+        <thead>
+          <tr>
+            <th>${t.dashColGroup}</th>
+            <th>${t.dashCol1900}</th>
+            <th>${t.dashCol1910}</th>
+            <th>${t.dashColDiff}</th>
+            <th>${t.dashColRate}</th>
+            <th>${t.dashColShare}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ETHNIC_GROUPS.map((g) => {
+            const s00 = localities.reduce((a, l) => a + (l[`${g.key}_1900`] || 0), 0);
+            const s10 = localities.reduce((a, l) => a + (l[`${g.key}_1910`] || 0), 0);
+            const diff = s10 - s00;
+            const rate = s00 > 0 ? (((s10 - s00) / s00) * 100).toFixed(1) : '—';
+            const share = ((s10 / tot1910) * 100).toFixed(2);
+            return `
+              <tr>
+                <td><span class="eth-dot" style="display:inline-block;background:${g.color};margin-right:6px"></span><strong>${g[state.lang]}</strong></td>
+                <td style="font-family:var(--font-mono)">${formatNum(s00, state.lang)}</td>
+                <td style="font-family:var(--font-mono)"><strong>${formatNum(s10, state.lang)}</strong></td>
+                <td style="font-family:var(--font-mono);color:${diff >= 0 ? '#15803d' : '#b91c1c'}">${diff >= 0 ? '+' : ''}${formatNum(diff, state.lang)}</td>
+                <td style="font-family:var(--font-mono)">${s00 > 0 ? `${diff >= 0 ? '+' : ''}${rate}%` : '—'}</td>
+                <td style="font-family:var(--font-mono)">${share}%</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  mountOrResizeOverviewChart();
+}
+
+function renderModalArticles() {
+  const studyBox = document.getElementById('study-article-container');
+  const dataBox = document.getElementById('data-article-container');
+  const implBox = document.getElementById('impl-article-container');
+  if (studyBox) studyBox.innerHTML = STUDY_HTML_BY_LANG[state.lang] || STUDY_HTML_BY_LANG.ro;
+  if (dataBox) dataBox.innerHTML = DATA_HTML_BY_LANG[state.lang] || DATA_HTML_BY_LANG.ro;
+  if (implBox) implBox.innerHTML = IMPLEMENTATION_HTML_BY_LANG[state.lang] || IMPLEMENTATION_HTML_BY_LANG.ro;
+}
+
+function syncSortableTableLanguage() {
+  const table = document.getElementById('loc-table');
+  const tbody = document.getElementById('loc-table-body');
+  const distSelect = document.getElementById('table-filter-district');
+  const countrySelect = document.getElementById('table-filter-country');
+  const filterInput = document.getElementById('table-filter-input');
+  const countBadge = document.getElementById('table-count-badge');
+  const captionEl = document.getElementById('loc-table-caption');
+  if (!table || !tbody || localities.length === 0) return;
+
+  const t = I18N[state.lang];
+
+  if (filterInput) filterInput.placeholder = t.tblSearchPlaceholder;
+  if (captionEl) captionEl.textContent = t.tblCaption;
+
+  // Update district dropdown preserving active selection
+  if (distSelect) {
+    const prevDist = distSelect.value || 'all';
+    const seenD = new Set();
+    const distPairs = [];
+    for (const l of localities) {
+      if (!seenD.has(l.district_code)) {
+        seenD.add(l.district_code);
+        distPairs.push([l.district_code, getLocDistrict(l, state.lang)]);
+      }
+    }
+    distSelect.innerHTML = `<option value="all">${t.tblAllDistricts}</option>` +
+      distPairs.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+    distSelect.value = prevDist;
+  }
+
+  // Update country dropdown preserving active selection
+  if (countrySelect && countrySelect.options.length === 3) {
+    countrySelect.options[0].textContent = t.tblAllCountries;
+    countrySelect.options[1].textContent = t.tblCountryRoOpt;
+    countrySelect.options[2].textContent = t.tblCountryUaOpt;
+  }
+
+  // Update 13 sortable column headers & mobile stacked-card CSS variables (--label-2 .. --label-13)
+  const thKeys = [
+    'thLocality', 'thDistrict', 'thCountry', 'thPop1910', 'thPop1900', 'thDelta',
+    'thRomani', 'thRuteni', 'thHutani', 'thEvrei', 'thGermani', 'thPoloni', 'thMagLip',
+  ];
+  thKeys.forEach((key, idx) => {
+    const colNum = idx + 1;
+    const span = document.getElementById(`th-lbl-${colNum}`);
+    if (span) span.textContent = t[key];
+    if (colNum >= 2) {
+      table.style.setProperty(`--label-${colNum}`, JSON.stringify(t[key]));
+    }
+  });
+
+  // Update existing <tr> cells in-place without rebuilding tbody (preserves sort order, focus & state!)
+  let visCount = 0;
+  for (const row of tbody.rows) {
+    if (!row.hidden) visCount++;
+    const loc = localitiesById.get(row.dataset.id);
+    if (!loc) continue;
+    const distName = getLocDistrict(loc, state.lang);
+    row.cells[1].dataset.value = distName;
+    row.cells[1].textContent = distName;
+    row.cells[3].textContent = formatNum(loc.total_1910, state.lang);
+    row.cells[4].textContent = formatNum(loc.total_1900, state.lang);
+    row.cells[6].textContent = formatNum(loc.romani_1910, state.lang);
+    row.cells[7].textContent = formatNum(loc.ruteni_1910, state.lang);
+    row.cells[8].textContent = formatNum(loc.hutani_1910, state.lang);
+    row.cells[9].textContent = formatNum(loc.evrei_1910, state.lang);
+    row.cells[10].textContent = formatNum(loc.germani_1910, state.lang);
+    row.cells[11].textContent = formatNum(loc.poloni_1910, state.lang);
+    row.cells[12].textContent = formatNum(loc.maghiari_1910 + loc.lipoveni_1910, state.lang);
+  }
+
+  if (countBadge) {
+    countBadge.textContent = `${visCount} ${t.tblCountSuffix}`;
+  }
+}
+
 function initExplorerModal() {
-  // 1. Wire accessible Tabs (`tabs` guide: selection follows focus + hidden="until-found" + beforematch sync)
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const panels = tabs.map((t) => document.getElementById(t.id.replace('tab-btn-', 'panel-')));
 
@@ -1960,21 +2305,13 @@ function initExplorerModal() {
     selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
 
     if (selectedTab.id === 'tab-btn-compare' && !overviewChartInst) {
-      const chartBox = document.getElementById('overview-districts-chart');
-      if (chartBox && chartBox.clientWidth > 0) {
-        overviewChartInst = renderDistrictOverviewChart(chartBox, districts, {
-          lang: state.lang,
-          width: Math.min(920, Math.max(264, chartBox.clientWidth - 12)),
-          height: window.innerWidth < 600 ? 210 : 240,
-        });
-      }
+      mountOrResizeOverviewChart();
     }
   };
 
   tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => activateTab(tab));
     tab.addEventListener('focus', () => activateTab(tab));
-    // Fallback arrow-key roving navigation where native `focusgroup` is not yet enabled
     if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
       tab.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -1987,97 +2324,7 @@ function initExplorerModal() {
     panels[idx].addEventListener('beforematch', () => activateTab(tab));
   });
 
-  // Render Tab 1: Comparative 1900 <-> 1910 Dashboard
-  const dash = document.getElementById('compare-dashboard-content');
-  const tot1910 = localities.reduce((s, l) => s + l.total_1910, 0);
-  const tot1900 = localities.reduce((s, l) => s + l.total_1900, 0);
-  const roPop1910 = localities.filter((l) => l.country_today === 'RO').reduce((s, l) => s + l.total_1910, 0);
-  const uaPop1910 = tot1910 - roPop1910;
-
-  dash.innerHTML = `
-    <div class="compare-grid">
-      <div class="stat-card">
-        <div class="stat-card-lbl">Populația civilă (31 dec. 1910)</div>
-        <div class="stat-card-val">${tot1910.toLocaleString('ro-RO')}</div>
-        <div class="stat-card-sub">800.098 total cu garnizoana militară și cetățenii străini</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-lbl">Populația civilă (31 dec. 1900)</div>
-        <div class="stat-card-val">${tot1900.toLocaleString('ro-RO')}</div>
-        <div class="stat-card-sub">730.195 cu garnizoana · Spor civil +${(tot1910 - tot1900).toLocaleString('ro-RO')} (+${(((tot1910 - tot1900) / tot1900) * 100).toFixed(1)}%)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-lbl">Partea din România de azi (149 loc.)</div>
-        <div class="stat-card-val">${roPop1910.toLocaleString('ro-RO')}</div>
-        <div class="stat-card-sub">${((roPop1910 / tot1910) * 100).toFixed(1)}% din populația Bucovinei la 1910</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-lbl">Partea din Ucraina de azi (192 loc.)</div>
-        <div class="stat-card-val">${uaPop1910.toLocaleString('ro-RO')}</div>
-        <div class="stat-card-sub">${((uaPop1910 / tot1910) * 100).toFixed(1)}% din populația Bucovinei la 1910</div>
-      </div>
-    </div>
-
-    <div class="chart-card">
-      <h2>Evoluția demografică pe cele 11 căpitănii istorice (1900 vs. 1910)</h2>
-      <div id="overview-districts-chart"></div>
-    </div>
-
-    <div class="chart-card">
-      <h2>Dinamica pe grupuri etnice între recensămintele din 1900 și 1910</h2>
-      <table class="insp-mini-table" style="font-size:0.83rem">
-        <thead>
-          <tr>
-            <th>Grup etnografic (cheia Nistor)</th>
-            <th>Recensământ 1900</th>
-            <th>Recensământ 1910</th>
-            <th>Evoluție absolută</th>
-            <th>Ritm 1900→1910</th>
-            <th>Pondere 1910</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${ETHNIC_GROUPS.map((g) => {
-            const s00 = localities.reduce((a, l) => a + (l[`${g.key}_1900`] || 0), 0);
-            const s10 = localities.reduce((a, l) => a + (l[`${g.key}_1910`] || 0), 0);
-            const diff = s10 - s00;
-            const rate = s00 > 0 ? (((s10 - s00) / s00) * 100).toFixed(1) : '—';
-            const share = ((s10 / tot1910) * 100).toFixed(2);
-            return `
-              <tr>
-                <td><span class="eth-dot" style="display:inline-block;background:${g.color};margin-right:6px"></span><strong>${g.ro}</strong></td>
-                <td style="font-family:var(--font-mono)">${s00.toLocaleString('ro-RO')}</td>
-                <td style="font-family:var(--font-mono)"><strong>${s10.toLocaleString('ro-RO')}</strong></td>
-                <td style="font-family:var(--font-mono);color:${diff >= 0 ? '#15803d' : '#b91c1c'}">${diff >= 0 ? '+' : ''}${diff.toLocaleString('ro-RO')}</td>
-                <td style="font-family:var(--font-mono)">${s00 > 0 ? `${diff >= 0 ? '+' : ''}${rate}%` : '—'}</td>
-                <td style="font-family:var(--font-mono)">${share}%</td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  // Render overview chart whenever dialog opens or viewport resizes
   const dialog = document.getElementById('explorer-dialog');
-  const mountOrResizeOverviewChart = () => {
-    if (!dialog.open) return;
-    const comparePanel = document.getElementById('panel-compare');
-    if (comparePanel && comparePanel.hasAttribute('hidden')) return;
-    const chartBox = document.getElementById('overview-districts-chart');
-    if (chartBox && chartBox.clientWidth > 0) {
-      if (overviewChartInst) {
-        overviewChartInst.destroy();
-        overviewChartInst = null;
-      }
-      overviewChartInst = renderDistrictOverviewChart(chartBox, districts, {
-        lang: state.lang,
-        width: Math.min(960, Math.max(256, chartBox.clientWidth - 12)),
-        height: window.innerWidth < 600 ? 205 : 235,
-      });
-    }
-  };
   const observer = new MutationObserver(() => {
     if (dialog.open && !overviewChartInst) {
       mountOrResizeOverviewChart();
@@ -2088,13 +2335,10 @@ function initExplorerModal() {
     if (dialog.open) mountOrResizeOverviewChart();
   });
 
-  // Render Tab 2: Accessible Sortable & Filterable Table (`sortable-table` + `responsive-table` guides)
+  renderCompareDashboard();
   populateSortableTable();
-
-  // Render Tab 3: Study Article, Tab 4: Open Data Downloads, Tab 5: Technical Implementation
-  document.getElementById('study-article-container').innerHTML = STUDY_HTML;
-  document.getElementById('data-article-container').innerHTML = DATA_HTML;
-  document.getElementById('impl-article-container').innerHTML = IMPLEMENTATION_HTML;
+  renderModalArticles();
+  modalInitialized = true;
 }
 
 function populateSortableTable() {
@@ -2106,19 +2350,6 @@ function populateSortableTable() {
   const filterInput = document.getElementById('table-filter-input');
   const countBadge = document.getElementById('table-count-badge');
 
-  // Populate districts filter
-  const distPairs = [];
-  const seenD = new Set();
-  for (const l of localities) {
-    if (!seenD.has(l.district_code)) {
-      seenD.add(l.district_code);
-      distPairs.push([l.district_code, l.district_ro]);
-    }
-  }
-  distSelect.innerHTML = `<option value="all">Toate cele 12 unități (1910)</option>` +
-    distPairs.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
-
-  // Initial sort: Pop. 1910 descending
   const sortedInit = [...localities].sort((a, b) => b.total_1910 - a.total_1910);
 
   const frag = document.createDocumentFragment();
@@ -2127,25 +2358,26 @@ function populateSortableTable() {
     tr.dataset.id = l.id;
     tr.dataset.district = l.district_code;
     tr.dataset.country = l.country_today;
-    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.district_ro}`.toLowerCase();
+    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.district_ro} ${l.district_de} ${l.district_en}`.toLowerCase();
 
     const magLip = l.maghiari_1910 + l.lipoveni_1910;
     const pct = l.pop_pct_change_1900_1910;
+    const distName = getLocDistrict(l, state.lang);
 
     tr.innerHTML = `
       <th scope="row" data-value="${l.name_1910_ro}">${l.name_1910_ro}${l.name_modern_ro !== l.name_1910_ro ? ` <small style="color:#6b5e51">(${l.name_modern_ro})</small>` : ''}</th>
-      <td data-value="${l.district_ro}">${l.district_ro}</td>
+      <td data-value="${distName}">${distName}</td>
       <td data-value="${l.country_today}">${l.country_today === 'RO' ? '🇷🇴 RO' : '🇺🇦 UA'}</td>
-      <td data-value="${l.total_1910}" style="font-family:var(--font-mono);font-weight:600">${l.total_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${l.total_1900}" style="font-family:var(--font-mono)">${l.total_1900.toLocaleString('ro-RO')}</td>
+      <td data-value="${l.total_1910}" style="font-family:var(--font-mono);font-weight:600">${formatNum(l.total_1910, state.lang)}</td>
+      <td data-value="${l.total_1900}" style="font-family:var(--font-mono)">${formatNum(l.total_1900, state.lang)}</td>
       <td data-value="${pct}" style="font-family:var(--font-mono);color:${pct >= 0 ? '#15803d' : '#b91c1c'}">${pct >= 0 ? '+' : ''}${pct}%</td>
-      <td data-value="${l.romani_1910}" style="font-family:var(--font-mono)">${l.romani_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${l.ruteni_1910}" style="font-family:var(--font-mono)">${l.ruteni_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${l.hutani_1910}" style="font-family:var(--font-mono)">${l.hutani_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${l.evrei_1910}" style="font-family:var(--font-mono)">${l.evrei_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${l.germani_1910}" style="font-family:var(--font-mono)">${l.germani_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${l.poloni_1910}" style="font-family:var(--font-mono)">${l.poloni_1910.toLocaleString('ro-RO')}</td>
-      <td data-value="${magLip}" style="font-family:var(--font-mono)">${magLip.toLocaleString('ro-RO')}</td>
+      <td data-value="${l.romani_1910}" style="font-family:var(--font-mono)">${formatNum(l.romani_1910, state.lang)}</td>
+      <td data-value="${l.ruteni_1910}" style="font-family:var(--font-mono)">${formatNum(l.ruteni_1910, state.lang)}</td>
+      <td data-value="${l.hutani_1910}" style="font-family:var(--font-mono)">${formatNum(l.hutani_1910, state.lang)}</td>
+      <td data-value="${l.evrei_1910}" style="font-family:var(--font-mono)">${formatNum(l.evrei_1910, state.lang)}</td>
+      <td data-value="${l.germani_1910}" style="font-family:var(--font-mono)">${formatNum(l.germani_1910, state.lang)}</td>
+      <td data-value="${l.poloni_1910}" style="font-family:var(--font-mono)">${formatNum(l.poloni_1910, state.lang)}</td>
+      <td data-value="${magLip}" style="font-family:var(--font-mono)">${formatNum(magLip, state.lang)}</td>
     `;
     tr.addEventListener('click', () => {
       document.getElementById('explorer-dialog').close();
@@ -2154,9 +2386,7 @@ function populateSortableTable() {
     frag.appendChild(tr);
   }
   tbody.appendChild(frag);
-
-  // Sorting implementation per `sortable-table` guide (Intl.Collator + data-value + in-place moveBefore)
-  const collator = new Intl.Collator('ro', { numeric: true, sensitivity: 'base' });
+  syncSortableTableLanguage();
 
   const reorderRows = (container, orderedRows) => {
     const canMoveBefore = typeof container.moveBefore === 'function';
@@ -2167,6 +2397,8 @@ function populateSortableTable() {
   };
 
   const sortBy = (button) => {
+    const t = I18N[state.lang];
+    const collator = new Intl.Collator(LOCALE_BY_LANG[state.lang] || 'ro-RO', { numeric: true, sensitivity: 'base' });
     const th = button.closest('th');
     const direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
     for (const header of table.tHead.rows[0].cells) header.removeAttribute('aria-sort');
@@ -2186,7 +2418,8 @@ function populateSortableTable() {
     ));
 
     reorderRows(tbody, rowsWithKey.map((x) => x.row));
-    statusEl.textContent = `Tabel sortat după ${button.textContent.trim()}, ${direction === 'ascending' ? 'crescător' : 'descrescător'}, ${rowsWithKey.length} localități`;
+    const colLabel = button.querySelector('.th-lbl')?.textContent.trim() || button.textContent.trim();
+    statusEl.textContent = `${t.sortStatusWord} ${colLabel}, ${direction === 'ascending' ? t.sortAscWord : t.sortDescWord}, ${rowsWithKey.length} ${t.tblCountSuffix}`;
   };
 
   table.addEventListener('command', (event) => {
@@ -2199,8 +2432,8 @@ function populateSortableTable() {
     }
   }
 
-  // Filtering in-place (preserving DOM rows!)
   const applyTableFilter = () => {
+    const t = I18N[state.lang];
     const q = filterInput.value.trim().toLowerCase();
     const dVal = distSelect.value;
     const cVal = countrySelect.value;
@@ -2213,7 +2446,7 @@ function populateSortableTable() {
       row.hidden = !show;
       if (show) vis++;
     }
-    countBadge.textContent = `${vis} localități`;
+    countBadge.textContent = `${vis} ${t.tblCountSuffix}`;
   };
 
   filterInput.addEventListener('input', applyTableFilter);

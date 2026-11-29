@@ -427,6 +427,16 @@ progress.loading-spinner:indeterminate {
   height: 9px;
 }
 
+.nt-en-note {
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
 /* Coat of Arms top-right */
 .classic-coat-box {
   top: 50px;
@@ -504,8 +514,8 @@ progress.loading-spinner:indeterminate {
 .classic-legend-box {
   bottom: 52px;
   right: 52px;
-  padding: 10px 14px;
-  max-width: 410px;
+  padding: 10px 15px;
+  max-width: 448px;
   pointer-events: auto;
 }
 
@@ -2167,6 +2177,14 @@ th[aria-sort="descending"] .sort-icon::after {
   }
 }
 
+@media (width >= 768px) and (width < 940px) {
+  .top-control-dock {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    max-width: calc(100vw - 32px);
+  }
+}
+
 /* Portrait Tablet & Smartphone Bottom-Sheet Inspector (< 900px) */
 @media (width < 900px) {
   .sheet-grabber {
@@ -2306,6 +2324,7 @@ th[aria-sort="descending"] .sort-icon::after {
   /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
   .mobile-view-select {
     width: 100%;
+    height: 40px;
     min-block-size: 40px;
     padding: 4px 8px;
     border-radius: 9px;
@@ -2313,8 +2332,11 @@ th[aria-sort="descending"] .sort-icon::after {
     background: #ffffff;
     color: var(--ink-dark);
     font-family: var(--font-sans);
-    font-size: 0.94rem;
+    font-size: 1rem;
     font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mob-chip-btn {
@@ -2338,10 +2360,53 @@ th[aria-sort="descending"] .sort-icon::after {
     border-color: var(--ink-dark);
   }
 
-  .mob-lang-btn {
-    min-inline-size: 42px;
-    text-align: center;
+  .mob-lang-seg {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
     background: #f3ede0;
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    border-radius: 9px;
+    padding: 1px;
+  }
+
+  .mob-lang-seg-btn {
+    appearance: none;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    min-block-size: 38px;
+    padding: 2px 7px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .mob-lang-seg-btn.is-active {
+    background: var(--ink-dark);
+    color: #faf7ef;
+  }
+
+  .mob-lang-seg-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  @media (width < 375px) {
+    .mob-emblem {
+      display: none;
+    }
+    .mobile-top-bar {
+      gap: 4px;
+      padding-inline: 6px;
+    }
+    .mob-chip-btn {
+      padding-inline: 7px;
+      font-size: 0.73rem;
+    }
   }
 
   /* 2. Thumb-Friendly Bottom Navigation Bar */
@@ -2416,13 +2481,13 @@ th[aria-sort="descending"] .sort-icon::after {
 
   /* 3. Keep MapLibre Zoom & Compact Attribution Controls Clear of Bottom Bar & Neatline */
   .maplibregl-ctrl-bottom-right {
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 22px !important;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 26px !important;
   }
 
   .maplibregl-ctrl-bottom-left {
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
-    left: 22px !important;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 26px !important;
   }
 
   /* 4. Unified Mobile Bottom Sheets (Search, Legend, Layers, Locality Inspector) */

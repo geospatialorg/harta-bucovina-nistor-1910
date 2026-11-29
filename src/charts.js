@@ -1,11 +1,11 @@
 /**
  * Interactive uPlot charts for locality mouseover hovercards, detail inspectors,
- * and province-wide 1900 <-> 1910 demographic comparisons.
+ * and province-wide 1900 <-> 1910 demographic comparisons (RO / DE / EN).
  */
 
 import uPlot from 'uplot';
 import 'uplot/dist/uPlot.min.css';
-import { ETHNIC_GROUPS, CONFESSION_1900_GROUPS } from './config.js';
+import { ETHNIC_GROUPS, CONFESSION_1900_GROUPS, formatNum } from './config.js';
 
 function createGroupedBarsPlugin({ seriesColors }) {
   return {
@@ -92,6 +92,7 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
 
   const maxVal = Math.max(...y1900, ...y1910, 10);
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#9ca3af', '#c2410c'] });
+  const grpLbl = lang === 'de' ? 'Gruppe' : (lang === 'en' ? 'Group' : 'Grup');
 
   const opts = {
     width,
@@ -108,20 +109,20 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
       makeNumericYAxis(44),
     ],
     series: [
-      { label: lang === 'de' ? 'Gruppe' : 'Grup', value: (u, v) => (v != null && activeGroups[v] ? activeGroups[v][lang] : '—') },
+      { label: grpLbl, value: (u, v) => (v != null && activeGroups[v] ? (activeGroups[v][lang] || activeGroups[v].ro) : '—') },
       {
         label: '1900',
         fill: 'rgba(120, 113, 108, 0.55)',
         stroke: '#57534e',
         width: 1,
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
       {
         label: '1910',
         fill: 'rgba(223, 86, 67, 0.85)',
         stroke: '#991b1b',
         width: 1,
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
     ],
     plugins: [plugin],
@@ -131,8 +132,7 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
 }
 
 /**
- * Renders the 1900 Official Austrian Umgangssprache (Gemeindelexikon) vs 1900 Ethnographic chart,
- * highlighting how Yiddish-speaking Jews were recorded under German and Hutsuls/Lipovans under Ruthenian.
+ * Renders the 1900 Official Austrian Umgangssprache (Gemeindelexikon) vs 1900 Ethnographic chart.
  */
 export function renderMethodologyChart(container, loc, { lang = 'ro', width = 360, height = 175, expandSuburbs = true } = {}) {
   container.innerHTML = '';
@@ -141,14 +141,14 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
   const mLng = useMetro ? loc.cernauti_metro_lang1900 : null;
 
   const cats = [
-    { ro: 'Română',   de: 'Rumän.',   eth: mEth ? mEth.romani : loc.romani_1900,     umg: mLng ? mLng.lang1900_romanian : loc.lang1900_romanian },
-    { ro: 'Ruteană',  de: 'Ruthen.',  eth: mEth ? mEth.ruteni : loc.ruteni_1900,     umg: mLng ? mLng.lang1900_ruthenian : loc.lang1900_ruthenian },
-    { ro: 'Huțani',   de: 'Huzulen',  eth: mEth ? mEth.hutani : loc.hutani_1900,     umg: 0 },
-    { ro: 'Evrei',    de: 'Juden',    eth: mEth ? mEth.evrei : loc.evrei_1900,       umg: 0 },
-    { ro: 'Germană',  de: 'Deutsch',  eth: mEth ? mEth.germani : loc.germani_1900,   umg: mLng ? mLng.lang1900_german : loc.lang1900_german },
-    { ro: 'Polonă',   de: 'Poln.',    eth: mEth ? mEth.poloni : loc.poloni_1900,     umg: mLng ? mLng.lang1900_polish : loc.lang1900_polish },
-    { ro: 'Maghiară', de: 'Magyar.',  eth: mEth ? mEth.maghiari : loc.maghiari_1900, umg: mLng ? mLng.lang1900_magyar : loc.lang1900_magyar },
-    { ro: 'Lipov.',   de: 'Lippow.',  eth: mEth ? mEth.lipoveni : loc.lipoveni_1900, umg: 0 },
+    { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  eth: mEth ? mEth.romani : loc.romani_1900,     umg: mLng ? mLng.lang1900_romanian : loc.lang1900_romanian },
+    { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', eth: mEth ? mEth.ruteni : loc.ruteni_1900,     umg: mLng ? mLng.lang1900_ruthenian : loc.lang1900_ruthenian },
+    { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', eth: mEth ? mEth.hutani : loc.hutani_1900,     umg: 0 },
+    { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    eth: mEth ? mEth.evrei : loc.evrei_1900,       umg: 0 },
+    { ro: 'Germană',  de: 'Deutsch', en: 'German',  eth: mEth ? mEth.germani : loc.germani_1900,   umg: mLng ? mLng.lang1900_german : loc.lang1900_german },
+    { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  eth: mEth ? mEth.poloni : loc.poloni_1900,     umg: mLng ? mLng.lang1900_polish : loc.lang1900_polish },
+    { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   eth: mEth ? mEth.maghiari : loc.maghiari_1900, umg: mLng ? mLng.lang1900_magyar : loc.lang1900_magyar },
+    { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  eth: mEth ? mEth.lipoveni : loc.lipoveni_1900, umg: 0 },
   ].filter((c) => c.eth > 0 || c.umg > 0);
 
   if (cats.length === 0) return null;
@@ -156,10 +156,16 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
   const xVals = cats.map((_, i) => i);
   const yUmg = cats.map((c) => c.umg);
   const yEth = cats.map((c) => c.eth);
-  const labels = cats.map((c) => (c[lang].length > 8 ? `${c[lang].slice(0, 7)}.` : c[lang]));
+  const labels = cats.map((c) => {
+    const nm = c[lang] || c.ro;
+    return nm.length > 8 ? `${nm.slice(0, 7)}.` : nm;
+  });
   const maxVal = Math.max(...yEth, ...yUmg, 10);
 
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#2563eb', '#df5643'] });
+  const catLbl = lang === 'de' ? 'Kategorie' : (lang === 'en' ? 'Category' : 'Categorie');
+  const s1Lbl = lang === 'de' ? 'Umgangssprache (1900)' : (lang === 'en' ? 'Official Lang. (1900)' : 'Limba oficială (1900)');
+  const s2Lbl = lang === 'de' ? 'Ethnographisch (1900)' : (lang === 'en' ? 'Ethnographic (1900)' : 'Etnografic (1900)');
 
   const opts = {
     width,
@@ -176,20 +182,20 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
       makeNumericYAxis(46),
     ],
     series: [
-      { label: lang === 'de' ? 'Kategorie' : 'Categorie', value: (u, v) => (v != null && cats[v] ? cats[v][lang] : '—') },
+      { label: catLbl, value: (u, v) => (v != null && cats[v] ? (cats[v][lang] || cats[v].ro) : '—') },
       {
-        label: lang === 'de' ? 'Umgangssprache (1900)' : 'Limba oficială (1900)',
+        label: s1Lbl,
         fill: 'rgba(59, 130, 246, 0.78)',
         stroke: '#1d4ed8',
         width: 1,
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
       {
-        label: lang === 'de' ? 'Ethnographisch (1900)' : 'Etnografic (1900)',
+        label: s2Lbl,
         fill: 'rgba(223, 86, 67, 0.85)',
         stroke: '#991b1b',
         width: 1,
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
     ],
     plugins: [plugin],
@@ -207,16 +213,16 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
   const mRel = useMetro ? loc.cernauti_metro_rel1900 : null;
 
   const shortMap = {
-    rel1900_orthodox: { ro: 'Ortodocși', de: 'Orthod.' },
-    rel1900_greek_catholic: { ro: 'Gr.-Cat.', de: 'Gr.-Kath.' },
-    evrei_1900: { ro: 'Mozaici', de: 'Israelit.' },
-    rel1900_rom_cath_only: { ro: 'Rom.-Cat.', de: 'Röm.-K.' },
-    rel1900_other_est: { ro: 'Evang./Lip.', de: 'Ev./Lip.' },
+    rel1900_orthodox: { ro: 'Ortodocși', de: 'Orthod.', en: 'Orthodox' },
+    rel1900_greek_catholic: { ro: 'Gr.-Cat.', de: 'Gr.-Kath.', en: 'Gr.-Cath.' },
+    evrei_1900: { ro: 'Mozaici', de: 'Israelit.', en: 'Jewish' },
+    rel1900_rom_cath_only: { ro: 'Rom.-Cat.', de: 'Röm.-K.', en: 'Rom.-Cath.' },
+    rel1900_other_est: { ro: 'Evang./Lip.', de: 'Ev./Lip.', en: 'Luth./Lip.' },
   };
 
   const items = CONFESSION_1900_GROUPS.map((g) => ({
     ...g,
-    short: shortMap[g.key] ? shortMap[g.key][lang] : g[lang].slice(0, 8),
+    short: shortMap[g.key] ? (shortMap[g.key][lang] || shortMap[g.key].ro) : (g[lang] || g.ro).slice(0, 8),
     val: mRel ? (mRel[g.key] || 0) : (loc[g.key] || 0),
   })).filter((x) => x.val > 0);
 
@@ -227,7 +233,6 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
   const labels = items.map((x) => x.short);
   const maxVal = Math.max(...yVals, 10);
 
-  // Custom colored bars hook so each confession bar carries its exact map legend color!
   const coloredBarsPlugin = {
     hooks: {
       drawSeries: [
@@ -255,6 +260,9 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
     },
   };
 
+  const confLbl = lang === 'de' ? 'Konfession' : (lang === 'en' ? 'Confession' : 'Confesiune');
+  const adhLbl = lang === 'de' ? 'Gläubige (1900)' : (lang === 'en' ? 'Adherents (1900)' : 'Credincioși (1900)');
+
   const opts = {
     width,
     height,
@@ -270,15 +278,15 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
       makeNumericYAxis(44),
     ],
     series: [
-      { label: lang === 'de' ? 'Konfession' : 'Confesiune', value: (u, v) => (v != null && items[v] ? items[v][lang] : '—') },
+      { label: confLbl, value: (u, v) => (v != null && items[v] ? (items[v][lang] || items[v].ro) : '—') },
       {
-        label: lang === 'de' ? 'Gläubige (1900)' : 'Credincioși (1900)',
+        label: adhLbl,
         stroke: '#231c18',
         fill: 'rgba(223, 86, 67, 0.85)',
         width: 0,
         paths: () => null,
         points: { show: false },
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
     ],
     plugins: [coloredBarsPlugin],
@@ -297,8 +305,9 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
   const y1900 = sorted.map((d) => d.total_1900);
   const y1910 = sorted.map((d) => d.total_1910);
   const maxChars = width < 440 ? 4 : (width < 640 ? 6 : 10);
+  const nameKey = lang === 'de' ? 'name_de' : (lang === 'en' ? 'name_en' : 'name_ro');
   const labels = sorted.map((d) => {
-    const raw = (lang === 'de' ? d.name_de : d.name_ro).replace(/\s*\([^)]*\)/g, '');
+    const raw = (d[nameKey] || d.name_ro).replace(/\s*\([^)]*\)/g, '');
     return raw.length > maxChars ? `${raw.slice(0, maxChars - 1)}.` : raw;
   });
 
@@ -308,6 +317,10 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
   if (width < 480) {
     xAxis.font = '600 9px "Public Sans", system-ui, sans-serif';
   }
+
+  const distLbl = lang === 'de' ? 'Bezirk' : (lang === 'en' ? 'District' : 'Căpitănie');
+  const c1900Lbl = lang === 'de' ? 'Volkszählung 1900' : (lang === 'en' ? '1900 Census' : 'Recensământ 1900');
+  const c1910Lbl = lang === 'de' ? 'Volkszählung 1910' : (lang === 'en' ? '1910 Census' : 'Recensământ 1910');
 
   const opts = {
     width,
@@ -330,20 +343,20 @@ export function renderDistrictOverviewChart(container, districts, { lang = 'ro',
       },
     ],
     series: [
-      { label: lang === 'de' ? 'Bezirk' : 'Căpitănie', value: (u, v) => (v != null && sorted[v] ? sorted[v][lang === 'de' ? 'name_de' : 'name_ro'] : '—') },
+      { label: distLbl, value: (u, v) => (v != null && sorted[v] ? (sorted[v][nameKey] || sorted[v].name_ro) : '—') },
       {
-        label: lang === 'de' ? 'Volkszählung 1900' : 'Recensământ 1900',
+        label: c1900Lbl,
         fill: 'rgba(120, 113, 108, 0.62)',
         stroke: '#44403c',
         width: 1,
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
       {
-        label: lang === 'de' ? 'Volkszählung 1910' : 'Recensământ 1910',
+        label: c1910Lbl,
         fill: 'rgba(223, 86, 67, 0.88)',
         stroke: '#991b1b',
         width: 1,
-        value: (u, v) => (v == null ? '—' : v.toLocaleString('ro-RO')),
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
     ],
     plugins: [plugin],

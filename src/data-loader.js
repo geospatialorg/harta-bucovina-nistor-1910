@@ -77,6 +77,7 @@ export async function loadAppDatasets() {
       district_code: row.district_code,
       district_ro: row.district_ro,
       district_de: row.district_de,
+      district_en: row.district_en || row.district_ro,
       nr: toNum(row.nr),
       name_1910_ro: row.name_1910_ro,
       name_1910_de: row.name_1910_de,
@@ -88,8 +89,10 @@ export async function loadAppDatasets() {
       country_today: row.country_today,
       country_today_ro: row.country_today_ro,
       country_today_de: row.country_today_de,
+      country_today_en: row.country_today_en || (row.country_today === 'RO' ? 'Romania' : 'Ukraine'),
       admin_today_ro: row.admin_today_ro,
       admin_today_de: row.admin_today_de,
+      admin_today_en: row.admin_today_en || row.admin_today_ro,
       lon,
       lat,
       area_ha: toNum(row.area_ha),
@@ -154,14 +157,35 @@ export async function loadAppDatasets() {
 
       wikidata_id: row.wikidata_id || '',
       wikipedia_url: row.wikipedia_url || '',
+      wikipedia_url_de: row.wikipedia_url_de || row.wikipedia_url || '',
+      wikipedia_url_en: row.wikipedia_url_en || row.wikipedia_url || '',
       history_ro: row.history_ro || '',
+      history_de: row.history_de || row.history_ro || '',
+      history_en: row.history_en || row.history_ro || '',
     };
   });
+
+  const DISTRICT_EN_NAMES = {
+    cernauti_all: 'Cernăuți (City & Rural District)',
+    cernauti_urban: 'Cernăuți (City & Suburbs)',
+    cernauti_rural: 'Cernăuți (Rural District)',
+    campulung: 'Câmpulung',
+    cotman: 'Coțmani (Kotzman)',
+    gura_humorului: 'Gura Humorului',
+    radauti: 'Rădăuți',
+    siret: 'Siret',
+    storojinet: 'Storojineț',
+    suceava: 'Suceava',
+    vascauti: 'Vășcăuți pe Ceremuș',
+    vijnita: 'Vijnița',
+    zastavna: 'Zastavna',
+  };
 
   const districts = rawDists.map((d) => ({
     district_key: d.district_key,
     name_ro: d.name_ro,
     name_de: d.name_de,
+    name_en: DISTRICT_EN_NAMES[d.district_key] || d.name_ro,
     localities_count: toNum(d.localities_count),
     total_1910: toNum(d.total_1910),
     total_1900: toNum(d.total_1900),

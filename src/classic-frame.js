@@ -90,7 +90,9 @@ export class ClassicCartographicFrame {
   setLanguage(lang) {
     this.lang = lang;
     this.coatImgEl.src = lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
-    this.coatImgEl.alt = lang === 'de' ? 'Wappen des Herzogtums Bukowina' : 'Stema Ducatului Bucovinei';
+    this.coatImgEl.alt = lang === 'de'
+      ? 'Wappen des Herzogtums Bukowina'
+      : (lang === 'en' ? 'Coat of Arms of the Duchy of Bukovina' : 'Stema Ducatului Bucovinei');
     this.renderStaticCartouches();
     this.updateNeatlineAndScale();
   }
@@ -120,7 +122,7 @@ export class ClassicCartographicFrame {
       this.toggleBtn.textContent = t.cartoucheToggle;
     }
 
-    // 1. Title Cartouche (faithful to RO 1:300.000 vs DE 1:350 000 lithographic plates)
+    // 1. Title Cartouche (faithful to RO 1:300.000 & DE 1:350.000 lithographic plates, plus editorial EN translation)
     if (this.lang === 'ro') {
       this.titleEl.innerHTML = `
         <div class="nistor-title-wrap">
@@ -146,7 +148,7 @@ export class ClassicCartographicFrame {
           </svg>
         </div>
       `;
-    } else {
+    } else if (this.lang === 'de') {
       this.titleEl.innerHTML = `
         <div class="nistor-title-wrap">
           <div class="nt-line1">ETHNOGRAPHISCHE LANDKARTE</div>
@@ -168,6 +170,23 @@ export class ClassicCartographicFrame {
             <line x1="60" y1="3" x2="88" y2="3" stroke="#231c18" stroke-width="1"/>
             <line x1="60" y1="6.5" x2="88" y2="6.5" stroke="#231c18" stroke-width="1"/>
           </svg>
+        </div>
+      `;
+    } else {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap">
+          <div class="nt-line1">ETHNOGRAPHIC MAP</div>
+          <div class="nt-small">OF</div>
+          <div class="nt-main">BUKOVINA</div>
+          <div class="nt-sub">BASED ON THE OFFICIAL CENSUS</div>
+          <div class="nt-sub2">OF 1910</div>
+          <div class="nt-small">BY</div>
+          <div class="nt-author">I. Nistor</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale">Scale 1 : 300,000</div>
+          <div class="nt-en-note">${t.enEditionNote}</div>
         </div>
       `;
     }
@@ -376,7 +395,7 @@ export class ClassicCartographicFrame {
           const lblY = isPhone ? iy0 - 5.5 : iy0 - 8;
           parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
           const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), nw.lat]).x;
-          const minSpan = isPhone ? 82 : 108;
+          const minSpan = isPhone ? 76 : 94;
           if (isWhole && Math.round(ferroDeg) === 43 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
             parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.ferroLabel}</text>`);
           }
@@ -406,7 +425,7 @@ export class ClassicCartographicFrame {
           const lblY = isPhone ? iy1 + 13 : iy1 + 17;
           parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
           const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), sw.lat]).x;
-          const minSpan = isPhone ? 82 : 108;
+          const minSpan = isPhone ? 76 : 94;
           if (isWhole && Math.round(p0) === 23 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
             parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.parisLabel}</text>`);
           }

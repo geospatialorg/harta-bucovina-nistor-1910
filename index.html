@@ -21,6 +21,7 @@
   <meta property="og:site_name" content="geo-spatial.org" />
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:locale:alternate" content="de_AT" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://bucovina-1910.geo-spatial.org/" />
   <meta property="og:title" content="Harta Etnografică a Bucovinei (1910 · Ion I. Nistor) — Ediție Interactivă | geo-spatial.org" />
   <meta property="og:description" content="Reconstituire cartografică 100% vectorială a celor 341 de localități bucovinene la 1900 și 1910, cu diagrame interactive, hărți originale georeferențiate, studiu istoric și date deschise." />
@@ -51,7 +52,7 @@
     "image": "https://bucovina-1910.geo-spatial.org/og-preview.jpg",
     "description": "Reconstituire cartografică vectorială și interactivă a Hărții Etnografice a Bucovinei realizate de istoricul Ion I. Nistor pe baza recensământului austriac de la 31 decembrie 1910, cu analiză comparativă 1900–1910.",
     "applicationCategory": "CartographyApplication",
-    "inLanguage": ["ro", "de"],
+    "inLanguage": ["ro", "de", "en"],
     "author": {
       "@type": "Person",
       "name": "Vasile Crăciunescu",
@@ -102,11 +103,11 @@
     <div id="app-loader" class="app-loader" role="status" aria-live="polite">
       <div class="app-loader-card">
         <div class="app-loader-spinner-wrap">
-          <progress aria-label="Se încarcă datele cartografice" class="loading-spinner"></progress>
+          <progress id="app-loader-progress" aria-label="Se încarcă datele cartografice" class="loading-spinner"></progress>
           <img src="./favicon.svg" width="34" height="34" alt="" aria-hidden="true" class="app-loader-crest" />
         </div>
-        <p class="app-loader-eyebrow">Ziua Bucovinei · geo-spatial.org</p>
-        <h2 class="app-loader-title">Harta Etnografică a Bucovinei (1910)</h2>
+        <p id="app-loader-eyebrow" class="app-loader-eyebrow">Ziua Bucovinei · geo-spatial.org</p>
+        <h2 id="app-loader-title" class="app-loader-title">Harta Etnografică a Bucovinei (1910)</h2>
         <p id="app-loader-step" class="app-loader-step">Se încarcă datele cartografice și statistice…</p>
         <button type="button" id="app-loader-retry" class="mob-action-full-btn app-loader-retry" hidden>Reîncarcă aplicația</button>
       </div>
@@ -131,9 +132,11 @@
       <button type="button" id="mobile-btn-mode" class="mob-chip-btn is-classic" aria-label="Comută între harta clasică Nistor și harta modernă Positron">
         <span id="mobile-lbl-mode">Clasic</span>
       </button>
-      <button type="button" id="mobile-btn-lang" class="mob-chip-btn mob-lang-btn" aria-label="Comută limba hărții între română și germană">
-        <span id="mobile-lbl-lang">RO</span>
-      </button>
+      <div class="mob-lang-seg" role="group" id="mob-lang-group" aria-label="Limba aplicației">
+        <button type="button" id="mob-lang-ro" class="mob-lang-seg-btn is-active" aria-pressed="true" title="Română">RO</button>
+        <button type="button" id="mob-lang-de" class="mob-lang-seg-btn" aria-pressed="false" title="Deutsch">DE</button>
+        <button type="button" id="mob-lang-en" class="mob-lang-seg-btn" aria-pressed="false" title="English">EN</button>
+      </div>
     </header>
 
     <!-- Compact Top Floating Control Bar (Desktop & Tablet) -->
@@ -143,9 +146,10 @@
         <button type="button" id="btn-mode-modern" class="seg-btn" aria-pressed="false">Modern (Positron)</button>
       </div>
 
-      <div class="dock-segment" role="group" aria-label="Limba hărții">
-        <button type="button" id="btn-lang-ro" class="seg-btn is-active" aria-pressed="true" title="Versiunea în limba română (Scara 1:300.000)">RO</button>
-        <button type="button" id="btn-lang-de" class="seg-btn" aria-pressed="false" title="Deutsche Ausgabe (Maßstab 1:350.000)">DE</button>
+      <div class="dock-segment" role="group" id="dock-lang-group" aria-label="Limba aplicației">
+        <button type="button" id="btn-lang-ro" class="seg-btn is-active" aria-pressed="true" title="Afișează întreaga aplicație și harta în limba română (ediția originală 1:300.000)">RO</button>
+        <button type="button" id="btn-lang-de" class="seg-btn" aria-pressed="false" title="Gesamte Anwendung und Karte auf Deutsch anzeigen (Originalausgabe 1:350.000)">DE</button>
+        <button type="button" id="btn-lang-en" class="seg-btn" aria-pressed="false" title="Display the entire application in English (editorial translation; original plates were RO & DE)">EN</button>
       </div>
 
       <div class="dock-select-wrap">
@@ -204,7 +208,7 @@
             <option value="de">Harta originală în limba germană (1:350.000)</option>
           </select>
           <div id="raster-opacity-row" class="slider-row" hidden>
-            <label for="input-raster-opacity" id="lbl-opacity">Opacitate scanare: <strong id="val-opacity">78%</strong></label>
+            <label for="input-raster-opacity" id="lbl-opacity"><span id="lbl-opacity-txt">Opacitate scanare</span>: <strong id="val-opacity">78%</strong></label>
             <input type="range" id="input-raster-opacity" min="0" max="100" value="78" />
           </div>
         </div>
@@ -264,24 +268,24 @@
         <!-- Summary KPIs -->
         <div class="control-block kpi-mini-grid drawer-desktop-only">
           <div class="kpi-mini">
-            <span class="kpi-mini-lbl">Populație civilă 1910</span>
-            <strong class="kpi-mini-val">794.869</strong>
-            <small class="kpi-mini-sub">800.098 cu garnizoana</small>
+            <span class="kpi-mini-lbl" id="kpi-1910-lbl">Populație civilă 1910</span>
+            <strong class="kpi-mini-val" id="kpi-1910-val">794.869</strong>
+            <small class="kpi-mini-sub" id="kpi-1910-sub">800.098 cu garnizoana</small>
           </div>
           <div class="kpi-mini">
-            <span class="kpi-mini-lbl">Populație civilă 1900</span>
-            <strong class="kpi-mini-val">728.252</strong>
-            <small class="kpi-mini-sub">730.195 cu garnizoana</small>
+            <span class="kpi-mini-lbl" id="kpi-1900-lbl">Populație civilă 1900</span>
+            <strong class="kpi-mini-val" id="kpi-1900-val">728.252</strong>
+            <small class="kpi-mini-sub" id="kpi-1900-sub">730.195 cu garnizoana</small>
           </div>
-          <div class="kpi-mini" title="149 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul României (județul Suceava), însumând 295.446 locuitori la 1910.">
-            <span class="kpi-mini-lbl">Azi în România 🇷🇴</span>
-            <strong class="kpi-mini-val">149 localități</strong>
-            <small class="kpi-mini-sub">295.446 loc. (1910) · Jud. Suceava</small>
+          <div class="kpi-mini" id="kpi-ro-card" title="149 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul României (județul Suceava), însumând 295.446 locuitori la 1910.">
+            <span class="kpi-mini-lbl" id="kpi-ro-lbl">Azi în România 🇷🇴</span>
+            <strong class="kpi-mini-val" id="kpi-ro-val">149 localități</strong>
+            <small class="kpi-mini-sub" id="kpi-ro-sub">295.446 loc. (1910) · Jud. Suceava</small>
           </div>
-          <div class="kpi-mini" title="192 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul Ucrainei (regiunea Cernăuți), însumând 499.423 locuitori la 1910.">
-            <span class="kpi-mini-lbl">Azi în Ucraina 🇺🇦</span>
-            <strong class="kpi-mini-val">192 localități</strong>
-            <small class="kpi-mini-sub">499.423 loc. (1910) · Reg. Cernăuți</small>
+          <div class="kpi-mini" id="kpi-ua-card" title="192 dintre cele 341 de localități și suburbii bucovinene recenzate la 1910 se află astăzi pe teritoriul Ucrainei (regiunea Cernăuți), însumând 499.423 locuitori la 1910.">
+            <span class="kpi-mini-lbl" id="kpi-ua-lbl">Azi în Ucraina 🇺🇦</span>
+            <strong class="kpi-mini-val" id="kpi-ua-val">192 localități</strong>
+            <small class="kpi-mini-sub" id="kpi-ua-sub">499.423 loc. (1910) · Reg. Cernăuți</small>
           </div>
         </div>
       </div>
@@ -429,11 +433,11 @@
       <div class="modal-shell">
         <header class="modal-header">
           <div>
-            <p class="modal-eyebrow">Proiect special de Ziua Bucovinei · geo-spatial.org</p>
+            <p id="modal-eyebrow" class="modal-eyebrow">Proiect special de Ziua Bucovinei · geo-spatial.org</p>
             <h1 id="explorer-dialog-title" class="modal-title">Bucovina la 1900 și 1910 — Analiză demografică, tabel explorator și studiu istoric-cartografic</h1>
           </div>
           <form method="dialog">
-            <button type="submit" class="modal-close-btn" autofocus aria-label="Închide fereastra">Închide (Esc)</button>
+            <button type="submit" id="modal-close-btn" class="modal-close-btn" autofocus aria-label="Închide fereastra">Închide (Esc)</button>
           </form>
         </header>
 
@@ -474,19 +478,19 @@
                   <caption id="loc-table-caption" class="sr-only">Recensămintele din 1900 și 1910 pe localități în Ducatul Bucovinei (clic pe antet pentru sortare, clic pe rând pentru localizare pe hartă)</caption>
                   <thead>
                     <tr>
-                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort">Localitate (1910 / azi)<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort">Căpitănie<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort">Țară azi<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="loc-table" command="--sort">Pop. 1910<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Pop. 1900<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Δ %<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Români<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Ruteni<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Huțani<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Evrei<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Nemți<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Poloni<span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort">Magh./Lip.<span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-1">Localitate (1910 / azi)</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-2">Căpitănie</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-3">Țară azi</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-4">Pop. 1910</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-5">Pop. 1900</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-6">Δ %</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-7">Români</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-8">Ruteni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-9">Huțani</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-10">Evrei</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-11">Nemți</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-12">Poloni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-13">Magh./Lip.</span><span class="sort-icon" aria-hidden="true"></span></button></th>
                     </tr>
                   </thead>
                   <tbody id="loc-table-body"></tbody>
