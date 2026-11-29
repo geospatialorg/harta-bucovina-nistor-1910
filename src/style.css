@@ -923,6 +923,10 @@ progress.loading-spinner:indeterminate {
   font-size: 0.76rem;
 }
 
+.slider-row[hidden] {
+  display: none;
+}
+
 /* Native Switch Controls (per modern-web-guidance `switch` guide) */
 .switches-list {
   gap: 8px;
