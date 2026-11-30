@@ -183,9 +183,14 @@
         </select>
       </div>
 
-      <div class="dock-select-wrap">
-        <label for="select-view-mode" class="sr-only">Informație afișată</label>
-        <select id="select-view-mode" class="dock-select" aria-label="Informație tematică afișată"></select>
+      <div class="dock-select-wrap" id="dock-view-wrap">
+        <label for="select-view-mode" id="lbl-desktop-view" class="sr-only">Informație tematică afișată</label>
+        <svg class="dock-view-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M12 2.5V12l6.7 6.7"/>
+          <path d="M12 12 4.3 16.5"/>
+        </svg>
+        <select id="select-view-mode" name="view_mode" class="dock-select"></select>
       </div>
 
       <div class="dock-actions">
@@ -364,7 +369,7 @@
         </div>
 
         <div class="insp-chart-block">
-          <h3 class="insp-sec-title" id="insp-sec-title-2">1900: Limba oficială (Viena) vs. Etnografic</h3>
+          <h3 class="insp-sec-title" id="insp-sec-title-2">1900: Limba vorbită (Umgangssprache) vs. Etnografic</h3>
           <div id="insp-chart-method" class="insp-uplot"></div>
         </div>
 

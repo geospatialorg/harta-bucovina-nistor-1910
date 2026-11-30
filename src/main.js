@@ -941,17 +941,43 @@ function updateUITexts() {
     fitBtn.title = t.fitBukovinaTitle;
   }
 
-  // Thematic View Mode Selectors (Desktop & Mobile)
-  const optionsHtml = VIEW_MODES.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join('');
+  // Thematic View Mode Selectors (Desktop Customizable Select & Mobile Native Select)
+  const deskViewLbl = document.getElementById('lbl-desktop-view');
+  if (deskViewLbl && t.ariaViewSelect) {
+    deskViewLbl.textContent = t.ariaViewSelect;
+  }
+  const compareWordByLang = {
+    ro: 'Comparație',
+    de: 'Vergleich',
+    en: 'Comparison',
+    pl: 'Porównanie',
+    uk: 'Порівняння',
+    hu: 'Összehasonlítás',
+    he: 'השוואה',
+  };
+  const deskOptionsHtml = `<button><selectedcontent></selectedcontent></button>` + VIEW_MODES.map((m) => {
+    const full = m[state.lang] || m.ro;
+    const isRtl = state.lang === 'he';
+    if (m.id === 'compare_1900_1910') {
+      const cmpWord = compareWordByLang[state.lang] || 'Comparație';
+      return `<option value="${m.id}"><span class="vm-opt-tag">1900↔1910</span><span class="visually-hidden"> · </span><span class="vm-opt-lbl vm-opt-only-open"${isRtl ? ' dir="rtl" lang="he"' : ''}>${cmpWord}</span></option>`;
+    }
+    const spaceIdx = full.indexOf(' ');
+    const yrTag = spaceIdx > 0 ? full.slice(0, spaceIdx) : '';
+    const restLbl = spaceIdx > 0 ? full.slice(spaceIdx + 1) : full;
+    return `<option value="${m.id}"><span class="vm-opt-tag">${yrTag}</span><span class="visually-hidden"> </span><span class="vm-opt-lbl"${isRtl ? ' dir="rtl" lang="he"' : ''}>${restLbl}</span></option>`;
+  }).join('');
+
+  const mobOptionsHtml = VIEW_MODES.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join('');
   const sel = document.getElementById('select-view-mode');
   const prevVal = state.viewMode;
   if (sel) {
-    sel.innerHTML = optionsHtml;
+    sel.innerHTML = deskOptionsHtml;
     sel.value = prevVal;
   }
   const mobSel = document.getElementById('mobile-select-view-mode');
   if (mobSel) {
-    mobSel.innerHTML = optionsHtml;
+    mobSel.innerHTML = mobOptionsHtml;
     mobSel.value = prevVal;
   }
 

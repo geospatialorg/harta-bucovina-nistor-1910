@@ -166,14 +166,14 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#2563eb', '#df5643'] });
   const catLbl = ({ ro: 'Categorie', de: 'Kategorie', en: 'Category', pl: 'Kategoria', uk: 'Категорія', hu: 'Kategória', he: 'קטגוריה' })[lang] || 'Categorie';
   const s1Lbl = ({
-    ro: 'Limba oficială (1900)',
+    ro: 'Limba vorbită (1900)',
     de: 'Umgangssprache (1900)',
-    en: 'Official Lang. (1900)',
-    pl: 'Język urzędowy (1900)',
+    en: 'Spoken Lang. (1900)',
+    pl: 'Język potoczny (1900)',
     uk: 'Розмовна мова (1900)',
-    hu: 'Hivatalos nyelv (1900)',
-    he: 'שפה רשמית (1900)',
-  })[lang] || 'Limba oficială (1900)';
+    hu: 'Társalgási nyelv (1900)',
+    he: 'שפת הדיבור (1900)',
+  })[lang] || 'Limba vorbită (1900)';
   const s2Lbl = ({
     ro: 'Etnografic (1900)',
     de: 'Ethnographisch (1900)',
