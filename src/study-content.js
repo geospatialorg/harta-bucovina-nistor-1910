@@ -734,7 +734,7 @@ export const DATA_HTML_BY_LANG = {
   ro: `
   <h2>Descărcare date deschise (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
   <p>
-    Toate seturile de date statistice (recensămintele din 1900 și 1910) și straturile geospațiale reconstituite în cadrul proiectului sunt publicate sub licență deschisă, gata de utilizare în <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> sau <code>R</code>.
+    Toate seturile de date statistice (recensămintele din 1900 și 1910) și straturile geospațiale reconstituite în cadrul proiectului sunt publicate sub licența deschisă <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.ro" target="_blank" rel="noopener noreferrer">CC BY 4.0 (Creative Commons Atribuire 4.0 Internațional) ↗</a></strong>, gata de utilizare în <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> sau <code>R</code>.
   </p>
 
   <h3>1. Date statistice tabulare (CSV · UTF-8)</h3>
@@ -834,7 +834,7 @@ export const DATA_HTML_BY_LANG = {
   de: `
   <h2>Offene Forschungsdaten herunterladen (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
   <p>
-    Sämtliche im Rahmen dieses Projekts digitalisierten Volkszählungsdaten (1900 und 1910) sowie die rekonstruierten Vektorebenen stehen unter offener Lizenz zur direkten Nutzung in <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> oder <code>R</code> bereit.
+    Sämtliche im Rahmen dieses Projekts digitalisierten Volkszählungsdaten (1900 und 1910) sowie die rekonstruierten Vektorebenen stehen unter der offenen Lizenz <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0 (Creative Commons Namensnennung 4.0 International) ↗</a></strong> zur direkten Nutzung in <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> oder <code>R</code> bereit.
   </p>
 
   <h3>1. Statistische Tabellendaten (CSV · UTF-8)</h3>
@@ -934,7 +934,7 @@ export const DATA_HTML_BY_LANG = {
   en: `
   <h2>Open Data Downloads (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
   <p>
-    All statistical datasets (1900 and 1910 censuses) and geospatial layers reconstructed in this project are released as open data, ready for immediate use in <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code>, or <code>R</code>.
+    All statistical datasets (1900 and 1910 censuses) and geospatial layers reconstructed in this project are released as open data under the <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY 4.0 (Creative Commons Attribution 4.0 International) ↗</a></strong> license, ready for immediate use in <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code>, or <code>R</code>.
   </p>
 
   <h3>1. Tabular Census Datasets (CSV · UTF-8)</h3>
@@ -1034,7 +1034,7 @@ export const DATA_HTML_BY_LANG = {
   pl: `
   <h2>Pobieranie otwartych danych (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
   <p>
-    Wszystkie zbiory statystyczne (spisy z lat 1900 i 1910) oraz warstwy geoprzestrzenne zrekonstruowane w ramach projektu są udostępniane jako otwarte dane, gotowe do użycia w programach <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> oraz <code>R</code>.
+    Wszystkie zbiory statystyczne (spisy z lat 1900 i 1910) oraz warstwy geoprzestrzenne zrekonstruowane w ramach projektu są udostępniane jako otwarte dane na licencji <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.pl" target="_blank" rel="noopener noreferrer">CC BY 4.0 (Creative Commons Uznanie autorstwa 4.0 Międzynarodowe) ↗</a></strong>, gotowe do użycia w programach <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> oraz <code>R</code>.
   </p>
 
   <h3>1. Tabelaryczne dane spisowe (CSV · UTF-8)</h3>
@@ -1134,7 +1134,7 @@ export const DATA_HTML_BY_LANG = {
   uk: `
   <h2>Завантаження відкритих даних (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
   <p>
-    Усі статистичні набори даних (переписи 1900 та 1910 років) і геопросторові шари, реконструйовані в межах проєкту, публікуються під відкритою ліцензією та готові до використання у <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> або <code>R</code>.
+    Усі статистичні набори даних (переписи 1900 та 1910 років) і геопросторові шари, реконструйовані в межах проєкту, публікуються на умовах відкритої ліцензії <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.uk" target="_blank" rel="noopener noreferrer">CC BY 4.0 (Creative Commons Із зазначенням авторства 4.0 Міжнародна) ↗</a></strong> та готові до використання у <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> або <code>R</code>.
   </p>
 
   <h3>1. Табличні дані переписів (CSV · UTF-8)</h3>
@@ -1234,7 +1234,7 @@ export const DATA_HTML_BY_LANG = {
   hu: `
   <h2>Nyílt adatok letöltése (CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON)</h2>
   <p>
-    A projekt keretében rekonstruált valamennyi statisztikai adatsor (1900. és 1910. évi népszámlálás) és térinformatikai réteg nyílt licenc alatt érhető el, közvetlenül használható <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> vagy <code>R</code> környezetben.
+    A projekt keretében rekonstruált valamennyi statisztikai adatsor (1900. és 1910. évi népszámlálás) és térinformatikai réteg a nyílt <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.hu" target="_blank" rel="noopener noreferrer">CC BY 4.0 (Creative Commons Nevezd meg! 4.0 Nemzetközi) ↗</a></strong> licenc alatt érhető el, közvetlenül használható <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> vagy <code>R</code> környezetben.
   </p>
 
   <h3>1. Táblázatos népszámlálási adatsorok (CSV · UTF-8)</h3>
@@ -1334,7 +1334,7 @@ export const DATA_HTML_BY_LANG = {
   he: `
   <h2>הורדת נתונים פתוחים (<bdi dir="ltr">CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON</bdi>)</h2>
   <p>
-    כל סדרות הנתונים הסטטיסטיים (מפקדי 1900 ו־1910) והשכבות הגאוגרפיות ששוחזרו במסגרת הפרויקט מופצים ברישיון פתוח ומוכנים לשימוש ישיר בתוכנות <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> או <code>R</code>.
+    כל סדרות הנתונים הסטטיסטיים (מפקדי 1900 ו־1910) והשכבות הגאוגרפיות ששוחזרו במסגרת הפרויקט מופצים תחת הרישיון הפתוח <strong><a href="https://creativecommons.org/licenses/by/4.0/deed.he" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">CC BY 4.0</bdi> (ייחוס 4.0 בינלאומי — Creative Commons) ↗</a></strong> ומוכנים לשימוש ישיר בתוכנות <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> או <code>R</code>.
   </p>
 
   <h3>1. טבלאות נתונים סטטיסטיים (<bdi dir="ltr">CSV · UTF-8</bdi>)</h3>
