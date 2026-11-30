@@ -660,15 +660,146 @@ progress.loading-spinner:indeterminate {
 
 .seg-btn:focus-visible,
 .dock-btn:focus-visible,
-.dock-select:focus-visible {
+.dock-select:focus-visible,
+.dock-lang-select:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
 .dock-segment,
+.dock-lang-wrap,
 .dock-select-wrap,
 .dock-actions {
   flex: 0 0 auto;
+}
+
+.dock-lang-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dock-lang-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-red);
+  pointer-events: none;
+  flex: none;
+  forced-color-adjust: auto;
+}
+
+.dock-lang-select {
+  background-color: #f5efe2;
+  border: 1px solid rgba(35, 28, 24, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px 3px 28px;
+  min-block-size: 28px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dock-lang-select:hover {
+  background-color: #ece3d0;
+  border-color: rgba(35, 28, 24, 0.34);
+}
+
+/* Progressive enhancement with Customizable Select (branded-select-styling & rich-media-picker) */
+@supports (appearance: base-select) {
+  .dock-lang-select,
+  .dock-lang-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .dock-lang-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-inline-size: 78px;
+    padding: 3px 9px 3px 28px;
+  }
+
+  .dock-lang-select::picker-icon {
+    color: var(--ink-muted);
+    font-size: 0.68rem;
+  }
+
+  /* Keep closed trigger pill compact (code only), showing full native names inside open picker */
+  .dock-lang-select selectedcontent .lang-opt-name {
+    display: none;
+  }
+
+  .dock-lang-select::picker(select) {
+    background-color: #fcfaf5;
+    color: var(--ink-dark);
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    border-radius: 12px;
+    padding: 5px;
+    margin-block-start: 5px;
+    min-inline-size: 176px;
+    box-shadow: var(--shadow-elevated);
+    font-family: var(--font-sans);
+  }
+
+  .dock-lang-select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-dark);
+    cursor: pointer;
+  }
+
+  .dock-lang-select option:hover {
+    background-color: #f0e9d8;
+  }
+
+  .dock-lang-select option::checkmark {
+    visibility: hidden;
+    color: var(--accent-red);
+    font-weight: 700;
+  }
+
+  .dock-lang-select option:checked::checkmark {
+    visibility: visible;
+  }
+
+  .dock-lang-select option:checked {
+    background-color: #f3dfd9;
+    outline: 1.5px solid rgba(184, 55, 40, 0.45);
+    outline-offset: -1.5px;
+  }
+
+  .dock-lang-select option:checked .lang-opt-code,
+  .dock-lang-select option:checked .lang-opt-name {
+    font-weight: 700;
+  }
+
+  .dock-lang-select .lang-opt-code {
+    display: inline-block;
+    min-inline-size: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-red);
+  }
+
+  .dock-lang-select selectedcontent .lang-opt-code {
+    min-inline-size: 0;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--ink-dark);
+  }
 }
 
 .dock-select {
@@ -2239,7 +2370,7 @@ th[aria-sort="descending"] .sort-icon::after {
   }
 }
 
-@media (width >= 768px) and (width < 1080px) {
+@media (width >= 768px) and (width < 820px) {
   .top-control-dock {
     flex-wrap: wrap;
     border-radius: 18px;

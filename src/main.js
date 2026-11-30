@@ -826,13 +826,9 @@ function applyMapMode() {
 }
 
 function syncLangButtons(lang) {
-  for (const code of SUPPORTED_LANGS) {
-    const isAct = code === lang;
-    const dBtn = document.getElementById(`btn-lang-${code}`);
-    if (dBtn) {
-      dBtn.classList.toggle('is-active', isAct);
-      dBtn.setAttribute('aria-pressed', String(isAct));
-    }
+  const deskLangSel = document.getElementById('desktop-select-lang');
+  if (deskLangSel) {
+    deskLangSel.value = lang;
   }
   const mobLangSel = document.getElementById('mobile-select-lang');
   if (mobLangSel) {
@@ -909,25 +905,23 @@ function updateUITexts() {
     };
     modeGrp.setAttribute('aria-label', modeAriaByLang[state.lang] || 'Display mode');
   }
-  const langGrp = document.getElementById('dock-lang-group');
-  if (langGrp && t.ariaLangGroup) {
-    langGrp.setAttribute('aria-label', t.ariaLangGroup);
+  const deskLangLbl = document.getElementById('lbl-desktop-lang');
+  if (deskLangLbl && t.ariaLangGroup) {
+    deskLangLbl.textContent = t.ariaLangGroup;
   }
-
-  const btnRo = document.getElementById('btn-lang-ro');
-  const btnDe = document.getElementById('btn-lang-de');
-  const btnEn = document.getElementById('btn-lang-en');
-  const btnPl = document.getElementById('btn-lang-pl');
-  const btnUk = document.getElementById('btn-lang-uk');
-  const btnHu = document.getElementById('btn-lang-hu');
-  const btnHe = document.getElementById('btn-lang-he');
-  if (btnRo) btnRo.title = t.langBtnTitleRo;
-  if (btnDe) btnDe.title = t.langBtnTitleDe;
-  if (btnEn) btnEn.title = t.langBtnTitleEn;
-  if (btnPl) btnPl.title = t.langBtnTitlePl;
-  if (btnUk) btnUk.title = t.langBtnTitleUk;
-  if (btnHu) btnHu.title = t.langBtnTitleHu;
-  if (btnHe) btnHe.title = t.langBtnTitleHe;
+  const deskLangSel = document.getElementById('desktop-select-lang');
+  if (deskLangSel) {
+    const titleByLang = {
+      ro: t.langBtnTitleRo,
+      de: t.langBtnTitleDe,
+      en: t.langBtnTitleEn,
+      pl: t.langBtnTitlePl,
+      uk: t.langBtnTitleUk,
+      hu: t.langBtnTitleHu,
+      he: t.langBtnTitleHe,
+    };
+    deskLangSel.title = titleByLang[state.lang] || t.ariaLangGroup;
+  }
 
   const drawerToggleBtn = document.getElementById('btn-toggle-drawer');
   if (drawerToggleBtn) {
@@ -1508,9 +1502,9 @@ function initControlsUI() {
     applyMapMode();
   });
 
-  for (const code of SUPPORTED_LANGS) {
-    document.getElementById(`btn-lang-${code}`)?.addEventListener('click', () => setLanguage(code));
-  }
+  document.getElementById('desktop-select-lang')?.addEventListener('change', (e) => {
+    setLanguage(e.target.value);
+  });
   document.getElementById('mobile-select-lang')?.addEventListener('change', (e) => {
     setLanguage(e.target.value);
   });

@@ -162,14 +162,25 @@
         <button type="button" id="btn-mode-modern" class="seg-btn" aria-pressed="false">Modern</button>
       </div>
 
-      <div class="dock-segment" role="group" id="dock-lang-group" aria-label="Limba aplicației">
-        <button type="button" id="btn-lang-ro" class="seg-btn is-active" aria-pressed="true" title="Afișează întreaga aplicație și harta în limba română (ediția originală 1:300.000)">RO</button>
-        <button type="button" id="btn-lang-de" class="seg-btn" aria-pressed="false" title="Gesamte Anwendung und Karte auf Deutsch anzeigen (Originalausgabe 1:350.000)">DE</button>
-        <button type="button" id="btn-lang-en" class="seg-btn" aria-pressed="false" title="Display the entire application in English (editorial translation; original plates were RO & DE)">EN</button>
-        <button type="button" id="btn-lang-pl" class="seg-btn" aria-pressed="false" title="Wyświetl całą aplikację w języku polskim (tłumaczenie redakcyjne; oryginalne plansze: RO i DE)">PL</button>
-        <button type="button" id="btn-lang-uk" class="seg-btn" aria-pressed="false" title="Відобразити весь застосунок українською мовою (редакційний переклад; оригінальні аркуші: RO та DE)">UA</button>
-        <button type="button" id="btn-lang-hu" class="seg-btn" aria-pressed="false" title="A teljes alkalmazás megjelenítése magyar nyelven (szerkesztőségi fordítás; eredeti szelvények: RO és DE)">HU</button>
-        <button type="button" id="btn-lang-he" class="seg-btn" aria-pressed="false" title="הצגת היישום והמפה בעברית (תרגום מערכתי; המהדורות המקוריות: רומנית וגרמנית)">HE</button>
+      <div class="dock-lang-wrap" id="dock-lang-wrap">
+        <label for="desktop-select-lang" id="lbl-desktop-lang" class="sr-only">Limba aplicației</label>
+        <svg class="dock-lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
+        </svg>
+        <select id="desktop-select-lang" name="lang" class="dock-lang-select">
+          <button>
+            <selectedcontent></selectedcontent>
+          </button>
+          <option value="ro" selected><span class="lang-opt-code">RO</span><span class="visually-hidden"> — </span><span class="lang-opt-name">Română</span></option>
+          <option value="de"><span class="lang-opt-code">DE</span><span class="visually-hidden"> — </span><span class="lang-opt-name">Deutsch</span></option>
+          <option value="en"><span class="lang-opt-code">EN</span><span class="visually-hidden"> — </span><span class="lang-opt-name">English</span></option>
+          <option value="pl"><span class="lang-opt-code">PL</span><span class="visually-hidden"> — </span><span class="lang-opt-name">Polski</span></option>
+          <option value="uk"><span class="lang-opt-code">UA</span><span class="visually-hidden"> — </span><span class="lang-opt-name">Українська</span></option>
+          <option value="hu"><span class="lang-opt-code">HU</span><span class="visually-hidden"> — </span><span class="lang-opt-name">Magyar</span></option>
+          <option value="he"><span class="lang-opt-code">HE</span><span class="visually-hidden"> — </span><span class="lang-opt-name" dir="rtl" lang="he">עברית</span></option>
+        </select>
       </div>
 
       <div class="dock-select-wrap">
