@@ -256,7 +256,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
         url = (
             "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
             f"&ids={'|'.join(batch)}&props=labels|descriptions|sitelinks"
-            "&languages=ro|uk|de|en|pl|hu&sitefilter=rowiki|ukwiki|dewiki|enwiki|plwiki|huwiki"
+            "&languages=ro|uk|de|en|pl|hu|he&sitefilter=rowiki|ukwiki|dewiki|enwiki|plwiki|huwiki|hewiki"
         )
         try:
             req = urllib.request.Request(url, headers=headers)
@@ -272,6 +272,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
                         "label_de": (lbls.get("de") or {}).get("value", ""),
                         "label_pl": (lbls.get("pl") or {}).get("value", ""),
                         "label_hu": (lbls.get("hu") or {}).get("value", ""),
+                        "label_he": (lbls.get("he") or {}).get("value", ""),
                         "desc_ro": (descs.get("ro") or {}).get("value", ""),
                         "desc_en": (descs.get("en") or {}).get("value", ""),
                         "rowiki": (slinks.get("rowiki") or {}).get("title", ""),
@@ -280,6 +281,7 @@ def fetch_wikidata_and_wikipedia(wd_ids):
                         "enwiki": (slinks.get("enwiki") or {}).get("title", ""),
                         "plwiki": (slinks.get("plwiki") or {}).get("title", ""),
                         "huwiki": (slinks.get("huwiki") or {}).get("title", ""),
+                        "hewiki": (slinks.get("hewiki") or {}).get("title", ""),
                     }
         except Exception as e:
             print(f"Wikidata batch {i} error: {e}")
@@ -328,12 +330,13 @@ def fetch_wikidata_and_wikipedia(wd_ids):
     pl_extracts = fetch_wiki_extracts("pl", {v.get("plwiki", "") for v in wd_info.values()})
     uk_extracts = fetch_wiki_extracts("uk", {v.get("ukwiki", "") for v in wd_info.values()})
     hu_extracts = fetch_wiki_extracts("hu", {v.get("huwiki", "") for v in wd_info.values()})
+    he_extracts = fetch_wiki_extracts("he", {v.get("hewiki", "") for v in wd_info.values()})
 
     print(
         f"Fetched {len(wd_info)} Wikidata entities and Wikipedia extracts: "
-        f"RO={len(ro_extracts)}, DE={len(de_extracts)}, EN={len(en_extracts)}, PL={len(pl_extracts)}, UK={len(uk_extracts)}, HU={len(hu_extracts)}"
+        f"RO={len(ro_extracts)}, DE={len(de_extracts)}, EN={len(en_extracts)}, PL={len(pl_extracts)}, UK={len(uk_extracts)}, HU={len(hu_extracts)}, HE={len(he_extracts)}"
     )
-    return wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts, hu_extracts
+    return wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts, hu_extracts, he_extracts
 
 
 # Curated historical notes for notable Bukovinian landmarks, colonies, monasteries & towns
@@ -595,6 +598,58 @@ DISTRICT_UK_MAP = {
     "zastavna": "Заставна",
 }
 
+CURATED_NOTES_HE = {
+    "cernauti_urban_00": "צ׳רנוביץ (ביידיש: טשערנאָוויץ; ברומנית: Cernăuți) — בירת דוכסות בוקובינה, הנזכרת לראשונה ב־8 באוקטובר 1408; מושב אוניברסיטת פרנץ יוזף (1875) ואחד המרכזים החשובים ביותר של יהדות מרכז ומזרח אירופה — אכסניית ועידת צ׳רנוביץ לשפת היידיש (1908), ההיכל הכוראלי (1877) וערש יצירתם של אליעזר שטיינברג, איציק מאנגר, רוזה אוסלנדר, פאול צלאן ואהרן אפלפלד (28,613 יהודים במטרופולין בשנת 1910).",
+    "cernauti_rural_33": "סדיגורה (Sadagura) — עיירה שנוסדה סביב המטבעה של הברון גרטנברג (1771) מצפון לצ׳רנוביץ; בירת חצר חסידות סדיגורה המפוארת שייסד רבי ישראל פרידמן מרוז׳ין («הרוז׳ינר הקדוש», 1796–1850), שבשנת 1910 מנתה 4,355 יהודים מתוך 4,600 תושבים (94.7%).",
+    "vijnita_00": "ויז׳ניץ (Vijnița) — שער הקרפטים ההוצוליים במוצא נהר הצ׳רמוש מן ההרים; מרכז סחר העצים ואמנות העם ההוצולית, וערש חסידות ויז׳ניץ שייסד בשנת 1854 האדמו״ר רבי מנחם מנדל הגר («צמח צדיק») — בשנת 1910 מנתה הקהילה היהודית 4,317 נפש מתוך 5,281 תושבים (81.7%).",
+    "cernauti_rural_02": "בויאן (Boian) — עיירה ויישוב רומני גדול בעמק הפרוט, סמוך למשולש הגבולות ההיסטורי בין בוקובינה, בסרביה וממלכת רומניה; מושב חצר חסידות בויאן שייסד רבי יצחק פרידמן («פחד יצחק»), נכדו של רבי ישראל מרוז׳ין.",
+    "radauti_00": "רדאוץ (Rădăuți) — מרכז עירוני עתיק והמושב האפיסקופלי הקדום ביותר בנסיכות מולדובה (מנזר בוגדנה); נודע בחוות הסוסים הקיסרית (1792) ובקהילתו היהודית התוססת סביב בית הכנסת הגדול של רדאוץ שנחנך ב־1883 (5,647 יהודים בשנת 1910).",
+    "suceava_00": "סוצ׳אווה (ביידיש: שאץ; Suceava) — בירת נסיכות מולדובה בשנים 1388–1564 (מצודת הכס של שטפן הגדול); עיר גבול של דוכסות בוקובינה מול ממלכת רומניה, בעלת קהילה יהודית עתיקת יומין מהמאות ה־15–16 ובית הכנסת גמילות חסדים (ג״ח, 1870).",
+    "siret_00": "סירט (Siret) — מן הערים הקדומות ביותר במולדובה ובירתה הראשונה במאה ה־14; נודעת בבית העלמין היהודי העתיק שלה ובו מצבות מגולפות מתקופת הרנסנס וקהילה יהודית בת 3,174 נפש בשנת 1910.",
+    "storojinet_00": "סטורוז׳ינץ (Storojineț) — בירת נפת סטורוז׳ינץ בעמק נהר הסירט למרגלות הקרפטים; מרכז מסחרי ומנהלי רב־לאומי שמנה בשנת 1910 10,266 תושבים, בהם קהילה יהודית גדולה לצד רומנים, רותנים, גרמנים ופולנים.",
+    "cotman_00": "קוצמן (Coțmani / Кіцмань) — בירת נפת קוצמן בצפון בוקובינה בין הפרוט לדנייסטר, מוקד מסחרי ומנהלי בעל קהילה יהודית ורותנית ענפה.",
+    "vascauti_00": "ושקאוץ על הצ׳רמוש (Vășcăuți pe Ceremuș) — עיירת שוק ובירת נפה (משנת 1903) בעמק נהר הצ׳רמוש על גבול גליציה.",
+    "zastavna_00": "זסטבנה (Zastavna) — עיירה ובירת נפה (משנת 1905) ברמת צפון בוקובינה שבין נהרות הפרוט והדנייסטר.",
+    "gura_humorului_00": "גורה הומורה (Gura Humorului) — עיירת מרפא ובירת נפה (משנת 1893) במפגש הנהרות הומור ומולדובה, בעלת קהילה יהודית גדולה בת 2,025 נפש בשנת 1910.",
+    "campulung_00": "קימפולונג מולדובנסק (Câmpulung Moldovenesc) — בירת נפת קימפולונג הדרומית ומרכזו ההיסטורי של חבל ההרים החופשי בבוקובינה, שנודע באוטונומיה הכפרית העתיקה שלו.",
+    "campulung_27": "ואטרה דורניי (Vatra Dornei) — עיירת מרחצאות ונופש מפורסמת במלוכה ההבסבורגית; משנת 1913 מושב הנפה ה־12 של בוקובינה, ובה ההיכל היהודי הגדול שנבנה בשנים 1898–1902.",
+    "gura_humorului_31": "וורונץ (Voroneț) — מושב מנזר וורונץ המפורסם שייסד שטפן הגדול בשנת 1488, המכונה «הקפלה הסיסטינית של המזרח» בזכות פרסקו יום הדין והגוון הידוע כ«כחול וורונץ» (אתר מורשת עולמית של אונסק״ו).",
+    "gura_humorului_20": "מנסטיראה הומורולוי (Mănăstirea Humorului) — יישובו ההיסטורי של מנזר הומור (1530), המעוטר בציורי קיר חיצוניים מן המאה ה־16 (אתר מורשת עולמית של אונסק״ו).",
+    "radauti_17": "פוטנה (Putna) — משכן מנזר פוטנה ונקרופוליס השליטים שייסד שטפן הגדול בשנים 1466–1469, ומוקד החגיגה הלאומית הרומנית הגדולה באוגוסט 1871.",
+    "radauti_22": "סוצ׳ביצה (Sucevița) — משכן מנזר סוצ׳ביצה המבוצר מן המאה ה־16 של משפחת מובילה, בעל מחזור הפרסקאות החיצוני השלם האחרון בבוקובינה (אתר מורשת עולמית של אונסק״ו).",
+    "campulung_28": "ואטרה מולדוביציי (Vatra Moldoviței) — משכן מנזר מולדוביצה שייסד פטרו רארש בשנת 1532 ועוטר בציורי קיר ב־1537 (אתר מורשת עולמית של אונסק״ו).",
+    "gura_humorului_01": "ארבורה (Arbore) — כפר בויארים עתיק הנודע בכנסיית יוחנן המטביל משנת 1502 שבנה ההטמן לוקה ארבורה (אתר מורשת עולמית של אונסק״ו).",
+    "suceava_24": "מיטוקו דרגומירניי (Mitocu Dragomirnei) — יישוב שהתפתח סביב מנזר דרגומירנה המבוצר שייסד המטרופוליט אנסטסיה קרימקה בשנת 1609, לצד מושבה גרמנית שוואבית מ־1787.",
+    "suceava_26": "פטראוץ (Pătrăuți) — משכן כנסיית הצלב הקדוש משנת 1487, הכנסייה הקדומה ביותר של שטפן הגדול שנשתמרה בצורתה המקורית (אתר מורשת עולמית של אונסק״ו).",
+    "gura_humorului_08": "קצ׳יקה (Cacica) — מרכז כריית המלח הראשי של בוקובינה ההבסבורגית (מכרה המלח שנפתח ב־1791), שיושב בידי כורים פולנים מווייליצ׳קה ובוכניה לצד רותנים וגרמנים.",
+    "siret_12": "פנטנה אלבה (Fântâna Albă / Біла Криниця) — יישוב שנוסד בשנת 1784 בידי ליפובנים אדוקי האמונה הישנה, ומשנת 1846 המרכז הרוחני העולמי (המטרופוליה) של כנסייתם.",
+    "siret_16": "הדיקפלווה (היום Dornești) — הגדול בחמשת כפרי הסקלרים ההונגרים בבוקובינה, שנוסד ב־1785 ונקרא על שם הגנרל הרוזן אנדראש הדיק, המושל הצבאי של בוקובינה (4,633 תושבים הונגרים בשנת 1910).",
+    "radauti_01": "אנדראשפלווה (היום Măneuți) — מושבה סקלרית הונגרית בעמק נהר הסוצ׳אווה שנוסדה ב־1786 בתמיכת הרוזן אנדראש הדיק (2,457 הונגרים ב־1910).",
+    "siret_36": "אישטנשגיטש (היום Țibeni) — מן היישובים הראשונים שייסדו ב־1776/1777 הסקלרים ההונגרים שנמלטו מטרנסילבניה לבוקובינה.",
+    "suceava_13": "פוגדאישטן (היום Iacobești) — כפר סקלרי הונגרי היסטורי שנוסד ב־1776 בקרבת סוצ׳אווה.",
+    "gura_humorului_18": "יוז׳פפלווה (היום Vornicenii Mari) — מושבה סקלרית בבוקובינה שנוסדה ב־1785 ונקראה על שם הקיסר יוזף השני.",
+    "gura_humorului_29": "סטופקה (היום Ciprian Porumbescu) — כפר נעוריו ומקום מנוחתו של המלחין הרומני צ׳יפריאן פורומבסקו (1853–1883).",
+    "radauti_25": "ויקובו דה סוס (Vicovu de Sus) — כפר הולדתו של ההיסטוריון יון י׳ ניסטור (יליד 1876), מחבר המפה האתנוגרפית של בוקובינה משנת 1910.",
+    "campulung_14": "יאקובני (Iacobeni) — מרכז המכרות והמטלורגיה החשוב ביותר בקרפטים של בוקובינה (מכרות מנגן וברזל שיושבו בידי כורים גרמנים ציפסרים).",
+    "campulung_21": "רושי פה בואול (היום Paltinu, בגרמנית Russ pe Boul / Ochsenthal) — כפר הררי הוצולי בעמק נחל בואול (מועצת ואטרה מולדוביציי, מחוז סוצ׳אווה), שיושב בסוף המאה ה־18 בידי משפחות הוצוליות מצפון הקרפטים.",
+    "vijnita_23": "פוטילה (Storonețul Putilei / Путила) — הלב האתנוגרפי של ארץ ההוצולים בבוקובינה בעמק נהר פוטילה, בעל קהילה יהודית והוצולית היסטורית.",
+}
+
+DISTRICT_HE_MAP = {
+    "cernauti_urban": "צ׳רנוביץ (עיר ופרברים)",
+    "cernauti_rural": "צ׳רנוביץ (מחוז כפרי)",
+    "campulung": "קימפולונג מולדובנסק",
+    "cotman": "קוצמן",
+    "gura_humorului": "גורה הומורה",
+    "radauti": "רדאוץ",
+    "siret": "סירט",
+    "storojinet": "סטורוז׳ינץ",
+    "suceava": "סוצ׳אווה",
+    "vascauti": "ושקאוץ על הצ׳רמוש",
+    "vijnita": "ויז׳ניץ",
+    "zastavna": "זסטבנה",
+}
+
 
 def main():
     with open("data/bukovina-1910.csv", encoding="utf-8") as f:
@@ -604,7 +659,8 @@ def main():
         osm_places_raw = json.load(f)["elements"]
 
     # Cache Wikidata/Wikipedia results locally so re-runs are instant
-    cache_file = os.path.join(SCRATCH, "wiki_cache_6lang.json")
+    cache_file_6 = os.path.join(SCRATCH, "wiki_cache_6lang.json")
+    cache_file = os.path.join(SCRATCH, "wiki_cache_7lang.json")
 
     # Index OSM places
     places = []
@@ -692,7 +748,7 @@ def main():
         m_uk = best["name_uk"] or (best["name"] if ctry == "UA" else "")
         prelim.append((r, best["lat"], best["lon"], ctry, m_ro, m_uk, best["name_de"], best["wikidata"]))
 
-    # Fetch Wikidata & Wikipedia extracts (with disk cache)
+    # Fetch Wikidata & Wikipedia extracts (with disk cache & fast incremental upgrade from 6lang -> 7lang)
     if os.path.exists(cache_file):
         with open(cache_file, encoding="utf-8") as cf:
             cached = json.load(cf)
@@ -703,13 +759,55 @@ def main():
             pl_extracts = cached.get("pl_extracts", {})
             uk_extracts = cached.get("uk_extracts", {})
             hu_extracts = cached.get("hu_extracts", {})
+            he_extracts = cached.get("he_extracts", {})
         print(
             f"Loaded cached {len(wd_info)} Wikidata & "
-            f"RO={len(ro_extracts)}/DE={len(de_extracts)}/EN={len(en_extracts)}/PL={len(pl_extracts)}/UK={len(uk_extracts)}/HU={len(hu_extracts)} Wikipedia extracts"
+            f"RO={len(ro_extracts)}/DE={len(de_extracts)}/EN={len(en_extracts)}/PL={len(pl_extracts)}/UK={len(uk_extracts)}/HU={len(hu_extracts)}/HE={len(he_extracts)} Wikipedia extracts"
         )
-    else:
-        wd_list = [x[7] for x in prelim]
-        wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts, hu_extracts = fetch_wikidata_and_wikipedia(wd_list)
+    elif os.path.exists(cache_file_6):
+        with open(cache_file_6, encoding="utf-8") as cf:
+            cached = json.load(cf)
+            wd_info = cached["wd_info"]
+            ro_extracts = cached["ro_extracts"]
+            de_extracts = cached.get("de_extracts", {})
+            en_extracts = cached.get("en_extracts", {})
+            pl_extracts = cached.get("pl_extracts", {})
+            uk_extracts = cached.get("uk_extracts", {})
+            hu_extracts = cached.get("hu_extracts", {})
+        headers = {"User-Agent": "Bukovina1910CartographicProject/1.0 (https://geo-spatial.org)"}
+        unique_wds = sorted(wd_info.keys())
+        for i in range(0, len(unique_wds), 50):
+            batch = unique_wds[i:i+50]
+            url = (
+                "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json"
+                f"&ids={'|'.join(batch)}&props=labels|sitelinks&languages=he&sitefilter=hewiki"
+            )
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for qid, ent in data.get("entities", {}).items():
+                    if qid in wd_info:
+                        wd_info[qid]["label_he"] = ((ent.get("labels") or {}).get("he") or {}).get("value", "")
+                        wd_info[qid]["hewiki"] = ((ent.get("sitelinks") or {}).get("hewiki") or {}).get("title", "")
+        he_titles = sorted({v.get("hewiki", "") for v in wd_info.values() if v.get("hewiki")})
+        he_extracts = {}
+        for i in range(0, len(he_titles), 20):
+            batch_t = he_titles[i:i+20]
+            params = urllib.parse.urlencode({
+                "action": "query", "format": "json", "prop": "extracts",
+                "exintro": "1", "explaintext": "1", "redirects": "1",
+                "titles": "|".join(batch_t),
+            })
+            req = urllib.request.Request(f"https://he.wikipedia.org/w/api.php?{params}", headers=headers)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                d = json.loads(resp.read().decode("utf-8"))
+                q = d.get("query", {})
+                redir = {r["from"]: r["to"] for r in q.get("redirects", [])}
+                pages = {pg["title"]: pg["extract"].strip() for pg in q.get("pages", {}).values() if pg.get("extract", "").strip()}
+                for t_name in batch_t:
+                    tgt = redir.get(t_name, t_name)
+                    if tgt in pages:
+                        he_extracts[t_name] = pages[tgt]
         with open(cache_file, "w", encoding="utf-8") as cf:
             json.dump({
                 "wd_info": wd_info,
@@ -719,6 +817,22 @@ def main():
                 "pl_extracts": pl_extracts,
                 "uk_extracts": uk_extracts,
                 "hu_extracts": hu_extracts,
+                "he_extracts": he_extracts,
+            }, cf, ensure_ascii=False)
+        print(f"Upgraded cache -> 7 languages! Fetched HE={len(he_extracts)} Hebrew Wikipedia extracts (from {len(he_titles)} hewiki links).")
+    else:
+        wd_list = [x[7] for x in prelim]
+        wd_info, ro_extracts, de_extracts, en_extracts, pl_extracts, uk_extracts, hu_extracts, he_extracts = fetch_wikidata_and_wikipedia(wd_list)
+        with open(cache_file, "w", encoding="utf-8") as cf:
+            json.dump({
+                "wd_info": wd_info,
+                "ro_extracts": ro_extracts,
+                "de_extracts": de_extracts,
+                "en_extracts": en_extracts,
+                "pl_extracts": pl_extracts,
+                "uk_extracts": uk_extracts,
+                "hu_extracts": hu_extracts,
+                "he_extracts": he_extracts,
             }, cf, ensure_ascii=False)
 
     def trim_extract(txt):
@@ -753,9 +867,10 @@ def main():
         dist_pl = DISTRICT_PL_MAP.get(r["district_code"], r["district_ro"])
         dist_uk = DISTRICT_UK_MAP.get(r["district_code"], r["district_ro"])
         dist_hu = DISTRICT_HU_MAP.get(r["district_code"], r["district_ro"])
+        dist_he = DISTRICT_HE_MAP.get(r["district_code"], r["district_ro"])
         if ctry == "RO":
             ro_count += 1
-            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk, ctry_hu = "România", "Rumänien", "Romania", "Rumunia", "Румунія", "Románia"
+            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk, ctry_hu, ctry_he = "România", "Rumänien", "Romania", "Rumunia", "Румунія", "Románia", "רומניה"
             if rid in ("siret_08", "siret_25", "siret_26"):
                 admin_ro = "Județul Botoșani (istoric Bucovina), România"
                 admin_de = "Kreis Botoșani (hist. Bukowina), Rumänien"
@@ -763,6 +878,7 @@ def main():
                 admin_pl = "Okręg Botoszany (hist. Bukowina), Rumunia"
                 admin_uk = "повіт Ботошань (істор. Буковина), Румунія"
                 admin_hu = "Botoșani megye (tört. Bukovina), Románia"
+                admin_he = "מחוז בוטושאן (בוקובינה ההיסטורית), רומניה"
             else:
                 admin_ro = "Județul Suceava, România"
                 admin_de = "Kreis Suceava, Rumänien"
@@ -770,15 +886,17 @@ def main():
                 admin_pl = "Okręg Suczawa, Rumunia"
                 admin_uk = "повіт Сучава, Румунія"
                 admin_hu = "Suceava megye, Románia"
+                admin_he = "מחוז סוצ׳אווה, רומניה"
         else:
             ua_count += 1
-            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk, ctry_hu = "Ucraina", "Ukraine", "Ukraine", "Ukraina", "Україна", "Ukrajna"
+            ctry_ro, ctry_de, ctry_en, ctry_pl, ctry_uk, ctry_hu, ctry_he = "Ucraina", "Ukraine", "Ukraine", "Ukraina", "Україна", "Ukrajna", "אוקראינה"
             admin_ro = "Regiunea Cernăuți, Ucraina"
             admin_de = "Oblast Tscherniwzi, Ukraine"
             admin_en = "Chernivtsi Oblast, Ukraine"
             admin_pl = "Obwód czerniowiecki, Ukraina"
             admin_uk = "Чернівецька область, Україна"
             admin_hu = "Csernyivci terület, Ukrajna"
+            admin_he = "מחוז צ׳רנוביץ, אוקראינה"
 
         wdi = wd_info.get(wd, {})
         raw_ext = ro_extracts.get(wdi.get("rowiki", ""), "")
@@ -787,6 +905,7 @@ def main():
         raw_pl_ext = pl_extracts.get(wdi.get("plwiki", ""), "")
         raw_uk_ext = uk_extracts.get(wdi.get("ukwiki", ""), "")
         raw_hu_ext = hu_extracts.get(wdi.get("huwiki", ""), "")
+        raw_he_ext = he_extracts.get(wdi.get("hewiki", ""), "")
 
         # Domain sanity filter: reject any Wikidata/Wikipedia match that is not a settlement/locality in Bucovina!
         desc_blob = f"{wdi.get('desc_ro', '')} {wdi.get('desc_en', '')} {raw_ext} {raw_en_ext} {raw_de_ext} {raw_pl_ext} {raw_uk_ext}".lower()
@@ -821,8 +940,9 @@ def main():
             raw_pl_ext = ""
             raw_uk_ext = ""
             raw_hu_ext = ""
+            raw_he_ext = ""
 
-        # Extra per-language guard on DE / EN / PL / UK / HU extracts against disambiguation pages
+        # Extra per-language guard on DE / EN / PL / UK / HU / HE extracts against disambiguation pages
         if any(bad_de in raw_de_ext.lower() for bad_de in ["steht für:", "bezeichnet:", "ist der familienname"]):
             raw_de_ext = ""
         if any(bad_en in raw_en_ext.lower() for bad_en in ["may refer to:", "can refer to:"]):
@@ -833,6 +953,8 @@ def main():
             raw_uk_ext = ""
         if any(bad_hu in raw_hu_ext.lower() for bad_hu in ["egyértelműsítő lap", "jelentheti a következőket"]):
             raw_hu_ext = ""
+        if any(bad_he in raw_he_ext for bad_he in ["פירושונים", "האם התכוונתם"]):
+            raw_he_ext = ""
 
         if wdi.get("label_ro") and ctry == "UA" and rid not in KNOWN_COORDS_OVERRIDE:
             m_ro = wdi["label_ro"]
@@ -848,6 +970,7 @@ def main():
         plwiki_title = wdi.get("plwiki", "")
         ukwiki_title = wdi.get("ukwiki", "")
         huwiki_title = wdi.get("huwiki", "")
+        hewiki_title = wdi.get("hewiki", "")
 
         def make_wurl(lang_code, title):
             return f"https://{lang_code}.wikipedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}" if title else ""
@@ -858,6 +981,7 @@ def main():
         wurl_pl = make_wurl("pl", plwiki_title) or make_wurl("en", enwiki_title) or make_wurl("uk", ukwiki_title) or make_wurl("ro", rowiki_title)
         wurl_uk = make_wurl("uk", ukwiki_title) or make_wurl("en", enwiki_title) or make_wurl("pl", plwiki_title) or make_wurl("ro", rowiki_title)
         wurl_hu = make_wurl("hu", huwiki_title) or make_wurl("en", enwiki_title) or make_wurl("de", dewiki_title) or make_wurl("ro", rowiki_title)
+        wurl_he = make_wurl("he", hewiki_title) or make_wurl("en", enwiki_title) or make_wurl("de", dewiki_title) or make_wurl("ro", rowiki_title)
         wiki_url = wurl_ro
 
         court_clean = r["court_1900"].split(",")[0].replace("I. ", "").replace("II. ", "").replace("III. ", "").strip()
@@ -891,6 +1015,11 @@ def main():
             + (f", {court_clean} járásbírósági kerület" if court_clean else "")
             + f"), ma itt található: {admin_hu}."
         )
+        fallback_he = (
+            f"יישוב היסטורי בדוכסות בוקובינה (בשנת 1910 בנפת {dist_he}"
+            + (f", נפת שיפוט {court_clean}" if court_clean else "")
+            + f"), השוכן כיום ב{admin_he}."
+        )
 
         hist_summary = compose_history(CURATED_NOTES_RO.get(rid, ""), raw_ext, fallback_ro)
         hist_summary_de = compose_history(CURATED_NOTES_DE.get(rid, ""), raw_de_ext, fallback_de)
@@ -898,6 +1027,7 @@ def main():
         hist_summary_pl = compose_history(CURATED_NOTES_PL.get(rid, ""), raw_pl_ext, fallback_pl)
         hist_summary_uk = compose_history(CURATED_NOTES_UK.get(rid, ""), raw_uk_ext, fallback_uk)
         hist_summary_hu = compose_history(CURATED_NOTES_HU.get(rid, ""), raw_hu_ext, fallback_hu)
+        hist_summary_he = compose_history(CURATED_NOTES_HE.get(rid, ""), raw_he_ext, fallback_he)
 
         # Numeric conversions & dominant ethnicity calculation for 1910 and 1900
         t1910 = int(r["total_1910"])
@@ -970,11 +1100,13 @@ def main():
             "district_pl": dist_pl,
             "district_uk": dist_uk,
             "district_hu": dist_hu,
+            "district_he": dist_he,
             "nr": int(r["nr"]),
             "name_1910_ro": r["name_ro"],
             "name_1910_de": m_de,
             "name_modern_ro": m_ro,
             "name_modern_uk": m_uk,
+            "name_modern_he": wdi.get("label_he", ""),
             "name_1900_trilingual": r["name_1900_trilingual"],
             "status": r["status"],
             "nistor_sym_class": sym_class,
@@ -985,12 +1117,14 @@ def main():
             "country_today_pl": ctry_pl,
             "country_today_uk": ctry_uk,
             "country_today_hu": ctry_hu,
+            "country_today_he": ctry_he,
             "admin_today_ro": admin_ro,
             "admin_today_de": admin_de,
             "admin_today_en": admin_en,
             "admin_today_pl": admin_pl,
             "admin_today_uk": admin_uk,
             "admin_today_hu": admin_hu,
+            "admin_today_he": admin_he,
             "lat": round(lat, 5),
             "lon": round(lon, 5),
             "area_ha": int(r["area_ha"]),
@@ -1042,7 +1176,7 @@ def main():
             "rel1900_other_col": int(r["rel1900_other_col"]),
             "pop_diff_1900_1910": t1910 - t1900,
             "pop_pct_change_1900_1910": pct_change_1900_1910,
-            # Historical & Wiki enrichment (RO / DE / EN / PL / UK / HU)
+            # Historical & Wiki enrichment (RO / DE / EN / PL / UK / HU / HE)
             "wikidata_id": wd,
             "wikipedia_url": wiki_url,
             "wikipedia_url_de": wurl_de,
@@ -1050,12 +1184,14 @@ def main():
             "wikipedia_url_pl": wurl_pl,
             "wikipedia_url_uk": wurl_uk,
             "wikipedia_url_hu": wurl_hu,
+            "wikipedia_url_he": wurl_he,
             "history_ro": hist_summary,
             "history_de": hist_summary_de,
             "history_en": hist_summary_en,
             "history_pl": hist_summary_pl,
             "history_uk": hist_summary_uk,
             "history_hu": hist_summary_hu,
+            "history_he": hist_summary_he,
         }
         features.append({
             "type": "Feature",

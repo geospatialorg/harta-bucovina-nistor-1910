@@ -84,8 +84,13 @@ export class ClassicCartographicFrame {
       pl: 'Herb Księstwa Bukowiny',
       uk: 'Герб Герцогства Буковина',
       hu: 'A Bukovinai Hercegség címere',
+      he: 'סמל דוכסות בוקובינה',
     };
     this.coatImgEl.alt = altByLang[lang] || altByLang.ro;
+    const isRtl = lang === 'he';
+    this.titleEl.dir = isRtl ? 'rtl' : 'ltr';
+    this.colorsEl.dir = isRtl ? 'rtl' : 'ltr';
+    this.legendEl.dir = isRtl ? 'rtl' : 'ltr';
     this.renderStaticCartouches();
     this.updateNeatlineAndScale();
   }
@@ -212,6 +217,23 @@ export class ClassicCartographicFrame {
             <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
           </svg>
           <div class="nt-scale">Méretarány 1 : 300 000</div>
+          <div class="nt-en-note">${t.enEditionNote}</div>
+        </div>
+      `;
+    } else if (this.lang === 'he') {
+      this.titleEl.innerHTML = `
+        <div class="nistor-title-wrap" dir="rtl">
+          <div class="nt-line1">המפה האתנוגרפית</div>
+          <div class="nt-small">של</div>
+          <div class="nt-main" style="font-size:1.58rem;letter-spacing:0.02em">בוקובינה</div>
+          <div class="nt-sub" style="letter-spacing:0">נערכה על יסוד המפקד הרשמי</div>
+          <div class="nt-sub2" style="letter-spacing:0">משנת 1910</div>
+          <div class="nt-small" style="letter-spacing:0">מאת</div>
+          <div class="nt-author" style="letter-spacing:0">י׳ ניסטור</div>
+          <svg class="nt-rule" viewBox="0 0 120 8" aria-hidden="true">
+            <line x1="25" y1="4" x2="95" y2="4" stroke="#231c18" stroke-width="1.2"/>
+          </svg>
+          <div class="nt-scale" style="letter-spacing:0">קנה מידה <bdi dir="ltr">1 : 300,000</bdi></div>
           <div class="nt-en-note">${t.enEditionNote}</div>
         </div>
       `;

@@ -33,9 +33,12 @@ import {
   IMPLEMENTATION_HTML_BY_LANG,
 } from './study-content.js';
 
-// Register PMTiles protocol globally for MapLibre GL JS
+// Register PMTiles protocol and lazy local RTL text plugin (for Hebrew WebGL labels) globally for MapLibre GL JS
 const pmtilesProtocol = new pmtiles.Protocol();
 maplibregl.addProtocol('pmtiles', pmtilesProtocol.tile);
+if (maplibregl.getRTLTextPluginStatus() === 'unavailable') {
+  maplibregl.setRTLTextPlugin(new URL('./mapbox-gl-rtl-text.js', window.location.href).href, true);
+}
 
 const BUKOVINA_BOUNDS = [
   [24.84, 47.18],
@@ -46,6 +49,7 @@ function detectInitialLanguage() {
   try {
     let qLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
     if (qLang === 'ua') qLang = 'uk';
+    if (qLang === 'iw') qLang = 'he';
     if (qLang && SUPPORTED_LANGS.includes(qLang)) return qLang;
   } catch {
     // ignore URL errors
@@ -53,6 +57,7 @@ function detectInitialLanguage() {
   try {
     let saved = localStorage.getItem('bukovina1910_lang')?.toLowerCase();
     if (saved === 'ua') saved = 'uk';
+    if (saved === 'iw') saved = 'he';
     if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
   } catch {
     // ignore storage errors
@@ -99,13 +104,13 @@ const isSheetLayout = () => window.innerWidth < 900;
 const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 
 const getLocDistrict = (loc, lang = state.lang) => (
-  ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk, hu: loc.district_hu })[lang] || loc.district_ro
+  ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk, hu: loc.district_hu, he: loc.district_he })[lang] || loc.district_ro
 );
 const getLocAdmin = (loc, lang = state.lang) => (
-  ({ ro: loc.admin_today_ro, de: loc.admin_today_de, en: loc.admin_today_en, pl: loc.admin_today_pl, uk: loc.admin_today_uk, hu: loc.admin_today_hu })[lang] || loc.admin_today_ro
+  ({ ro: loc.admin_today_ro, de: loc.admin_today_de, en: loc.admin_today_en, pl: loc.admin_today_pl, uk: loc.admin_today_uk, hu: loc.admin_today_hu, he: loc.admin_today_he })[lang] || loc.admin_today_ro
 );
 const getLocHistory = (loc, lang = state.lang) => (
-  ({ ro: loc.history_ro, de: loc.history_de, en: loc.history_en, pl: loc.history_pl, uk: loc.history_uk, hu: loc.history_hu })[lang] || loc.history_ro
+  ({ ro: loc.history_ro, de: loc.history_de, en: loc.history_en, pl: loc.history_pl, uk: loc.history_uk, hu: loc.history_hu, he: loc.history_he })[lang] || loc.history_ro
 );
 const SZEKELY_VILLAGES_HU = {
   siret_16: { hu: 'Hadikfalva', wiki_hu: 'https://hu.wikipedia.org/wiki/Hadikfalva' },
@@ -114,6 +119,28 @@ const SZEKELY_VILLAGES_HU = {
   suceava_13: { hu: 'Fogadjisten', wiki_hu: 'https://hu.wikipedia.org/wiki/Fogadjisten' },
   gura_humorului_18: { hu: 'Józseffalva', wiki_hu: 'https://hu.wikipedia.org/wiki/J%C3%B3zseffalva_(Suceava_megye)' },
 };
+
+const HEBREW_LOCALITY_NAMES = {
+  cernauti_urban_00: 'צ׳רנוביץ',
+  cernauti_rural_33: 'סדיגורה',
+  vijnita_00: 'ויז׳ניץ',
+  cernauti_rural_02: 'בויאן',
+  radauti_00: 'רדאוץ',
+  suceava_00: 'סוצ׳אווה',
+  siret_00: 'סירט',
+  storojinet_00: 'סטורוז׳ינץ',
+  cotman_00: 'קוצמן',
+  vascauti_00: 'ושקאוץ על הצ׳רמוש',
+  zastavna_00: 'זסטבנה',
+  gura_humorului_00: 'גורה הומורה',
+  campulung_00: 'קימפולונג מולדובנסק',
+  campulung_27: 'ואטרה דורניי',
+  radauti_20: 'סלטין',
+  gura_humorului_27: 'סולקה',
+  vijnita_23: 'פוטילה',
+};
+
+const getHebrewName = (loc) => HEBREW_LOCALITY_NAMES[loc.id] || loc.name_modern_he || '';
 
 const cleanModernRoName = (loc) => {
   const mod = (loc.name_modern_ro || '').trim();
@@ -126,18 +153,19 @@ const getLocWikiUrl = (loc, lang = state.lang) => {
   if (lang === 'hu' && !loc.wikipedia_url_hu && SZEKELY_VILLAGES_HU[loc.id]) {
     return SZEKELY_VILLAGES_HU[loc.id].wiki_hu;
   }
-  return ({ ro: loc.wikipedia_url, de: loc.wikipedia_url_de, en: loc.wikipedia_url_en, pl: loc.wikipedia_url_pl, uk: loc.wikipedia_url_uk, hu: loc.wikipedia_url_hu })[lang] || loc.wikipedia_url;
+  return ({ ro: loc.wikipedia_url, de: loc.wikipedia_url_de, en: loc.wikipedia_url_en, pl: loc.wikipedia_url_pl, uk: loc.wikipedia_url_uk, hu: loc.wikipedia_url_hu, he: loc.wikipedia_url_he })[lang] || loc.wikipedia_url;
 };
 const getVmDesc = (vm, lang = state.lang) => (
-  ({ ro: vm.desc_ro, de: vm.desc_de, en: vm.desc_en, pl: vm.desc_pl, uk: vm.desc_uk, hu: vm.desc_hu })[lang] || vm.desc_ro
+  ({ ro: vm.desc_ro, de: vm.desc_de, en: vm.desc_en, pl: vm.desc_pl, uk: vm.desc_uk, hu: vm.desc_hu, he: vm.desc_he })[lang] || vm.desc_ro
 );
 const getNeighborField = (lang = state.lang) => (
-  ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk', hu: 'label_hu' })[lang] || 'label_ro'
+  ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk', hu: 'label_hu', he: 'label_he' })[lang] || 'label_ro'
 );
 
 function syncInitialLoaderTexts() {
   const t = I18N[state.lang];
   document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'he' ? 'rtl' : 'ltr';
   document.title = t.pageTitle;
   const eye = document.getElementById('app-loader-eyebrow');
   const ttl = document.getElementById('app-loader-title');
@@ -597,17 +625,17 @@ async function initApp() {
     },
   });
 
-  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN / PL / UK / HU)
+  // Neighboring Territory Inscriptions (Classic Mode: RO / DE / EN / PL / UK / HU / HE)
   map.addSource('neighbor-labels-pts', {
     type: 'geojson',
     data: {
       type: 'FeatureCollection',
       features: [
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', label_pl: 'G  A  L  I  C  J  A', label_uk: 'Г  А  Л  И  Ч  И  Н  А', label_hu: 'G  A  L  Í  C  I  A', angle: -34 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', label_pl: 'B E S A R A B I A', label_uk: 'Б Е С С А Р А Б І Я', label_hu: 'B E S S Z A R Á B I A', angle: 36 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', label_hu: 'R  O  M  Á  N  I  A', angle: 55 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', label_hu: 'R  O  M  Á  N  I  A', angle: -24 } },
-        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', label_pl: 'W  Ę  G  R  Y', label_uk: 'У  Г  О  Р  Щ  И  Н  А', label_hu: 'M A G Y A R O R S Z Á G', angle: -86 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.19, 48.35] }, properties: { label_ro: 'G  A  L  I  Ț  I  A', label_de: 'G  A  L  I  Z  I  E  N', label_en: 'G  A  L  I  C  I  A', label_pl: 'G  A  L  I  C  J  A', label_uk: 'Г  А  Л  И  Ч  И  Н  А', label_hu: 'G  A  L  Í  C  I  A', label_he: 'ג ל י צ י ה', angle: -34 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.25, 48.35] }, properties: { label_ro: 'B A S A R A B I A', label_de: 'B E S S A R A B I E N', label_en: 'B E S S A R A B I A', label_pl: 'B E S A R A B I A', label_uk: 'Б Е С С А Р А Б І Я', label_hu: 'B E S S Z A R Á B I A', label_he: 'ב ס ר ב י ה', angle: 36 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [26.30, 47.92] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', label_hu: 'R  O  M  Á  N  I  A', label_he: 'ר ו מ נ י ה', angle: 55 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.48, 47.27] }, properties: { label_ro: 'R  O  M  Â  N  I  A', label_de: 'R  U  M  Ä  N  I  E  N', label_en: 'R  O  M  A  N  I  A', label_pl: 'R  U  M  U  N  I  A', label_uk: 'Р  У  М  У  Н  І  Я', label_hu: 'R  O  M  Á  N  I  A', label_he: 'ר ו מ נ י ה', angle: -24 } },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [24.97, 47.46] }, properties: { label_ro: 'U  N  G  A  R  I  A', label_de: 'S I E B E N B Ü R G E N', label_en: 'H  U  N  G  A  R  Y', label_pl: 'W  Ę  G  R  Y', label_uk: 'У  Г  О  Р  Щ  И  Н  А', label_hu: 'M A G Y A R O R S Z Á G', label_he: 'ה ו נ ג ר י ה', angle: -86 } },
       ],
     },
   });
@@ -816,6 +844,7 @@ function setLanguage(lang) {
   if (!SUPPORTED_LANGS.includes(lang)) return;
   state.lang = lang;
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.title = I18N[lang].pageTitle;
 
   try {
@@ -876,12 +905,13 @@ function updateUITexts() {
       pl: 'Tryb wyświetlania',
       uk: 'Режим відображення',
       hu: 'Megjelenítési mód',
+      he: 'מצב תצוגה',
     };
     modeGrp.setAttribute('aria-label', modeAriaByLang[state.lang] || 'Display mode');
   }
   const langGrp = document.getElementById('dock-lang-group');
-  if (langGrp && t.langSelectAria) {
-    langGrp.setAttribute('aria-label', t.langSelectAria);
+  if (langGrp && t.ariaLangGroup) {
+    langGrp.setAttribute('aria-label', t.ariaLangGroup);
   }
 
   const btnRo = document.getElementById('btn-lang-ro');
@@ -890,12 +920,14 @@ function updateUITexts() {
   const btnPl = document.getElementById('btn-lang-pl');
   const btnUk = document.getElementById('btn-lang-uk');
   const btnHu = document.getElementById('btn-lang-hu');
+  const btnHe = document.getElementById('btn-lang-he');
   if (btnRo) btnRo.title = t.langBtnTitleRo;
   if (btnDe) btnDe.title = t.langBtnTitleDe;
   if (btnEn) btnEn.title = t.langBtnTitleEn;
   if (btnPl) btnPl.title = t.langBtnTitlePl;
   if (btnUk) btnUk.title = t.langBtnTitleUk;
   if (btnHu) btnHu.title = t.langBtnTitleHu;
+  if (btnHe) btnHe.title = t.langBtnTitleHe;
 
   const drawerToggleBtn = document.getElementById('btn-toggle-drawer');
   if (drawerToggleBtn) {
@@ -929,10 +961,26 @@ function updateUITexts() {
     mobSel.value = prevVal;
   }
 
+  const mobModeBtn = document.getElementById('mobile-btn-mode');
   const mobModeLbl = document.getElementById('mobile-lbl-mode');
+  if (mobModeBtn && t.ariaModeGroup) {
+    mobModeBtn.setAttribute('aria-label', `${t.ariaModeGroup}: ${state.mapMode === 'classic' ? t.modeClassic : t.modeModern}`);
+  }
   if (mobModeLbl) {
     mobModeLbl.textContent = state.mapMode === 'classic' ? t.mobModeClassicShort : t.mobModeModernShort;
   }
+
+  // Update mobile quick-jump city chips in active language
+  document.querySelectorAll('#mobile-quick-cities .mob-city-chip').forEach((btn) => {
+    const loc = localitiesById.get(btn.dataset.id);
+    const lblSp = btn.querySelectorAll('span')[1];
+    if (!loc || !lblSp) return;
+    let nm = cleanModernRoName(loc) || loc.name_1910_ro;
+    if (state.lang === 'he' && getHebrewName(loc)) nm = getHebrewName(loc);
+    else if (state.lang === 'uk' && loc.name_modern_uk) nm = loc.name_modern_uk;
+    else if (state.lang === 'de' && loc.name_1910_de) nm = loc.name_1910_de;
+    lblSp.textContent = nm;
+  });
 
   // Mobile Bottom Bar & Mobile Sheets
   setTxt('mob-lbl-search', t.mobNavSearch);
@@ -1323,6 +1371,7 @@ function renderMobileLegendSheet() {
     pl: 'Skala 1:300 000',
     uk: 'Масштаб 1:300 000',
     hu: 'Méretarány 1:300 000',
+    he: 'קנה מידה 1:300,000',
   };
   const scaleLabel = scaleByLang[state.lang] || scaleByLang.ro;
   if (subEl) {
@@ -1339,6 +1388,7 @@ function renderMobileLegendSheet() {
     pl: 'MAPA ETNOGRAFICZNA BUKOWINY (I. Nistor · 1910)',
     uk: 'ЕТНОГРАФІЧНА КАРТА БУКОВИНИ (І. Ністор · 1910)',
     hu: 'BUKOVINA NÉPRAJZI TÉRKÉPE (I. Nistor · 1910)',
+    he: 'המפה האתנוגרפית של בוקובינה (י׳ ניסטור · 1910)',
   };
   const bannerTitle = bannerTitleByLang[state.lang] || bannerTitleByLang.ro;
 
@@ -1666,7 +1716,7 @@ function initControlsUI() {
         return;
       }
       const hits = localities.filter((l) => {
-        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_1900_trilingual} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''}`);
+        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${l.name_1900_trilingual} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''}`);
         return hay.includes(q);
       }).slice(0, 12);
 
@@ -1676,7 +1726,10 @@ function initControlsUI() {
       }
       listEl.hidden = false;
       listEl.innerHTML = hits.map((l) => {
-        const dispPrimary = (state.lang === 'hu' && SZEKELY_VILLAGES_HU[l.id]) ? SZEKELY_VILLAGES_HU[l.id].hu : l.name_1910_ro;
+        const heNm = getHebrewName(l);
+        let dispPrimary = l.name_1910_ro;
+        if (state.lang === 'hu' && SZEKELY_VILLAGES_HU[l.id]) dispPrimary = SZEKELY_VILLAGES_HU[l.id].hu;
+        else if (state.lang === 'he' && heNm) dispPrimary = heNm;
         const modClean = cleanModernRoName(l);
         return `
         <li>
@@ -1742,7 +1795,18 @@ function showHoverCard(loc, pointEvt) {
   const p1900 = isMetroCz ? loc.cernauti_metro_1900 : loc.total_1900;
   const pct = p1900 > 0 ? (((p1910 - p1900) / p1900) * 100).toFixed(1) : '0.0';
 
-  document.getElementById('hc-title').textContent = isMetroCz ? t.cernautiWithSuburbs : loc.name_1910_ro;
+  const heNm = getHebrewName(loc);
+  const hcTitleEl = document.getElementById('hc-title');
+  if (isMetroCz) {
+    hcTitleEl.textContent = t.cernautiWithSuburbs;
+  } else if (state.lang === 'he' && heNm) {
+    const bdi = document.createElement('bdi');
+    bdi.dir = 'ltr';
+    bdi.textContent = `(${loc.name_1910_ro})`;
+    hcTitleEl.replaceChildren(document.createTextNode(`${heNm} `), bdi);
+  } else {
+    hcTitleEl.textContent = loc.name_1910_ro;
+  }
 
   const subParts = [];
   if (loc.name_1910_de && loc.name_1910_de !== loc.name_1910_ro) subParts.push(`DE: ${loc.name_1910_de}`);
@@ -1893,9 +1957,21 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   cBadge.textContent = isRo ? t.inspRoToday : t.inspUaToday;
   document.getElementById('insp-district-badge').textContent = `${t.districtPrefix}: ${getLocDistrict(loc)}`;
 
-  const inspPrimary = (state.lang === 'hu' && SZEKELY_VILLAGES_HU[loc.id]) ? SZEKELY_VILLAGES_HU[loc.id].hu : loc.name_1910_ro;
+  const heNameInsp = getHebrewName(loc);
+  let inspPrimary = loc.name_1910_ro;
+  if (state.lang === 'hu' && SZEKELY_VILLAGES_HU[loc.id]) inspPrimary = SZEKELY_VILLAGES_HU[loc.id].hu;
+  else if (state.lang === 'he' && heNameInsp) inspPrimary = heNameInsp;
   const inspModern = cleanModernRoName(loc);
-  document.getElementById('insp-title').textContent = `${inspPrimary}${inspModern && inspModern !== inspPrimary ? ` (${inspModern})` : ''}`;
+  const inspSubName = (state.lang === 'he' && heNameInsp) ? loc.name_1910_ro : inspModern;
+  const inspTitleEl = document.getElementById('insp-title');
+  if (inspSubName && inspSubName !== inspPrimary) {
+    const bdi = document.createElement('bdi');
+    bdi.dir = 'ltr';
+    bdi.textContent = `(${inspSubName})`;
+    inspTitleEl.replaceChildren(document.createTextNode(`${inspPrimary} `), bdi);
+  } else {
+    inspTitleEl.textContent = inspPrimary;
+  }
   document.getElementById('insp-names').textContent = [
     loc.name_1910_de ? `DE: ${loc.name_1910_de}` : '',
     loc.name_modern_uk ? `UA: ${loc.name_modern_uk}` : '',
@@ -2500,7 +2576,9 @@ function initExplorerModal() {
       tab.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();
-          const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          const isRtl = document.documentElement.dir === 'rtl';
+          const step = (e.key === 'ArrowRight' ? 1 : -1) * (isRtl ? -1 : 1);
+          const nextIdx = (idx + step + tabs.length) % tabs.length;
           tabs[nextIdx].focus();
         }
       });
@@ -2542,7 +2620,7 @@ function populateSortableTable() {
     tr.dataset.id = l.id;
     tr.dataset.district = l.district_code;
     tr.dataset.country = l.country_today;
-    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu}`.toLowerCase();
+    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu} ${l.district_he}`.toLowerCase();
 
     const magLip = l.maghiari_1910 + l.lipoveni_1910;
     const pct = l.pop_pct_change_1900_1910;

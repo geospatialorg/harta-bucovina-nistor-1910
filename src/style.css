@@ -15,8 +15,8 @@
   --accent-gold: #c98a1c;
   --focus-ring: #c2410c;
   --shadow-elevated: 0 12px 34px rgba(28, 22, 18, 0.18);
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', 'Noto Serif Hebrew', Georgia, serif;
+  --font-sans: 'Public Sans', 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
@@ -482,13 +482,14 @@ progress.loading-spinner:indeterminate {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 4px;
-  padding: 2px 6px 2px 2px;
+  padding-block: 2px;
+  padding-inline: 2px 6px;
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-dark);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 }
 
 .classic-color-item:hover {
@@ -859,7 +860,7 @@ progress.loading-spinner:indeterminate {
 
 .search-results li button {
   width: 100%;
-  text-align: left;
+  text-align: start;
   background: transparent;
   border: none;
   padding: 6px 8px;
@@ -1095,7 +1096,7 @@ input[type="checkbox"][switch]:focus-visible {
 }
 
 .hc-pop-box {
-  text-align: right;
+  text-align: end;
   background: #f3ede0;
   padding: 4px 8px;
   border-radius: 6px;
@@ -1265,7 +1266,7 @@ input[type="checkbox"][switch]:focus-visible {
 
 .insp-history-box {
   background: #f7f3e8;
-  border-left: 3px solid var(--accent-red);
+  border-inline-start: 3px solid var(--accent-red);
   padding: 8px 10px;
   border-radius: 4px;
 }
@@ -1323,12 +1324,12 @@ input[type="checkbox"][switch]:focus-visible {
 .insp-mini-table td {
   padding: 4px 6px;
   border-bottom: 1px solid rgba(35, 28, 24, 0.1);
-  text-align: right;
+  text-align: end;
 }
 
 .insp-mini-table th:first-child,
 .insp-mini-table td:first-child {
-  text-align: left;
+  text-align: start;
 }
 
 /* ==========================================================================
@@ -1587,13 +1588,13 @@ dialog::backdrop {
 #loc-table td {
   padding: 6px 6px;
   border-bottom: 1px solid rgba(35, 28, 24, 0.1);
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 
 #loc-table th:nth-child(-n+3),
 #loc-table td:nth-child(-n+3) {
-  text-align: left;
+  text-align: start;
 }
 
 #loc-table thead th:has(> button) {
@@ -1698,7 +1699,7 @@ th[aria-sort="descending"] .sort-icon::after {
   }
   #loc-table, #loc-table thead, #loc-table tbody, #loc-table tfoot, #loc-table tr, #loc-table th, #loc-table td {
     display: block;
-    text-align: left !important;
+    text-align: start !important;
   }
   #loc-table thead {
     display: none;
@@ -1807,7 +1808,7 @@ th[aria-sort="descending"] .sort-icon::after {
   margin: 1em 0;
   padding: 10px 16px;
   background: #f5efe2;
-  border-left: 4px solid var(--accent-red);
+  border-inline-start: 4px solid var(--accent-red);
   font-style: italic;
 }
 
@@ -1831,9 +1832,10 @@ th[aria-sort="descending"] .sort-icon::after {
 
 /* Portrait in Study Tab */
 .study-portrait {
-  float: right;
+  float: inline-end;
   width: 205px;
-  margin: 4px 0 14px 20px;
+  margin-block: 4px 14px;
+  margin-inline: 20px 0;
   padding: 8px;
   background: #f6f1e3;
   border: 1px solid var(--border-subtle);
@@ -1864,7 +1866,7 @@ th[aria-sort="descending"] .sort-icon::after {
   font-family: var(--font-sans);
   font-size: 0.84rem;
   line-height: 1.55;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .study-refs-list li {
@@ -1941,7 +1943,7 @@ th[aria-sort="descending"] .sort-icon::after {
   padding: 12px 16px;
   background: #f3ede0;
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--accent-red);
+  border-inline-start: 4px solid var(--accent-red);
   border-radius: 8px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
@@ -1958,7 +1960,7 @@ th[aria-sort="descending"] .sort-icon::after {
   line-height: 1.55;
   background: #f3ede0;
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--accent-red);
+  border-inline-start: 4px solid var(--accent-red);
   border-radius: 8px;
   padding: 11px 15px;
 }
@@ -2237,11 +2239,47 @@ th[aria-sort="descending"] .sort-icon::after {
   }
 }
 
-@media (width >= 768px) and (width < 1040px) {
+@media (width >= 768px) and (width < 1080px) {
   .top-control-dock {
     flex-wrap: wrap;
     border-radius: 18px;
     max-width: calc(100vw - 32px);
+  }
+}
+
+/* ==========================================================================
+   RTL (HEBREW) GEOGRAPHIC & NUMERIC BIDI ISOLATION
+   Keep geographic map canvas, Nistor 4-corner frame, uPlot coordinates, and
+   signed numbers (+13.2%) direction-safe while UI text flows RTL natively.
+   ========================================================================== */
+html[dir="rtl"] .map-canvas,
+html[dir="rtl"] .classic-overlay,
+html[dir="rtl"] .top-control-dock,
+html[dir="rtl"] .uplot {
+  direction: ltr;
+}
+
+html[dir="rtl"] .u-legend {
+  direction: rtl;
+}
+
+html[lang="he"] :where(.modal-eyebrow, .insp-sec-title, .mleg-sec-lbl, .app-loader-eyebrow, .classic-leg-header, .block-label, #loc-table td::before) {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] #loc-table td:nth-child(n+4),
+html[dir="rtl"] .insp-mini-table td:nth-child(n+2),
+html[dir="rtl"] .hc-pop-delta,
+html[dir="rtl"] .insp-metric-card strong,
+html[dir="rtl"] .stat-card-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@container (width < 560px) {
+  #loc-table:dir(rtl) td:nth-child(n+4) {
+    direction: rtl;
+    unicode-bidi: normal;
   }
 }
 

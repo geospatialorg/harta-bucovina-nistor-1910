@@ -81,11 +81,13 @@ export async function loadAppDatasets() {
       district_pl: row.district_pl || row.district_ro,
       district_uk: row.district_uk || row.district_ro,
       district_hu: row.district_hu || row.district_ro,
+      district_he: row.district_he || row.district_ro,
       nr: toNum(row.nr),
       name_1910_ro: row.name_1910_ro,
       name_1910_de: row.name_1910_de,
       name_modern_ro: row.name_modern_ro,
       name_modern_uk: row.name_modern_uk || '',
+      name_modern_he: row.name_modern_he || '',
       name_1900_trilingual: row.name_1900_trilingual || '',
       status: row.status,
       nistor_sym_class: row.nistor_sym_class,
@@ -96,12 +98,14 @@ export async function loadAppDatasets() {
       country_today_pl: row.country_today_pl || (row.country_today === 'RO' ? 'Rumunia' : 'Ukraina'),
       country_today_uk: row.country_today_uk || (row.country_today === 'RO' ? 'Румунія' : 'Україна'),
       country_today_hu: row.country_today_hu || (row.country_today === 'RO' ? 'Románia' : 'Ukrajna'),
+      country_today_he: row.country_today_he || (row.country_today === 'RO' ? 'רומניה' : 'אוקראינה'),
       admin_today_ro: row.admin_today_ro,
       admin_today_de: row.admin_today_de,
       admin_today_en: row.admin_today_en || row.admin_today_ro,
       admin_today_pl: row.admin_today_pl || row.admin_today_ro,
       admin_today_uk: row.admin_today_uk || row.admin_today_ro,
       admin_today_hu: row.admin_today_hu || row.admin_today_ro,
+      admin_today_he: row.admin_today_he || row.admin_today_ro,
       lon,
       lat,
       area_ha: toNum(row.area_ha),
@@ -171,12 +175,14 @@ export async function loadAppDatasets() {
       wikipedia_url_pl: row.wikipedia_url_pl || row.wikipedia_url_en || row.wikipedia_url || '',
       wikipedia_url_uk: row.wikipedia_url_uk || row.wikipedia_url_en || row.wikipedia_url || '',
       wikipedia_url_hu: row.wikipedia_url_hu || row.wikipedia_url_en || row.wikipedia_url || '',
+      wikipedia_url_he: row.wikipedia_url_he || row.wikipedia_url_en || row.wikipedia_url || '',
       history_ro: row.history_ro || '',
       history_de: row.history_de || row.history_ro || '',
       history_en: row.history_en || row.history_ro || '',
       history_pl: row.history_pl || row.history_en || row.history_ro || '',
       history_uk: row.history_uk || row.history_en || row.history_ro || '',
       history_hu: row.history_hu || row.history_en || row.history_ro || '',
+      history_he: row.history_he || row.history_en || row.history_ro || '',
     };
   });
 
@@ -244,6 +250,22 @@ export async function loadAppDatasets() {
     zastavna: 'Zasztavna',
   };
 
+  const DISTRICT_HE_NAMES = {
+    cernauti_all: 'צ׳רנוביץ (עיר ונפה)',
+    cernauti_urban: 'צ׳רנוביץ (עיר ופרברים)',
+    cernauti_rural: 'צ׳רנוביץ (נפה כפרית)',
+    campulung: 'קימפולונג',
+    cotman: 'קוצמן',
+    gura_humorului: 'גורה הומורה',
+    radauti: 'רדאוץ',
+    siret: 'סירט',
+    storojinet: 'סטורוז׳ינץ',
+    suceava: 'סוצ׳אווה',
+    vascauti: 'ושקאוץ על הצ׳רמוש',
+    vijnita: 'ויז׳ניץ',
+    zastavna: 'זסטבנה',
+  };
+
   const districts = rawDists.map((d) => ({
     district_key: d.district_key,
     name_ro: d.name_ro,
@@ -252,6 +274,7 @@ export async function loadAppDatasets() {
     name_pl: DISTRICT_PL_NAMES[d.district_key] || d.name_ro,
     name_uk: DISTRICT_UK_NAMES[d.district_key] || d.name_ro,
     name_hu: DISTRICT_HU_NAMES[d.district_key] || d.name_ro,
+    name_he: DISTRICT_HE_NAMES[d.district_key] || d.name_ro,
     localities_count: toNum(d.localities_count),
     total_1910: toNum(d.total_1910),
     total_1900: toNum(d.total_1900),
@@ -393,6 +416,39 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
     gura_humorului_18: 'Józseffalva',
   };
 
+  const CLASSIC_HE_LABELS = {
+    cernauti_urban_00: 'צ׳רנוביץ',
+    cotman_00: 'קוצמן',
+    vascauti_00: 'ושקאוץ',
+    vijnita_00: 'ויז׳ניץ',
+    storojinet_00: 'סטורוז׳ינץ',
+    siret_00: 'סירט',
+    radauti_00: 'רדאוץ',
+    suceava_00: 'סוצ׳אווה',
+    gura_humorului_00: 'גורה הומורה',
+    campulung_00: 'קימפולונג',
+    campulung_27: 'ואטרה דורניי',
+    cernauti_rural_33: 'סדיגורה',
+    zastavna_00: 'זסטבנה',
+    cernauti_rural_02: 'בויאן',
+    radauti_20: 'סלטין',
+    gura_humorului_27: 'סולקה',
+    campulung_24: 'סטולפיקני',
+    storojinet_09: 'צ׳ודיי',
+    vijnita_23: 'פוטילה',
+    vijnita_02: 'ברגומט',
+    siret_17: 'הליבוקה',
+    radauti_17: 'פוטנה',
+    radauti_22: 'סוצ׳ביצה',
+    gura_humorului_31: 'וורונץ',
+    campulung_28: 'מולדוביצה',
+    gura_humorului_08: 'קצ׳יקה',
+    campulung_14: 'יאקובני',
+    siret_12: 'פנטנה אלבה',
+    siret_16: 'הדיקפלווה',
+    vascauti_13: 'סטניבצי',
+  };
+
   const features = [];
   const sorted = [...localities].sort((a, b) => a.total_1910 - b.total_1910);
 
@@ -411,6 +467,8 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
       label = CLASSIC_UK_CAPITALS[loc.id] || loc.name_modern_uk || cleanRo;
     } else if (lang === 'hu') {
       label = CLASSIC_HU_LABELS[loc.id] || cleanRo;
+    } else if (lang === 'he') {
+      label = CLASSIC_HE_LABELS[loc.id] || loc.name_modern_he || cleanRo;
     }
 
     const effTotal1910 = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_1910)

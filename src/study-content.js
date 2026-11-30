@@ -626,6 +626,108 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nyílt téradatok és enciklopédikus források:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://hu.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipédia (HU / RO / DE / EN / PL / UK) ↗</a>.</li>
   </ol>
 `,
+
+  he: `
+  <h2>1. הרקע ההיסטורי של שנת 1910 ודמותו של ההיסטוריון יון י׳ ניסטור (1876–1962)</h2>
+
+  <figure class="study-portrait">
+    <img src="./assets/ion-nistor-1914.jpg" alt="ההיסטוריון יון י׳ ניסטור באפריל 1914, פרופסור באוניברסיטת צ׳רנוביץ" loading="lazy" />
+    <figcaption>
+      <strong>יון י׳ ניסטור (1876–1962)</strong> באביב 1914, פרופסור באוניברסיטת צ׳רנוביץ.<br/>
+      <small>מקור: כתב העת <em>Luceafărul</em> (סיביו, אפריל 1914) · נחלת הכלל (Wikimedia Commons).</small>
+    </figcaption>
+  </figure>
+
+  <p>
+    במפנה השנים <strong>1909–1910</strong> הייתה דוכסות בוקובינה (<em>Herzogtum Bukowina</em>, ארץ כתר אוטונומית במחצית האוסטרית של המלוכה ההבסבורגית מאז 1849, בשטח של <bdi dir="ltr">10,441 km²</bdi>)
+    הפסיפס האתני והדתי המורכב ביותר במרכז ומזרח אירופה: לשום לאום לא היה בה רוב מוחלט (מעל 50%), ו<strong>הפשרה הבוקובינאית</strong> (<em>Bukowiner Ausgleich</em>, 1909–1910) — שגובשה בהשתתפות מנהיגים כגון אורל אונצ׳ול ובנו שטראוכר — חילקה את ציבור הבוחרים לקוריות לאומיות על בסיס פנקסי בוחרים נפרדים.
+    במציאות זו נודעה למפקד האוכלוסין הקיסרי האחרון מיום <strong>31 בדצמבר 1910</strong> חשיבות פוליטית ותרבותית מכרעת לחלוקת המנדטים בבית הנבחרים של בוקובינה, למערכת החינוך הרב־לשונית ולאוניברסיטת פרנץ יוזף בצ׳רנוביץ.
+  </p>
+  <p>
+    <strong>יון י׳ ניסטור</strong>, שנולד ב־4/16 באוגוסט 1876 בכפר <strong>ויקובו דה סוס</strong> (<em>Vicovu de Sus</em>) שבנפת רדאוץ, הוכשר באסכולה ההיסטורית הביקורתית של אוניברסיטת וינה
+    (דוקטורט ב־1909 בהנחיית קונסטנטין יירצ׳ק ואלפונס דופש, הביליטציה בווינה ב־1911, ומשנת 1912 פרופסור לתולדות דרום־מזרח אירופה באוניברסיטת צ׳רנוביץ).
+    בסתיו 1914, לאחר כיבוש צ׳רנוביץ בידי צבא הצאר הרוסי במלחמת העולם הראשונה, מצא מקלט בבוקרשט — שם פרסם את המונוגרפיה <em>Românii și rutenii în Bucovina</em> (מאי 1915), נבחר כ<strong>חבר מן המניין באקדמיה הרומנית (יוני 1915)</strong>, וערך את <strong>המפה האתנוגרפית של בוקובינה על יסוד המפקד הרשמי משנת 1910</strong>.
+    שלוש שנים לאחר מכן, ב־<strong>15/28 בנובמבר 1918</strong>, ניסח את הצהרת האיחוד של בוקובינה עם רומניה וכיהן כשר וכמומחה במשלחת לוועידת השלום בפריז (1919); תחת המשטר הקומוניסטי נכלא ללא משפט בכלא סיגט (1950–1955).
+  </p>
+
+  <h2>2. הפרשה החשאית של מאי 1915: עיכוב המפה משום ש״שירתה את הטענה הרוסית״</h2>
+  <p>
+    באפריל–מאי 1915 ניהלה ממשלתו של יון י׳ ק׳ ברטיאנו משא ומתן חשאי ומתוח עם שר החוץ הרוסי <strong>סרגיי סזonov</strong> על הצטרפות רומניה למדינות ההסכמה.
+    פטרוגרד תבעה לעצמה את צפון בוקובינה עד נהר הפרוט (לרבות צ׳רנוביץ) בטענה לרוב רותני מצפון לנהר. זיכרונות המלחמה של רס״ן (לימים גנרל וחבר האקדמיה) <strong>ראדו ר׳ רוסטי</strong> — ראש מחלקת המבצעים במטה הכללי הרומני ואחיינו של מנהל ספריית האקדמיה <strong>יון ביאנו</strong> — שפורסמו בקובץ התעודות <em>Românii în „Marele Război”. Anul 1915</em> (בוקרשט, 2015, <strong>תעודה 87</strong>, עמ׳ 205–211), חושפים אפיזודה מאלפת:
+  </p>
+  <blockquote>
+    ״[מפות המטה הכללי] נדפסו ב־14/27 במאי 1915. ימים אחדים קודם לכן, ב־9/22 במאי 1915, עצרתי את האקדמיה הרומנית (בעקבות שיחתי עם י׳ ביאנו)
+    מלפרסם מפה אתנוגרפית של בוקובינה מאת י׳ י׳ ניסטור, משום שהייתה נוחה לתזה הרוסית.״
+    <br/>— <strong>ראדו ר׳ רוסטי</strong>, <em>Mărturisiri (1914–1919)</em> (תעודה 87, עמ׳ 208, הערה 226)
+  </blockquote>
+  <p>
+    מפתו המדעית של ניסטור אכן הציגה ביושר קרטוגרפי מלא את הגוש הירוק הרציף של היישובים בעלי הרוב הרותני בנפות הצפוניות שבין הפרוט לדנייסטר (<strong>זסטבנה 90.7%</strong>, <strong>קוצמן 89.0%</strong>, <strong>ושקאוץ 84.2%</strong>).
+    התערבות דיפלומטית זו מסבירה מדוע ספרו של ניסטור ממאי 1915 ראה אור <strong>ללא מפה מצורפת</strong>, מדוע המהדורה הרומנית הופצה כליטוגרפיה נפרדת בקנה מידה <bdi dir="ltr"><code>1:300,000</code></bdi> (בדפוס האבן <em>Lito Göbl-Rasidescu București</em>), ומדוע רק לאחר קריסת האימפריה הרוסית צורפה המפה למהדורה הגרמנית מ־1918/1919 (<em>Der nationale Kampf in der Bukowina</em>, מוקטנת ביחס 6:7 לקנה מידה <bdi dir="ltr"><code>1:350,000</code></bdi>).
+  </p>
+
+  <h2>3. מפקדי 1900 ו־1910: ביקורת המקורות, תיקוני שגיאות הדפוס ומיפוי יהדות בוקובינה</h2>
+  <p>
+    פרוץ מלחמת העולם הראשונה קטע בווינה את הדפסת כרך היישובים של בוקובינה לשנת 1910 (<em>Spezialortsrepertorium XIII: Bukowina</em>), ולכן מאגרי מידע בינלאומיים רבים מסתפקים בנתוני ה־<em>Gemeindelexikon der Bukowina</em> מיום <strong>31 בדצמבר 1900</strong> (728,252 תושבים אזרחיים / 730,195 כולל חיל המצב).
+    הנתונים הרשמיים המלאים של מפקד <strong>31 בדצמבר 1910</strong> ברמת כל רשות מקומית פורסמו בצ׳רנוביץ בידי הלשכה הסטטיסטית של הדוכסות (<strong><em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina, Heft XVII</em>, 1913</strong>) והועתקו במלואם עבור כל <strong>341 היישובים והפרברים</strong> בספרו של <strong>איליה א׳ טורואוציו</strong> (<em>Poporația și clasele sociale din Bucovina</em>, בוקרשט, 1916, עמ׳ 61–82 ו־121–125).
+  </p>
+  <p>
+    הביקורת המתמטית המלאה שנערכה בפרויקט זה אימתה התאמה של 100% לסך האוכלוסייה האזרחית בדוכסות (<strong>794,869 נפש</strong>; 800,098 נפש כולל צבא ואזרחים זרים), וחשפה ותיקנה <strong>שלוש שגיאות סדר דפוס משנת 1916</strong> — ובראשן שיכול ספרת האלפים בכפר הפרברי <strong>רוהוזנה</strong> (<em>Rohozna</em>), שבו נדפסו בטעות <code>1,428</code> רותנים ו־<code>2,279</code> יהודים במקום המספרים האמיתיים <strong><code>2,428</code> רותנים ו־<code>1,279</code> יהודים</strong> (כפי שמוכח הן מטבלת המשנה בעמ׳ 121 אצל טורואוציו והן מתרשים העוגה על מפת ניסטור עצמה!).
+  </p>
+  <p>
+    <strong>יהדות בוקובינה על מפת ניסטור:</strong> המפקד האוסטרי בווינה רשם תושבים לפי ״שפת הדיבור״ (<em>Umgangssprache</em>) וסירב להכיר ב<strong>יידיש</strong> כשפה רשמית, ולכן כ־93% מיהודי בוקובינה נרשמו תחת השפה הגרמנית (מה שניפח מלאכותית את מספר ״דוברי הגרמנית״ ל־168,851 ב־1910).
+    ניסטור ביצע תיקון מתודולוגי חיוני כשהצליב את נתוני השפה עם המפקד הדתי והפריד בצבע צהוב מובחן את <strong>102,919 יהודי בוקובינה (12.95% מהאוכלוסייה האזרחית ב־1910, לעומת 96,150 ב־1900)</strong>. בכך חשפה המפה לראשונה באופן חזותי מדויק את משקלם הדמוגרפי המכריע בערים ובעיירות (<em>שטעטלעך</em>):
+    ב<strong>צ׳רנוביץ רבתי</strong> מנו היהודים <strong>28,613 נפש (33.5%)</strong> והיו הקבוצה הגדולה בעיר (שבה התכנסה ב־1908 ועידת צ׳רנוביץ ההיסטורית לשפת היידיש); בעיירות החסידיות <strong>סדיגורה</strong> (4,355 יהודים — <strong>94.7%</strong>) ו<strong>ויז׳ניץ</strong> (4,317 — <strong>81.7%</strong>) היוו רוב מוחלט, וקהילות עירוניות גדולות שגשגו ב<strong>רדאוץ</strong> (5,647 — 34.0%), <strong>סוצ׳אווה</strong> (4,067 — 36.0%), <strong>סירט</strong> (3,174 — 40.6%), <strong>סטורוז׳ינץ</strong> (2,970 — 28.9%), <strong>גורה הומורה</strong> (2,025 — 38.0%), <strong>קוצמן</strong>, <strong>זסטבנה</strong>, <strong>בויאן</strong> ו<strong>ואטרה דורניי</strong>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>קבוצה אתנוגרפית (מפתח ניסטור)</th>
+        <th>1900 שפת דיבור רשמית (וינה)</th>
+        <th>1900 אתנוגרפי</th>
+        <th>1910 אתנוגרפי (ניסטור / טורואוציו)</th>
+        <th>חלק ב־1910</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>רומנים</strong></td><td>229,018</td><td>229,018 (31.45%)</td><td><strong>273,254</strong></td><td><strong>34.38%</strong></td></tr>
+      <tr><td><strong>רותנים / אוקראינים (ללא הוצולים אצל ניסטור)</strong></td><td>297,928 <em>(כולל הוצולים וליפ׳)</em></td><td>252,043 (34.61%)</td><td><strong>253,557</strong></td><td><strong>31.90%</strong></td></tr>
+      <tr><td><strong>הוצולים (הקרפטים הבוקובינאיים)</strong></td><td>— <em>(נכללו ברותנית)</em></td><td>42,905 (5.89%)</td><td><strong>48,312</strong></td><td><strong>6.08%</strong></td></tr>
+      <tr><td><strong>יהודים (בני דת משה)</strong></td><td>— <em>(יידיש לא הוכרה; ~93% תחת גרמנית)</em></td><td>96,150 (13.20%)</td><td><strong>102,919</strong></td><td><strong>12.95%</strong></td></tr>
+      <tr><td><strong>גרמנים (נוצרים דוברי גרמנית)</strong></td><td>159,486 <em>(כולל יהודים דוברי יידיש)</em></td><td>63,336 (8.70%)</td><td><strong>73,073</strong></td><td><strong>9.19%</strong></td></tr>
+      <tr><td><strong>פולנים (כולל ארמנים דוברי פולנית)</strong></td><td>26,857</td><td>26,857 (3.69%)</td><td><strong>30,580</strong></td><td><strong>3.85%</strong></td></tr>
+      <tr><td><strong>הונגרים (סקלרים בבוקובינה)</strong></td><td>9,516</td><td>9,516 (1.31%)</td><td><strong>10,391</strong></td><td><strong>1.31%</strong></td></tr>
+      <tr><td><strong>ליפובנים (רוסים אדוקי האמונה הישנה)</strong></td><td>— <em>(תחת רותנית / שפות אחרות)</em></td><td>2,980 (0.41%)</td><td><strong>3,232</strong></td><td><strong>0.41%</strong></td></tr>
+      <tr><td><strong>סה״כ אוכלוסייה אזרחית</strong></td><td><strong>728,252</strong> <em>(730,195 כולל צבא)</em></td><td><strong>728,252</strong></td><td><strong>794,869</strong> <em>(800,098 כולל צבא)</em></td><td><strong>100.00%</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. ניתוח קרטוגרפי, מרידיאן האפס הכפול (פרו / פריז) והחלוקה המדינית כיום (רומניה / אוקראינה)</h2>
+  <ul>
+    <li>
+      <strong>מסגרת המעלות הכפולה (פרו ופריז):</strong> המסגרת העליונה מודדת קווי אורך <em>״מזרחית לפרו״</em> (<bdi dir="ltr">42°30′ … 44°</bdi>) בהתאם למיפוי הצבאי האוסטרי MGI על אליפסואיד בסל 1841 (דאטום Hermannskogel), ואילו המסגרת התחתונה מודדת <em>״מזרחית לפריז״</em> (<bdi dir="ltr">22°30′ … 24°</bdi>), שכן מרידיאן פרו הוגדר בדיוק <bdi dir="ltr">20°00′00″</bdi> מערבית למצפה הכוכבים של פריז (<bdi dir="ltr"><code>43° Ferro = 23° Paris = 25°19′54″ E Greenwich</code></bdi>). העיגון המרחבי העלה דיוק ליטוגרפי מרשים עם שגיאת שורש ממוצע ריבועים (RMSE) אפינית של <strong>371.7 מ׳</strong> בלבד בגיליון הרומני ו־<strong>380.7 מ׳</strong> בגיליון הגרמני.
+    </li>
+    <li>
+      <strong>תרשימי העוגה היחסיים וסולם שבע הדרגות:</strong> ניסטור שילב על המפה שני ממדים חזותיים בו־זמנית — קוטר העיגול (7 מדרגות גודל ומעמד מנהלי: מצ׳רנוביץ בת 85,000 התושבים ועד כפרים מתחת ל־1,000 נפש) והפילוח האתני באחוזים באמצעות גזרות צבעוניות. במהדורה האינטראקטיבית משורטטים כל 341 התרשימים מתמטית מתוך מסד הנתונים ברזולוציית Retina וקטורית חדה, עם אפשרות למעבר מיידי בין 1910, 1900, שפת הדיבור הרשמית ב־1900 והמבנה הדתי ב־1900.
+    </li>
+    <li>
+      <strong>מגבלות מתודולוגיות והגבול המדיני כיום:</strong> לצד ההפרדה החשובה של היהודים, ההוצולים והליפובנים, הארמנים בבוקובינה (998 נפש ב־1910) והצוענים (רומה) לא קיבלו צבע נפרד במפתח המקורי. מתוך <strong>341 היישובים והפרברים</strong> שעל מפת 1910, שוכנים כיום <strong>149 יישובים</strong> (295,446 תושבים ב־1910 — 37.2%) בשטח <strong>רומניה</strong> (מחוזות סוצ׳אווה ובוטושאן) ו־<strong>192 יישובים ופרברים</strong> (499,423 תושבים ב־1910 — 62.8%) בשטח <strong>אוקראינה</strong> (מחוז צ׳רנוביץ).
+    </li>
+  </ul>
+
+  <h2>5. מקורות ראשוניים, מאגרי נתונים וביבליוגרפיה נבחרת</h2>
+  <ol class="study-refs-list">
+    <li><strong>Nistor, Ion I.</strong> (סביבות 1915), <em>Harta etnografică a Bucovinei întocmită pe temeiul recenzământului oficial din 1910</em>, 1:300,000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnic_Distribution_1910_Romanian.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (סריקה רומנית) ↗</a></li>
+    <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350,000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (סריקה גרמנית) ↗</a></li>
+    <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
+    <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, București — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">הספרייה הדיגיטלית צ׳רנוביץ (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Wien — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Spânu, Alin; Șperlea, Florin (עורכים)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, București, תעודה 87 (מזיכרונות <strong>ראדו ר׳ רוסטי</strong>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">הספרייה הדיגיטלית ISPAIM ↗</a></li>
+    <li><strong>גולד, הוגו (Gold, Hugo, עורך)</strong> (1958–1962), <em>Geschichte der Juden in der Bukowina</em> (תולדות היהודים בבוקובינה), כרכים א׳–ב׳, הוצאת עולמנו, תל אביב; <strong>Corbea-Hoișie, Andrei</strong> (2004), <em>Czernowitzer Geschichten</em>, Böhlau, Wien.</li>
+    <li><strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Böhlau, Wien; <strong>Rechter, David</strong> (2013), <em>Becoming Habsburg: The Jews of Austrian Bukovina, 1774–1918</em>, Littman Library, Oxford.</li>
+    <li><strong>מקורות גאוגרפיים ואנציקלופדיים פתוחים:</strong> <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Contributors (ODbL) ↗</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap (Positron) ↗</a> · <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer">Wikidata ↗</a> · <a href="https://he.wikipedia.org" target="_blank" rel="noopener noreferrer">ויקיפדיה (עברית / רומנית / גרמנית / אנגלית / פולנית / אוקראינית / הונגרית) ↗</a>.</li>
+  </ol>
+`,
 };
 
 export const DATA_HTML_BY_LANG = {
@@ -1228,6 +1330,106 @@ export const DATA_HTML_BY_LANG = {
     </a>
   </div>
 `,
+
+  he: `
+  <h2>הורדת נתונים פתוחים (<bdi dir="ltr">CSV, GeoPackage EPSG:4326, GeoParquet, PMTiles, GeoJSON</bdi>)</h2>
+  <p>
+    כל סדרות הנתונים הסטטיסטיים (מפקדי 1900 ו־1910) והשכבות הגאוגרפיות ששוחזרו במסגרת הפרויקט מופצים ברישיון פתוח ומוכנים לשימוש ישיר בתוכנות <code>QGIS</code>, <code>ArcGIS</code>, <code>PostGIS</code>, <code>DuckDB</code>, <code>Python / GeoPandas</code> או <code>R</code>.
+  </p>
+
+  <h3>1. טבלאות נתונים סטטיסטיים (<bdi dir="ltr">CSV · UTF-8</bdi>)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-unificat.csv" download="bukovina-1900-1910-unificat.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · מאוחד</span>
+      <strong>טבלה השוואתית 1900 ↔ 1910 (341 יישובים)</strong>
+      <span>כל הסדרות האתניות של ניסטור, שפת הדיבור 1900, דתות, קואורדינטות WGS84, שיוך מדיני רומניה/אוקראינה, ויקידאטה וויקיפדיה ב־7 שפות (~360 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1910</span>
+      <strong>מפקד האוכלוסין מ־31 בדצמבר 1910 (Torouțiu / Heft XVII)</strong>
+      <span>כל 341 היישובים והפרברים שעברו דיגיטציה ואימות מתמטי מלא של סכומי שורות ועמודות (~115 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1900-recensamant.csv" download="bukovina-1900-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1900</span>
+      <strong>מפקד האוכלוסין מ־31 בדצמבר 1900 (Gemeindelexikon)</strong>
+      <span>כל 817 הרשומות הראשוניות: מועצות מקומיות (Ortsgemeinden) ואחוזות (Gutsgebiete) מן המהדורה הווינאית מ־1907 (~172 KB)</span>
+    </a>
+  </div>
+
+  <h3>2. חבילות ממ״ג תקניות — <bdi dir="ltr">GeoPackage (GPKG · EPSG:4326)</bdi> ו־<bdi dir="ltr">GeoJSON</bdi></h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/bukovina-1900-1910-complet.gpkg" download="bukovina-1900-1910-complet.gpkg">
+      <span class="dl-badge dl-gpkg" dir="ltr">GPKG · EPSG:4326 · רב־שכבתי</span>
+      <strong>חבילה מלאה בוקובינה 1910 (כל 7 השכבות)</strong>
+      <span>כוללת יישובים, 11 נפות, גבול הדוכסות, היררכיית גבולות + גבול רומניה–אוקראינה, נהרות OSM, מסילות ברזל ורשת מעלות (~1.8 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-1900-1910.gpkg" download="bukovina-localities-1900-1910.gpkg">
+      <span class="dl-badge dl-gpkg" dir="ltr">GPKG · EPSG:4326</span>
+      <strong>יישובים מעוגנים מרחבית 1900–1910 (נקודות)</strong>
+      <span>כל 341 היישובים והפרברים עם מלוא המאפיינים הדמוגרפיים, הדתיים וההיסטוריים ב־7 שפות (~1.5 MB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-districts-1910.gpkg" download="bukovina-districts-1910.gpkg">
+      <span class="dl-badge dl-gpkg" dir="ltr">GPKG · EPSG:4326</span>
+      <strong>נפות מנהליות בשנת 1910 (פוליגונים)</strong>
+      <span>11 הנפות הפוליטיות של דוכסות בוקובינה עם סיכומי האוכלוסייה לשנים 1900–1910 (~128 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-borders-1910.gpkg" download="bukovina-borders-1910.gpkg">
+      <span class="dl-badge dl-gpkg" dir="ltr">GPKG · EPSG:4326</span>
+      <strong>היררכיית גבולות היסטוריים וגבול רומניה–אוקראינה (קווים)</strong>
+      <span>גבול הקיסרות, גבול בוקובינה, גבולות נפה/שיפוט וגבול המדינה הנוכחי (~136 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-outline-1910.gpkg" download="bukovina-outline-1910.gpkg">
+      <span class="dl-badge dl-gpkg" dir="ltr">GPKG · EPSG:4326</span>
+      <strong>גבול דוכסות בוקובינה בשנת 1910 (פוליגון)</strong>
+      <span>קו המתאר החיצוני שחולץ וקטורית ממפתו המעוגנת של יון י׳ ניסטור (~108 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-rivers-railways-osm.gpkg" download="bukovina-rivers-railways-osm.gpkg">
+      <span class="dl-badge dl-gpkg" dir="ltr">GPKG · EPSG:4326</span>
+      <strong>הידרוגרפיה היסטורית ומסילות ברזל (OSM)</strong>
+      <span>137 עורקי מים מאוחדים עם שמות הנהרות ההיסטוריים ברומנית/גרמנית ורשת המסילות (~268 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-localities-enriched.geojson" download="bukovina-localities-1900-1910.geojson">
+      <span class="dl-badge dl-geojson" dir="ltr">GeoJSON · EPSG:4326</span>
+      <strong>שכבת יישובים מועשרת (GeoJSON RFC 7946)</strong>
+      <span>פורמט טקסט תקני ליישומי רשת ולמערכות ממ״ג שולחניות (~1.8 MB)</span>
+    </a>
+  </div>
+
+  <h3>3. פורמטים ענניים מתקדמים (<bdi dir="ltr">GeoParquet 1.1 &amp; PMTiles v3</bdi>)</h3>
+  <div class="download-cards-grid">
+    <a class="download-card" href="./data/localities.parquet" download="bukovina-localities-1900-1910.parquet">
+      <span class="dl-badge dl-parquet" dir="ltr">GeoParquet 1.1</span>
+      <strong>יישובים (<bdi dir="ltr">localities.parquet · EPSG:4326</bdi>)</strong>
+      <span>פורמט עמודות בינארי דחוס עם גאומטריית WKB הנטען ישירות בדפדפן באמצעות hyparquet או ב־DuckDB / QGIS (~317 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/districts.parquet" download="bukovina-districts-1910.parquet">
+      <span class="dl-badge dl-parquet" dir="ltr">GeoParquet 1.1</span>
+      <strong>נפות היסטוריות (<bdi dir="ltr">districts.parquet · EPSG:4326</bdi>)</strong>
+      <span>פוליגוני הנפות משנת 1910 בפורמט Apache Parquet דחוס (~44 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/borders.parquet" download="bukovina-borders-1910.parquet">
+      <span class="dl-badge dl-parquet" dir="ltr">GeoParquet 1.1</span>
+      <strong>גבולות היסטוריים (<bdi dir="ltr">borders.parquet · EPSG:4326</bdi>)</strong>
+      <span>היררכיית הגבולות המנהליים משנת 1910 בפורמט GeoParquet (~37 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1910.pmtiles" download="bukovina-1910.pmtiles">
+      <span class="dl-badge dl-pmtiles" dir="ltr">PMTiles v3</span>
+      <strong>ארכיון אריחים וקטוריים (10 שכבות, <bdi dir="ltr">z=5..13</bdi>)</strong>
+      <span>קובץ ארכיון יחיד המוזרם ללא שרת ייעודי באמצעות בקשות HTTP 206 Byte-Range ישירות אל MapLibre GL JS (~4.2 MB)</span>
+    </a>
+  </div>
+`,
 };
 
 export const IMPLEMENTATION_HTML_BY_LANG = {
@@ -1630,6 +1832,73 @@ export const IMPLEMENTATION_HTML_BY_LANG = {
     <strong>Szerző:</strong>
     <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
     <span>· Készült az <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> kezdeményezés keretében (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
+  </div>
+`,
+
+  he: `
+  <p class="repo-banner">
+    יישום זה הוא חלק מפרויקט <strong><a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a></strong> — המיזם השיתופי לשימור ולהנגשה דיגיטלית של מסמכים קרטוגרפיים היסטוריים ביוזמת קהילת <a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>.
+  </p>
+
+  <h2>1. כיצד נבנה היישום — ארכיטקטורה וצנרת עיבוד נתונים ניתנת לשחזור</h2>
+  <p>
+    הפיכת שתי הליטוגרפיות ההיסטוריות הסרוקות וספרי המפקדים המודפסים משנות 1907 ו־1916 ליישום רשת קרטוגרפי אינטראקטיבי ללא שרת צד־שרת (<em>zero-backend</em>) התבצעה בשישה שלבים מתועדים וניתנים לשחזור מלא במאגר הקוד הפתוח ב־GitHub <a href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">geospatialorg/harta-bucovina-nistor-1910 ↗</bdi></a>:
+  </p>
+  <ol>
+    <li>
+      <strong>דיגיטציה, הצלבה וביקורת מתמטית של המפקדים (<a href="${GITHUB_SCRIPTS}/build_1910_census.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>build_1910_census.py</code> ↗</bdi></a>):</strong>
+      העמודים הטבלאיים מתוך ספרו של א׳ א׳ טורואוציו (1916, עמ׳ 61–82 ו־121–125) עובדו באמצעות <code>PyMuPDF</code>, הומרו למסד נתונים יחסי ונבדקו אוטומטית באמצעות סכומי ביקורת אופקיים (לכל רשות מקומית) ואנכיים (לכל אחת מ־12 היחידות המנהליות), תוך איתור ותיקון של 3 שגיאות סדר דפוס משנת 1916 (ובראשן שיכול ספרת האלפים ב<em>רוהוזנה</em>). לאחר מכן קושרו כל 817 הרשומות מן ה־<em>Gemeindelexikon 1900</em> (מועצות + אחוזות <em>Gutsgebiete</em>, לרבות שפת הדיבור הרשמית והדתות) בהתאמה חד־ערכית (<bdi dir="ltr">341/341 = 100%</bdi>) לרשימת היישובים של 1910.
+    </li>
+    <li>
+      <strong>עיגון גאוגרפי חוצה־גבולות והעשרה אנציקלופדית בשבע שפות (<a href="${GITHUB_SCRIPTS}/fetch_osm_data.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>fetch_osm_data.py</code> ↗</bdi></a>, <a href="${GITHUB_SCRIPTS}/spatialize_and_enrich.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>spatialize_and_enrich.py</code> ↗</bdi></a>):</strong>
+      כל 341 גרעיני היישובים אותרו מול צומתי יישובים מ־<strong>OpenStreetMap</strong> (באמצעות Overpass API) במחוזות סוצ׳אווה ובוטושאן ברומניה ובמחוז צ׳רנוביץ באוקראינה, סווגו לפי מדינה נוכחית (<bdi dir="ltr"><code>149 RO</code> / <code>192 UA</code></bdi>) והועשרו אוטומטית דרך ממשקי <strong>Wikidata</strong> ו־<strong>ויקיפדיה (עברית / רומנית / גרמנית / אנגלית / פולנית / אוקראינית / הונגרית)</strong> (מאחר שהתקצירים נשלפים אוטומטית ממקורות פתוחים, ייתכנו לעיתים אי־דיוקים קלים).
+    </li>
+    <li>
+      <strong>גאודזיה הבסבורגית MGI (פרו / פריז), עיגון מרחבי ואריחי WebP סטטיים (<a href="${GITHUB_SCRIPTS}/georeference_and_tile.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>georeference_and_tile.py</code> ↗</bdi></a>):</strong>
+      צומתי רשת המעלות (<bdi dir="ltr"><code>22°30′ … 24°00′ E Paris × 47°30′ … 48°30′ N</code></bdi>) זוהו בדיוק תת־פיקסלי על שתי הסריקות המקוריות, הומרו מן הדאטום האוסטרי <strong>MGI / Hermannskogel על אליפסואיד בסל 1841</strong> (<bdi dir="ltr"><code>EPSG:4312</code></bdi>, שבו <bdi dir="ltr"><code>λ<sub>Ferro</sub> = λ<sub>Paris</sub> + 20°00′00″</code></bdi>) אל <bdi dir="ltr"><code>EPSG:3857</code></bdi> באמצעות <code>PyProj</code>, ועוותו מרחבית ב־<code>Rasterio / GDAL</code> (פולינום ממעלה שנייה לפיצוי עיוותי הנייר הליטוגרפי; RMSE אפיני ~372–381 מ׳) לפירמידות מקומיות של אריחי <code>WebP</code> לרמות תקריב <bdi dir="ltr"><code>7–12</code></bdi>.
+    </li>
+    <li>
+      <strong>חילוץ גבולות היסטוריים ויצירת חבילות <code>PMTiles</code>, <code>GeoParquet</code> ו־<code>GeoPackage</code> (<a href="${GITHUB_SCRIPTS}/extract_boundaries.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>extract_boundaries.py</code> ↗</bdi></a>, <a href="${GITHUB_SCRIPTS}/build_vector_tiles_and_parquet.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>build_vector_tiles_and_parquet.py</code> ↗</bdi></a>):</strong>
+      רצועת הגבול הכתומה של בוקובינה בודדה במרחב הצבע RGB, נסגרה מורפולוגית עם <code>SciPy ndimage</code> ועברה וקטוריזציה טופולוגית ב־<code>Shapely</code>. יחד עם פוליגוני הנפות, 137 עורקי המים של OSM, מסילות הברזל והגבול הנוכחי רומניה–אוקראינה יוצאו כל השכבות באמצעות <bdi dir="ltr"><code>GDAL / OGR 3.11</code></bdi> לפורמטים <strong>PMTiles v3</strong>, <strong>GeoParquet 1.1</strong> ו־<strong>GeoPackage (<bdi dir="ltr">GPKG · EPSG:4326</bdi>)</strong>.
+    </li>
+    <li>
+      <strong>שחזור וקטורי ב־<code>MapLibre GL JS</code>, תמיכת RTL מלאה לעברית ותרשימי <code>uPlot</code> (<a href="${GITHUB_SCRIPTS}/vectorize_coat_of_arms.py" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>vectorize_coat_of_arms.py</code> ↗</bdi></a>, <a href="${GITHUB_REPO}/tree/main/src" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>src/</code> ↗</bdi></a>):</strong>
+      סמל דוכסות בוקובינה (ראש שור הבר ושלושת הכוכבים המשושיים על מגן חצוי כחול–אדום) עבר וקטוריזציה ישירות מן הליטוגרפיה באמצעות עקומות <em>Chaikin</em> לקובצי SVG טהורים (<code>stema-ro.svg</code> ו־<code>stema-de.svg</code>). בדפדפן מפענחת <code>hyparquet</code> ישירות את <code>localities.parquet</code>, מנוע <code>Canvas 2D</code> ברזולוציית Retina מצייר את 341 תרשימי העוגה, תוסף <code>mapbox-gl-rtl-text</code> מאפשר רינדור דו־כיווני מדויק של כתב עברי על גבי WebGL2, וממשק מותאם תומך במחשב שולחני, טאבלט וטלפון נייד בשבע שפות (לרבות מצב RTL מלא בעברית).
+    </li>
+    <li>
+      <strong>מכולות Docker ופריסה רציפה CI/CD (<a href="${GITHUB_REPO}/blob/main/Dockerfile" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>Dockerfile</code> ↗</bdi></a>, <a href="${GITHUB_REPO}/blob/main/nginx.conf" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>nginx.conf</code> ↗</bdi></a>, <a href="${GITHUB_REPO}/blob/main/.github/workflows/ci-cd.yml" target="_blank" rel="noopener noreferrer"><bdi dir="ltr"><code>ci-cd.yml</code> ↗</bdi></a>):</strong>
+      בניית Docker רב־שלבית (<bdi dir="ltr"><code>node:22-alpine</code> + <code>pnpm</code> → <code>nginx:1.27-alpine</code></bdi>) המוגדרת עם <code>Accept-Ranges: bytes</code>, כותרות CORS וסוגי MIME ייעודיים להגשת בקשות HTTP <code>206 Partial Content</code> עבור <code>PMTiles</code> ו־<code>GeoParquet</code>, עם פרסום אוטומטי באמצעות GitHub Actions.
+    </li>
+  </ol>
+
+  <h2>2. טכנולוגיות קוד פתוח שבשימוש</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>רכיב / ספרייה</th>
+        <th>תפקיד בארכיטקטורת הפרויקט</th>
+        <th>רישיון</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong><a href="https://maplibre.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">MapLibre GL JS v5 ↗</bdi></a></strong></td><td>מנוע קרטוגרפי וקטורי WebGL2 (מצב ניסטור קלאסי, מפת רקע Positron, תרשימי עוגה ותמיכת טקסט RTL בעברית)</td><td><bdi dir="ltr">BSD-3-Clause</bdi></td></tr>
+      <tr><td><strong><a href="https://docs.protomaps.com/pmtiles/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PMTiles v4 (Protomaps) ↗</bdi></a></strong></td><td>ארכיון אריחים וקטוריים בקובץ יחיד המוגש ללא שרת באמצעות בקשות HTTP Range (206)</td><td><bdi dir="ltr">BSD-3-Clause</bdi></td></tr>
+      <tr><td><strong><a href="https://geoparquet.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">GeoParquet 1.1</bdi></a> + <a href="https://github.com/hyparam/hyparquet" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">hyparquet ↗</bdi></a></strong></td><td>אחסון עמודתי דחוס ופענוח ישיר בדפדפן של גאומטריית WKB עבור 341 היישובים</td><td><bdi dir="ltr">Apache-2.0 / MIT</bdi></td></tr>
+      <tr><td><strong><a href="https://www.geopackage.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">OGC GeoPackage (GPKG) ↗</bdi></a></strong></td><td>מכל גאוגרפי תקני מבוסס SQLite (<bdi dir="ltr">EPSG:4326</bdi>) לתאימות מלאה עם מערכות ממ״ג שולחניות</td><td><bdi dir="ltr">OGC Open Standard</bdi></td></tr>
+      <tr><td><strong><a href="https://github.com/leeoniya/uPlot" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">uPlot v1.6 ↗</bdi></a></strong></td><td>תרשימי Canvas אינטראקטיביים מהירים לכרטיסי ריחוף, כרטיסי יישוב והשוואת נפות 1900↔1910</td><td><bdi dir="ltr">MIT</bdi></td></tr>
+      <tr><td><strong><a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">OpenFreeMap (Positron) ↗</bdi></a></strong></td><td>מפת בסיס וקטורית פתוחה למצב המודרני (סכמת OpenMapTiles / OpenStreetMap)</td><td><bdi dir="ltr">MIT / ODbL</bdi></td></tr>
+      <tr><td><strong><a href="https://vite.dev" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Vite v6 ↗</bdi></a></strong></td><td>אורז מודולים מודרני (ESNext) ושרת פיתוח מהיר</td><td><bdi dir="ltr">MIT</bdi></td></tr>
+      <tr><td><strong><a href="https://gdal.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">GDAL / OGR 3.11</bdi></a> &amp; <a href="https://rasterio.readthedocs.io" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Rasterio ↗</bdi></a></strong></td><td>עיגון מרחבי פולינומי MGI, התמרת רסטר, יצירת אריחי WebP וייצוא PMTiles / GPKG</td><td><bdi dir="ltr">MIT / BSD</bdi></td></tr>
+      <tr><td><strong><a href="https://geopandas.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">GeoPandas</bdi></a>, <a href="https://shapely.readthedocs.io" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Shapely</bdi></a>, <a href="https://pyproj4.github.io/pyproj/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PyProj</bdi></a>, <a href="https://arrow.apache.org/docs/python/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PyArrow ↗</bdi></a></strong></td><td>התמרות גאודזיות בסל 1841 (פרו/פריז ← WGS84), טופולוגיה וקטורית וכתיבת GeoParquet</td><td><bdi dir="ltr">BSD / Apache-2.0</bdi></td></tr>
+      <tr><td><strong><a href="https://scipy.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">SciPy</bdi></a>, <a href="https://python-pillow.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Pillow</bdi></a> &amp; <a href="https://pymupdf.readthedocs.io" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PyMuPDF ↗</bdi></a></strong></td><td>זיהוי תת־פיקסלי של רשת המעלות, פילוח צבע/מורפולוגיה (סמל SVG וגבולות) ורינדור PDF</td><td><bdi dir="ltr">BSD / MIT / AGPL</bdi></td></tr>
+      <tr><td><strong><a href="https://www.docker.com" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Docker</bdi></a> &amp; <a href="https://nginx.org" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Nginx 1.27 Alpine ↗</bdi></a></strong></td><td>בניית מכולות רב־שלבית ושרת HTTP סטטי עם תמיכת Byte-Range ודחיסה</td><td><bdi dir="ltr">Apache-2.0 / BSD-2</bdi></td></tr>
+    </tbody>
+  </table>
+
+  <div class="author-credit-box">
+    <strong>מחבר:</strong>
+    <a href="https://www.linkedin.com/in/vasilecraciunescu/" target="_blank" rel="noopener noreferrer">Vasile Crăciunescu ↗</a>
+    <span>· נבנה במסגרת מיזם <a href="https://geo-spatial.org/initiative/eharta" target="_blank" rel="noopener noreferrer">eHarta ↗</a> (<a href="https://geo-spatial.org" target="_blank" rel="noopener noreferrer">geo-spatial.org ↗</a>)</span>
   </div>
 `,
 };
