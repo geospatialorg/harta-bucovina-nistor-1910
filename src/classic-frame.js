@@ -17,7 +17,6 @@ import {
   CONFESSION_1880_GROUPS,
   POPULATION_TIER_GROUPS,
   MULTI_YEAR_UI,
-  getAdminRegimeForYear,
   I18N,
 } from './config.js';
 
@@ -271,17 +270,7 @@ export class ClassicCartographicFrame {
       `;
     }
 
-    // Append archival census badge beneath Nistor's title plate whenever viewing a non-1910 census
     const mu = MULTI_YEAR_UI[this.lang] || MULTI_YEAR_UI.ro;
-    if (this.censusYear !== '1910') {
-      const wrap = this.titleEl.querySelector('.nistor-title-wrap');
-      if (wrap) {
-        const badge = document.createElement('div');
-        badge.className = 'nt-hist-badge';
-        badge.textContent = mu.classicHistBadge(this.censusYear, getAdminRegimeForYear(this.censusYear));
-        wrap.appendChild(badge);
-      }
-    }
 
     // 2. Color Key (adapts dynamically to active censusYear + theme!)
     const isPopOnlyYr = this.censusYear === '1869' || this.censusYear === '1919' || this.censusYear === '1941';
