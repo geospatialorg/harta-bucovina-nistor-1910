@@ -221,13 +221,13 @@ export const MAP_THEMES = [
   {
     id: 'population',
     code: { ro: 'POP', de: 'BEV', en: 'POP', pl: 'LUD', uk: 'НАС', hu: 'NÉP', he: 'אוכ' },
-    ro: 'Populație & Case',
-    de: 'Bevölkerung & Häuser',
-    en: 'Population & Houses',
-    pl: 'Ludność i domy',
-    uk: 'Населення та будинки',
-    hu: 'Népesség és házak',
-    he: 'אוכלוסייה ובתים',
+    ro: 'Populație',
+    de: 'Bevölkerung',
+    en: 'Population',
+    pl: 'Ludność',
+    uk: 'Населення',
+    hu: 'Népesség',
+    he: 'אוכלוסייה',
   },
   {
     id: 'comparison',
@@ -239,6 +239,15 @@ export const MAP_THEMES = [
     uk: 'Порівняння з 1910',
     hu: 'Összehasonlítás 1910-zel',
     he: 'השוואה מול 1910',
+    alt1910: {
+      ro: 'Comparație cu 1900',
+      de: 'Vergleich mit 1900',
+      en: 'Comparison vs. 1900',
+      pl: 'Porównanie z 1900',
+      uk: 'Порівняння з 1900',
+      hu: 'Összehasonlítás 1900-zal',
+      he: 'השוואה מול 1900',
+    },
   },
 ];
 

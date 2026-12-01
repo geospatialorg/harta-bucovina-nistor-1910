@@ -701,7 +701,7 @@ progress.loading-spinner:indeterminate {
 .dock-year-icon,
 .dock-view-icon {
   position: absolute;
-  left: 9px;
+  inset-inline-start: 10px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--accent-red);
@@ -716,8 +716,9 @@ progress.loading-spinner:indeterminate {
   background-color: #f5efe2;
   border: 1px solid rgba(35, 28, 24, 0.22);
   border-radius: 999px;
-  padding: 3px 10px 3px 28px;
-  min-block-size: 28px;
+  padding-block: 4px;
+  padding-inline: 29px 10px;
+  min-block-size: 30px;
   line-height: 1.2;
   white-space: nowrap;
   font-family: var(--font-sans);
@@ -735,7 +736,7 @@ progress.loading-spinner:indeterminate {
   border-color: rgba(35, 28, 24, 0.34);
 }
 
-/* Progressive enhancement with Customizable Select (branded-select-styling & rich-media-picker) */
+/* Progressive enhancement with Customizable Select (branded-select-styling) */
 @supports (appearance: base-select) {
   .dock-lang-select,
   .dock-lang-select::picker(select),
@@ -751,35 +752,31 @@ progress.loading-spinner:indeterminate {
   .dock-select {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 9px 3px 28px;
-  }
-
-  .dock-lang-select {
-    min-inline-size: 76px;
-  }
-
-  .dock-year-select {
-    min-inline-size: 86px;
-  }
-
-  .dock-select {
-    min-inline-size: 142px;
+    gap: 6px;
+    padding-block: 4px;
+    padding-inline: 29px 10px;
+    min-inline-size: 0;
   }
 
   .dock-lang-select::picker-icon,
   .dock-year-select::picker-icon,
   .dock-select::picker-icon {
     color: var(--ink-muted);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
+    margin-inline-start: 2px;
   }
 
-  /* Keep closed pills compact: hide secondary subtitles/codes/notes inside <selectedcontent> */
-  .dock-lang-select selectedcontent .lang-opt-name,
-  .dock-year-select selectedcontent .yr-opt-sub,
-  .dock-select selectedcontent .vm-opt-tag,
-  .dock-select selectedcontent .vm-opt-unavail {
+  /* Keep closed language pill compact (code only), matching year & theme pills */
+  .dock-lang-select selectedcontent .lang-opt-name {
     display: none;
+  }
+
+  .dock-lang-select selectedcontent .lang-opt-code {
+    min-inline-size: 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-dark);
   }
 
   .dock-lang-select::picker(select),
@@ -796,7 +793,7 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-lang-select::picker(select) {
-    min-inline-size: 176px;
+    min-inline-size: 164px;
   }
 
   .dock-year-select::picker(select) {
@@ -804,7 +801,7 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-select::picker(select) {
-    min-inline-size: 276px;
+    min-inline-size: 184px;
   }
 
   .dock-lang-select option,
@@ -815,6 +812,7 @@ progress.loading-spinner:indeterminate {
     gap: 8px;
     padding: 6px 10px;
     border-radius: 8px;
+    font-family: var(--font-sans);
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--ink-dark);
@@ -828,7 +826,7 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-select option:disabled {
-    opacity: 0.45;
+    opacity: 0.42;
     cursor: not-allowed;
   }
 
@@ -856,64 +854,16 @@ progress.loading-spinner:indeterminate {
     background-color: #f3dfd9;
     outline: 1.5px solid rgba(184, 55, 40, 0.45);
     outline-offset: -1.5px;
-  }
-
-  .dock-lang-select option:checked .lang-opt-code,
-  .dock-lang-select option:checked .lang-opt-name,
-  .dock-year-select option:checked .yr-opt-code,
-  .dock-year-select option:checked .yr-opt-sub,
-  .dock-select option:checked .vm-opt-tag,
-  .dock-select option:checked .vm-opt-lbl {
     font-weight: 700;
-  }
-
-  .dock-lang-select .lang-opt-code,
-  .dock-year-select .yr-opt-code,
-  .dock-select .vm-opt-tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--accent-red);
   }
 
   .dock-lang-select .lang-opt-code {
+    display: inline-block;
     min-inline-size: 24px;
-  }
-
-  .dock-year-select .yr-opt-code {
-    min-inline-size: 38px;
-  }
-
-  .dock-year-select .yr-opt-sub {
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-  }
-
-  .dock-select .vm-opt-tag {
-    min-inline-size: 32px;
-  }
-
-  .dock-select .vm-opt-unavail {
-    margin-inline-start: auto;
-    font-size: 0.68rem;
-    font-style: italic;
-    color: var(--ink-muted);
-  }
-
-  .dock-lang-select selectedcontent .lang-opt-code,
-  .dock-year-select selectedcontent .yr-opt-code {
-    min-inline-size: 0;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--ink-dark);
-  }
-
-  .dock-select selectedcontent .vm-opt-lbl {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--ink-dark);
+    color: var(--accent-red);
   }
 }
 
@@ -2674,15 +2624,17 @@ html[dir="rtl"] .stat-card-val {
   }
 
   /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
-  .mobile-year-select {
-    height: 40px;
-    min-block-size: 40px;
-    padding: 4px 7px;
-    border-radius: 9px;
-    border: 1px solid rgba(184, 55, 40, 0.36);
-    background: #f7efe2;
-    color: var(--accent-red);
-    font-family: var(--font-mono);
+  .mobile-year-select,
+  .mobile-view-select,
+  .mobile-lang-select {
+    height: 38px;
+    min-block-size: 38px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 28, 24, 0.24);
+    background: #f5efe2;
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
@@ -2693,19 +2645,8 @@ html[dir="rtl"] .stat-card-val {
     min-inline-size: 0;
   }
 
-  /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
   .mobile-view-select {
     width: 100%;
-    height: 40px;
-    min-block-size: 40px;
-    padding: 4px 8px;
-    border-radius: 9px;
-    border: 1px solid rgba(35, 28, 24, 0.24);
-    background: #ffffff;
-    color: var(--ink-dark);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2713,11 +2654,11 @@ html[dir="rtl"] .stat-card-val {
 
   .mob-chip-btn {
     flex: 0 0 auto;
-    min-block-size: 40px;
+    min-block-size: 38px;
     padding: 4px 10px;
-    border-radius: 9px;
+    border-radius: 999px;
     border: 1px solid rgba(35, 28, 24, 0.24);
-    background: #ffffff;
+    background: #f5efe2;
     color: var(--ink-dark);
     font-family: var(--font-sans);
     font-size: 0.78rem;
@@ -2734,21 +2675,6 @@ html[dir="rtl"] .stat-card-val {
 
   .mob-lang-select-wrap {
     flex: 0 0 auto;
-  }
-
-  /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
-  .mobile-lang-select {
-    height: 40px;
-    min-block-size: 40px;
-    padding: 4px 8px;
-    border-radius: 9px;
-    border: 1px solid rgba(35, 28, 24, 0.24);
-    background: #f3ede0;
-    color: var(--ink-dark);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
   }
 
   @media (width < 375px) {

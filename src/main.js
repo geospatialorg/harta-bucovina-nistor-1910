@@ -1228,11 +1228,10 @@ function updateUITexts() {
 
   const yrObj = CENSUS_YEARS.find((y) => y.id === state.censusYear) || CENSUS_YEARS[0];
   const getThemeLabel = (m) => {
-    if (m.id === 'ethnographic' && state.censusYear === '1930') return mu.eth1930Lbl;
     if (m.id === 'umgangssprache' && state.censusYear === '1930') return mu.lang1930Lbl;
-    if (m.id === 'population' && state.censusYear === '1910') return mu.popOnly1910;
-    if (m.id === 'population' && Number(state.censusYear) >= 1919) return mu.popBuildingsLbl;
-    if (m.id === 'comparison') return state.censusYear === '1910' ? mu.cmp1900_1910 : mu.cmpWith1910(state.censusYear);
+    if (m.id === 'comparison' && state.censusYear === '1910' && m.alt1910) {
+      return m.alt1910[state.lang] || m.alt1910.ro;
+    }
     return m[state.lang] || m.ro;
   };
   const getUnavailReason = (yr) => {
@@ -1247,14 +1246,15 @@ function updateUITexts() {
   const deskOptionsHtml = `<button><selectedcontent></selectedcontent></button>` + MAP_THEMES.map((m) => {
     const enabled = yrObj.themes.includes(m.id);
     const lbl = getThemeLabel(m);
-    const code = (m.code && (m.code[state.lang] || m.code.ro)) || m.id.slice(0, 3).toUpperCase();
-    return `<option value="${m.id}"${enabled ? '' : ' disabled'}><span class="vm-opt-tag">${code}</span><span class="visually-hidden"> — </span><span class="vm-opt-lbl"${isRtl ? ' dir="rtl" lang="he"' : ''}>${lbl}</span>${enabled ? '' : `<span class="visually-hidden"> (</span><span class="vm-opt-unavail"${isRtl ? ' dir="rtl" lang="he"' : ''}>${unavailTxt}</span><span class="visually-hidden">)</span>`}</option>`;
+    const dirAttr = isRtl ? ' dir="rtl" lang="he"' : '';
+    const disAttr = enabled ? '' : ` disabled title="${unavailTxt}"`;
+    return `<option value="${m.id}"${disAttr}${dirAttr}>${lbl}</option>`;
   }).join('');
 
   const mobOptionsHtml = MAP_THEMES.map((m) => {
     const enabled = yrObj.themes.includes(m.id);
     const lbl = getThemeLabel(m);
-    return `<option value="${m.id}"${enabled ? '' : ' disabled'}>${enabled ? lbl : `${lbl} (${unavailTxt})`}</option>`;
+    return `<option value="${m.id}"${enabled ? '' : ' disabled'}>${lbl}</option>`;
   }).join('');
 
   const sel = document.getElementById('select-view-mode');
