@@ -3175,15 +3175,12 @@ function applySortableTableFilter() {
   const distSelect = document.getElementById('table-filter-district');
   const countrySelect = document.getElementById('table-filter-country');
   const filterInput = document.getElementById('table-filter-input');
-  const countBadge = document.getElementById('table-count-badge');
   if (!tbody || !distSelect || !countrySelect || !filterInput) return;
 
-  const t = I18N[state.lang];
   const regime = getAdminRegimeForYear(state.tableCensusYear);
   const q = filterInput.value.trim().toLowerCase();
   const dVal = distSelect.value;
   const cVal = countrySelect.value;
-  let vis = 0;
   for (const row of tbody.rows) {
     const okQ = !q || row.dataset.search.includes(q);
     const rowDist = regime === 'pre1893'
@@ -3191,11 +3188,8 @@ function applySortableTableFilter() {
       : (regime === 'interwar' ? row.dataset.countyInterwar : row.dataset.district);
     const okD = dVal === 'all' || rowDist === dVal;
     const okC = cVal === 'all' || row.dataset.country === cVal;
-    const show = okQ && okD && okC;
-    row.hidden = !show;
-    if (show) vis++;
+    row.hidden = !(okQ && okD && okC);
   }
-  if (countBadge) countBadge.textContent = `${vis} ${t.tblCountSuffix}`;
   updateSortableTableFooter();
 }
 
@@ -3238,7 +3232,7 @@ function updateSortableTableFooter() {
 
   tfoot.innerHTML = `
     <tr>
-      <th scope="row">${t.tblTotalLabel} (${yr} · ${visCount})</th>
+      <th scope="row">${t.tblTotalLabel} (${yr})</th>
       <td>—</td>
       <td>—</td>
       <td style="font-family:var(--font-mono)">${formatNum(sum1910, state.lang)}</td>
@@ -3256,7 +3250,6 @@ function syncSortableTableLanguage({ resort = false } = {}) {
   const distSelect = document.getElementById('table-filter-district');
   const countrySelect = document.getElementById('table-filter-country');
   const filterInput = document.getElementById('table-filter-input');
-  const countBadge = document.getElementById('table-count-badge');
   const captionEl = document.getElementById('loc-table-caption');
   const tblYearLbl = document.getElementById('lbl-table-year');
   const tblYearSel = document.getElementById('table-select-census-year');
@@ -3515,7 +3508,6 @@ function populateSortableTable() {
   const distSelect = document.getElementById('table-filter-district');
   const countrySelect = document.getElementById('table-filter-country');
   const filterInput = document.getElementById('table-filter-input');
-  const countBadge = document.getElementById('table-count-badge');
 
   const sortedInit = [...localities].sort((a, b) => b.total_1910 - a.total_1910);
 
