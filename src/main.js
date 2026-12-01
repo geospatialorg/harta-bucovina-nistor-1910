@@ -99,7 +99,8 @@ const state = {
   showCartouches: true,
   showAdminBorders: true,
   showRivers: true,
-  tableCensusYear: '1910',          // '1910' | '1900' | '1890' | '1880' | '1869'
+  tableCensusYear: '1910',          // '1941' | '1930' | '1919' | '1910' | '1900' | '1890' | '1880' | '1869'
+  tableCompareYear: 'none',         // 'none' | '1941' | '1930' | '1919' | '1910' | '1900' | '1890' | '1880' | '1869'
   selectedLocalityId: null,
   hoveredLocalityId: null,
 };
@@ -1834,6 +1835,7 @@ function applyCensusYearSelection(nextYear) {
   if (!yrObj) return;
   state.censusYear = yrObj.id;
   state.tableCensusYear = yrObj.id;
+  if (state.tableCompareYear === yrObj.id) state.tableCompareYear = 'none';
 
   if (!yrObj.themes.includes(state.theme)) {
     state.theme = yrObj.themes[0];
@@ -3057,117 +3059,176 @@ function reorderSortableRows(container, orderedRows) {
   }
 }
 
-function getTableRowColumnsForYear(loc, yr) {
+const MAX_TABLE_COLS = 19;
+
+function getLocalityPopForYear(loc, yr) {
+  switch (String(yr)) {
+    case '1941': return loc.has_1941 ? loc.total_1941 : null;
+    case '1930': return loc.has_1930 ? loc.total_1930 : null;
+    case '1919': return loc.has_1919 ? loc.total_1919 : null;
+    case '1910': return loc.total_1910;
+    case '1900': return loc.total_1900;
+    case '1890': return loc.total_1890;
+    case '1880': return loc.has_1880 ? loc.total_1880 : null;
+    case '1869': return loc.has_1869 ? loc.total_1869 : null;
+    default: return null;
+  }
+}
+
+function buildTableColumnsSchema(yr, cmpYr, lang) {
+  const t = I18N[lang] || I18N.ro;
+  const mu = MULTI_YEAR_UI[lang] || MULTI_YEAR_UI.ro;
+  const regime = getAdminRegimeForYear(yr);
+  const adminLbl = regime === 'interwar'
+    ? mu.thCountyInterwar
+    : (yr === '1919' ? mu.thDistrict1919 : t.thDistrict);
+  const popLbl = yr === '1910' ? t.thPop1910 : (yr === '1900' ? t.thPop1900 : mu.thPopYr(yr));
+
+  const cols = [
+    { key: 'locality', type: 'text', label: t.thLocality },
+    { key: 'district', type: 'text', label: adminLbl },
+    { key: 'country', type: 'text', label: t.thCountry },
+    {
+      key: 'pop',
+      type: 'number',
+      label: popLbl,
+      isPrimaryPop: true,
+      get: (l) => getLocalityPopForYear(l, yr),
+    },
+  ];
+
+  const hasCmp = Boolean(cmpYr && cmpYr !== 'none' && cmpYr !== yr && CENSUS_YEARS.some((y) => y.id === cmpYr));
+  if (hasCmp) {
+    const olderYr = Number(yr) < Number(cmpYr) ? yr : cmpYr;
+    const newerYr = Number(yr) < Number(cmpYr) ? cmpYr : yr;
+    const cmpPopLbl = cmpYr === '1910' ? t.thPop1910 : (cmpYr === '1900' ? t.thPop1900 : mu.thPopYr(cmpYr));
+    cols.push(
+      {
+        key: 'cmp_pop',
+        type: 'number',
+        label: cmpPopLbl,
+        isCompareCol: true,
+        get: (l) => getLocalityPopForYear(l, cmpYr),
+      },
+      {
+        key: 'cmp_diff',
+        type: 'number',
+        label: mu.thDeltaAbs(olderYr, newerYr),
+        isCompareCol: true,
+        isSignedDiff: true,
+        olderYr,
+        newerYr,
+        get: (l) => {
+          const pOld = getLocalityPopForYear(l, olderYr);
+          const pNew = getLocalityPopForYear(l, newerYr);
+          return pOld !== null && pNew !== null ? (pNew - pOld) : null;
+        },
+      },
+      {
+        key: 'cmp_pct',
+        type: 'number',
+        label: mu.thDeltaPct(olderYr, newerYr),
+        isCompareCol: true,
+        isSignedPct: true,
+        olderYr,
+        newerYr,
+        get: (l) => {
+          const pOld = getLocalityPopForYear(l, olderYr);
+          const pNew = getLocalityPopForYear(l, newerYr);
+          return pOld !== null && pOld > 0 && pNew !== null
+            ? Number((((pNew - pOld) / pOld) * 100).toFixed(1))
+            : null;
+        },
+      },
+    );
+  }
+
+  let extra = [];
   if (yr === '1941') {
-    const ok41 = Boolean(loc.has_1941);
-    const ok30 = Boolean(loc.has_1930);
-    const pop41 = ok41 ? loc.total_1941 : null;
-    const pct = pop41 !== null && loc.total_1910 > 0 ? Number((((pop41 - loc.total_1910) / loc.total_1910) * 100).toFixed(1)) : null;
-    return {
-      col5: pop41,
-      pct,
-      vals: [
-        ok41 ? loc.houses_1941 : null,
-        ok30 ? loc.total_1930 : null,
-        loc.has_1919 ? loc.total_1919 : null,
-        loc.total_1900,
-        loc.total_1890,
-        loc.has_1880 ? loc.total_1880 : null,
-        loc.has_1869 ? loc.total_1869 : null,
-      ],
-    };
+    extra = [
+      { key: 'houses', type: 'number', label: mu.thBuildingsLbl, get: (l) => (l.has_1941 ? l.houses_1941 : null) },
+    ];
+  } else if (yr === '1930') {
+    extra = [
+      { key: 'romani', type: 'number', label: t.thRomani, get: (l) => (l.has_eth_1930 ? l.romani_1930 : null) },
+      { key: 'ruteni', type: 'number', label: t.thRuteni, get: (l) => (l.has_eth_1930 ? l.ruteni_1930 : null) },
+      { key: 'hutani', type: 'number', label: t.thHutani, get: (l) => (l.has_eth_1930 ? l.hutani_1930 : null) },
+      { key: 'evrei', type: 'number', label: t.thEvrei, get: (l) => (l.has_eth_1930 ? l.evrei_1930 : null) },
+      { key: 'germani', type: 'number', label: t.thGermani, get: (l) => (l.has_eth_1930 ? l.germani_1930 : null) },
+      { key: 'poloni', type: 'number', label: t.thPoloni, get: (l) => (l.has_eth_1930 ? l.poloni_1930 : null) },
+      { key: 'rusi', type: 'number', label: mu.thRusi1930, get: (l) => (l.has_eth_1930 ? l.rusi_1930 : null) },
+      { key: 'maghiari', type: 'number', label: mu.thMaghiari, get: (l) => (l.has_eth_1930 ? l.maghiari_1930 : null) },
+      { key: 'romi', type: 'number', label: mu.thRomi1930, get: (l) => (l.has_eth_1930 ? l.romi_1930 : null) },
+      { key: 'altii', type: 'number', label: mu.thAltii, get: (l) => (l.has_eth_1930 ? l.altii_1930 : null) },
+    ];
+  } else if (yr === '1919') {
+    extra = [
+      { key: 'houses', type: 'number', label: mu.thBuildingsLbl, get: (l) => (l.has_1919 ? l.houses_1919 : null) },
+      { key: 'households', type: 'number', label: mu.thHouseholdsShort, get: (l) => (l.has_1919 ? l.households_1919 : null) },
+      { key: 'male', type: 'number', label: mu.maleLbl, get: (l) => (l.has_1919 ? l.male_1919 : null) },
+      { key: 'female', type: 'number', label: mu.femaleLbl, get: (l) => (l.has_1919 ? l.female_1919 : null) },
+    ];
+  } else if (yr === '1910') {
+    extra = [
+      { key: 'romani', type: 'number', label: t.thRomani, get: (l) => l.romani_1910 },
+      { key: 'ruteni', type: 'number', label: t.thRuteni, get: (l) => l.ruteni_1910 },
+      { key: 'hutani', type: 'number', label: t.thHutani, get: (l) => l.hutani_1910 },
+      { key: 'evrei', type: 'number', label: t.thEvrei, get: (l) => l.evrei_1910 },
+      { key: 'germani', type: 'number', label: t.thGermani, get: (l) => l.germani_1910 },
+      { key: 'poloni', type: 'number', label: t.thPoloni, get: (l) => l.poloni_1910 },
+      { key: 'maghiari', type: 'number', label: mu.thMaghiari, get: (l) => l.maghiari_1910 },
+      { key: 'lipoveni', type: 'number', label: mu.thLipoveni, get: (l) => l.lipoveni_1910 },
+      { key: 'altii', type: 'number', label: mu.thAltii, get: (l) => l.altii_1910 },
+    ];
+  } else if (yr === '1900') {
+    extra = [
+      { key: 'houses', type: 'number', label: mu.thHousesShort, get: (l) => l.houses_1900 },
+      { key: 'romani', type: 'number', label: t.thRomani, get: (l) => l.romani_1900 },
+      { key: 'ruteni', type: 'number', label: t.thRuteni, get: (l) => l.ruteni_1900 },
+      { key: 'hutani', type: 'number', label: t.thHutani, get: (l) => l.hutani_1900 },
+      { key: 'evrei', type: 'number', label: t.thEvrei, get: (l) => l.evrei_1900 },
+      { key: 'germani', type: 'number', label: t.thGermani, get: (l) => l.germani_1900 },
+      { key: 'poloni', type: 'number', label: t.thPoloni, get: (l) => l.poloni_1900 },
+      { key: 'maghiari', type: 'number', label: mu.thMaghiari, get: (l) => l.maghiari_1900 },
+      { key: 'lipoveni', type: 'number', label: mu.thLipoveni, get: (l) => l.lipoveni_1900 },
+      { key: 'altii', type: 'number', label: mu.thAltii, get: (l) => l.altii_1900 },
+    ];
+  } else if (yr === '1890') {
+    extra = [
+      { key: 'houses', type: 'number', label: mu.thHousesShort, get: (l) => l.houses_1890 },
+      { key: 'male', type: 'number', label: mu.maleLbl, get: (l) => l.male_1890 },
+      { key: 'female', type: 'number', label: mu.femaleLbl, get: (l) => l.female_1890 },
+      { key: 'romani', type: 'number', label: t.thRomani, get: (l) => (l.has_eth_1890 ? l.romani_1890 : null) },
+      { key: 'ruteni', type: 'number', label: t.thRuteni, get: (l) => (l.has_eth_1890 ? l.ruteni_1890 : null) },
+      { key: 'hutani', type: 'number', label: t.thHutani, get: (l) => (l.has_eth_1890 ? l.hutani_1890 : null) },
+      { key: 'evrei', type: 'number', label: t.thEvrei, get: (l) => (l.has_eth_1890 ? l.evrei_1890 : null) },
+      { key: 'germani', type: 'number', label: t.thGermani, get: (l) => (l.has_eth_1890 ? l.germani_1890 : null) },
+      { key: 'poloni', type: 'number', label: t.thPoloni, get: (l) => (l.has_eth_1890 ? l.poloni_1890 : null) },
+      { key: 'maghiari', type: 'number', label: mu.thMaghiari, get: (l) => (l.has_eth_1890 ? l.maghiari_1890 : null) },
+      { key: 'lipoveni', type: 'number', label: mu.thLipoveni, get: (l) => (l.has_eth_1890 ? l.lipoveni_1890 : null) },
+      { key: 'altii', type: 'number', label: mu.thAltii, get: (l) => (l.has_eth_1890 ? l.altii_1890 : null) },
+    ];
+  } else if (yr === '1880') {
+    extra = [
+      { key: 'houses', type: 'number', label: mu.thHousesShort, get: (l) => (l.has_1880 ? l.houses_1880 : null) },
+      { key: 'male', type: 'number', label: mu.maleLbl, get: (l) => (l.has_1880 ? l.male_1880 : null) },
+      { key: 'female', type: 'number', label: mu.femaleLbl, get: (l) => (l.has_1880 ? l.female_1880 : null) },
+      { key: 'romani', type: 'number', label: t.thRomani, get: (l) => (l.has_eth_1880 ? l.romani_1880 : null) },
+      { key: 'ruteni', type: 'number', label: t.thRuteni, get: (l) => (l.has_eth_1880 ? l.ruteni_1880 : null) },
+      { key: 'hutani', type: 'number', label: t.thHutani, get: (l) => (l.has_eth_1880 ? l.hutani_1880 : null) },
+      { key: 'evrei', type: 'number', label: t.thEvrei, get: (l) => (l.has_eth_1880 ? l.evrei_1880 : null) },
+      { key: 'germani', type: 'number', label: t.thGermani, get: (l) => (l.has_eth_1880 ? l.germani_1880 : null) },
+      { key: 'altii_1880', type: 'number', label: mu.thOther1880, get: (l) => (l.has_eth_1880 ? l.altii_1880 : null) },
+    ];
+  } else if (yr === '1869') {
+    extra = [
+      { key: 'houses', type: 'number', label: mu.thHousesShort, get: (l) => (l.has_1869 ? l.houses_1869 : null) },
+      { key: 'male', type: 'number', label: mu.maleLbl, get: (l) => (l.has_1869 ? l.male_1869 : null) },
+      { key: 'female', type: 'number', label: mu.femaleLbl, get: (l) => (l.has_1869 ? l.female_1869 : null) },
+    ];
   }
-  if (yr === '1930') {
-    const ok30 = Boolean(loc.has_1930);
-    const pop30 = ok30 ? loc.total_1930 : null;
-    const pct = pop30 !== null && loc.total_1910 > 0 ? Number((((pop30 - loc.total_1910) / loc.total_1910) * 100).toFixed(1)) : null;
-    return {
-      col5: pop30,
-      pct,
-      vals: ok30
-        ? [
-            loc.romani_1930,
-            loc.ruteni_1930 + loc.hutani_1930,
-            loc.evrei_1930,
-            loc.germani_1930,
-            loc.poloni_1930,
-            loc.rusi_1930,
-            loc.maghiari_1930 + loc.romi_1930 + loc.altii_1930,
-          ]
-        : [null, null, null, null, null, null, null],
-    };
-  }
-  if (yr === '1919') {
-    const ok19 = Boolean(loc.has_1919);
-    const pop19 = ok19 ? loc.total_1919 : null;
-    const pct = pop19 !== null && loc.total_1910 > 0 ? Number((((pop19 - loc.total_1910) / loc.total_1910) * 100).toFixed(1)) : null;
-    return {
-      col5: pop19,
-      pct,
-      vals: [
-        ok19 ? loc.houses_1919 : null,
-        ok19 ? loc.households_1919 : null,
-        ok19 ? loc.male_1919 : null,
-        ok19 ? loc.female_1919 : null,
-        loc.has_1930 ? loc.total_1930 : null,
-        loc.has_1941 ? loc.total_1941 : null,
-        loc.total_1900,
-      ],
-    };
-  }
-  if (yr === '1869') {
-    const ok69 = Boolean(loc.has_1869);
-    const ok80 = Boolean(loc.has_1880);
-    const basePop = ok69 ? loc.total_1869 : null;
-    const pct = basePop && basePop > 0 ? Number((((loc.total_1910 - basePop) / basePop) * 100).toFixed(1)) : null;
-    return {
-      col5: basePop,
-      pct,
-      vals: [
-        ok69 ? loc.houses_1869 : null,
-        ok69 ? loc.male_1869 : null,
-        ok69 ? loc.female_1869 : null,
-        ok80 ? loc.total_1880 : null,
-        loc.total_1890,
-        loc.total_1900,
-        loc.houses_1900,
-      ],
-    };
-  }
-  if (yr === '1880') {
-    const ok80 = Boolean(loc.has_1880);
-    const basePop = ok80 ? loc.total_1880 : null;
-    const pct = basePop && basePop > 0 ? Number((((loc.total_1910 - basePop) / basePop) * 100).toFixed(1)) : null;
-    return {
-      col5: basePop,
-      pct,
-      vals: ok80
-        ? [loc.romani_1880, loc.ruteni_1880, loc.hutani_1880, loc.evrei_1880, loc.germani_1880, loc.altii_1880, loc.houses_1880]
-        : [null, null, null, null, null, null, null],
-    };
-  }
-  if (yr === '1890') {
-    const basePop = loc.total_1890;
-    const pct = basePop > 0 ? Number((((loc.total_1910 - basePop) / basePop) * 100).toFixed(1)) : null;
-    return {
-      col5: basePop,
-      pct,
-      vals: [
-        loc.romani_1890, loc.ruteni_1890, loc.hutani_1890, loc.evrei_1890,
-        loc.germani_1890, loc.poloni_1890, loc.maghiari_1890 + loc.lipoveni_1890,
-      ],
-    };
-  }
-  const is1900 = yr === '1900';
-  const sfx = is1900 ? '1900' : '1910';
-  return {
-    col5: loc.total_1900,
-    pct: loc.pop_pct_change_1900_1910,
-    vals: [
-      loc[`romani_${sfx}`], loc[`ruteni_${sfx}`], loc[`hutani_${sfx}`], loc[`evrei_${sfx}`],
-      loc[`germani_${sfx}`], loc[`poloni_${sfx}`], loc[`maghiari_${sfx}`] + loc[`lipoveni_${sfx}`],
-    ],
-  };
+
+  return [...cols, ...extra];
 }
 
 function applySortableTableFilter() {
@@ -3200,45 +3261,64 @@ function updateSortableTableFooter() {
 
   const t = I18N[state.lang];
   const yr = state.tableCensusYear;
-  const isPost1910 = Number(yr) > 1910;
-
-  let visCount = 0;
-  let sum1910 = 0;
-  let sumCol5 = 0;
-  let sumBaseComparable1910 = 0;
-  const sums = [0, 0, 0, 0, 0, 0, 0];
+  const cmpYr = state.tableCompareYear;
+  const cols = buildTableColumnsSchema(yr, cmpYr, state.lang);
+  const numCols = cols.slice(3);
+  const colSums = numCols.map(() => 0);
+  const colHasAny = numCols.map(() => false);
+  let cmpOlderSum = 0;
+  let cmpNewerSum = 0;
+  let cmpMatchedCount = 0;
+  const cmpColSample = numCols.find((c) => c.isSignedDiff || c.isSignedPct);
 
   for (const row of tbody.rows) {
     if (row.hidden) continue;
     const loc = localitiesById.get(row.dataset.id);
     if (!loc) continue;
-    visCount++;
-    sum1910 += loc.total_1910;
-    const rowData = getTableRowColumnsForYear(loc, yr);
-    if (rowData.col5 !== null && rowData.col5 > 0) {
-      sumCol5 += rowData.col5;
-      sumBaseComparable1910 += loc.total_1910;
+
+    if (cmpColSample) {
+      const pOld = getLocalityPopForYear(loc, cmpColSample.olderYr);
+      const pNew = getLocalityPopForYear(loc, cmpColSample.newerYr);
+      if (pOld !== null && pOld > 0 && pNew !== null) {
+        cmpOlderSum += pOld;
+        cmpNewerSum += pNew;
+        cmpMatchedCount++;
+      }
     }
-    for (let i = 0; i < 7; i++) {
-      if (rowData.vals[i] !== null) sums[i] += rowData.vals[i];
+
+    for (let i = 0; i < numCols.length; i++) {
+      const col = numCols[i];
+      if (col.isSignedDiff || col.isSignedPct) continue;
+      const v = col.get(loc);
+      if (v !== null && v !== undefined) {
+        colSums[i] += v;
+        colHasAny[i] = true;
+      }
     }
   }
 
-  const pct = sumCol5 > 0 && sumBaseComparable1910 > 0
-    ? Number((isPost1910
-      ? (((sumCol5 - sumBaseComparable1910) / sumBaseComparable1910) * 100)
-      : (((sumBaseComparable1910 - sumCol5) / sumCol5) * 100)).toFixed(1))
-    : null;
+  const footCellsHtml = numCols.map((col, i) => {
+    if (col.isSignedDiff) {
+      if (cmpMatchedCount === 0) return '<td style="font-family:var(--font-mono)">—</td>';
+      const diff = cmpNewerSum - cmpOlderSum;
+      const clr = diff >= 0 ? '#15803d' : '#b91c1c';
+      return `<td style="font-family:var(--font-mono);color:${clr}">${diff > 0 ? '+' : ''}${formatNum(diff, state.lang)}</td>`;
+    }
+    if (col.isSignedPct) {
+      if (cmpMatchedCount === 0 || cmpOlderSum <= 0) return '<td style="font-family:var(--font-mono)">—</td>';
+      const pct = Number((((cmpNewerSum - cmpOlderSum) / cmpOlderSum) * 100).toFixed(1));
+      const clr = pct >= 0 ? '#15803d' : '#b91c1c';
+      return `<td style="font-family:var(--font-mono);color:${clr}">${pct > 0 ? '+' : ''}${pct}%</td>`;
+    }
+    return `<td style="font-family:var(--font-mono)">${colHasAny[i] ? formatNum(colSums[i], state.lang) : '—'}</td>`;
+  }).join('');
 
   tfoot.innerHTML = `
     <tr>
       <th scope="row">${t.tblTotalLabel} (${yr})</th>
       <td>—</td>
       <td>—</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sum1910, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${sumCol5 > 0 ? formatNum(sumCol5, state.lang) : '—'}</td>
-      <td style="font-family:var(--font-mono);color:${pct !== null && pct >= 0 ? '#15803d' : '#b91c1c'}">${pct !== null ? `${pct >= 0 ? '+' : ''}${pct}%` : '—'}</td>
-      ${sums.map((v) => `<td style="font-family:var(--font-mono)">${formatNum(v, state.lang)}</td>`).join('')}
+      ${footCellsHtml}
     </tr>
   `;
 }
@@ -3253,13 +3333,17 @@ function syncSortableTableLanguage({ resort = false } = {}) {
   const captionEl = document.getElementById('loc-table-caption');
   const tblYearLbl = document.getElementById('lbl-table-year');
   const tblYearSel = document.getElementById('table-select-census-year');
+  const tblCmpLbl = document.getElementById('lbl-table-compare');
+  const tblCmpSel = document.getElementById('table-select-compare-year');
+  const noteEl = document.getElementById('table-methodology-note');
   if (!table || !tbody || localities.length === 0) return;
 
   const t = I18N[state.lang];
   const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
   const yr = state.tableCensusYear;
+  if (state.tableCompareYear === yr) state.tableCompareYear = 'none';
+  const cmpYr = state.tableCompareYear;
   const regime = getAdminRegimeForYear(yr);
-  const is1910 = yr === '1910';
 
   const tblYearAria = t.tblSwitchAria || mu.ariaYearSelect;
   if (tblYearLbl && tblYearAria) tblYearLbl.textContent = tblYearAria;
@@ -3270,6 +3354,27 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     }
     tblYearSel.value = yr;
     if (tblYearAria) tblYearSel.title = tblYearAria;
+  }
+
+  if (tblCmpLbl && mu.tblCompareAria) tblCmpLbl.textContent = mu.tblCompareAria;
+  if (tblCmpSel) {
+    const cmpOptionsHtml = [
+      `<option value="none">${mu.tblCompareNone}</option>`,
+      ...CENSUS_YEARS.map((y) => `<option value="${y.id}"${y.id === yr ? ' disabled' : ''}>${mu.tblCompareOpt(y.id)}</option>`),
+    ].join('');
+    tblCmpSel.innerHTML = `<button><selectedcontent></selectedcontent></button>${cmpOptionsHtml}`;
+    tblCmpSel.value = cmpYr && cmpYr !== yr ? cmpYr : 'none';
+    if (mu.tblCompareAria) tblCmpSel.title = mu.tblCompareAria;
+  }
+
+  if (noteEl) {
+    noteEl.replaceChildren();
+    const genSpan = document.createElement('span');
+    genSpan.textContent = mu.tblGeneralDataNote;
+    const scopeSpan = document.createElement('span');
+    scopeSpan.className = 'table-methodology-scope';
+    scopeSpan.textContent = mu.tblYearScopeNote?.[yr] || '';
+    noteEl.append(genSpan, scopeSpan);
   }
 
   if (filterInput) {
@@ -3315,111 +3420,117 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     countrySelect.options[2].textContent = t.tblCountryUaOpt;
   }
 
-  // Highlight active census population header (Col 4 for 1910, Col 5 for all other 7 years)
+  // Preserve previously sorted column key before reconfiguring dynamic header pool
   const headCells = table.tHead.rows[0].cells;
-  if (headCells[3]) headCells[3].classList.toggle('is-active-census-col', is1910);
-  if (headCells[4]) headCells[4].classList.toggle('is-active-census-col', !is1910);
+  const prevSortedTh = table.tHead.rows[0].querySelector('th[aria-sort]');
+  const prevSortKey = prevSortedTh?.dataset.colKey || 'pop';
+  const prevSortDir = prevSortedTh?.getAttribute('aria-sort') || 'descending';
+  for (const h of headCells) h.removeAttribute('aria-sort');
 
-  // Build adaptive 13 column headers for active census year
-  const col5Lbl = is1910 ? t.thPop1900 : mu.thPopYr(yr);
-  let dynCols7to13 = [t.thRomani, t.thRuteni, t.thHutani, t.thEvrei, t.thGermani, t.thPoloni, t.thMagLip];
-  if (yr === '1930') {
-    dynCols7to13 = [t.thRomani, `${t.thRuteni}/${t.thHutani}`, t.thEvrei, t.thGermani, t.thPoloni, mu.thRusi1930, mu.thMagRomi1930];
-  } else if (yr === '1919') {
-    dynCols7to13 = [mu.thHousesYr('1919'), mu.thHouseholds1919, mu.maleLbl, mu.femaleLbl, mu.thPopYr('1930'), mu.thPopYr('1941'), mu.thPopYr('1900')];
-  } else if (yr === '1941') {
-    dynCols7to13 = [mu.thHousesYr('1941'), mu.thPopYr('1930'), mu.thPopYr('1919'), mu.thPopYr('1900'), mu.thPopYr('1890'), mu.thPopYr('1880'), mu.thPopYr('1869')];
-  } else if (yr === '1880') {
-    dynCols7to13 = [t.thRomani, t.thRuteni, t.thHutani, t.thEvrei, t.thGermani, mu.thOther1880, mu.thHousesYr('1880')];
-  } else if (yr === '1869') {
-    dynCols7to13 = [mu.thHousesYr('1869'), mu.maleLbl, mu.femaleLbl, mu.thPopYr('1880'), mu.thPopYr('1890'), mu.thPopYr('1900'), mu.thHousesYr('1900')];
+  const cols = buildTableColumnsSchema(yr, cmpYr, state.lang);
+  let restoredSortTh = null;
+
+  for (let idx = 0; idx < MAX_TABLE_COLS; idx++) {
+    const th = headCells[idx];
+    if (!th) continue;
+    const col = cols[idx];
+    if (!col) {
+      th.hidden = true;
+      th.dataset.colKey = '';
+      continue;
+    }
+    th.hidden = false;
+    th.dataset.type = col.type;
+    th.dataset.colKey = col.key;
+    th.classList.toggle('is-active-census-col', Boolean(col.isPrimaryPop));
+    th.classList.toggle('is-compare-census-col', Boolean(col.isCompareCol));
+
+    const btn = th.querySelector('button');
+    if (btn && mu.thSortAriaDesc) btn.setAttribute('aria-description', mu.thSortAriaDesc);
+    const span = document.getElementById(`th-lbl-${idx + 1}`);
+    if (span) span.textContent = col.label;
+    if (idx >= 1) {
+      table.style.setProperty(`--label-${idx + 1}`, JSON.stringify(col.label));
+    }
+    if (col.key === prevSortKey) {
+      restoredSortTh = th;
+    }
   }
 
-  const thLabels = [
-    t.thLocality,
-    t.thDistrict,
-    t.thCountry,
-    t.thPop1910,
-    col5Lbl,
-    t.thDelta,
-    ...dynCols7to13,
-  ];
-  thLabels.forEach((lblTxt, idx) => {
-    const colNum = idx + 1;
-    const span = document.getElementById(`th-lbl-${colNum}`);
-    if (span) span.textContent = lblTxt;
-    if (colNum >= 2) {
-      const isPopTable = yr === '1869' || yr === '1919' || yr === '1941';
-      const mobileLbl = (colNum >= 7 && !isPopTable) ? `${lblTxt} (${yr})` : lblTxt;
-      table.style.setProperty(`--label-${colNum}`, JSON.stringify(mobileLbl));
-    }
-  });
+  let sortFellBack = false;
+  if (!restoredSortTh) {
+    restoredSortTh = headCells[3] || headCells[0];
+    sortFellBack = true;
+  }
+  if (restoredSortTh) {
+    restoredSortTh.setAttribute('aria-sort', sortFellBack ? 'descending' : prevSortDir);
+  }
 
   if (filterResetNeeded) {
     applySortableTableFilter();
   }
 
-  // Update existing <tr> cells in-place without rebuilding tbody (preserves sort order, focus & state!)
+  // Update existing <tr> cells in-place without rebuilding tbody (preserves row identity, focus & state!)
   let visCount = 0;
   for (const row of tbody.rows) {
     if (!row.hidden) visCount++;
     const loc = localitiesById.get(row.dataset.id);
     if (!loc) continue;
     const distName = getLocDistrict(loc, state.lang, yr);
-    const rowData = getTableRowColumnsForYear(loc, yr);
-
     row.cells[1].dataset.value = distName;
     row.cells[1].textContent = distName;
-    row.cells[3].textContent = formatNum(loc.total_1910, state.lang);
 
-    if (rowData.col5 === null) {
-      row.cells[4].dataset.value = '-1';
-      row.cells[4].textContent = '—';
-    } else {
-      row.cells[4].dataset.value = String(rowData.col5);
-      row.cells[4].textContent = formatNum(rowData.col5, state.lang);
-    }
+    for (let idx = 3; idx < MAX_TABLE_COLS; idx++) {
+      const c = row.cells[idx];
+      if (!c) continue;
+      const col = cols[idx];
+      if (!col) {
+        c.hidden = true;
+        c.classList.remove('is-active-census-col', 'is-compare-census-col');
+        continue;
+      }
+      c.hidden = false;
+      c.classList.toggle('is-active-census-col', Boolean(col.isPrimaryPop));
+      c.classList.toggle('is-compare-census-col', Boolean(col.isCompareCol));
 
-    if (rowData.pct === null) {
-      row.cells[5].dataset.value = '-9999';
-      row.cells[5].style.color = 'var(--ink-muted)';
-      row.cells[5].textContent = '—';
-    } else {
-      row.cells[5].dataset.value = String(rowData.pct);
-      row.cells[5].style.color = rowData.pct >= 0 ? '#15803d' : '#b91c1c';
-      row.cells[5].textContent = `${rowData.pct >= 0 ? '+' : ''}${rowData.pct}%`;
-    }
-
-    row.cells[3].classList.toggle('is-active-census-col', is1910);
-    row.cells[4].classList.toggle('is-active-census-col', !is1910);
-
-    for (let i = 0; i < 7; i++) {
-      const c = row.cells[6 + i];
-      const v = rowData.vals[i];
-      if (v === null) {
-        c.dataset.value = '-1';
-        c.textContent = '—';
+      const v = col.get(loc);
+      if (col.isSignedDiff) {
+        if (v === null) {
+          c.dataset.value = '-9999999';
+          c.style.color = 'var(--ink-muted)';
+          c.textContent = '—';
+        } else {
+          c.dataset.value = String(v);
+          c.style.color = v >= 0 ? '#15803d' : '#b91c1c';
+          c.textContent = `${v > 0 ? '+' : ''}${formatNum(v, state.lang)}`;
+        }
+      } else if (col.isSignedPct) {
+        if (v === null) {
+          c.dataset.value = '-99999';
+          c.style.color = 'var(--ink-muted)';
+          c.textContent = '—';
+        } else {
+          c.dataset.value = String(v);
+          c.style.color = v >= 0 ? '#15803d' : '#b91c1c';
+          c.textContent = `${v > 0 ? '+' : ''}${v}%`;
+        }
       } else {
-        c.dataset.value = String(v);
-        c.textContent = formatNum(v, state.lang);
+        c.style.color = '';
+        if (v === null || v === undefined) {
+          c.dataset.value = '-1';
+          c.textContent = '—';
+        } else {
+          c.dataset.value = String(v);
+          c.textContent = formatNum(v, state.lang);
+        }
       }
     }
   }
 
-  if (resort) {
-    let activeTh = table.tHead.rows[0].querySelector('th[aria-sort]');
-    if (activeTh) {
+  if (resort || sortFellBack) {
+    const activeTh = table.tHead.rows[0].querySelector('th[aria-sort]');
+    if (activeTh && !activeTh.hidden) {
       const dir = activeTh.getAttribute('aria-sort');
-      if (!is1910 && activeTh.cellIndex === 3 && headCells[4]) {
-        activeTh.removeAttribute('aria-sort');
-        headCells[4].setAttribute('aria-sort', dir);
-        activeTh = headCells[4];
-      } else if (is1910 && activeTh.cellIndex === 4 && headCells[3]) {
-        activeTh.removeAttribute('aria-sort');
-        headCells[3].setAttribute('aria-sort', dir);
-        activeTh = headCells[3];
-      }
-
       const colIdx = activeTh.cellIndex;
       const isNum = activeTh.dataset.type === 'number';
       const factor = dir === 'ascending' ? 1 : -1;
@@ -3512,6 +3623,7 @@ function populateSortableTable() {
   const sortedInit = [...localities].sort((a, b) => b.total_1910 - a.total_1910);
 
   const frag = document.createDocumentFragment();
+  const extraTdPoolHtml = Array.from({ length: MAX_TABLE_COLS - 3 }, () => '<td style="font-family:var(--font-mono)" hidden></td>').join('');
   for (const l of sortedInit) {
     const tr = document.createElement('tr');
     tr.dataset.id = l.id;
@@ -3523,8 +3635,6 @@ function populateSortableTable() {
     const interwarLbls = INTERWAR_COUNTY_LABELS[l.county_interwar] ? Object.values(INTERWAR_COUNTY_LABELS[l.county_interwar]).join(' ') : '';
     tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_1930_ro || ''} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu} ${l.district_he} ${preLbls} ${interwarLbls} ${l.court_pre1893 || ''} ${l.plasa_1930 || ''}`.toLowerCase();
 
-    const magLip = l.maghiari_1910 + l.lipoveni_1910;
-    const pct = l.pop_pct_change_1900_1910;
     const distName = getLocDistrict(l, state.lang, state.tableCensusYear);
     const modClean = cleanModernRoName(l);
 
@@ -3532,16 +3642,7 @@ function populateSortableTable() {
       <th scope="row" data-value="${l.name_1910_ro}">${l.name_1910_ro}${modClean && modClean !== l.name_1910_ro ? ` <small style="color:#6b5e51">(${modClean})</small>` : ''}</th>
       <td data-value="${distName}">${distName}</td>
       <td data-value="${l.country_today}">${l.country_today === 'RO' ? '🇷🇴 RO' : '🇺🇦 UA'}</td>
-      <td data-value="${l.total_1910}" style="font-family:var(--font-mono)">${formatNum(l.total_1910, state.lang)}</td>
-      <td data-value="${l.total_1900}" style="font-family:var(--font-mono)">${formatNum(l.total_1900, state.lang)}</td>
-      <td data-value="${pct}" style="font-family:var(--font-mono);color:${pct >= 0 ? '#15803d' : '#b91c1c'}">${pct >= 0 ? '+' : ''}${pct}%</td>
-      <td data-value="${l.romani_1910}" style="font-family:var(--font-mono)">${formatNum(l.romani_1910, state.lang)}</td>
-      <td data-value="${l.ruteni_1910}" style="font-family:var(--font-mono)">${formatNum(l.ruteni_1910, state.lang)}</td>
-      <td data-value="${l.hutani_1910}" style="font-family:var(--font-mono)">${formatNum(l.hutani_1910, state.lang)}</td>
-      <td data-value="${l.evrei_1910}" style="font-family:var(--font-mono)">${formatNum(l.evrei_1910, state.lang)}</td>
-      <td data-value="${l.germani_1910}" style="font-family:var(--font-mono)">${formatNum(l.germani_1910, state.lang)}</td>
-      <td data-value="${l.poloni_1910}" style="font-family:var(--font-mono)">${formatNum(l.poloni_1910, state.lang)}</td>
-      <td data-value="${magLip}" style="font-family:var(--font-mono)">${formatNum(magLip, state.lang)}</td>
+      ${extraTdPoolHtml}
     `;
     tr.addEventListener('click', () => {
       document.getElementById('explorer-dialog').close();
@@ -3550,17 +3651,29 @@ function populateSortableTable() {
     frag.appendChild(tr);
   }
   tbody.appendChild(frag);
-  syncSortableTableLanguage();
+  syncSortableTableLanguage({ resort: true });
 
   const setTableCensusYear = (yr) => {
     if (!CENSUS_YEARS.some((y) => y.id === yr)) return;
     if (state.tableCensusYear === yr) return;
     state.tableCensusYear = yr;
+    if (state.tableCompareYear === yr) state.tableCompareYear = 'none';
     syncSortableTableLanguage({ resort: true });
   };
   const tblYearSel = document.getElementById('table-select-census-year');
   if (tblYearSel) {
     tblYearSel.addEventListener('change', (e) => setTableCensusYear(e.target.value));
+  }
+
+  const tblCmpSel = document.getElementById('table-select-compare-year');
+  if (tblCmpSel) {
+    tblCmpSel.addEventListener('change', (e) => {
+      const nextCmp = e.target.value;
+      if (nextCmp !== 'none' && (!CENSUS_YEARS.some((y) => y.id === nextCmp) || nextCmp === state.tableCensusYear)) return;
+      if (state.tableCompareYear === nextCmp) return;
+      state.tableCompareYear = nextCmp;
+      syncSortableTableLanguage({ resort: true });
+    });
   }
 
   const sortBy = (button) => {

@@ -497,6 +497,16 @@
                   </svg>
                   <select id="table-select-census-year" name="table_census_year" class="dock-year-select table-year-select"></select>
                 </div>
+                <div class="dock-select-wrap table-compare-wrap" id="table-compare-wrap">
+                  <label for="table-select-compare-year" id="lbl-table-compare" class="sr-only">Compară în tabel cu alt recensământ</label>
+                  <svg class="dock-view-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 4l3 3-3 3"/>
+                    <path d="M4 7h16"/>
+                    <path d="M7 20l-3-3 3-3"/>
+                    <path d="M20 17H4"/>
+                  </svg>
+                  <select id="table-select-compare-year" name="table_compare_year" class="dock-select table-compare-select"></select>
+                </div>
                 <input type="search" id="table-filter-input" class="search-input" placeholder="Filtrează după nume român, german, ucrainean sau căpitănie…" aria-label="Filtrează localitățile în tabel" />
                 <select id="table-filter-district" class="panel-select" aria-label="Filtrează după căpitănia din 1910">
                   <option value="all">Toate cele 12 unități (1910)</option>
@@ -508,6 +518,8 @@
                 </select>
               </div>
 
+              <div id="table-methodology-note" class="table-methodology-note" role="note"></div>
+
               <p id="table-sort-status" role="status" class="visually-hidden"></p>
 
               <div tabindex="0" role="region" aria-labelledby="loc-table-caption" class="table-wrapper">
@@ -515,19 +527,25 @@
                   <caption id="loc-table-caption" class="sr-only">Recensămintele din 1900 și 1910 pe localități în Ducatul Bucovinei (clic pe antet pentru sortare, clic pe rând pentru localizare pe hartă)</caption>
                   <thead>
                     <tr>
-                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-1">Localitate (1910 / azi)</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-2">Căpitănie</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="text"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-3">Țară azi</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number" aria-sort="descending"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-4">Pop. 1910</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-5">Pop. 1900</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-6">Δ %</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-7">Români</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-8">Ruteni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-9">Huțani</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-10">Evrei</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-11">Nemți</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-12">Poloni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
-                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort"><span class="th-lbl" id="th-lbl-13">Magh./Lip.</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text" data-col-key="locality"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-1">Localitate (1910 / azi)</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text" data-col-key="district"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-2">Căpitănie</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="text" data-col-key="country"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-3">Țară azi</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" data-col-key="pop" aria-sort="descending"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-4">Pop. 1910</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-5">Români</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-6">Ruteni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-7">Huțani</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-8">Evrei</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-9">Nemți</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-10">Poloni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-11">Maghiari</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-12">Lipoveni</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number"><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-13">Alții</span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" hidden><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-14"></span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" hidden><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-15"></span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" hidden><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-16"></span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" hidden><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-17"></span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" hidden><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-18"></span><span class="sort-icon" aria-hidden="true"></span></button></th>
+                      <th scope="col" data-type="number" hidden><button type="button" commandfor="loc-table" command="--sort" aria-description="Sortabil"><span class="th-lbl" id="th-lbl-19"></span><span class="sort-icon" aria-hidden="true"></span></button></th>
                     </tr>
                   </thead>
                   <tbody id="loc-table-body"></tbody>

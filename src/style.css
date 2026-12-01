@@ -1681,22 +1681,42 @@ dialog::backdrop {
 /* Sortable & Responsive Table (per modern-web-guidance `responsive-table` & `sortable-table`) */
 .table-controls-bar {
   display: grid;
-  grid-template-columns: auto minmax(200px, 1.45fr) minmax(175px, 1fr) minmax(170px, 0.95fr);
+  grid-template-columns: auto auto minmax(180px, 1.35fr) minmax(165px, 0.98fr) minmax(150px, 0.85fr);
   gap: 8px;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.table-year-wrap {
+.table-year-wrap,
+.table-compare-wrap {
   justify-self: start;
 }
 
-@media (width < 840px) and (width >= 680px) {
+.table-methodology-note {
+  background: #f5efe2;
+  border: 1px solid rgba(35, 28, 24, 0.14);
+  border-inline-start: 3px solid var(--accent-red);
+  border-radius: 6px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+  font-size: 0.76rem;
+  line-height: 1.44;
+  color: #3a3129;
+}
+
+.table-methodology-scope {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-dark);
+  font-weight: 600;
+}
+
+@media (width < 960px) and (width >= 680px) {
   .table-controls-bar {
-    grid-template-columns: auto 1fr 1fr;
+    grid-template-columns: auto auto 1fr;
   }
   #table-filter-input {
-    grid-column: 2 / 4;
+    grid-column: 3 / 4;
   }
   #table-filter-district {
     grid-column: 1 / 3;
@@ -1710,6 +1730,7 @@ dialog::backdrop {
   .table-controls-bar {
     grid-template-columns: auto 1fr;
   }
+  #table-filter-input,
   #table-filter-district,
   #table-filter-country {
     grid-column: 1 / -1;
@@ -1720,7 +1741,8 @@ dialog::backdrop {
     font-size: 1rem;
   }
   @supports not (appearance: base-select) {
-    .table-year-select {
+    .table-year-select,
+    .table-compare-select {
       font-size: 1rem;
     }
   }
@@ -1841,6 +1863,11 @@ th[aria-sort="descending"] .sort-icon::after {
   background: #faf3e3;
 }
 
+#loc-table th[hidden],
+#loc-table td[hidden] {
+  display: none !important;
+}
+
 #loc-table thead th.is-active-census-col {
   background: #e6dcc6;
 }
@@ -1848,6 +1875,14 @@ th[aria-sort="descending"] .sort-icon::after {
 #loc-table tbody td.is-active-census-col {
   font-weight: 700;
   background: rgba(184, 55, 40, 0.045);
+}
+
+#loc-table thead th.is-compare-census-col {
+  background: #eae2cf;
+}
+
+#loc-table tbody td.is-compare-census-col {
+  background: rgba(105, 174, 184, 0.07);
 }
 
 #loc-table tfoot {
@@ -1913,6 +1948,12 @@ th[aria-sort="descending"] .sort-icon::after {
   #loc-table td:nth-child(11)::before { content: var(--label-11) ": "; font-weight: 600; }
   #loc-table td:nth-child(12)::before { content: var(--label-12) ": "; font-weight: 600; }
   #loc-table td:nth-child(13)::before { content: var(--label-13) ": "; font-weight: 600; }
+  #loc-table td:nth-child(14)::before { content: var(--label-14) ": "; font-weight: 600; }
+  #loc-table td:nth-child(15)::before { content: var(--label-15) ": "; font-weight: 600; }
+  #loc-table td:nth-child(16)::before { content: var(--label-16) ": "; font-weight: 600; }
+  #loc-table td:nth-child(17)::before { content: var(--label-17) ": "; font-weight: 600; }
+  #loc-table td:nth-child(18)::before { content: var(--label-18) ": "; font-weight: 600; }
+  #loc-table td:nth-child(19)::before { content: var(--label-19) ": "; font-weight: 600; }
 }
 
 /* Comparative Dashboard & Study Prose */
