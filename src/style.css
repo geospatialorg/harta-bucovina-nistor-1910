@@ -1687,30 +1687,17 @@ dialog::backdrop {
   margin-bottom: 12px;
 }
 
-.table-census-switch {
-  background: #e8e0ce;
-  border: 1px solid rgba(35, 28, 24, 0.18);
-  padding: 3px;
-  gap: 2px;
+.table-year-wrap {
+  justify-self: start;
 }
 
-.table-census-switch .seg-btn {
-  min-block-size: 32px;
-  padding: 5px 11px;
-  font-size: 0.77rem;
-  font-weight: 700;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.table-census-switch .seg-btn.is-active {
-  background: var(--accent-red);
-  color: #ffffff;
-  box-shadow: 0 1px 4px rgba(35, 28, 24, 0.2);
-}
-
-@media (width < 1060px) and (width >= 680px) {
+@media (width < 880px) and (width >= 680px) {
   .table-controls-bar {
     grid-template-columns: auto 1fr auto;
+  }
+  #table-count-badge {
+    grid-column: 3;
+    grid-row: 1;
   }
   #table-filter-district {
     grid-column: 1 / 2;
@@ -1722,17 +1709,27 @@ dialog::backdrop {
 
 @media (width < 680px) {
   .table-controls-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto 1fr;
   }
-  .table-census-switch {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    width: 100%;
+  #table-count-badge {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
   }
-  .table-census-switch .seg-btn {
-    padding-inline: 4px;
-    text-align: center;
-    justify-content: center;
+  #table-filter-input,
+  #table-filter-district,
+  #table-filter-country {
+    grid-column: 1 / -1;
+  }
+  /* 16px (1rem) prevents iOS Safari auto-zoom on native <select> / <input> focus */
+  .table-controls-bar .search-input,
+  .table-controls-bar .panel-select {
+    font-size: 1rem;
+  }
+  @supports not (appearance: base-select) {
+    .table-year-select {
+      font-size: 1rem;
+    }
   }
 }
 

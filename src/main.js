@@ -1138,7 +1138,7 @@ function setLanguage(lang) {
   }
 }
 
-function updateUITexts() {
+function updateUITexts({ resortTable = false } = {}) {
   const t = I18N[state.lang];
   document.title = t.pageTitle;
   syncLangButtons(state.lang);
@@ -1378,7 +1378,7 @@ function updateUITexts() {
 
   if (modalInitialized) {
     renderCompareDashboard();
-    syncSortableTableLanguage();
+    syncSortableTableLanguage({ resort: resortTable });
     renderModalArticles();
   }
 
@@ -1847,7 +1847,7 @@ function applyCensusYearSelection(nextYear) {
 
   hideHoverCard();
   syncLayerVisibilities();
-  updateUITexts();
+  updateUITexts({ resortTable: true });
   refreshSpritesAndSource();
   if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
     const wasExp = document.getElementById('locality-inspector').classList.contains('is-expanded');
@@ -3258,7 +3258,8 @@ function syncSortableTableLanguage({ resort = false } = {}) {
   const filterInput = document.getElementById('table-filter-input');
   const countBadge = document.getElementById('table-count-badge');
   const captionEl = document.getElementById('loc-table-caption');
-  const censusGrp = document.getElementById('table-census-group');
+  const tblYearLbl = document.getElementById('lbl-table-year');
+  const tblYearSel = document.getElementById('table-select-census-year');
   if (!table || !tbody || localities.length === 0) return;
 
   const t = I18N[state.lang];
@@ -3267,12 +3268,16 @@ function syncSortableTableLanguage({ resort = false } = {}) {
   const regime = getAdminRegimeForYear(yr);
   const is1910 = yr === '1910';
 
-  if (censusGrp && t.tblSwitchAria) censusGrp.setAttribute('aria-label', t.tblSwitchAria);
-  document.querySelectorAll('#table-census-group [data-year]').forEach((btn) => {
-    const active = btn.dataset.year === yr;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', String(active));
-  });
+  const tblYearAria = t.tblSwitchAria || mu.ariaYearSelect;
+  if (tblYearLbl && tblYearAria) tblYearLbl.textContent = tblYearAria;
+  if (tblYearSel) {
+    if (tblYearSel.options.length !== CENSUS_YEARS.length) {
+      const yearOptionsOnlyHtml = CENSUS_YEARS.map((y) => `<option value="${y.id}">${y.id}</option>`).join('');
+      tblYearSel.innerHTML = `<button><selectedcontent></selectedcontent></button>${yearOptionsOnlyHtml}`;
+    }
+    tblYearSel.value = yr;
+    if (tblYearAria) tblYearSel.title = tblYearAria;
+  }
 
   if (filterInput) {
     filterInput.placeholder = t.tblSearchPlaceholder;
@@ -3556,14 +3561,15 @@ function populateSortableTable() {
   syncSortableTableLanguage();
 
   const setTableCensusYear = (yr) => {
-    if (!['1941', '1930', '1919', '1910', '1900', '1890', '1880', '1869'].includes(yr)) return;
+    if (!CENSUS_YEARS.some((y) => y.id === yr)) return;
     if (state.tableCensusYear === yr) return;
     state.tableCensusYear = yr;
     syncSortableTableLanguage({ resort: true });
   };
-  document.querySelectorAll('#table-census-group [data-year]').forEach((btn) => {
-    btn.addEventListener('click', () => setTableCensusYear(btn.dataset.year));
-  });
+  const tblYearSel = document.getElementById('table-select-census-year');
+  if (tblYearSel) {
+    tblYearSel.addEventListener('change', (e) => setTableCensusYear(e.target.value));
+  }
 
   const sortBy = (button) => {
     const t = I18N[state.lang];

@@ -489,15 +489,13 @@
           <div role="tabpanel" id="panel-table" aria-labelledby="tab-btn-table" hidden="until-found">
             <div class="tabpanel-inner">
               <div class="table-controls-bar">
-                <div id="table-census-group" class="dock-segment table-census-switch" role="group" aria-label="Recensământ afișat în tabel">
-                  <button type="button" id="btn-tbl-1941" class="seg-btn" aria-pressed="false" data-year="1941">1941</button>
-                  <button type="button" id="btn-tbl-1930" class="seg-btn" aria-pressed="false" data-year="1930">1930</button>
-                  <button type="button" id="btn-tbl-1919" class="seg-btn" aria-pressed="false" data-year="1919">1919</button>
-                  <button type="button" id="btn-tbl-1910" class="seg-btn is-active" aria-pressed="true" data-year="1910">1910</button>
-                  <button type="button" id="btn-tbl-1900" class="seg-btn" aria-pressed="false" data-year="1900">1900</button>
-                  <button type="button" id="btn-tbl-1890" class="seg-btn" aria-pressed="false" data-year="1890">1890</button>
-                  <button type="button" id="btn-tbl-1880" class="seg-btn" aria-pressed="false" data-year="1880">1880</button>
-                  <button type="button" id="btn-tbl-1869" class="seg-btn" aria-pressed="false" data-year="1869">1869</button>
+                <div class="dock-year-wrap table-year-wrap" id="table-year-wrap">
+                  <label for="table-select-census-year" id="lbl-table-year" class="sr-only">Recensământ afișat în tabel</label>
+                  <svg class="dock-year-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2.5"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  <select id="table-select-census-year" name="table_census_year" class="dock-year-select table-year-select"></select>
                 </div>
                 <input type="search" id="table-filter-input" class="search-input" placeholder="Filtrează după nume român, german, ucrainean sau căpitănie…" aria-label="Filtrează localitățile în tabel" />
                 <select id="table-filter-district" class="panel-select" aria-label="Filtrează după căpitănia din 1910">
