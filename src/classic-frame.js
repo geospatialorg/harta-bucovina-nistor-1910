@@ -8,8 +8,13 @@
 
 import {
   ETHNIC_GROUPS,
-  UMGANGSSPRACHE_1900_GROUPS,
-  CONFESSION_1900_GROUPS,
+  ETHNIC_1880_GROUPS,
+  UMGANGSSPRACHE_GROUPS,
+  UMGANGSSPRACHE_1880_GROUPS,
+  CONFESSION_GROUPS,
+  CONFESSION_1880_GROUPS,
+  POPULATION_TIER_GROUPS,
+  MULTI_YEAR_UI,
   I18N,
 } from './config.js';
 
@@ -27,7 +32,8 @@ export class ClassicCartographicFrame {
     this.container = container;
     this.onToggleEthnicGroup = onToggleEthnicGroup;
     this.lang = 'ro';
-    this.viewMode = 'nistor_1910';
+    this.censusYear = '1910';
+    this.theme = 'ethnographic';
     this.visible = true;
     this.selectedEthnics = new Set();
     this.compactCartouches = false;
@@ -111,6 +117,12 @@ export class ClassicCartographicFrame {
 
   setSelectedEthnics(groupSet) {
     this.selectedEthnics = new Set(groupSet || []);
+    this.renderStaticCartouches();
+  }
+
+  setYearAndTheme(censusYear, theme) {
+    this.censusYear = String(censusYear || '1910');
+    this.theme = theme || 'ethnographic';
     this.renderStaticCartouches();
   }
 
@@ -256,17 +268,52 @@ export class ClassicCartographicFrame {
       `;
     }
 
-    // 2. Color Key (adapts dynamically to active viewMode: Ethnographic / 1900 Language / 1900 Confession!)
+    // Append archival census badge beneath Nistor's title plate whenever viewing a pre-1910 census
+    const mu = MULTI_YEAR_UI[this.lang] || MULTI_YEAR_UI.ro;
+    if (this.censusYear !== '1910') {
+      const wrap = this.titleEl.querySelector('.nistor-title-wrap');
+      if (wrap) {
+        const badge = document.createElement('div');
+        badge.className = 'nt-hist-badge';
+        badge.textContent = mu.classicHistBadge(this.censusYear, Number(this.censusYear) < 1893);
+        wrap.appendChild(badge);
+      }
+    }
+
+    // 2. Color Key (adapts dynamically to active censusYear + theme!)
     let activeGroups = ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
     let colorBoxTitle = t.classicColorTitle;
-    if (this.viewMode === 'umgangssprache_1900') {
-      activeGroups = UMGANGSSPRACHE_1900_GROUPS;
-      colorBoxTitle = t.classicColorLangTitle;
-    } else if (this.viewMode === 'confession_1900') {
-      activeGroups = CONFESSION_1900_GROUPS;
-      colorBoxTitle = t.classicColorConfTitle;
+    if (this.theme === 'population' || (this.censusYear === '1869' && this.theme !== 'comparison')) {
+      activeGroups = POPULATION_TIER_GROUPS;
+      colorBoxTitle = mu.classicColorPopTitle(this.censusYear);
+    } else if (this.theme === 'umgangssprache') {
+      activeGroups = this.censusYear === '1880'
+        ? UMGANGSSPRACHE_1880_GROUPS
+        : (this.censusYear === '1890' ? UMGANGSSPRACHE_GROUPS.filter((g) => g.key !== 'bms') : UMGANGSSPRACHE_GROUPS);
+      colorBoxTitle = mu.classicColorLangYr(this.censusYear);
+    } else if (this.theme === 'confession') {
+      activeGroups = this.censusYear === '1880' ? CONFESSION_1880_GROUPS : CONFESSION_GROUPS;
+      colorBoxTitle = mu.classicColorConfYr(this.censusYear);
+    } else if (this.censusYear === '1880' && this.theme === 'ethnographic') {
+      activeGroups = ETHNIC_1880_GROUPS;
+      colorBoxTitle = `${t.classicColorTitle} (1880)`;
+    } else if (this.censusYear !== '1910' && this.theme === 'ethnographic') {
+      colorBoxTitle = `${t.classicColorTitle} (${this.censusYear})`;
     }
     const hasFilter = this.selectedEthnics.size > 0;
+    const missing1880Row = this.censusYear === '1880'
+      ? `
+        <div class="classic-color-item is-static-note" title="${mu.missing1880Note}">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="#eae3d4" stroke="#5c5046" stroke-width="1.2" stroke-dasharray="2.2,2"/>
+            <line x1="5" y1="15" x2="15" y2="5" stroke="#6b5e51" stroke-width="1"/>
+            <line x1="3.5" y1="11.5" x2="11.5" y2="3.5" stroke="#6b5e51" stroke-width="1"/>
+            <line x1="8.5" y1="16.5" x2="16.5" y2="8.5" stroke="#6b5e51" stroke-width="1"/>
+          </svg>
+          <span>${mu.missing1880Legend}</span>
+        </div>
+      `
+      : '';
     this.colorsEl.innerHTML = `
       <div class="classic-colors-title">${colorBoxTitle}</div>
       <div class="classic-colors-list">
@@ -282,12 +329,13 @@ export class ClassicCartographicFrame {
             </button>
           `;
         }).join('')}
+        ${missing1880Row}
       </div>
     `;
-    this.colorsEl.querySelectorAll('.classic-color-item').forEach((btn) => {
+    this.colorsEl.querySelectorAll('button.classic-color-item[data-ethnic]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.ethnic;
-        if (this.onToggleEthnicGroup) this.onToggleEthnicGroup(key);
+        if (key && this.onToggleEthnicGroup) this.onToggleEthnicGroup(key);
       });
     });
 

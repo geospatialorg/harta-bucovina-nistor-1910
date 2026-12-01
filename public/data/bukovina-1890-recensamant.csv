@@ -1,0 +1,1245 @@
+census_year,pdf_page,printed_page,district,court,section,level,parent_name,name,status_type,area_km2,houses,male,female,total,rel_catholic,rel_orthodox,rel_jewish,rel_other,lang_german,lang_ruthenian,lang_romanian,lang_other,fn_greek_catholic,fn_armenian_catholic,fn_evangelical,fn_lipovan,fn_armenian_oriental,fn_polish,fn_magyar,fn_czech_moravian_slovak,active_military,note
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,gemeinde,,Czernowitz,Stadt mit eigenem Statut,57.65,5006,27268,26903,54171,21614,12431,17359,2767,27192,10384,7624,7808,6522,270,2713,0,0,7610,27,0,2174,"1) Darunter 6522 Griechisch-unierte, 270 Armenisch-unierte. 2) Darunter 2713 Evangelische. 3) Darunter 7610 Polnisch, 27 Magyarisch."
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,ortschaft,Czernowitz,Czernowitz (Stadt),Stadt,,2352,19323,18856,38179,,,,,,,,,,,,,,,,,1956,"G.-o. Erzbisthum, r.-k. Pf., g.-k. Pf., a.-k. Pf., 2 g.-o. Pf., ev. Pf. A. C., Univ., Gymn., Realsch., Lehrer-B.-A., Lehrerinnen-B.-A., Staatsgewsch., Landwirtsch. Mittelsch., Kirchengesangssch., Kaufm. Fortbsch., Gew. Fortbsch., Bsch., 11 Sch. — P., Tel., Esb. — 1956 Mil."
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,ortschaft,Czernowitz,Horecza (Vorstadt),Vorstadt,,160,364,370,734,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,ortschaft,Czernowitz,Kaliczanka,Vorstadt,,305,889,924,1813,,,,,,,,,,,,,,,,,0,"Sub-parts: Kaliczanka, Vorstadt mit E.-H. Bei Mathias (2) (294 H., 865 m., 898 w., 1763 zus.; Sch.); Sadki (Weiler) (11 H., 24 m., 26 w., 50 zus.; EsbH. [Volksgarten])."
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,ortschaft,Czernowitz,Klokuczka (Vorstadt),Vorstadt,,649,2083,2217,4300,,,,,,,,,,,,,,,,,0,Sch.
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,ortschaft,Czernowitz,Manasteriska,Vorstadt,,393,1265,1283,2548,,,,,,,,,,,,,,,,,0,"Sub-parts: Beim Nedwed (Ried) (9 H., 20 m., 23 w., 43 zus.); Manasteriska (Vorstadt) (384 H., 1245 m., 1260 w., 2505 zus.; Sch.)."
+1890,14,1,Stadt mit eigenem Statut: Czernowitz,,Gemeinden,ortschaft,Czernowitz,Rosch,Vorstadt,,1147,3344,3253,6597,,,,,,,,,,,,,,,,,218,"Sub-parts: Huc (Ried) (3 H., 9 m., 9 w., 18 zus.); Ocru (Ried) (7 H., 20 m., 19 w., 39 zus.); Rosch, Vorstadt mit E.-H. Lapte acru (2), Pojeni (2), Roscher Wald, Sub Cecina (2), Sub Stinka (2) (1137 H., 3315 m., 3225 w., 6540 zus.; G.-o. Pf., Sch. — 218 Mil.)."
+1890,14,1,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Czahor,,14.28,484,1051,1019,2070,45,1974,51,0,54,1070,916,30,11,0,0,0,0,30,0,0,0,4) Darunter 11 Griechisch-unierte. 5) Darunter 30 Polnisch.
+1890,14,1,Czernowitz,Czernowitz,Gemeinden,ortschaft,Czahor,Czahor,Dorf,,465,1008,980,1988,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Rutka; G.-o. Pf., Sch."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Czahor,Kisia,Rotte,,3,5,8,13,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Czahor,Kutie,Rotte,,4,12,8,20,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Czahor,Selestie,Rotte,,4,10,6,16,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Czahor,Woduwaria,Rotte,,8,16,17,33,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Kamena,Dorf,32.49,453,1010,933,1943,45,1875,23,0,27,1873,42,1,15,0,0,0,0,0,0,0,0,"Dorf mit E.-H. Dumaninski; G.-o. Pf., Sch. — P. 1) Darunter 15 Griechisch-unierte."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Kiczera,Dorf,8.98,120,320,272,592,28,562,2,0,3,579,0,10,26,0,0,0,0,10,0,0,0,2) Darunter 26 Griechisch-unierte. 3) Darunter 10 Polnisch.
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Korowia,Dorf,11.02,352,761,720,1481,17,1448,15,1,27,704,750,0,8,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 4) Darunter 8 Griechisch-unierte."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Kotul Bainski,Dorf,6.02,82,164,163,327,7,314,6,0,14,288,25,0,0,0,0,0,0,0,0,0,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Kuczurmare,,106.17,1961,4288,4278,8566,368,7805,364,29,403,6101,1861,198,153,0,29,0,0,188,0,0,0,5) Darunter 153 Griechisch-unierte. 6) Darunter 29 Evangelische. 7) Darunter 188 Polnisch.
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Bazaniwka,Rotte,,4,10,7,17,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Berezowa,Rotte,,7,16,22,38,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Borsukeu hlyczne,Rotte,,4,7,10,17,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Dobrowa,Rotte,,2,3,5,8,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Dumanyska,Rotte,,7,19,8,27,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Hadylow,Rotte,,10,25,24,49,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Hlibiczok,Rotte,,9,18,22,40,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Hrynawa,Rotte,,3,10,7,17,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Korowia,Rotte,,9,24,24,48,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Krywej,Rotte,,9,14,23,37,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Kuczurmare,Dorf,,1812,3947,3922,7869,,,,,,,,,,,,,,,,,0,"2 g.-o. Pf., 2 Sch. — P., Tel., Esb."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Luky,Weiler,,11,24,24,48,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Molowatyj,Rotte,,7,13,12,25,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Okruh,Rotte,,4,13,9,22,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Rakiwskyj,Rotte,,5,11,12,23,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Riwne,Rotte,,7,12,16,28,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Sadowej,Rotte,,11,32,31,63,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Sniacze,Ried,,20,42,51,93,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Stinka,Rotte,,8,19,21,40,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Suchej,Rotte,,4,12,7,19,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Wijnne,Einsch.,,2,3,6,9,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Kuczurmare,Wilchowcze,Ried,,6,14,15,29,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Ludihorecza,Dorf,3.12,137,328,302,630,41,549,37,3,59,305,252,7,10,0,0,0,0,0,0,0,0,Sch. 8) Darunter 10 Griechisch-unierte.
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Lukawica,Dorf,8.43,352,747,766,1513,18,1465,30,0,35,1458,12,8,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,"Mamajestie, Alt-",Dorf,15.68,416,1012,973,1985,26,1902,56,1,63,1912,0,10,0,0,0,0,0,10,0,0,0,"G.-o. Pf., Sch. 9) Darunter 10 Polnisch."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,"Mamajestie, Neu-",Dorf,15.62,568,1302,1357,2659,48,2494,117,0,119,2523,5,12,17,0,0,0,0,12,0,0,0,"G.-o. Pf., Sch. 10) Darunter 17 Griechisch-unierte. 11) Darunter 12 Polnisch."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Mamornica,Dorf,5.16,116,264,258,522,0,507,15,0,15,507,0,0,0,0,0,0,0,0,0,0,0,Sch.
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Michalcze,,42.01,628,1314,1327,2641,160,2383,98,0,102,2214,317,8,135,0,0,0,0,0,0,0,0,12) Darunter 135 Griechisch-unierte.
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Michalcze,Dubowa,Ried,,42,89,87,176,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Michalcze,Michalcze,Dorf,,448,948,970,1918,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Michalcze,Perlewa,Ried,,28,67,56,123,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Michalcze,Spaska,Dorftheil,,51,101,104,205,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Michalcze,Tarnauka,Ried,,31,52,53,105,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,ortschaft,Michalcze,Woloka,Ried,,28,57,57,114,,,,,,,,,,,,,,,,,0,
+1890,15,2,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Mołodia,,58.36,1049,2470,2404,4874,1488,3136,235,15,1666,1039,2149,19,39,0,15,0,0,19,0,0,0,13) [printed as 12) in footnote block] Darunter 39 Griechisch-unierte. 14) Darunter 15 Evangelische. 15) Darunter 19 Polnisch.
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Mołodia,Derehlui,Dorftheil,,35,97,87,184,,,,,,,,,,,,,,,,,0,Sch. — EsbH.
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Mołodia,Franzthal,Dorftheil,,23,57,49,106,,,,,,,,,,,,,,,,,0,
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Mołodia,Mołodia,Dorf,,991,2316,2268,4584,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch. — EsbH. (Derehlui.)"
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Ostrica,Dorf,17.19,454,971,978,1949,22,1835,92,0,98,17,1834,0,15,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 1) Darunter 15 Griechisch-unierte."
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Rewna,,20.16,258,576,571,1147,0,1115,32,0,31,1116,0,0,0,0,0,0,0,0,0,0,0,
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Rewna,Burdej,Dorftheil,,50,104,101,205,,,,,,,,,,,,,,,,,0,G.-o. Exp.
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Rewna,Rewna,Dorf,,208,472,470,942,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Wajsniarka; G.-o. Pf., Sch."
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Strileckyj Kut,Dorf,11.8,318,754,723,1477,8,1440,29,0,29,1448,0,0,0,0,0,0,0,0,0,0,0,
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Woloka,Dorf,30.24,761,1673,1662,3335,76,3169,90,0,114,12,3167,42,0,0,0,0,0,42,0,0,0,"G.-o. Pf., Sch. 2) Darunter 42 Polnisch."
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,gemeinde,,Zurin,,7.03,195,411,450,861,66,675,115,5,137,617,75,28,6,0,0,0,0,28,0,0,0,3) Darunter 6 Griechisch-unierte. 4) Darunter 28 Polnisch.
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Zurin,Wama,Dorftheil,,10,25,33,58,,,,,,,,,,,,,,,,,0,
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,ortschaft,Zurin,Zurin,Dorf,,185,386,417,803,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch. — P., Tel."
+1890,16,3,Czernowitz,Czernowitz,Gemeinden,sum_gemeinden,,Summe der Gemeinden,,,8704,19416,19156,38572,2463,34648,1407,54,2996,23783,11405,373,,,,,,,,,,
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Franzthal,Gutsgebiet,14.8,21,50,61,111,27,54,30,0,52,38,19,2,0,0,0,0,0,0,0,0,0,mit E.-H. Rutka.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Kamena,Gutsgebiet,19.0,31,81,72,153,26,55,69,3,77,59,0,16,8,0,0,0,0,14,0,0,0,5) Darunter 8 Griechisch-unierte. 6) Darunter 14 Polnisch.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,ortschaft,Kamena,Hlibiczok,Ried,,4,9,8,17,,,,,,,,,,,,,,,,,0,
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,ortschaft,Kamena,Kamena,,,27,72,64,136,,,,,,,,,,,,,,,,,0,"mit E.-H. Dumaninski, Jablonowetz, Kobela, Krywa (2), Wirstene."
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Kiczera,Gutsgebiet,5.32,9,33,29,62,18,20,19,5,19,33,0,9,13,0,0,0,0,9,0,0,0,7) Darunter 13 Griechisch-unierte. 8) Darunter 9 Polnisch.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Kuczurmare,Gutsgebiet,33.79,23,57,54,111,33,25,47,6,55,34,3,19,12,0,6,0,0,19,0,0,0,9) Darunter 12 Griechisch-unierte. 10) Darunter 6 Evangelische. 11) Darunter 19 Polnisch.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,ortschaft,Kuczurmare,Jablonowetz,Mhof,,7,20,15,35,,,,,,,,,,,,,,,,,0,
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,ortschaft,Kuczurmare,Kuczurmare,,,9,14,21,35,,,,,,,,,,,,,,,,,0,
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,ortschaft,Kuczurmare,Selestie,Mhof,,7,23,18,41,,,,,,,,,,,,,,,,,0,
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Lukawica,Gutsgebiet,5.27,18,52,40,92,5,50,37,0,36,45,6,5,0,0,0,0,0,0,0,0,0,
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Mamornica,Gutsgebiet,2.68,15,35,45,80,16,22,42,0,42,33,0,5,13,0,0,0,0,0,0,0,0,12) Darunter 13 Griechisch-unierte.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Michalcze,Gutsgebiet,11.63,13,30,30,60,19,0,41,0,41,19,0,0,19,0,0,0,0,0,0,0,0,13) Darunter 19 Griechisch-unierte.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,gutsgebiet,,Rewna,Gutsgebiet,21.01,15,45,38,83,26,16,41,0,57,23,0,3,6,0,0,0,0,0,0,0,0,14) Darunter 6 Griechisch-unierte.
+1890,16,3,Czernowitz,Czernowitz,Gutsgebiete,sum_gutsgebiete,,Summe der Gutsgebiete,,,145,383,369,752,170,242,326,14,379,284,28,59,,,,,,,,,,
+1890,16,3,Czernowitz,Czernowitz,,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Czernowitz,,,8849,19799,19525,39324,2633,34890,1733,68,3375,24067,11433,432,,,,,,,,,,
+1890,16,3,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Bila,Dorf,4.38,72,179,168,347,4,318,20,5,32,308,4,3,3,0,0,0,0,0,0,0,0,15) Darunter 3 Griechisch-unierte.
+1890,16,3,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Bojan,Markt,57.05,1168,3132,3062,6194,1247,4001,938,8,1149,956,3805,205,609,0,0,0,0,200,0,0,143,"R.-k. Pf., g.-k. Pf., g.-o. Pf., 3 Sch. [Bojan (2), Hlinica] — P., Tel., Esb. — 143 Mil. 16) Darunter 609 Griechisch-unierte. 17) Darunter 200 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Buda,Dorf,9.66,217,482,444,926,31,844,51,0,55,78,769,24,9,0,0,0,0,24,0,0,0,1) Darunter 9 Griechisch-unierte. 2) Darunter 24 Polnisch.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Czernawka oder Czernauka,Dorf,40.54,406,981,1032,2013,241,1640,132,0,148,1708,31,126,103,0,0,0,0,126,0,0,0,"G.-o. Pf., Sch. 3) Darunter 103 Griechisch-unierte. 4) Darunter 126 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Dobronoutz,Dorf,26.8,332,745,751,1496,44,1386,66,0,72,1394,0,25,0,0,0,0,0,25,0,0,0,"G.-o. Pf., Sch. 5) Darunter 25 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Gogulina,Dorf,6.6,96,208,241,449,56,362,31,0,25,309,84,23,25,0,0,0,0,23,0,0,0,"Dorf mit E.-H. Gaweleu (2); G.-o. Pf., Sch. 6) Darunter 25 Griechisch-unierte. 7) Darunter 23 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Kotul Ostrica,Dorf,10.98,278,619,592,1211,16,1115,80,0,82,22,1094,13,9,0,0,0,0,13,0,0,0,8) Darunter 9 Griechisch-unierte. 9) Darunter 13 Polnisch.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Lehuczeny Teutului,Dorf,8.88,134,318,328,646,155,478,13,0,13,489,11,133,13,0,0,0,0,133,0,0,0,EsbH. [Lehuczeny]. 10) Darunter 13 Griechisch-unierte. 11) Darunter 133 Polnisch.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Lenkoutz, Cameral-",,3.63,108,247,261,508,66,372,66,4,97,378,0,33,0,0,0,0,0,33,0,0,0,12) Darunter 33 Polnisch.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,"Lenkoutz, Cameral-",Denesiwka,Ried,,10,26,34,60,,,,,,,,,,,,,,,,,0,
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,"Lenkoutz, Cameral-","Lenkoutz, Cameral-",Dorf,,98,221,227,448,,,,,,,,,,,,,,,,,0,
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Lenkoutz, Privat-",Dorf,10.84,240,546,554,1100,47,1004,49,0,56,1019,2,23,12,0,0,0,0,23,0,0,0,"G.-o. Pf., Sch. 13) Darunter 12 Griechisch-unierte. 14) Darunter 23 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Mahala,Dorf,19.25,415,962,985,1947,46,1806,95,0,100,25,1789,28,0,0,0,0,0,28,0,0,0,"G.-o. Pf., Sch. — EsbH. 15) Darunter 28 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Nowosielica,Dorf,6.33,115,340,357,697,53,490,148,6,178,46,452,21,12,0,0,0,0,21,0,0,0,"Sch. — P., Tel., Esb. 16) Darunter 12 Griechisch-unierte. 17) Darunter 21 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Rarancze,Dorf,39.66,979,2146,2129,4275,710,3345,219,1,222,3850,65,118,511,0,0,0,0,118,0,0,0,"G.-k. Exp., g.-o. Pf., Sch. 18) Darunter 511 Griechisch-unierte. 19) Darunter 118 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Rarancze, Slobodzia-",Dorf,11.26,232,601,569,1170,40,1085,45,0,58,1063,40,9,0,0,0,0,0,9,0,0,0,"G.-o. Pf., Sch. 20) Darunter 9 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Rohozna,Dorf,22.09,689,1927,2040,3967,605,2038,1322,2,1272,2218,9,427,77,0,0,0,0,427,0,0,0,"G.-o. Pf., Sch. 21) Darunter 77 Griechisch-unierte. 22) Darunter 427 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Sadagóra,Markt,1.41,571,2346,2470,4816,525,573,3708,10,3690,722,48,244,144,0,0,0,0,241,0,0,154,"R.-k. Pf., g.-k. Pf., g.-o. Pf., 2 Sch. — P., Tel., Esb. — 154 Mil. 23) Darunter 144 Griechisch-unierte. 24) Darunter 241 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Szeroutz, Ober-",Dorf,25.4,413,860,870,1730,114,1576,39,1,42,1590,3,88,19,0,0,0,0,88,0,0,0,"G.-o. Pf., Sch. 25) Darunter 19 Griechisch-unierte. 26) Darunter 88 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Szeroutz, Unter- oder Slobódka",,6.43,168,410,387,797,40,742,15,0,15,768,0,14,19,0,0,0,0,14,0,0,0,27) Darunter 19 Griechisch-unierte. 28) Darunter 14 Polnisch.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,"Szeroutz, Unter- oder Slobódka",Izawka,Einsch.,,2,6,4,10,,,,,,,,,,,,,,,,,0,
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,"Szeroutz, Unter- oder Slobódka",Schanzen,Dorftheil,,42,111,98,209,,,,,,,,,,,,,,,,,0,
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,"Szeroutz, Unter- oder Slobódka","Szeroutz, Unter-",Dorf,,124,293,285,578,,,,,,,,,,,,,,,,,0,G.-o. Pf.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Szubranetz,Dorf,14.56,376,782,868,1650,16,1621,13,0,13,1625,3,9,7,0,0,0,0,9,0,0,0,"G.-o. Pf., Sch. 29) Darunter 7 Griechisch-unierte. 30) Darunter 9 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Toporoutz,Dorf,51.1,1026,2572,2536,5108,168,4513,426,1,433,4620,8,43,77,0,0,0,0,43,0,0,0,"G.-o. Pf., Sch. — P. 31) Darunter 77 Griechisch-unierte. 32) Darunter 43 Polnisch."
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Wasloutz,,23.99,496,1023,1001,2024,28,1906,88,2,90,1922,1,11,14,0,0,0,0,11,0,0,0,33) Darunter 14 Griechisch-unierte. 34) Darunter 11 Polnisch.
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,Wasloutz,Sowica,Mhof,,7,10,13,23,,,,,,,,,,,,,,,,,0,
+1890,17,4,Czernowitz,Sadagóra,Gemeinden,ortschaft,Wasloutz,Wasloutz,Dorf,,489,1013,988,2001,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,18,5,Czernowitz,Sadagóra,Gemeinden,gemeinde,,Zadobrówka,Dorf,9.1,219,440,449,889,9,869,11,0,11,876,0,2,7,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 1) Darunter 7 Griechisch-unierte."
+1890,18,5,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Zuczka, Alt-",Dorf,22.08,597,1440,1464,2904,130,2643,131,0,168,2678,0,58,0,0,0,0,0,58,0,0,0,"G.-o. Pf., Sch. — Tel., Esb. [Zuczka]. 2) Darunter 58 Polnisch."
+1890,18,5,Czernowitz,Sadagóra,Gemeinden,gemeinde,,"Zuczka, Neu-",Dorf,11.65,422,1101,1138,2239,568,1135,533,3,527,1375,0,271,98,0,0,0,0,271,0,0,0,"G.-o. Pf., Sch. 3) Darunter 98 Griechisch-unierte. 4) Darunter 271 Polnisch."
+1890,18,5,Czernowitz,Sadagóra,Gemeinden,sum_gemeinden,,Summe der Gemeinden,,,9769,24407,24696,49103,4959,35862,8239,43,8548,30039,8218,1951,,,,,,,,,,
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Bojan,Gutsgebiet,18.88,48,123,125,248,99,70,78,1,90,99,23,32,63,0,0,0,0,32,0,0,0,5) Darunter 63 Griechisch-unierte. 6) Darunter 32 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Czernawka,Gutsgebiet,34.85,53,137,137,274,128,68,73,5,93,61,47,73,45,0,0,0,0,70,0,0,0,"mit E.-H. Berdo (2), Bereziwka (4), Kociuba (3). 7) Darunter 45 Griechisch-unierte. 8) Darunter 70 Polnisch."
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Dobronoutz,Gutsgebiet,17.63,30,108,91,199,84,98,17,0,34,151,0,14,32,0,0,0,0,14,0,0,0,9) Darunter 32 Griechisch-unierte. 10) Darunter 14 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Lehuczeny Teutului,Gutsgebiet,2.14,6,22,21,43,4,28,11,0,11,0,13,19,0,0,0,0,0,19,0,0,0,11) Darunter 19 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Lenkoutz,Gutsgebiet,3.01,11,22,25,47,11,0,36,0,27,4,0,16,4,0,0,0,0,16,0,0,0,mit E.-H. Carenka. 12) Darunter 4 Griechisch-unierte. 13) Darunter 16 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Nowosielica,Gutsgebiet,2.36,41,224,202,426,76,102,235,13,261,103,20,42,27,0,0,0,0,42,0,0,0,14) Darunter 27 Griechisch-unierte. 15) Darunter 42 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Rarancze,Gutsgebiet,11.13,7,29,24,53,12,15,26,0,27,19,4,1,10,0,0,0,0,0,0,0,0,16) Darunter 10 Griechisch-unierte.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Sadagóra,Gutsgebiet,0.57,31,107,93,200,19,82,99,0,114,74,6,6,0,0,0,0,0,0,0,0,0,
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,"Szeroutz, Ober-",Gutsgebiet,1.55,35,75,51,126,66,33,26,1,31,52,0,34,19,0,0,0,0,30,0,0,0,"mit E.-H. Berdo, Grafiwka, Pleszcza, Wyhoda, Za groblią, Za tokom. 17) Darunter 19 Griechisch-unierte. 18) Darunter 30 Polnisch."
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,"Szeroutz, Unter- oder Slobódka",Gutsgebiet,2.85,14,38,33,71,17,15,39,0,39,22,3,7,5,0,0,0,0,0,0,0,0,19) Darunter 5 Griechisch-unierte.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Szubranetz,Gutsgebiet,3.29,17,31,39,70,38,8,24,0,24,14,0,32,7,5,0,0,0,32,0,0,0,20) Darunter 7 Griechisch-unierte und 5 Armenisch-unierte. 21) Darunter 32 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Toporoutz,Gutsgebiet,20.63,19,66,42,108,61,6,40,1,53,29,1,20,21,0,0,0,0,20,0,0,0,"mit E.-H. Bilowidec, Bucz (2), Gropi (2), Samczyna, Zalisna (2). 22) Darunter 21 Griechisch-unierte. 23) Darunter 20 Polnisch."
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Wasloutz,Gutsgebiet,13.02,35,146,140,286,133,90,57,6,65,175,0,46,79,0,0,0,0,45,0,0,0,24) Darunter 79 Griechisch-unierte. 25) Darunter 45 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,ortschaft,Wasloutz,Sowica,Mhof,,6,14,15,29,,,,,,,,,,,,,,,,,0,
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,ortschaft,Wasloutz,Wasloutz,,,29,132,125,257,,,,,,,,,,,,,,,,,0,
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Zadobrówka,Gutsgebiet,3.36,11,20,24,44,25,12,7,0,7,12,0,25,0,0,0,0,0,25,0,0,0,26) Darunter 25 Polnisch.
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,gutsgebiet,,Zuczka,Gutsgebiet,24.75,32,532,83,615,189,332,82,12,185,241,150,31,60,0,0,0,0,23,7,0,463,"mit E.-H. Denesiwka, Metnica, Moszkiw (3), Stanehora; 463 Militär. 27) Darunter 60 Griechisch-unierte. 28) Darunter 23 Polnisch und 7 Magyarisch."
+1890,18,5,Czernowitz,Sadagóra,Gutsgebiete,sum_gutsgebiete,,Summe der Gutsgebiete,,,390,1680,1130,2810,962,959,850,39,1061,1056,267,398,,,,,,,,,,
+1890,18,5,Czernowitz,Sadagóra,,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Sadagóra,,,10159,26087,25826,51913,5921,36821,9089,82,9609,31095,8485,2349,,,,,,,,,,
+1890,18,5,Czernowitz,,,sum_district,,Summe der Bezirks-Hauptmannschaft Czernowitz (Umgebung),,,19008,45886,45351,91237,8554,71711,10822,150,12984,55162,19918,2781,,,,,,,,,,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,gemeinde,,Czokanestie,,94.43,211,419,416,835,45,712,48,30,115,10,700,0,6,0,30,0,0,0,0,0,0,1) Darunter 6 Griechisch-unierte. 2) Darunter 30 Evangelische.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Czokanestie,Czokanestie,Dorf,,184,364,361,725,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Orata (2), Rece; G.-o. Pf., Sch."
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Czokanestie,Botuşel,Weiler,,7,16,18,34,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Czokanestie,Breaza,Dorftheil,,14,30,23,53,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Czokanestie,Suchard,Weiler,,6,9,14,23,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,gemeinde,,Dorna-Kandreny,,217.69,568,1130,1098,2228,185,1800,210,33,356,4,1726,0,0,0,25,0,0,0,0,0,0,3) Darunter 25 Evangelische.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,Candreni,Dorftheil,,16,39,38,77,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,Dorna-Kandreny,Dorf,,472,916,902,1818,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch. — P., Tel."
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,La Isvor,Dorftheil,,10,19,18,37,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,La Peatra,Dorftheil,,10,29,18,47,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,Pilugani,Dorftheil,,7,15,12,27,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,Pilugani-Pralenilor,Dorftheil,,8,14,16,30,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,Pojana-Negri,Dorftheil,,20,33,44,77,,,,,,,,,,,,,,,,,0,Sch.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Kandreny,Smiḍi,Dorftheil,,25,65,50,115,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,gemeinde,,Dorna-Watra,,169.89,859,2129,2180,4309,640,2738,739,192,1331,17,2761,17,43,0,181,0,0,17,0,0,0,4) Darunter 43 Griechisch-unierte. 5) Darunter 181 Evangelische. 6) Darunter 17 Polnisch.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Argestru,Dorftheil,,50,102,111,213,,,,,,,,,,,,,,,,,0,Sch.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Dorna pe Dzumaleu,,,111,259,256,515,,,,,,,,,,,,,,,,,0,"Sub-parts: Buliceni (Dorftheil) (23 H., 54 m., 46 w., 100 zus.); Calinestie (Dorftheil) (18 H., 41 m., 36 w., 77 zus.); Chilia (Dorftheil) (32 H., 73 m., 83 w., 156 zus.); Georgiceni (Dorftheil) (23 H., 58 m., 56 w., 114 zus.); Rusca (Dorftheil) (15 H., 33 m., 35 w., 68 zus.)."
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Dorna-Watra,Markt,,425,1224,1275,2499,,,,,,,,,,,,,,,,,0,"Markt mit E.-H. Pietros, Serba, Teodoreni (2); G.-o. Pf., 2 Sch. — P., Tel."
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Gura Negri,Dorftheil,,69,141,143,284,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Haşu,Weiler,,8,20,17,37,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Moroşeni,Weiler,,22,47,37,84,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Popeni,Weiler,,27,50,56,106,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Roşu,Dorftheil,,73,129,142,271,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Ruska,Weiler,,11,22,24,46,,,,,,,,,,,,,,,,,0,Sch.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Dorna-Watra,Şara Dorna,Dorftheil,,63,135,119,254,,,,,,,,,,,,,,,,,0,Sch.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,gemeinde,,Jakobeny,,10.17,175,342,320,662,78,437,25,122,132,94,434,0,0,0,122,0,0,0,0,0,0,7) Darunter 122 Evangelische.
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Jakobeny,Ciotina,Dorftheil,,4,15,9,24,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Jakobeny,Haşu,Weiler,,9,14,20,34,,,,,,,,,,,,,,,,,0,
+1890,19,6,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Jakobeny,Jakobeny,Dorf,,101,189,180,369,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Fundoaea; R.-k. Pf., g.-o. Exp., ev. Pf. A. C., Sch. — P., Tel."
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Jakobeny,Pucios,Dorftheil,,44,79,73,152,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Jakobeny,Vacaria oder Eisenthal,Dorftheil,,17,45,38,83,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,gemeinde,,Kirlibaba,Dorf,25.86,104,219,196,415,5,373,35,2,40,369,1,1,0,0,0,0,0,0,0,0,0,"G.-o. Exp., Sch. — P."
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Kirlibaba,Fluturica,Dorftheil,,48,100,101,201,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Kirlibaba,Jeḍul,Dorftheil,,11,23,19,42,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Kirlibaba,Magura,Weiler,,2,6,3,9,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Kirlibaba,Prislop,Dorftheil,,18,43,29,72,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Kirlibaba,Tatarka,Weiler,,12,18,17,35,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Kirlibaba,Zapul,Dorftheil,,13,29,27,56,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,gemeinde,,Pojana Stampi,,68.78,250,539,534,1073,73,934,53,13,113,5,914,3,19,0,13,0,0,3,0,0,0,1) Darunter 19 Griechisch-unierte. 2) Darunter 13 Evangelische. 3) Darunter 3 Polnisch.
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Gura Coşnei,Dorftheil,,24,54,57,111,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,La Runcu,Dorftheil,,74,152,161,313,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Muncel,Dorftheil,,4,4,2,6,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Pilugani,Dorftheil,,45,107,100,207,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Pojana Stampi,Dorf,,32,70,66,136,,,,,,,,,,,,,,,,,0,"G.-o. Exp., Sch. — P."
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Praleni,Dorftheil,,28,65,53,118,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Romanestie,Dorftheil,,12,22,24,46,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Tataru,Weiler,,25,48,50,98,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,ortschaft,Pojana Stampi,Teşna,Dorftheil,,6,17,21,38,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gemeinden,sum_gemeinden,,Summe der Gemeinden,,,2167,4778,4744,9522,1026,6994,1110,392,2087,499,6536,21,,,,,,,,,,
+1890,20,7,Kimpolung,Dorna Watra,Gutsgebiete,gutsgebiet,,Jakobeny,Gutsgebiet,48.4,404,1057,1139,2196,551,181,226,1238,2008,3,174,4,0,0,1238,0,0,4,0,0,0,4) Darunter 1238 Evangelische. 5) Darunter 4 Polnisch.
+1890,20,7,Kimpolung,Dorna Watra,Gutsgebiete,ortschaft,Jakobeny,Jakobeny,,,395,1038,1112,2150,,,,,,,,,,,,,,,,,0,Sch.
+1890,20,7,Kimpolung,Dorna Watra,Gutsgebiete,ortschaft,Jakobeny,Manzthal oder Tolowan,Weiler,,9,19,27,46,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Dorna Watra,Gutsgebiete,gutsgebiet,,Kirlibaba,Gutsgebiet,19.57,74,212,233,445,144,87,143,71,311,2,55,0,0,0,71,0,0,0,0,0,0,6) Darunter 71 Evangelische.
+1890,20,7,Kimpolung,Dorna Watra,Gutsgebiete,sum_gutsgebiete,,Summe der Gutsgebiete,,,478,1269,1372,2641,695,268,369,1309,2319,5,229,4,,,,,,,,,,
+1890,20,7,Kimpolung,Dorna Watra,,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Dorna-Watra,,,2645,6047,6116,12163,1721,7262,1479,1701,4406,504,6765,25,,,,,,,,,,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Ardzel,,57.1,97,179,196,375,4,359,12,0,15,359,0,1,0,0,0,0,0,0,0,0,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Ardzel,Dorf,,36,68,71,139,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Bradul,Dorftheil,,18,31,35,66,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Dubul,Dorftheil,,5,9,9,18,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Jynyj Gruń,Weiler,,3,7,4,11,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Plajewka,Rotte,,3,9,7,16,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Pohar,Dorftheil,,11,22,25,47,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Polonenka,Dorftheil,,18,32,40,72,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ardzel,Rossosch,Weiler,,3,1,5,6,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Briaza,Dorf,79.99,392,810,862,1672,13,1619,39,1,44,1499,128,1,9,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 7) Darunter 9 Griechisch-unierte."
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Benia,Dorftheil,,48,103,86,189,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Cocoşul,Dorftheil,,47,116,98,214,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Dealu glodului,Weiler,,2,8,11,19,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Fagizel,Einsch.,,3,10,9,19,,,,,,,,,,,,,,,,,0,
+1890,20,7,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Magura,Dorftheil,,223,433,495,928,,,,,,,,,,,,,,,,,0,"Dorftheil mit E.-H. Plaju Mustiz, Ploşnica."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Porcescul,Dorftheil,,58,110,133,243,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Rechitiş,Einsch.,,3,4,6,10,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Briaza,Runcu,Dorftheil,,8,26,24,50,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Bukschoja,,10.58,150,393,361,754,187,502,48,17,244,0,508,0,0,0,11,0,0,0,0,0,0,1) Darunter 11 Evangelische.
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Bukschoja,Bukschoja,Dorf,,125,321,288,609,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch. — P."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Bukschoja,Pojana Bucşoitei,Dorftheil,,6,19,18,37,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Bukschoja,Sucha,Dorftheil,,19,53,55,108,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Czumurna,Dorf,24.04,75,156,153,309,0,306,3,0,0,284,25,0,0,0,0,0,0,0,0,0,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Czumurna,Calu,Dorftheil,,24,49,44,93,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Czumurna,Dumbravnic,Dorftheil,,31,60,63,123,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Czumurna,Hrek,Dorftheil,,3,8,5,13,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Czumurna,Mesticaniş,Dorftheil,,10,25,24,49,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Czumurna,Tomnatic,Dorftheil,,7,14,17,31,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Dea,Dorf,28.61,87,161,179,340,0,330,10,0,10,0,330,0,0,0,0,0,0,0,0,0,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Dorothea-Plotonitza,,37.19,174,437,416,853,12,829,12,0,16,7,824,0,0,0,0,0,0,0,0,0,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dorothea-Plotonitza,Dorothea-Plotonitza,Dorf,,167,417,398,815,,,,,,,,,,,,,,,,,0,Sch.
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dorothea-Plotonitza,Zarina,Dorftheil,,7,20,18,38,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Dzemine,,53.01,160,340,333,673,31,609,33,0,63,454,156,0,0,0,0,0,0,0,0,0,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Dzemine,Dorf,,102,218,216,434,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Junci,Dorftheil,,4,12,4,16,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Mestecini,Dorftheil,,3,4,4,8,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Mestişoara,Dorftheil,,2,4,6,10,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Runcul,Dorftheil,,23,43,50,93,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Şipota,Weiler,,10,28,19,47,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Dzemine,Urzica,Weiler,,16,31,34,65,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Frassin,Dorf,17.62,207,510,498,1008,168,734,88,18,280,219,497,0,0,0,18,0,0,0,0,0,0,"Tel., Esb. 2) Darunter 18 Evangelische."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Fromossa,,66.62,283,909,730,1639,243,1156,212,28,304,63,1139,44,107,0,28,0,0,42,0,0,0,3) Darunter 107 Griechisch-unierte. 4) Darunter 28 Evangelische. 5) Darunter 42 Polnisch.
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fromossa,Dealu bradului,Weiler,,4,11,8,19,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fromossa,Dragoşa,Dorftheil,,52,330,142,472,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fromossa,Dupa lunca,Dorftheil,,8,23,19,42,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fromossa,Fromossa,Dorf,,219,545,561,1106,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Fundul Frumossului; G.-o. Pf., Sch."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Fundul Moldowi,,246.1,580,1299,1210,2509,155,2162,147,45,278,29,2174,8,0,0,45,0,0,8,0,0,0,6) Darunter 45 Evangelische. 7) Darunter 8 Polnisch.
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fundul Moldowi,Arseneasa,Dorftheil,,29,59,54,113,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fundul Moldowi,Botuş,Dorftheil,,35,94,80,174,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fundul Moldowi,Colacul,Dorftheil,,37,85,87,172,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fundul Moldowi,Fundul Moldowi,Dorf,,465,1018,955,1973,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fundul Moldowi,Tatarka,Einsch.,,4,11,7,18,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Fundul Moldowi,Valea stinei,Einsch.,,10,32,27,59,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Kimpolung,,139.07,1443,3113,3289,6402,1147,4028,1165,62,2164,114,4035,35,120,0,53,0,0,35,0,0,0,8) Darunter 120 Griechisch-unierte. 9) Darunter 53 Evangelische. 10) Darunter 35 Polnisch.
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Cocoş,Stadttheil,,4,11,7,18,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Isvoru alb,Stadttheil,,70,158,180,338,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Kimpolung,Stadt,,1207,2589,2753,5342,,,,,,,,,,,,,,,,,0,"Stadt mit E.-H. Hurgiş, Valea casilor; R.-k. Pf., g.-k. Loc., 3 g.-o. Pf., 3 Sch. — P., Tel., Esb."
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Pareu Corlaţeni,Stadttheil,,37,73,72,145,,,,,,,,,,,,,,,,,0,
+1890,21,8,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Pareu Lelei,Stadttheil,,10,22,18,40,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Pareu Mori,Stadttheil,,6,7,9,16,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Supt Muncele,Stadttheil,,7,18,16,34,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Valea sacă,Stadttheil,,91,214,211,425,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Kimpolung,Vicovanu,Stadttheil,,11,21,23,44,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Negrilassa,,31.36,119,397,321,718,87,555,68,8,151,24,505,17,9,0,0,0,0,17,0,0,0,1) Darunter 9 Griechisch-unierte. 2) Darunter 17 Polnisch.
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Negrilassa,Arşiţa Gingei,Rotte,,3,7,7,14,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Negrilassa,Cladita mica,Dorftheil,,5,14,14,28,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Negrilassa,Negrilassa,Dorf,,109,369,291,660,,,,,,,,,,,,,,,,,0,"G.-o. Exp., Sch."
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Negrilassa,Secatura,Dorftheil,,2,7,9,16,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Ostra,,98.82,132,338,293,631,196,405,30,0,175,297,133,22,14,0,0,0,0,19,0,0,0,3) Darunter 14 Griechisch-unierte. 4) Darunter 19 Polnisch.
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ostra,Baiasescul,Dampfsäge,,20,72,60,132,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ostra,Muncel,Einsch.,,6,14,10,24,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ostra,Ostra,Dorf,,92,211,193,404,,,,,,,,,,,,,,,,,0,Sch.
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ostra,Pojana Flocei,Einsch.,,12,37,26,63,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Ostra,Predger,Einsch.,,2,4,4,8,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Pożoritta,,100.39,451,721,819,1540,131,1235,100,74,257,0,1278,0,0,0,74,0,0,0,0,0,0,5) Darunter 74 Evangelische.
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Fundul Pozoritei,Dorftheil,,29,59,76,135,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Fundul Putnei,Weiler,,4,11,13,24,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Hirna,Einsch.,,2,3,5,8,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Isvorul,Dorftheil,,28,54,71,125,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Pareul cailor,Weiler,,5,11,11,22,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Pecestie,Dorftheil,,5,15,11,26,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Podureu,Weiler,,2,3,2,5,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Pożoritta,Dorf,,366,540,603,1143,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Dzumaleu, Frumosu, Gura Pozoritei, Spartura, Valea Strajer; G.-o. Pf., Sch. — P."
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Runcul,Weiler,,7,17,17,34,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Pożoritta,Valea Pozoritei,Weiler,,3,8,10,18,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Russ Moldawitza,,227.18,444,1221,1023,2244,269,1751,168,56,343,1525,84,186,9,0,56,0,0,175,0,0,0,6) Darunter 9 Griechisch-unierte. 7) Darunter 56 Evangelische. 8) Darunter 175 Polnisch.
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Ascunsul,Dorftheil,,26,59,60,119,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Demacuşa,Dorftheil,,153,453,324,777,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Margina ropei,Dorftheil,,31,59,67,126,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Putna,Dorftheil,,49,102,109,211,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Rasca,Dorftheil,,93,189,185,374,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Runcul Frumos,Dorftheil,,22,49,39,88,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Russ Moldawitza,Dorf,,56,284,211,495,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Rudolfshütte, Runcul; G.-o. Pf., Sch."
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Sacrieşu,Dorftheil,,12,21,26,47,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ Moldawitza,Zegreva,Einsch.,,2,5,2,7,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Russ pe Boul,,91.31,200,438,408,846,49,762,35,0,49,452,313,25,0,0,0,0,0,21,0,0,0,9) Darunter 21 Polnisch.
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ pe Boul,Russ pe Boul,Dorf,,167,355,330,685,,,,,,,,,,,,,,,,,0,"G.-o. Exp., Sch."
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ pe Boul,Spartura,Dorftheil,,16,47,44,91,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Russ pe Boul,Trif,Dorftheil,,17,36,34,70,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Sadowa,,68.05,400,678,632,1310,15,1291,4,0,19,0,1291,0,0,0,0,0,0,0,0,0,0,"G.-o. Pf.,* Sch.* [Gura-Sadowa]*, G.-o. Exp.,* Sch.* [Fundul-Sadowa]*."
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Faza Runcului,Dorftheil,,24,44,35,79,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Higa,Weiler,,30,52,44,96,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Hirna,Dorftheil,,50,86,79,165,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Latişeni,Weiler,,28,54,41,95,,,,,,,,,,,,,,,,,0,
+1890,22,9,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Maguriza,Dorftheil,,31,44,47,91,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Marica,Einsch.,,2,3,4,7,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Muncel,Dorftheil,,160,262,252,514,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Pareul Mazere,Weiler,,10,9,15,24,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Pareul Mori,Einsch.,,7,4,2,6,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Pareul Zbranca,Dorftheil,,38,70,79,149,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Sadowa,Sadowa,Dorf,,20,50,34,84,,,,,,,,,,,,,,,,,0,Dorf mit E.-H. Runcu.
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Schwarzthal,Dorf,9.03,64,281,229,510,428,15,40,27,470,1,8,12,0,0,27,0,0,12,0,0,0,Sch. 1) Darunter 27 Evangelische. 2) Darunter 12 Polnisch.
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Slatiora,,30.89,84,179,169,348,12,330,6,0,18,0,322,0,0,0,0,0,0,0,0,0,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Slatiora,Pareu rece,Dorftheil,,10,19,17,36,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Slatiora,Plaiu muntelui,Dorftheil,,20,51,38,89,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Slatiora,Runcul Teutului,Dorftheil,,11,28,27,55,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Slatiora,Slatiora,Dorf,,43,81,87,168,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Stulpikany,,53.17,306,814,753,1567,250,1195,118,4,238,21,1231,66,0,0,0,0,0,0,0,0,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Gura Ostra,Dorftheil,,21,49,55,104,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Macieşul,Dorftheil,,29,80,68,148,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Magura,Weiler,,2,12,2,14,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Molid,Dorftheil,,15,37,37,74,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Şesul Timolui,Dorftheil,,18,49,45,94,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Şipotu,Dorftheil,,39,93,95,188,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Stulpikany,Dorf,,174,470,432,902,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch. — P."
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Stulpikany,Ursoaia,Weiler,,8,24,19,43,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Valeputna,,32.49,91,175,160,335,40,266,28,1,34,0,301,0,0,0,0,0,0,0,0,0,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Valeputna,Mestekanesti,Dorftheil,,9,17,14,31,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Valeputna,Valeputna,Dorf,,82,158,146,304,,,,,,,,,,,,,,,,,0,Sch. — P.
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Wama,,143.66,732,1801,1781,3582,422,2564,501,95,979,19,2530,6,21,0,93,0,0,0,0,0,0,3) Darunter 21 Griechisch-unierte. 4) Darunter 93 Evangelische.
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Wama,Brazii,Rotte,,6,16,13,29,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Wama,Delnica,Dorftheil,,12,59,43,102,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Wama,Dobra,Dorftheil,,9,30,18,48,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Wama,La lunei,Weiler,,7,17,24,41,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Wama,Molid,Dorftheil,,4,6,7,13,,,,,,,,,,,,,,,,,0,EsbH.
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Wama,Wama,Markt,,694,1673,1676,3349,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch. — P., Tel., Esb."
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,gemeinde,,Watra-Moldawitza,,35.05,263,632,651,1283,235,820,130,98,176,2,1084,17,0,0,98,0,0,15,0,0,0,5) Darunter 98 Evangelische. 6) Darunter 15 Polnisch.
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Watra-Moldawitza,Dragoşa,Weiler,,3,5,5,10,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Watra-Moldawitza,Gura Coului,Dorftheil,,4,16,12,28,,,,,,,,,,,,,,,,,0,
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,ortschaft,Watra-Moldawitza,Watra-Moldawitza,Dorf,,256,611,634,1245,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Şesul Manastirei; G.-o. Pf., Sch. — P."
+1890,23,10,Kimpolung,Kimpolung,Gemeinden,sum_gemeinden,,Summe der Gemeinden,,,6934,15982,15466,31448,4094,23823,2997,534,6327,5369,18896,440,,,,,,,,,,
+1890,23,10,Kimpolung,Kimpolung,Gutsgebiete,gutsgebiet,,Eisenau oder Prisaca,Gutsgebiet,3.39,153,401,385,786,135,5,18,628,775,4,1,2,0,0,624,0,0,0,0,0,0,Sch. — EsbH. 7) Darunter 624 Evangelische.
+1890,23,10,Kimpolung,Kimpolung,Gutsgebiete,gutsgebiet,,Freudenthal,Gutsgebiet,2.88,45,91,83,174,50,2,4,118,171,0,2,1,0,0,118,0,0,0,0,0,0,Sch. 8) Darunter 118 Evangelische.
+1890,24,11,Kimpolung,Kimpolung,Gutsgebiete,gutsgebiet,,Luisenthal,Gutsgebiet,3.57,128,331,319,650,300,2,61,287,630,0,1,1,0,0,287,0,0,0,0,0,0,"R.-k. Pf., Sch. 1) Evangelische."
+1890,24,11,Kimpolung,Kimpolung,Gutsgebiete,gutsgebiet,,Pożoritta,Gutsgebiet,4.41,126,299,312,611,236,110,71,194,455,11,88,21,0,0,194,0,0,20,0,0,0,Sch. 1) Evangelische. 2) Darunter 20 Polnisch.
+1890,24,11,Kimpolung,Kimpolung,Gutsgebiete,sum_gutsgebiete,,Summe der Gutsgebiete,,,452,1122,1099,2221,721,119,154,1227,2031,15,92,25,,,,,,,,,,
+1890,24,11,Kimpolung,Kimpolung,,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Kimpolung,,,7386,17104,16565,33669,4815,23942,3151,1761,8358,5384,18988,465,,,,,,,,,,
+1890,24,11,Kimpolung,,,sum_district,,Summe der Bezirks-Hauptmannschaft Kimpolung,,,10031,23151,22681,45832,6536,31204,4630,3462,12764,5888,25753,490,,,,,,,,,,
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Berhometh am Pruth,Dorf,4.73,161,402,346,748,15,696,37,0,37,708,0,3,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Chliwestie,Dorf,7.23,295,634,596,1230,15,1191,24,0,27,1200,3,0,11,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 3) Darunter 11 Griechisch-unierte."
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Dawidestie,Dorf,9.12,239,498,486,984,0,941,43,0,43,941,0,0,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Duboutz,Dorf,7.0,251,536,544,1080,12,1038,29,1,29,1051,0,0,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Hawrylestie,Dorf,6.4,212,530,510,1040,11,984,45,0,53,987,0,0,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Iwankoutz,,20.26,431,979,966,1945,77,1702,156,10,70,1849,0,24,34,0,10,0,0,24,0,0,0,4) Darunter 34 Griechisch-unierte. 1) Evangelische. 5) Darunter 24 Polnisch.
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Iwankoutz,Iwankoutz,Dorf,,425,965,952,1917,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Jelinka, Pelepiwski; G.-o. Pf., Sch."
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Iwankoutz,Na Kussi,Mhof,,4,11,8,19,,,,,,,,,,,,,,,,,0,
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Iwankoutz,Stanka,Ried,,2,3,6,9,,,,,,,,,,,,,,,,,0,
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Jużynetz,Dorf,4.35,205,508,524,1032,3,948,81,0,81,951,0,0,3,0,0,0,0,0,0,0,0,G.-o. Exp. 6) Darunter 3 Griechisch-unierte.
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Kliwodyn,Dorf,10.49,401,797,787,1584,27,1442,115,0,115,1459,10,0,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Kotzman,,23.45,927,2247,2249,4496,789,3259,442,6,519,3729,5,240,216,20,0,0,0,233,0,0,0,7) Darunter 216 Griechisch-unierte und 20 Armenisch-unierte. 8) Darunter 233 Polnisch.
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Kotzman,Kotzman,Markt,,925,2238,2246,4484,,,,,,,,,,,,,,,,,0,"R.-k. Pf., g.-k. Pf., g.-o. Pf., 2 Sch. — P., Tel."
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Kotzman,Zaherby,Ried,,2,9,3,12,,,,,,,,,,,,,,,,,0,
+1890,24,11,Kotzman,Kotzman,Gemeinden,gemeinde,,Laszkówka,,13.62,361,855,863,1718,87,1526,105,0,109,1532,10,66,0,0,0,0,0,66,0,0,0,9) Darunter 66 Polnisch.
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Laszkówka,"Laszkówka, Alt-",Dorftheil,,40,98,102,200,,,,,,,,,,,,,,,,,0,
+1890,24,11,Kotzman,Kotzman,Gemeinden,ortschaft,Laszkówka,"Laszkówka, Neu-",Dorf,,321,757,761,1518,,,,,,,,,,,,,,,,,0,"G.-o. Pf.,* Sch.* [Laszkówka]*."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Lużan,Dorf,11.71,521,1221,1199,2420,120,2119,181,0,195,2159,0,59,0,0,0,0,0,56,0,0,0,"G.-o. Pf., Sch. — P., Tel., Esb. 1) Darunter 56 Polnisch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Malatynetz,Dorf,0.89,296,596,666,1262,13,1210,39,0,39,1217,0,6,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Nepołokoutz,Dorf,11.57,253,673,641,1314,58,770,463,23,493,788,0,22,22,0,23,0,0,22,0,0,0,"G.-o. Pf., Sch. — P., Tel., Esb. 2) Darunter 22 Griechisch-unierte. 3) Darunter 23 Evangelische. 4) Darunter 22 Polnisch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Oroszeny,,12.77,524,1211,1243,2454,56,2194,204,0,204,2225,1,24,15,0,0,0,0,23,0,0,0,5) Darunter 15 Griechisch-unierte. 6) Darunter 23 Polnisch.
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Oroszeny,Chasura,Mhof,,4,8,6,14,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Oroszeny,Oroszeny,Dorf,,520,1203,1237,2440,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Oszechlib,Dorf,7.28,382,865,860,1725,34,1589,102,0,103,1611,0,9,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Piedykoutz-Zoppeny,,10.27,240,574,577,1151,77,875,199,0,206,925,1,19,32,0,0,0,0,16,0,0,0,7) Darunter 32 Griechisch-unierte. 8) Darunter 16 Polnisch.
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Piedykoutz-Zoppeny,Izwory,Weiler,,13,33,24,57,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Piedykoutz-Zoppeny,Piedykoutz-Zoppeny,Dorf,,227,541,553,1094,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Rewakoutz,Dorf,4.78,184,383,391,774,21,699,54,0,55,712,0,7,9,0,0,0,0,0,0,0,0,9) Darunter 9 Griechisch-unierte.
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Stawczan,Dorf,15.31,561,1183,1223,2406,41,2132,221,12,233,2137,0,36,0,0,12,0,0,36,0,0,0,"Dorf mit E.-H. Carski; G.-o. Pf., Sch. — P. 10) Darunter 12 Evangelische. 11) Darunter 36 Polnisch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Suchowerchów,Dorf,9.63,411,869,880,1749,31,1623,95,0,96,1648,0,5,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Szipenitz,,15.06,625,1458,1440,2898,25,2750,123,0,137,2753,0,8,0,0,0,0,0,0,0,0,0,
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Szipenitz,Luh,Ried,,62,151,140,291,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Szipenitz,Szipenitz,Dorf,,563,1307,1300,2607,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Sziszkoutz,Dorf,9.06,340,753,722,1475,9,1390,76,0,76,1390,0,9,0,9,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 12) Darunter 9 Armenisch-unierte."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Walawa,Dorf,15.11,485,1087,1089,2176,95,1947,133,1,132,2021,0,22,21,0,0,0,0,22,0,0,0,"G.-o. Pf., Sch. 13) Darunter 21 Griechisch-unierte. 14) Darunter 22 Polnisch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Witelówka,Dorf,2.11,115,268,292,560,14,546,0,0,2,539,6,13,0,0,0,0,0,13,0,0,0,G.-o. Exp. 15) Darunter 13 Polnisch.
+1890,25,12,Kotzman,Kotzman,Gemeinden,gemeinde,,Zeleneu,,2.94,285,635,665,1300,10,1222,68,0,68,1225,7,0,0,0,0,0,0,0,0,0,0,
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Zeleneu,Plesznitza,Weiler,,72,167,208,375,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gemeinden,ortschaft,Zeleneu,Zeleneu,Dorf,,213,468,457,925,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,25,12,Kotzman,Kotzman,Gemeinden,sum_gemeinden,,Summe der Gemeinden,,,8705,19762,19759,39521,1640,34793,3035,53,3122,35757,43,572,,,,,,,,,,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Berhometh am Pruth,Gutsgebiet,1.82,9,36,27,63,9,11,43,0,44,19,0,0,4,0,0,0,0,0,0,0,0,16) Darunter 4 Griechisch-unierte.
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Chliwestie,Gutsgebiet,5.11,9,31,32,63,16,8,39,0,39,10,0,14,5,0,0,0,0,14,0,0,0,17) Darunter 5 Griechisch-unierte. 18) Darunter 14 Polnisch.
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Dawidestie,Gutsgebiet,0.41,1,1,1,2,0,0,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Duboutz,Gutsgebiet,4.78,21,52,47,99,22,35,37,5,39,49,0,11,0,0,5,0,0,11,0,0,0,19) Darunter 5 Evangelische. 20) Darunter 11 Polnisch.
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,ortschaft,Duboutz,Dubiwczuk,Ried,,4,8,8,16,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,ortschaft,Duboutz,Duboutz,,,15,40,36,76,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,ortschaft,Duboutz,Zarinky,Ried,,2,4,3,7,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Hawrylestie,Gutsgebiet,3.06,7,26,24,50,25,6,15,4,31,0,0,19,0,17,4,0,0,19,0,0,0,21) Darunter 17 Armenisch-unierte. 22) Darunter 4 Evangelische. 23) Darunter 19 Polnisch.
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Jużynetz,Gutsgebiet,3.95,5,17,18,35,0,4,31,0,31,4,0,0,0,0,0,0,0,0,0,0,0,mit E.-H. Grafiwka.
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Kliwodyn,Gutsgebiet,0.54,1,7,4,11,0,0,11,0,11,0,0,0,0,0,0,0,0,0,0,0,0,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Kotzman,Gutsgebiet,16.81,27,113,93,206,100,63,41,2,56,100,0,50,38,7,0,0,0,50,0,0,0,"24) Darunter 38 Griechisch-unierte, 7 Armenisch-unierte. 25) Darunter 50 Polnisch."
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,ortschaft,Kotzman,Kotzman,,,24,94,79,173,,,,,,,,,,,,,,,,,0,
+1890,25,12,Kotzman,Kotzman,Gutsgebiete,ortschaft,Kotzman,Zaherby,Ried,,3,19,14,33,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Laszkówka,Gutsgebiet,0.98,5,17,13,30,0,6,24,0,23,6,0,1,0,0,0,0,0,0,0,0,0,mit E.-H. Szkabora.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Lużan,Gutsgebiet,6.65,15,46,39,85,1,13,66,5,72,12,0,1,0,0,5,0,0,0,0,0,0,1) Darunter 5 Evangelische.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Malatynetz,Gutsgebiet,5.52,7,12,20,32,14,5,8,5,20,4,0,8,4,0,5,0,0,8,0,0,0,2) Darunter 4 Griechisch-unierte. 3) Darunter 5 Evangelische. 4) Darunter 8 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Oroszeny,Gutsgebiet,13.64,20,56,64,120,27,54,38,1,38,61,0,21,5,0,0,0,0,21,0,0,0,5) Darunter 5 Griechisch-unierte. 6) Darunter 21 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,ortschaft,Oroszeny,Chasura,Mhof,,3,4,7,11,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,ortschaft,Oroszeny,Oroszeny,,,17,52,57,109,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Oszechlib,Gutsgebiet,4.87,7,26,25,51,35,3,13,0,13,8,0,30,7,7,0,0,0,30,0,0,0,"7) Darunter 7 Griechisch-unierte, 7 Armenisch-unierte. 8) Darunter 30 Polnisch."
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Piedykoutz-Zoppeny,Gutsgebiet,2.41,6,29,18,47,10,7,30,0,30,14,0,3,6,0,0,0,0,0,0,0,0,9) Darunter 6 Griechisch-unierte.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Rewakoutz,Gutsgebiet,2.54,3,10,7,17,6,1,10,0,15,2,0,0,0,0,0,0,0,0,0,0,0,
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Stawczan,Gutsgebiet,8.27,4,9,11,20,8,1,10,1,11,1,0,8,0,0,0,0,0,8,0,0,0,mit E.-H. Carski. 10) Darunter 8 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Suchowerchów,Gutsgebiet,2.87,3,10,7,17,7,4,6,0,6,5,0,6,0,0,0,0,0,6,0,0,0,11) Darunter 6 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Szipenitz,Gutsgebiet,7.02,21,39,43,82,19,16,47,0,47,17,2,16,0,7,0,0,0,16,0,0,0,12) Darunter 7 Armenisch-unierte. 13) Darunter 16 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Sziszkoutz,Gutsgebiet,4.85,4,14,12,26,17,4,5,0,5,15,0,6,12,0,0,0,0,6,0,0,0,14) Darunter 12 Griechisch-unierte. 15) Darunter 6 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Walawa,Gutsgebiet,6.61,8,9,7,16,10,6,0,0,0,8,0,8,0,5,0,0,0,8,0,0,0,16) Darunter 5 Armenisch-unierte. 17) Darunter 8 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Witelówka,Gutsgebiet,2.28,9,34,36,70,33,17,20,0,20,21,0,29,6,0,0,0,0,29,0,0,0,18) Darunter 6 Griechisch-unierte. 19) Darunter 29 Polnisch.
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,gutsgebiet,,Zeleneu,Gutsgebiet,2.03,6,12,10,22,6,7,9,0,9,6,5,2,0,0,0,0,0,0,0,0,0,
+1890,26,13,Kotzman,Kotzman,Gutsgebiete,sum_gutsgebiete,,Summe der Gutsgebiete,,,198,606,558,1164,365,271,505,23,562,362,7,233,,,,,,,,,,
+1890,26,13,Kotzman,Kotzman,,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Kotzman,,,8903,20368,20317,40685,2005,35064,3540,76,3684,36119,50,805,,,,,,,,,,
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Babin,,9.01,299,695,638,1333,10,1257,66,0,67,1260,0,6,0,0,0,0,0,0,0,0,0,
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Babin,Babin,Dorf,,284,657,597,1254,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Babin,Wymusziw,Weiler,,15,38,41,79,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Bojanczuk,Dorf,2.91,319,657,735,1392,25,1263,104,0,101,1280,0,1,22,0,0,0,0,0,0,0,0,"Dorf mit E.-H. Komasziwka, Serbul Bahna; G.-o. Pf., Sch. 20) Darunter 22 Griechisch-unierte."
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Boroutz,Dorf,14.23,515,1036,1033,2069,12,1962,95,0,98,1963,3,5,0,0,0,0,0,0,0,0,0,"Dorf mit E.-H. Marianka; G.-o. Pf., Sch."
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Brodok,,10.98,377,792,752,1544,12,1502,30,0,30,1510,4,0,0,0,0,0,0,0,0,0,0,
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Brodok,Brodok,Dorf,,372,786,744,1530,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Brodok,Kuzia,Weiler,,5,6,8,14,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Czarny potok,Dorf,9.04,299,679,644,1323,3,1221,99,0,99,1224,0,0,3,0,0,0,0,0,0,0,0,"Dorf mit E.-H. Na horb; G.-o. Pf., Sch. 21) Darunter 3 Griechisch-unierte."
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Czinkeu,,8.74,355,719,719,1438,30,1362,46,0,46,1378,4,10,18,0,0,0,0,10,0,0,0,22) Darunter 18 Griechisch-unierte. 23) Darunter 10 Polnisch.
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Czinkeu,Czinkeu,Dorf,,345,699,701,1400,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Czinkeu,Hordyszczyn,Ried,,2,2,2,4,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Zastawna,Gemeinden,ortschaft,Czinkeu,Na hajarnyneć,Ried,,8,18,16,34,,,,,,,,,,,,,,,,,0,
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Doroszoutz,Dorf,14.41,497,1127,1084,2211,46,2030,135,0,130,2066,0,10,35,0,0,0,0,10,0,0,0,"Dorf mit E.-H. Horodywszczyn; G.-o. Pf., Sch. 24) Darunter 35 Griechisch-unierte. 25) Darunter 10 Polnisch."
+1890,26,13,Kotzman,Zastawna,Gemeinden,gemeinde,,Horoszoutz,Dorf,9.45,369,813,829,1642,32,1550,60,0,60,1575,0,7,32,0,0,0,0,0,0,0,0,"Dorf mit E.-H. Berdo; G.-o. Pf., Sch. 26) Darunter 32 Griechisch-unierte."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Jurkoutz,Dorf,9.26,403,867,867,1734,54,1616,64,0,64,1645,2,19,25,0,0,0,0,19,0,0,0,"G.-o. Pf., Sch. 1) Darunter 25 Griechisch-unierte. 2) Darunter 19 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Kadobestie,,14.65,551,1320,1301,2621,124,2234,262,1,269,2318,0,34,68,0,0,0,0,34,0,0,0,3) Darunter 68 Griechisch-unierte. 4) Darunter 34 Polnisch.
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Kadobestie,Josefówka,Ried,,7,34,34,68,,,,,,,,,,,,,,,,,0,
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Kadobestie,Kadobestie,Dorf,,544,1286,1267,2553,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Szczerbaniwka, Wid Kadobestie do Hostyńcia; G.-o. Pf., Sch. — P."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Kisseleu,,11.29,549,1066,1051,2117,0,2003,114,0,114,2003,0,0,0,0,0,0,0,0,0,0,0,
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Kisseleu,Dowhyj kineć,Ried,,4,8,8,16,,,,,,,,,,,,,,,,,0,
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Kisseleu,Kisseleu,Dorf,,545,1058,1043,2101,,,,,,,,,,,,,,,,,0,G.-o. Pf.
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Kryszczatek,Dorf,4.87,191,511,488,999,20,842,137,0,141,851,0,7,0,0,0,0,0,0,0,0,0,G.-o. Pf.
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Kuczurmik,Dorf,15.55,518,1181,1145,2326,70,2143,113,0,114,2182,0,30,18,0,0,0,0,30,0,0,0,"G.-o. Pf., Sch. — P. 5) Darunter 18 Griechisch-unierte. 6) Darunter 30 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Kuleutz,Dorf,4.83,179,360,367,727,8,709,10,0,10,717,0,0,7,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 7) Darunter 7 Griechisch-unierte."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Luka,Dorf,6.76,127,293,299,592,29,554,9,0,8,572,4,7,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Mitkeu,Dorf,4.65,214,446,471,917,7,855,55,0,55,855,0,7,0,0,0,0,0,0,0,0,0,Sch.
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Mossorówka,Dorf,3.67,153,337,320,657,18,591,48,0,48,609,0,0,0,0,0,0,0,0,0,0,0,"G.-o. Exp., Sch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Okna,Dorf,12.01,413,939,924,1863,89,1580,194,0,191,1649,1,19,69,0,0,0,0,19,0,0,0,"G.-o. Pf., Sch. — P. 8) Darunter 69 Griechisch-unierte. 9) Darunter 19 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Onuth,,7.35,213,502,462,964,12,859,93,0,93,868,1,2,0,0,0,0,0,0,0,0,0,
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Onuth,Fustejka,Ried,,2,5,3,8,,,,,,,,,,,,,,,,,0,
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Onuth,Onuth,Dorf,,211,497,459,956,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Pohorloutz,Dorf,9.6,424,916,943,1859,614,1156,89,0,91,1751,0,17,527,0,0,0,0,17,0,0,0,"G.-k. Pf., g.-o. Pf., Sch. 10) Darunter 527 Griechisch-unierte. 11) Darunter 17 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Prelipcze,Dorf,7.0,185,433,423,856,56,775,25,0,25,801,3,27,27,0,0,0,0,27,0,0,0,"G.-o. Pf., Sch. 12) Darunter 27 Griechisch-unierte. 13) Darunter 27 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Repużynetz,Dorf,10.28,318,764,725,1489,51,1411,27,0,38,1432,3,16,25,0,0,0,0,16,0,0,0,"G.-o. Pf., Sch. 14) Darunter 25 Griechisch-unierte. 15) Darunter 16 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Samuszyn,Dorf,4.65,212,467,411,878,9,804,65,0,67,810,0,1,8,0,0,0,0,0,0,0,0,Dorf mit E.-H. Kadub; Sch. 16) Darunter 8 Griechisch-unierte.
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Toutry,Dorf,10.41,491,1028,1084,2112,8,2018,86,0,86,2023,0,3,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Wassileu,Dorf,7.99,327,769,776,1545,30,1223,292,0,305,1231,4,5,13,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. 17) Darunter 13 Griechisch-unierte."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Werboutz,Dorf,7.06,196,447,444,891,12,837,42,0,42,849,0,0,0,0,0,0,0,0,0,0,0,"Dorf mit E.-H. Leglia; G.-o. Pf., Sch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Werenczanka,,27.28,728,1624,1693,3317,206,2804,307,0,318,2900,0,99,101,11,0,0,0,99,0,0,0,18) Darunter 101 Griechisch- und 11 Armenisch-unierte. 19) Darunter 99 Polnisch.
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Werenczanka,Jeszaniwka,Weiler,,8,29,23,52,,,,,,,,,,,,,,,,,0,
+1890,27,14,Kotzman,Zastawna,Gemeinden,ortschaft,Werenczanka,Werenczanka,Dorf,,720,1595,1670,3265,,,,,,,,,,,,,,,,,0,"Dorf mit E.-H. Za Bulbonów; G.-o. Pf., Sch. — P."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Zastawna,Markt,19.15,800,1995,1944,3939,623,2845,468,3,487,3137,1,256,258,0,0,0,0,252,0,0,0,"R.-k. Pf., g.-k. Loc., g.-o. Pf., Sch. — P., Tel. 20) Darunter 258 Griechisch-unierte. 21) Darunter 252 Polnisch."
+1890,27,14,Kotzman,Zastawna,Gemeinden,gemeinde,,Zwiniacze,,6.03,191,561,556,1117,70,760,287,0,302,778,0,37,19,0,0,0,0,36,0,0,0,22) Darunter 19 Griechisch-unierte. 23) Darunter 36 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gemeinden,ortschaft,Zwiniacze,Kostryżiwka,Weiler,,63,158,154,312,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gemeinden,ortschaft,Zwiniacze,Zwiniacze,Dorf,,128,403,402,805,,,,,,,,,,,,,,,,,0,"G.-o. Pf., Sch."
+1890,28,15,Kotzman,Zastawna,Gemeinden,sum_gemeinden,,Summa der Gemeinden,,,10413,23344,23128,46472,2280,40766,3422,4,3499,42237,30,625,,,,,,,,,,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Babin,Gutsgebiet,12.44,67,119,126,245,50,37,158,0,161,48,1,35,24,9,0,0,0,35,0,0,0,1) Darunter 24 Griechisch- und 9 Armenisch-unierte. 2) Darunter 35 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Babin,Babin,,,61,107,110,217,,,,,,,,,,,,,,,,,0,"mit E.-H. Dawidowicz, Semeka, Ududowicz."
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Babin,Rudka,Mhof,,2,6,7,13,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Babin,Stefaniwka,Ried,,2,5,6,11,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Babin,Wymusziw,Weiler,,2,1,3,4,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Bojanczuk,Gutsgebiet,8.65,20,83,86,169,131,15,23,0,23,137,0,9,107,0,0,0,0,0,0,0,0,3) Darunter 107 Griechisch-unierte.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Bojanczuk,Bojanczuk,,,6,18,20,38,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Bojanczuk,Komasziwka,Weiler,,14,65,66,131,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Boroutz,Gutsgebiet,6.96,6,12,15,27,14,13,0,0,0,19,3,5,10,0,0,0,0,0,0,0,0,4) Darunter 10 Griechisch-unierte.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Boroutz,Boroutz,,,4,4,12,16,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Boroutz,Marianka,Ried,,2,8,3,11,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Brodok,Gutsgebiet,0.02,1,2,7,9,0,0,9,0,9,0,0,0,0,0,0,0,0,0,0,0,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Czarny potok,Gutsgebiet,2.62,5,16,16,32,11,1,20,0,20,2,0,10,0,0,0,0,0,10,0,0,0,5) Darunter 10 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Czinkeu,Gutsgebiet,10.63,29,66,73,139,32,35,72,0,72,49,0,18,0,0,0,0,0,18,0,0,0,6) Darunter 18 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Doroszoutz,Gutsgebiet,7.5,14,28,34,62,21,8,33,0,34,13,0,15,0,0,0,0,0,15,0,0,0,7) Darunter 15 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Doroszoutz,Doroszoutz,,,4,8,12,20,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Doroszoutz,Horodywszczyn,Weiler,,7,14,15,29,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Doroszoutz,Odaja,Ried,,3,6,7,13,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Horoszoutz,Gutsgebiet,10.64,23,51,50,101,38,50,13,0,7,80,0,14,0,0,0,0,0,0,0,0,0,mit E.-H. Berdo.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Jurkoutz,Gutsgebiet,10.99,18,69,82,151,55,42,54,0,58,80,0,13,25,0,0,0,0,13,0,0,0,8) Darunter 25 Griechisch-unierte. 9) Darunter 13 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Jurkoutz,Jurkoutz,,,13,26,39,65,,,,,,,,,,,,,,,,,0,"mit E.-H. Tatarka, Turliw."
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Jurkoutz,Staryj Filwarok,Ried,,5,43,43,86,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Kadobestie,Gutsgebiet,12.06,18,38,42,80,21,22,37,0,35,29,0,13,10,0,0,0,0,13,0,0,0,10) Darunter 10 Griechisch-unierte. 11) Darunter 13 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Kisseleu,Gutsgebiet,11.88,23,64,79,143,60,28,55,0,55,75,0,13,47,0,0,0,0,13,0,0,0,"mit E.-H. Czecha, Haydeyka, Metnycia. 12) Darunter 47 Griechisch-unierte. 13) Darunter 13 Polnisch."
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Kryszczatek,Gutsgebiet,4.13,13,50,54,104,4,10,90,0,101,3,0,0,0,0,0,0,0,0,0,0,0,"mit E.-H. Na Hajnici, Na Kapireka."
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Kuczurmik,Gutsgebiet,6.9,24,69,62,131,53,76,0,2,4,78,0,49,0,0,0,0,0,49,0,0,0,14) Darunter 49 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Kuleutz,Gutsgebiet,2.5,9,26,21,47,30,8,9,0,9,21,0,17,0,0,0,0,0,17,0,0,0,15) Darunter 17 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Luka,Gutsgebiet,3.71,9,23,26,49,14,20,15,0,15,26,6,2,12,0,0,0,0,0,0,0,0,"mit E.-H. Carynka, Luch, Slimuziwka, Slimuziwka na hori. 16) Darunter 12 Griechisch-unierte."
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Mitkeu,Gutsgebiet,1.75,5,11,9,20,16,0,4,0,4,3,0,13,0,0,0,0,0,13,0,0,0,17) Darunter 13 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Mossorówka,Gutsgebiet,3.71,10,20,23,43,13,8,22,0,23,17,0,3,11,0,0,0,0,0,0,0,0,18) Darunter 11 Griechisch-unierte.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Okna,Gutsgebiet,3.77,12,39,35,74,49,3,22,0,28,13,0,33,14,0,0,0,0,33,0,0,0,19) Darunter 14 Griechisch-unierte. 20) Darunter 33 Polnisch.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Onuth,Gutsgebiet,2.73,8,37,43,80,18,15,47,0,47,33,0,0,18,0,0,0,0,0,0,0,0,21) Darunter 18 Griechisch-unierte.
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Onuth,Manasterka,Ried,,5,15,24,39,,,,,,,,,,,,,,,,,0,
+1890,28,15,Kotzman,Zastawna,Gutsgebiete,ortschaft,Onuth,Onuth,,,3,22,19,41,,,,,,,,,,,,,,,,,0,"mit E.-H. Czownyk, Dybyna."
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Pohorloutz,Gutsgebiet,5.7,24,74,82,156,100,24,32,0,33,87,0,36,38,7,0,0,0,36,0,0,0,1) Darunter 38 Griechisch-unierte und 7 Armenisch-unierte. 2) Darunter 36 Polnisch.
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Prelipcze,Gutsgebiet,5.31,15,31,41,72,45,15,12,0,15,44,0,13,18,0,0,0,0,13,0,0,0,"mit E.-H. Luh, Lukasiwka, Slimuziwka, Wymohiw. 3) Darunter 18 Griechisch-unierte. 4) Darunter 13 Polnisch."
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Repużynetz,Gutsgebiet,12.9,20,64,60,124,61,49,14,0,17,77,0,30,26,0,0,0,0,30,0,0,0,5) Darunter 26 Griechisch-unierte. 6) Darunter 30 Polnisch.
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Samuszyn,Gutsgebiet,3.24,5,11,5,16,5,0,11,0,11,5,0,0,0,0,0,0,0,0,0,0,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Toutry,Gutsgebiet,3.96,9,22,23,45,25,5,15,0,16,19,0,10,10,0,0,0,0,10,0,0,0,7) Darunter 10 Griechisch-unierte. 8) Darunter 10 Polnisch.
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Wassileu,Gutsgebiet,5.63,29,84,79,163,35,64,64,0,66,64,3,30,10,0,0,0,0,30,0,0,0,9) Darunter 10 Griechisch-unierte. 10) Darunter 30 Polnisch.
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Werboutz,Gutsgebiet,5.68,12,38,47,85,16,32,37,0,37,39,0,9,0,0,0,0,0,0,0,0,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,ortschaft,Werboutz,Bakalówka,,,4,12,18,30,,,,,,,,,,,,,,,,,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,ortschaft,Werboutz,Persolówka,,,5,18,17,35,,,,,,,,,,,,,,,,,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,ortschaft,Werboutz,Taborówka,,,3,8,12,20,,,,,,,,,,,,,,,,,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Werenczanka,Gutsgebiet,13.22,24,81,69,150,46,65,39,0,39,88,0,23,29,0,0,0,0,22,0,0,0,11) Darunter 29 Griechisch-unierte. 12) Darunter 22 Polnisch.
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,ortschaft,Werenczanka,Jeszaniwka,E.-H.,,2,8,4,12,,,,,,,,,,,,,,,,,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,ortschaft,Werenczanka,Werenczanka,,,22,73,65,138,,,,,,,,,,,,,,,,,0,
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Zastawna,Gutsgebiet,18.42,54,124,139,263,158,41,63,1,60,94,0,107,52,11,0,0,0,107,0,0,0,"mit E.-H. Persoliwka, Równina, Sapigora, Serednyj tik. 13) Darunter 52 Griechisch-unierte und 11 Armenisch-unierte. 14) Darunter 107 Polnisch."
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,gutsgebiet,,Zwiniacze,Gutsgebiet,3.25,14,57,48,105,50,13,42,0,42,39,0,24,38,0,0,0,0,24,0,0,0,15) Darunter 38 Griechisch-unierte. 16) Darunter 24 Polnisch.
+1890,29,16,Kotzman,Zastawna,Gutsgebiete,sum_gutsgebiete,,Summe der Gutsgebiete,,,520,1409,1476,2885,1171,699,1012,3,1041,1282,13,544,,,,,,,,,,
+1890,29,16,Kotzman,Zastawna,,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Zastawna,,,10933,24753,24604,49357,3451,41465,4434,7,4540,43519,43,1169,,,,,,,,,,
+1890,29,16,Kotzman,,,sum_district,,Summe der Bezirks-Hauptmannschaft Kotzman,,,19836,45121,44921,90042,5456,76529,7974,83,8224,79638,93,1974,,,,,,,,,,
+1890,29,16,Radautz,Radautz,ortsgemeinden,gemeinde,,Andrasfalva,,21.32,488,1011,1029,2040,1549,24,73,394,238,35,18,1737,15,0,392,0,0,25,1712,0,0,17) Darunter 15 Griechisch-unierte. - 18) Darunter 392 Evangelische. - 19) Darunter 25 Polnisch und 1712 Magyarisch.
+1890,29,16,Radautz,Radautz,ortsgemeinden,ortschaft,Andrasfalva,"Andrasfalva, Dorf mit E.-H. Kut",Dorf,,486,1004,1021,2025,,,,,,,,,,,,,,,,,,1894 printing typo: zusammen printed as 25 instead of 2025 (1004 + 1021 = 2025; 2025 + 15 = 2040)
+1890,29,16,Radautz,Radautz,ortsgemeinden,ortschaft,Andrasfalva,Dornestie,Mhof,,2,7,8,15,,,,,,,,,,,,,,,,,,
+1890,29,16,Radautz,Radautz,ortsgemeinden,gemeinde,,"Badeutz, Deutsch-",Dorf,9.82,61,157,170,327,13,5,14,295,322,0,5,0,0,0,295,0,0,0,0,0,0,"shared area *: * Die Gemeinden Badeutz, Deutsch- und Badeutz, Romanisch- haben zusammen 9.82 km². 20) Darunter 295 Evangelische."
+1890,29,16,Radautz,Radautz,ortsgemeinden,gemeinde,,"Badeutz, Romanisch-",Dorf,9.82,188,409,482,891,9,868,14,0,20,3,868,0,0,0,0,0,0,0,0,0,0,"shared area *: * Die Gemeinden Badeutz, Deutsch- und Badeutz, Romanisch- haben zusammen 9.82 km²."
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Bilka,Dorf,29.9,664,1396,1388,2784,36,2699,26,23,62,0,2720,2,0,0,23,0,0,0,0,0,0,"Dorf mit E.-H. La Druk, Vuleva. 1) Darunter 23 Evangelische."
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Burla,Dorf,16.29,372,842,799,1641,0,1609,32,0,32,159,1450,0,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Fratautz, Alt-, Deutsch-",Dorf,27.38,223,665,608,1273,151,41,83,998,1229,0,36,8,0,0,983,0,0,0,0,0,0,"shared area *: * Die Gemeinden Fratautz, Alt-, Deutsch- und Fratautz, Alt-, Romanisch- haben zusammen 27.38 km². 2) Darunter 983 Evangelische."
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Fratautz, Alt-, Romanisch-",Dorf,27.38,718,1666,1650,3316,261,2806,125,124,206,0,3012,97,18,0,124,0,0,0,97,0,0,"shared area *: * Die Gemeinden Fratautz, Alt-, Deutsch- und Fratautz, Alt-, Romanisch- haben zusammen 27.38 km². Printed header: 'Fratantz, Alt-, Romanisch'. 3) Darunter 18 Griechisch-unierte. - 4) Darunter 124 Evangelische. - 5) Darunter 97 Magyarisch."
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Fratautz, Neu-",,56.82,839,1782,1700,3482,288,2935,147,112,446,76,2888,63,44,0,109,0,0,56,0,0,0,"shared area *: ** Die Gemeinden Fratautz, Neu- und Kostischa haben zusammen 56.82 km². 6) Darunter 44 Griechisch-unierte - 7) Darunter 109 Evangelische. - 8) Darunter 56 Polnisch."
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Fratautz, Neu-","Fratautz, Neu-, Dorf mit E.-H. Besnia (2), Jakobasi, Kuila, Piatrosa",Dorf,,813,1725,1659,3384,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Fratautz, Neu-",Hulpare,Einsch.,,3,6,4,10,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Fratautz, Neu-",Kimpumare,Einsch.,,3,3,2,5,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Fratautz, Neu-",Ruda,Dorftheil,,14,44,34,78,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Fratautz, Neu-",Ternawka,Einsch.,,3,1,0,1,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Fratautz, Neu-",Undipopie,Einsch.,,3,3,1,4,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Fürstenthal,Dorf,5.75,170,491,491,982,941,2,39,0,979,0,2,0,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Galanestie,Dorf,17.72,147,333,294,627,17,585,18,7,36,0,591,0,0,0,0,0,0,0,0,0,0,Dorf mit E.-H. Mesteczyn. shared area *: *** Die Gemeinden Galanestie und Woitinell haben zusammen 17.72 km².
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Horodnik, Ober-",Dorf,31.0,627,1271,1321,2592,69,2497,22,4,89,0,2497,6,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Horodnik, Unter-",Dorf,19.8,446,1056,1044,2100,12,2084,4,0,16,0,2084,0,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Karlsberg,Dorf,8.25,197,471,471,942,882,0,59,1,922,0,0,2,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Kostischa,Dorf,56.82,269,563,586,1149,37,1091,20,1,35,20,1094,0,26,0,0,0,0,0,0,0,0,"shared area *: ** Die Gemeinden Fratautz, Neu- und Kostischa haben zusammen 56.82 km². 9) Darunter 26 Griechisch-unierte."
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Mardzina,Dorf,36.82,742,1559,1644,3203,156,2973,71,3,215,0,2979,9,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Milleschoutz, Ober-",Dorf,20.7,620,1268,1296,2564,42,2270,52,200,290,1697,566,10,0,0,200,0,0,0,0,0,0,10) Darunter 200 Evangelische.
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Putna,Dorf,116.06,300,671,688,1359,235,1050,71,3,292,1,1059,0,0,0,0,0,0,0,0,0,0,
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,Radautz,,27.63,1995,6441,6454,12895,4712,3516,4235,432,8530,443,3203,536,420,10,342,0,0,478,17,0,223,223 Mil. (in Radautz Stadt). 11) Darunter 420 Griechisch-unierte und 10 Armenisch-unierte. - 12) Darunter 342 Evangelische. - 13) Darunter 478 Polnisch und 17 Magyarisch.
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,Radautz,La Hally,Einsch.,,9,26,26,52,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,Radautz,Plop,Mühlen,,4,17,18,35,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,Radautz,Radautz,Stadt,,1982,6398,6410,12808,,,,,,,,,,,,,,,,,,223 Mil.
+1890,30,17,Radautz,Radautz,ortsgemeinden,gemeinde,,"Satulmare, Deutsch-",,18.0,194,555,530,1085,346,24,9,706,1056,0,21,8,0,0,706,0,0,0,0,0,0,"shared area *: † Die Gemeinden Satulmare, Deutsch- und Satulmare, Romanisch- haben zusammen 18.00 km². 14) Darunter 706 Evangelische."
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Satulmare, Deutsch-",Perdelli,Dorftheil,,9,26,26,52,,,,,,,,,,,,,,,,,,
+1890,30,17,Radautz,Radautz,ortsgemeinden,ortschaft,"Satulmare, Deutsch-","Satulmare, Deutsch-",Dorf,,185,529,504,1033,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,gemeinde,,"Satulmare, Romanisch-",,18.0,283,579,659,1238,26,1170,35,7,61,0,1165,12,0,0,0,0,0,0,12,0,0,"shared area *: * Die Gemeinden Satulmare, Deutsch- und Satulmare, Romanisch- haben zusammen 18.00 km². 1) Darunter 12 Magyarisch."
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,"Satulmare, Romanisch-",Perdelli,Dorftheil,,8,24,19,43,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,"Satulmare, Romanisch-","Satulmare, Romanisch-",Dorf,,275,555,640,1195,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,gemeinde,,Suczawitza,Dorf,13.88,200,538,561,1099,16,1012,62,9,85,0,1012,2,0,0,0,0,0,0,0,0,0,
+1890,31,18,Radautz,Radautz,ortsgemeinden,gemeinde,,"Wików, Ober-",,63.62,1198,3036,2903,5939,211,5404,309,15,280,2,5631,20,0,0,15,0,0,20,0,0,54,"54 Mil. (in Wików, Ober- Dorf). 2) Darunter 15 Evangelische. - 3) Darunter 20 Polnisch."
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,"Wików, Ober-",Laura,Dorftheil,,23,65,53,118,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,"Wików, Ober-",Peste apa,Dorftheil,,53,155,155,310,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,"Wików, Ober-",Podirei,Weiler,,5,16,8,24,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,"Wików, Ober-","Wików, Ober-",Dorf,,1117,2800,2687,5487,,,,,,,,,,,,,,,,,,54 Mil.
+1890,31,18,Radautz,Radautz,ortsgemeinden,gemeinde,,"Wików, Unter-",Dorf,32.74,598,1384,1459,2843,101,2565,107,70,245,0,2578,20,0,0,70,0,0,20,0,0,0,4) Darunter 70 Evangelische. - 5) Darunter 20 Polnisch.
+1890,31,18,Radautz,Radautz,ortsgemeinden,gemeinde,,Woitinell,Dorf,17.72,238,572,536,1108,11,1090,7,0,18,0,1083,7,0,0,0,0,0,0,0,0,0,shared area *: ** Die Gemeinden Galanestie und Woitinell haben zusammen 17.72 km.
+1890,31,18,Radautz,Radautz,ortsgemeinden,gemeinde,,Wollowetz,,21.35,552,1249,1234,2483,47,2382,50,4,95,4,2378,6,0,0,0,0,0,0,0,0,0,
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,Wollowetz,Vadul vladichia,Gestütshof,,2,4,6,10,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,ortsgemeinden,ortschaft,Wollowetz,Wollowetz,Dorf,,550,1245,1228,2473,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,summary,sum_gemeinden,,Summe der Gemeinden,,,12329,29965,29997,59962,10168,40702,5684,3408,15799,2440,38940,2545,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,gutsgebiet,,Hardeggthal,,87.12,47,375,121,496,260,150,18,68,248,56,127,57,43,0,68,0,0,51,0,0,110,110 Mil. 6) Darunter 43 Griechisch-unierte. - 7) Darunter 68 Evangelische. - 8) Darunter 51 Polnisch.
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Andrasfalva mit E.-H. Saha,,,1,2,2,4,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Badeutz, Deutsch-",,,1,2,3,5,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Bilka,,,1,2,1,3,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Burla,Gestütshof,,1,10,1,11,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Fratautz, Alt- mit E.-H. Ogor domnesc",,,4,44,15,59,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Fratautz, Neu- mit E.-H. Okruch",,,5,26,8,34,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Galanestie mit Gestütshof Mesteceni,,,2,13,2,15,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Horodnik, Ober- mit Gestütshöfen Prädit, Alt- und Hardeggthal (2)",,,6,41,9,50,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Horodnik, Unter- mit Gestütshof Prädit, Neu- und E.-H. Prädit, Mittel- (4), Tokuritura, Toplitza",,,8,64,21,85,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Kostischa,,,8,83,27,110,,,,,,,,,,,,,,,,,,"3rd-level breakdown: Horaica (Gestütshof) (1 H., 10 M., 2 F., 12 Zus.); Mitoka (Gestütshof) (7 H., 73 M., 25 F., 98 Zus.)"
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Milleschoutz,Gestütshof,,3,19,13,32,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Satulmare, Rumänisch-",,,1,2,2,4,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,"Woitinell mit E.-H. Kriwetz, Pietrosa",,,2,21,3,24,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,ortschaft,Hardeggthal,Wollowetz mit Gestütshof Vadul vladichia,,,4,46,14,60,,,,,,,,,,,,,,,,,,
+1890,31,18,Radautz,Radautz,gutsgebiete,gutsgebiet,,Mardzina,,95.04,34,166,99,265,102,91,71,1,106,24,49,23,0,0,0,0,0,17,0,0,0,9) Darunter 17 Polnisch.
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,Mardzina,Fürstenthal mit E.-H. Glashütte (3),,,13,44,52,96,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,Mardzina,Mardzina,,,15,73,23,96,,,,,,,,,,,,,,,,,,"3rd-level breakdown: Arschitza (Mhof) (2 H., 12 M., 17 F., 29 Zus.); Mardzina mit E.-H. Schoarek (13 H., 61 M., 6 F., 67 Zus.)"
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,Mardzina,Suczawitza,Kloster,,6,49,24,73,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Radautz,gutsgebiete,gutsgebiet,,"Wików, Ober-",,50.37,33,198,65,263,96,137,9,21,90,17,52,36,15,0,21,0,0,29,0,0,0,1894 printing typo: männlich printed as 188 instead of 198 (children sum = 198; 198 + 65 = 263; Gutsgebiete sum = 375 + 166 + 198 = 739). 1) Darunter 15 Griechisch-unierte. - 2) Darunter 21 Evangelische. - 3) Darunter 29 Polnisch.
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,"Wików, Ober-",Bilka,,,2,3,4,7,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,"Wików, Ober-",Karlsberg,,,2,5,5,10,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,"Wików, Ober-",Putna,Kloster,,12,89,17,106,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,"Wików, Ober-","Wików, Ober-",,,12,87,30,117,,,,,,,,,,,,,,,,,,"3rd-level breakdown: Bivolarie (Gestütshof) (4 H., 72 M., 14 F., 86 Zus.); Wików, Ober- mit E.-H. Guraplai, Sakatura, Schwerecha (8 H., 15 M., 16 F., 31 Zus.)"
+1890,32,19,Radautz,Radautz,gutsgebiete,ortschaft,"Wików, Ober-","Wików, Unter- mit E.-H. Slatina",,,5,14,9,23,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Radautz,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,114,739,285,1024,458,378,98,90,444,97,228,116,,,,,,,,,,
+1890,32,19,Radautz,Radautz,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Radautz,,,12443,30704,30282,60986,10626,41080,5782,3498,16243,2537,39168,2661,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,gemeinde,,Seletin,,111.7,703,1955,1760,3715,568,2623,476,48,603,2813,65,59,369,0,44,0,0,41,0,0,0,4) Darunter 369 Griechisch-unierte. - 5) Darunter 44 Evangelische. - 6) Darunter 41 Polnisch.
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Brodina,Weiler,,17,36,38,74,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Ehrestie,Weiler,,21,62,69,131,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Falkeu,Weiler,,4,21,21,42,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Frasin,Weiler,,10,27,25,52,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Fuszcze,Weiler,,6,13,12,25,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Heppa,Weiler,,6,17,13,30,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Konunski,Weiler,,4,18,11,29,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Kostelewa Wipczyna,Weiler,,12,33,31,64,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Krasnedil,Weiler,,20,49,46,95,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Lupczin,Weiler,,78,167,192,359,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Magura,Weiler,,39,98,93,191,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Paltin,Einsch.,,3,10,4,14,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,"Ploska, Cameral-",Dorftheil,,59,125,124,249,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Ropoczel,Dorftheil,,37,98,97,195,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Ruska,Dorftheil,,44,94,100,194,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Sadeu,Dorftheil,,124,363,305,668,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Salasze,Weiler,,3,7,7,14,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,"Seletin, Dorf mit E.-H. Merlowa, Nesipitul, Ruska Ulma",Dorf,,136,451,386,837,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Şipitul,Weiler,,20,131,53,184,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Seletin,Ulma,Dorftheil,,60,135,133,268,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,gemeinde,,Straża,Dorf,26.42,544,1505,1391,2896,110,2619,145,22,250,7,2613,12,0,0,22,0,0,12,0,0,0,Dorf mit E.-H. Am Falkenbache. 7) Darunter 22 Evangelische. - 8) Darunter 12 Polnisch.
+1890,32,19,Radautz,Seletin,ortsgemeinden,gemeinde,,Szypot,,263.29,741,1278,1277,2555,51,2266,232,6,275,2257,10,4,17,0,0,0,0,0,0,0,0,9) Darunter 17 Griechisch-unierte.
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Brodina,Weiler,,41,75,82,157,,,,,,,,,,,,,,,,,,
+1890,32,19,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Brodina Buk,Einsch.,,3,2,2,4,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Hreben,Weiler,,30,66,65,131,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Hroby,Weiler,,43,94,91,185,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Iswor mit Bobejka,Dorftheil,,67,131,148,279,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Jałowiczora,Weiler,,6,12,10,22,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Jarowitza,Weiler,,25,43,42,85,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Melesch,Weiler,,89,176,187,363,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Melesch Kobelle,Weiler,,33,61,67,128,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Alunicz,Weiler,,9,15,24,39,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Gaina,Weiler,,5,14,8,22,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Hreben,Weiler,,6,9,10,19,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Kruhta,Einsch.,,3,2,5,7,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Salitza,Dorftheil,,106,242,220,462,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Spenzora,Einsch.,,4,8,8,16,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Moldawa Stirbul,Weiler,,6,16,11,27,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Pohanestie,Weiler,,76,162,153,315,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Pohanestie Taschulitza,Einsch.,,2,6,3,9,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Ropoczel,Dorftheil,,21,55,47,102,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,Sarata,Weiler,,20,43,41,84,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,ortsgemeinden,ortschaft,Szypot,"Szypot, Dorf mit E.-H. Brodina Chaburna, Moldawa Snidestie, Moldawski Plos, Pohanestie Arschitza, Pohanestie Gieza, Pohanestie Proszeri",Dorf,,146,46,53,99,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,summary,sum_gemeinden,,Summe der Gemeinden,,,1988,4738,4428,9166,729,7508,853,76,1128,5077,2688,75,,,,,,,,,,
+1890,33,20,Radautz,Seletin,gutsgebiete,gutsgebiet,,Iswor,,225.32,45,294,129,423,249,104,21,49,188,124,49,24,0,0,49,0,0,0,0,0,20,20 Mil. (at Frasin Gestütshof). 1) Darunter 49 Evangelische.
+1890,33,20,Radautz,Seletin,gutsgebiete,ortschaft,Iswor,Seletin,,,24,125,106,231,,,,,,,,,,,,,,,,,,"3rd-level breakdown: Brodina (Brettsäge) (4 H., 18 M., 27 F., 45 Zus.); Falkeu (Brettsäge) (6 H., 48 M., 46 F., 94 Zus.); Frasin (Gestütshof, 20 Mil.) (7 H., 45 M., 23 F., 68 Zus.); Seletin (4 H., 9 M., 6 F., 15 Zus.); Şipitul, Tabora, Ulma (E.-H.) (3 H., 5 M., 4 F., 9 Zus.)"
+1890,33,20,Radautz,Seletin,gutsgebiete,ortschaft,Iswor,Szypot,,,12,12,16,28,,,,,,,,,,,,,,,,,,"3rd-level breakdown: Bobeika (Kaserne) (3 H., 2 M., 5 F., 7 Zus.); Luczina (Gestütshof) (7 H., 4 M., 5 F., 9 Zus.); Perkalab, Sarata (E.-H.) (2 H., 6 M., 6 F., 12 Zus.)"
+1890,33,20,Radautz,Seletin,gutsgebiete,ortschaft,Iswor,Erdhütten,,,9,157,7,164,,,,,,,,,,,,,,,,,,
+1890,33,20,Radautz,Seletin,gutsgebiete,gutsgebiet,,Straża mit Sägewerk Boul (4),,47.95,6,30,38,68,63,4,0,1,60,1,1,6,0,0,0,0,0,0,0,0,0,
+1890,33,20,Radautz,Seletin,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,51,324,167,491,312,108,21,50,248,125,50,30,,,,,,,,,,
+1890,33,20,Radautz,Seletin,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Seletin,,,2039,5062,4595,9657,1041,7616,874,126,1376,5202,2738,105,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Arbora,,41.17,1097,2449,2447,4896,390,3993,267,246,873,10,3996,0,0,0,246,0,0,0,0,0,0,1) Darunter 246 Evangelische.
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,Arbora,Arbora,Dorf,,1056,2358,2373,4731,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,Arbora,Bodnareni,Dorftheil,,41,91,74,165,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Botuszana,Dorf,16.61,404,936,902,1838,61,1753,24,0,58,7,1752,21,0,0,0,0,0,21,0,0,0,2) Darunter 21 Polnisch.
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Glitt,Dorf,15.49,210,493,513,1006,775,219,11,1,477,393,130,6,303,0,0,0,0,0,0,0,0,shared area *: * Die Gemeinden Glitt und Lichtenberg haben zusammen 15.49 km². 3) Darunter 303 Griechisch-unierte.
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Jasłowetz,Dorf,17.92,367,842,840,1682,8,1606,48,20,74,0,1608,0,0,0,20,0,0,0,0,0,0,4) Darunter 20 Evangelische.
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Kaczika,,5.17,324,797,775,1572,1130,397,22,23,149,509,414,499,427,0,20,0,0,499,0,0,0,5) Darunter 427 Griechisch-unierte. - 6) Darunter 20 Evangelische. - 7) Darunter 499 Polnisch.
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,Kaczika,Kaczika,Markt,,317,779,762,1541,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,Kaczika,Trojan,Dorftheil,,7,18,13,31,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Keszwana,Dorf,20.99,479,1112,1097,2209,5,2172,29,3,33,4,2172,0,0,0,0,0,0,0,0,0,0,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Lichtenberg,Dorf,15.49,62,187,217,404,398,0,6,0,395,0,0,0,0,0,0,0,0,0,0,0,0,shared area *: * Die Gemeinden Glitt und Lichtenberg haben zusammen 15.49 km².
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,"Pertestie, Ober-",,9.25,254,584,579,1163,55,1089,18,1,38,13,1089,23,0,0,0,0,0,23,0,0,0,"shared area *: ** Die Gemeinden Pertestie, Ober-, und Solonetz, Neu-, haben zusammen 9.25 km². 8) Darunter 23 Polnisch."
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Pertestie, Ober-",Dialu Cojokului,Einsch.,,2,6,6,12,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Pertestie, Ober-","Pertestie, Ober-",Dorf,,252,578,573,1151,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,"Pertestie, Unter-",,15.85,540,1237,1229,2466,94,2341,25,6,74,17,2358,17,15,0,0,0,0,17,0,0,0,9) Darunter 15 Griechisch-unierte. - 10) Darunter 17 Polnisch.
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Pertestie, Unter-",Bukowetz,Dorftheil,,5,7,13,20,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Pertestie, Unter-","Pertestie, Unter-",Dorf,,533,1224,1212,2436,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Pertestie, Unter-",Strigoja,E.-H.,,2,6,4,10,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Pojeni,Dorf,13.81,285,721,661,1382,7,1367,8,0,10,5,1360,7,0,0,0,0,0,0,0,0,0,
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,Solka,Markt,10.98,491,1124,1188,2312,888,1255,145,24,787,9,1282,221,52,0,10,0,0,220,0,0,0,11) Darunter 52 Griechisch-unierte. - 12) Darunter 10 Evangelische. - 13) Darunter 220 Polnisch.
+1890,34,21,Radautz,Solka,ortsgemeinden,gemeinde,,"Solonetz, Neu-",,9.25,197,453,436,889,875,6,8,0,38,124,2,725,137,0,0,0,0,725,0,0,0,"shared area *: ** Die Gemeinden Pertestie, Ober-, und Solonetz, Neu-, haben zusammen 9.25 km². 14) Darunter 137 Griechisch-unierte. - 15) Darunter 725 Polnisch."
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Solonetz, Neu-",Maidan,Weiler,,29,89,83,172,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,ortsgemeinden,ortschaft,"Solonetz, Neu-","Solonetz, Neu-, Dorf mit E.-H. Muniak",Dorf,,168,364,353,717,,,,,,,,,,,,,,,,,,
+1890,34,21,Radautz,Solka,summary,sum_gemeinden,,Summe der Gemeinden,,,4710,10935,10884,21819,4686,16198,611,324,3006,1091,16163,1519,,,,,,,,,,
+1890,34,21,Radautz,Solka,gutsgebiete,gutsgebiet,,"Solka mit E.-H. Arbora (5), Koman (9), Saka",,136.47,27,41,51,92,62,12,18,0,62,7,11,12,0,0,0,0,0,12,0,0,0,1894 printing typo: männlich printed as 40 instead of 41 (41 + 51 = 92; 10935 + 41 = 10976). 16) Darunter 12 Polnisch.
+1890,34,21,Radautz,Solka,summary,sum_court,,Summe der Gemeinden und des Gutsgebietes des Gerichts-Bezirkes Solka,,,4737,10976,10935,21911,4748,16210,629,324,3068,1098,16174,1531,,,,,,,,,,
+1890,35,22,Radautz,,summary,sum_district,,Summe der Bezirks-Hauptmannschaft Radautz,,,19219,46742,45812,92554,16415,64906,7285,3948,20687,8837,58080,4297,,,,,,,,,,
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Bahrynestie,Dorf,12.3,231,576,609,1185,93,1045,46,1,61,30,1004,85,0,0,0,0,0,85,0,0,0,1) Darunter 85 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Baince,,4.67,146,333,356,689,288,355,10,36,248,29,356,56,0,0,36,0,0,56,0,0,0,2) Darunter 36 Evangelische. - 3) Darunter 56 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,ortschaft,Baince,Baince,Dorf,,139,320,339,659,,,,,,,,,,,,,,,,,,
+1890,35,22,Sereth,Sereth,ortsgemeinden,ortschaft,Baince,Ruda,Mhof,,7,13,17,30,,,,,,,,,,,,,,,,,,
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Balkoutz oder Laudonfalva,Dorf,13.01,301,674,712,1386,35,1335,16,0,20,1305,39,22,0,0,0,0,0,22,0,0,0,4) Darunter 22 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Banczestie,Dorf,2.28,79,170,169,339,7,326,6,0,9,11,319,0,0,0,0,0,0,0,0,0,0,
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Botuszanitza,Dorf,2.81,101,236,222,458,3,439,16,0,19,392,47,0,0,0,0,0,0,0,0,0,0,
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Czerepkoutz,Dorf,9.36,215,506,542,1048,53,968,25,2,43,970,12,23,10,0,0,0,0,23,0,0,0,5) Darunter 10 Griechisch-unierte. - 6) Darunter 23 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Dymka oder Trestiana,Dorf,7.51,151,394,391,785,63,677,45,0,58,55,652,20,19,0,0,0,0,20,0,0,0,7) Darunter 19 Griechisch-unierte. - 8) Darunter 20 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Fontina alba oder Biała kiernica,Dorf,8.16,222,492,505,997,7,18,0,972,3,979,0,4,0,0,0,972,0,0,0,0,0,9) Darunter 972 Lippowaner.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Gerboutz,Dorf,4.62,141,339,352,691,19,660,12,0,7,631,40,4,11,0,0,0,0,0,0,0,0,10) Darunter 11 Griechisch-unierte.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Graniczestie,Dorf,12.48,240,562,621,1183,17,1108,58,0,45,0,1124,13,0,0,0,0,0,13,0,0,0,11) Darunter 13 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Gropana oder Rudestie,Dorf,1.36,57,121,133,254,124,129,1,0,3,250,0,1,122,0,0,0,0,0,0,0,0,12) Darunter 122 Griechisch-unierte.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Hadikfalva oder Dornestie,Dorf,21.41,679,1772,1767,3539,3322,41,171,5,172,5,31,3320,0,0,0,0,0,63,3255,0,0,13) Darunter 63 Polnisch und 3255 Magyarisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Hliboka,,14.95,743,1862,1963,3825,641,2485,241,458,680,2823,157,155,505,0,456,0,0,140,0,0,0,14) Darunter 505 Griechisch-unierte. - 15) Darunter 456 Evangelische. - 16) Darunter 140 Polnisch.
+1890,35,22,Sereth,Sereth,ortsgemeinden,ortschaft,Hliboka,Hliboka,Markt,,720,1807,1897,3704,,,,,,,,,,,,,,,,,,
+1890,35,22,Sereth,Sereth,ortsgemeinden,ortschaft,Hliboka,Kiczera,Dorftheil,,23,55,66,121,,,,,,,,,,,,,,,,,,
+1890,35,22,Sereth,Sereth,ortsgemeinden,gemeinde,,Istensegits oder Cibeny,Dorf,22.44,499,1292,1266,2558,2329,11,79,139,235,6,10,2306,0,0,139,0,0,20,2286,0,0,17) Darunter 139 Evangelische. - 18) Darunter 20 Polnisch und 2286 Magyarisch.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Kalafindestie,Dorf,4.25,287,640,621,1261,7,1236,18,0,18,7,1236,0,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Kamenka,,21.23,751,1793,1703,3496,62,3340,84,10,113,2735,615,33,23,0,10,0,0,33,0,0,0,1) Darunter 23 Griechisch-unierte. - 2) Darunter 10 Evangelische. - 3) Darunter 33 Polnisch.
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,Kamenka,Kamenka,Dorf,,725,1734,1639,3373,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,Kamenka,Petryczanka,Dorftheil,,26,59,64,123,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Kindestie,Dorf,4.11,142,322,354,676,8,639,26,3,31,623,22,0,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Klimoutz,Dorf,10.75,269,640,669,1309,14,50,22,1223,32,1275,1,0,0,0,0,1223,0,0,0,0,0,4) Darunter 1223 Lippowaner.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Mihuczeny,Dorf,4.38,155,376,359,735,19,690,26,0,22,702,4,7,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Muszenitza,Dorf,2.81,62,147,152,299,14,280,5,0,8,3,288,0,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Negostina,,9.68,232,608,602,1210,27,1183,0,0,19,1175,16,0,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,Negostina,"Negostina, Dorf mit E.-H. Ratusz",Dorf,,228,598,591,1189,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,Negostina,Odaja,Mhof,,4,10,11,21,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,"Onufry, St. oder Manastiora",,9.7,207,549,562,1111,355,699,18,39,340,70,693,8,39,0,39,0,0,0,0,0,0,5) Darunter 39 Griechisch-unierte. - 6) Darunter 39 Evangelische.
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,"Onufry, St. oder Manastiora",Dragoszanka,Dorftheil,,18,28,34,62,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,"Onufry, St. oder Manastiora","Onufry, St. oder Manastiora",Dorf,,189,521,528,1049,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Opriszeny oder Pancir,Dorf,22.67,328,793,809,1602,156,1367,79,0,81,22,1385,114,0,0,0,0,0,114,0,0,0,7) Darunter 114 Polnisch.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Pojeni,Dorf,6.32,106,251,249,500,17,444,39,0,20,0,476,4,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Preworokie,Dorf,9.86,133,334,311,645,12,622,11,0,11,36,591,7,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Rogożestie,Dorf,7.59,216,507,534,1041,20,1002,19,0,25,770,237,9,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Scherboutz,Dorf,12.36,329,768,756,1524,33,1451,38,2,47,1426,41,10,12,0,0,0,0,0,0,0,0,8) Darunter 12 Griechisch-unierte.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Sereth,Stadt,11.81,994,3509,3650,7159,2305,1793,3014,47,4346,1666,654,428,475,0,39,0,0,422,0,0,40,40 Mil. 9) Darunter 475 Griechisch-unierte. - 10) Darunter 39 Evangelische. - 11) Darunter 422 Polnisch.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Slobodzia-Berlince,Dorf,3.78,62,157,167,324,30,277,16,1,32,256,26,10,0,0,0,0,0,10,0,0,0,shared area *: *) Die Gemeinden Slobodzia-Berlince und Styrcze haben zusammen 3.78 km². 12) Darunter 10 Polnisch.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,"Stanestie, Ober-, am Sereth",Dorf,5.54,137,323,303,626,14,578,34,0,33,15,571,7,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,"Stanestie, Unter-, am Sereth",Dorf,5.42,139,324,331,655,0,641,14,0,16,0,639,0,0,0,0,0,0,0,0,0,0,
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,Styrcze oder Berlince,Dorf,3.78,124,283,294,577,59,508,10,0,10,477,47,43,15,0,0,0,0,43,0,0,0,shared area *: *) Die Gemeinden Slobodzia-Berlince und Styrcze haben zusammen 3.78 km². 13) Darunter 15 Griechisch-unierte. - 14) Darunter 43 Polnisch.
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,"Synoutz, Ober-",Dorf,7.14,71,163,160,323,12,311,0,0,4,6,312,1,0,0,0,0,0,0,0,0,0,"shared area *: **) Die Gemeinden Synoutz-, Ober- und Synoutz, Unter- haben zusammen 7.14 km²."
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,"Synoutz, Unter-",Dorf,7.14,167,447,472,919,30,856,32,1,41,525,336,12,0,0,0,0,0,12,0,0,0,"shared area *: **) Die Gemeinden Synoutz-, Ober- und Synoutz, Unter- haben zusammen 7.14 km². 15) Darunter 12 Polnisch."
+1890,36,23,Sereth,Sereth,ortsgemeinden,gemeinde,,"Tereblestie, Deutsch-",,29.76,190,652,626,1278,264,81,88,845,1187,37,45,5,20,0,834,0,0,0,0,0,0,"shared area *: †) Die Gemeinden Tereblestie, Deutsch- und Tereblestie, Romanisch- haben zusammen 29.76 km². 16) Darunter 20 Griechisch-unierte. - 17) Darunter 834 Evangelische."
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,"Tereblestie, Deutsch-",La Prisaka,Weiler,,3,8,7,15,,,,,,,,,,,,,,,,,,
+1890,36,23,Sereth,Sereth,ortsgemeinden,ortschaft,"Tereblestie, Deutsch-","Tereblestie, Deutsch-, Dorf mit E.-H. La Hotzenplotz, La Krucz Jakubi",Dorf,,187,644,619,1263,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,ortsgemeinden,gemeinde,,"Tereblestie, Romanisch-",Dorf,29.76,502,1307,1293,2600,525,1964,55,56,170,77,1957,391,86,0,56,0,0,391,0,0,0,"Dorf mit E.-H. Figoruwka, La Molnica. shared area *: * Die Gemeinden Tereblestie, Deutsch- und Tereblestie, Romanisch- haben zusammen 29.76 km². 1) Darunter 86 Griechisch-unierte. - 2) Darunter 56 Evangelische. - 3) Darunter 391 Polnisch."
+1890,37,24,Sereth,Sereth,ortsgemeinden,gemeinde,,Tereszeny,Dorf,6.75,192,529,497,1026,79,740,97,110,236,710,72,7,13,0,110,0,0,0,0,0,0,4) Darunter 13 Griechisch-unierte. - 5) Darunter 110 Evangelische.
+1890,37,24,Sereth,Sereth,ortsgemeinden,gemeinde,,Waschkoutz am Sereth,,8.69,142,368,384,752,138,614,0,0,0,658,12,82,0,0,0,0,0,82,0,0,0,6) Darunter 82 Polnisch.
+1890,37,24,Sereth,Sereth,ortsgemeinden,ortschaft,Waschkoutz am Sereth,Perzilowka,Dorftheil,,36,97,99,196,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,ortsgemeinden,ortschaft,Waschkoutz am Sereth,"Waschkoutz am Sereth, Dorf mit E.-H. Wolczynetzka",Dorf,,106,271,285,556,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,ortsgemeinden,gemeinde,,Wolczynetz,,4.62,447,988,1053,2041,42,1961,38,0,39,1546,434,16,0,0,0,0,0,16,0,0,0,7) Darunter 16 Polnisch.
+1890,37,24,Sereth,Sereth,ortsgemeinden,ortschaft,Wolczynetz,Dibrowa,Ried,,10,22,24,46,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,ortsgemeinden,ortschaft,Wolczynetz,"Wolczynetz, Dorf mit E.-H. Zolob",Dorf,,437,966,1029,1995,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,summary,sum_gemeinden,,Summe der Gemeinden,,,10189,26107,26519,52626,11243,32924,4509,3950,8484,22303,14501,7203,,,,,,,,,,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Bahrynestie,,7.97,6,17,19,36,19,0,16,1,19,0,0,13,7,0,0,0,0,13,0,0,0,8) Darunter 7 Griechisch-unierte. - 9) Darunter 13 Polnisch.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Baince,,5.77,9,22,25,47,9,10,21,7,28,9,9,1,8,0,0,0,0,0,0,0,0,10) Darunter 8 Griechisch-unierte.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Botuszanitza,,3.17,1,3,3,6,1,4,0,1,1,4,0,1,0,0,0,0,0,0,0,0,0,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Czerepkoutz mit E.-H. Dibrowa,,9.56,19,76,62,138,89,23,26,0,52,47,0,39,32,0,0,0,0,39,0,0,0,11) Darunter 32 Griechisch-unierte. - 12) Darunter 39 Polnisch.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Dragoszanka,,1.68,4,8,7,15,0,4,1,10,11,4,0,0,0,0,0,0,0,0,0,0,0,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Gropana oder Rudestie,,3.04,4,27,13,40,9,15,15,1,18,16,1,5,0,0,0,0,0,0,0,0,0,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Hadikfalva oder Dornestie,,3.84,4,15,12,27,8,5,14,0,13,9,0,4,0,0,0,0,0,0,0,0,0,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,"Hliboka mit E.-H. Bodnari, Kiczerka, Plocze",,29.43,17,59,63,122,24,43,55,0,61,59,0,2,18,0,0,0,0,0,0,0,0,13) Darunter 18 Griechisch-unierte.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Kalafindestie,,11.58,7,70,30,100,40,28,32,0,56,35,0,9,0,0,0,0,0,9,0,0,0,14) Darunter 9 Polnisch.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Kamenka oder Petryczanka,,8.26,5,11,12,23,4,11,8,0,8,15,0,0,4,0,0,0,0,0,0,0,0,15) Darunter 4 Griechisch-unierte.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Kindestie,,0.78,1,5,3,8,0,1,7,0,6,1,0,0,0,0,0,0,0,0,0,0,0,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Klimoutz mit Fontina alba,,2.59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"†) Unbewohntes, aus Wäldern und Weiden bestehendes Gutsgebiet."
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Mihuczeny,,4.32,2,4,5,9,0,0,9,0,9,0,0,0,0,0,0,0,0,0,0,0,0,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Negostina,,5.66,14,88,30,118,25,44,43,6,48,56,0,13,12,0,0,0,0,13,0,0,0,16) Darunter 12 Griechisch-unierte. - 17) Darunter 13 Polnisch.
+1890,37,24,Sereth,Sereth,gutsgebiete,ortschaft,Negostina,Negostina,,,3,6,6,12,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,gutsgebiete,ortschaft,Negostina,Odaja,Mhof,,11,82,24,106,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,"Onufry, St., oder Manastiora mit E.-H. Czornolozy",,1.11,2,21,15,36,8,17,11,0,12,17,0,7,0,0,0,0,0,7,0,0,0,18) Darunter 7 Polnisch.
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Rogożestie,,5.31,12,59,41,100,30,56,14,0,20,45,22,13,0,0,0,0,0,13,0,0,0,19) Darunter 13 Polnisch.
+1890,37,24,Sereth,Sereth,gutsgebiete,ortschaft,Rogożestie,Gura Molnitza,,,2,6,7,13,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,gutsgebiete,ortschaft,Rogożestie,Rogożestie,,,10,53,34,87,,,,,,,,,,,,,,,,,,
+1890,37,24,Sereth,Sereth,gutsgebiete,gutsgebiet,,Scherboutz,,8.77,14,30,38,68,22,14,30,2,37,7,8,16,0,0,0,0,0,16,0,0,0,20) Darunter 16 Polnisch.
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,Stanestie am Sereth mit E.-H. Dumbrowa,,6.89,6,23,13,36,18,18,0,0,2,9,9,16,0,0,0,0,0,16,0,0,0,1) Darunter 16 Polnisch.
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,Styrcze oder Berlince mit Mhof Slobodzia,,14.03,16,68,54,122,76,8,31,7,38,34,4,46,28,0,0,0,0,46,0,0,0,2) Darunter 28 Griechisch-unierte. - 3) Darunter 46 Polnisch.
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,"Synoutz, Ober- mit Gerboutz",,4.1,7,21,19,40,8,19,13,0,1,11,24,0,0,0,0,0,0,0,0,0,0,
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,"Synoutz, Unter-",,1.97,21,71,58,129,32,30,66,1,91,27,7,3,10,0,0,0,0,0,0,0,0,4) Darunter 10 Griechisch-unierte.
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,Tereblestie,,16.92,13,39,52,91,51,16,24,0,26,46,10,7,27,0,0,0,0,0,0,0,0,5) Darunter 27 Griechisch-unierte.
+1890,38,25,Sereth,Sereth,gutsgebiete,ortschaft,Tereblestie,Dubowa,Mhof,,5,13,21,34,,,,,,,,,,,,,,,,,,
+1890,38,25,Sereth,Sereth,gutsgebiete,ortschaft,Tereblestie,Tereblestie,,,8,26,31,57,,,,,,,,,,,,,,,,,,
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,Tereszeny,,3.55,14,46,38,84,14,41,28,1,37,26,13,7,0,0,0,0,0,0,0,0,0,
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,Waschkoutz am Sereth mit E.-H. Odaja,,7.81,8,39,40,79,45,23,9,2,9,59,0,9,21,0,0,0,0,9,0,0,0,6) Darunter 21 Griechisch-unierte. - 7) Darunter 9 Polnisch.
+1890,38,25,Sereth,Sereth,gutsgebiete,gutsgebiet,,Wolczynetz,,4.11,6,9,15,24,0,10,14,0,14,10,0,0,0,0,0,0,0,0,0,0,0,
+1890,38,25,Sereth,Sereth,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,212,831,667,1498,532,440,487,39,617,546,107,211,,,,,,,,,,
+1890,38,25,Sereth,Sereth,summary,sum_district,,"Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes, resp. der Bezirks-Hauptmannschaft Sereth",,,10401,26938,27186,54124,11775,33364,4996,3989,9101,22849,14608,7414,,,,,,,,,,Combined Gerichts-Bezirk and Bezirks-Hauptmannschaft summary row
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Berbestie,Dorf,13.71,371,904,857,1761,6,1610,145,0,141,1613,5,2,0,0,0,0,0,0,0,0,0,shared area *: * Die Gemeinden Berbestie und Ostra haben zusammen 13.71 km².
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Bobestie,Dorf,9.88,401,1009,929,1938,20,1896,22,0,21,1805,112,0,15,0,0,0,0,0,0,0,0,8) Darunter 15 Griechisch-unierte.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Czartoria,Dorf,4.84,147,349,361,710,23,629,58,0,58,642,0,10,11,0,0,0,0,10,0,0,0,9) Darunter 11 Griechisch-unierte. - 10) Darunter 10 Polnisch.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Draczynetz,Dorf,25.74,689,1522,1486,3008,86,2737,184,1,198,2760,0,50,0,0,0,0,0,50,0,0,0,11) Darunter 50 Polnisch.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Hlinitza,,1.19,400,983,992,1975,28,1757,190,0,191,1757,0,27,0,0,0,0,0,27,0,0,0,12) Darunter 27 Polnisch.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,ortschaft,Hlinitza,Hlinitza,Dorf,,360,899,907,1806,,,,,,,,,,,,,,,,,,
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,ortschaft,Hlinitza,Korostowata,Dorftheil,,40,84,85,169,,,,,,,,,,,,,,,,,,
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Kabestie,Dorf,9.57,204,497,474,971,17,771,181,2,174,702,78,10,6,0,0,0,0,10,0,0,0,13) Darunter 6 Griechisch-unierte. - 14) Darunter 10 Polnisch.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Kalinestie am Czeremosch,Dorf,6.96,189,466,413,879,18,814,47,0,48,814,1,16,0,0,0,0,0,16,0,0,0,15) Darunter 16 Polnisch.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Kostestie,Dorf,18.21,559,1251,1264,2515,21,2122,372,0,372,925,1193,25,0,0,0,0,0,20,0,0,0,16) Darunter 20 Polnisch.
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Ostra,Dorf,13.71,50,109,101,210,0,202,8,0,8,202,0,0,0,0,0,0,0,0,0,0,0,shared area *: * Die Gemeinden Berbestie und Ostra haben zusammen 13.71 km².
+1890,38,25,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,"Stanestie, Ober-, am Czeremosch",Dorf,17.19,345,771,753,1524,7,1417,100,0,100,1413,11,0,7,0,0,0,0,0,0,0,0,17) Darunter 7 Griechisch-unierte.
+1890,39,26,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,"Stanestie, Unter-, am Czeremosch",Markt,8.26,594,1485,1511,2996,127,1843,909,117,1095,1880,5,15,15,0,117,0,0,15,0,0,0,1) Darunter 15 Griechisch-unierte. - 2) Darunter 117 Evangelische. - 3) Darunter 15 Polnisch.
+1890,39,26,Storożynetz,Stanestie,ortsgemeinden,gemeinde,,Woloka am Czeremosch,Dorf,9.76,242,545,534,1079,14,1019,46,0,46,1017,6,10,0,0,0,0,0,10,0,0,0,4) Darunter 10 Polnisch.
+1890,39,26,Storożynetz,Stanestie,summary,sum_gemeinden,,Summe der Gemeinden,,,4191,9891,9675,19566,367,16817,2262,120,2452,15530,1411,165,,,,,,,,,,
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Berbestie,,3.83,12,26,28,54,0,10,44,0,44,3,7,0,0,0,0,0,0,0,0,0,0,
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Bobestie,,17.22,14,41,38,79,19,21,30,9,51,16,4,7,0,0,0,0,0,0,0,0,0,
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Czartoria,,3.74,7,13,20,33,0,15,18,0,18,12,3,0,0,0,0,0,0,0,0,0,0,
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Draczynetz,,11.69,10,24,40,64,18,12,18,16,38,24,0,2,13,0,16,0,0,0,0,0,0,5) Darunter 13 Griechisch-unierte. - 6) Darunter 16 Evangelische.
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Hlinitza-Flondor,,14.64,6,11,9,20,4,9,7,0,9,9,0,2,0,0,0,0,0,0,0,0,0,
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Hlinitza-Nadler,,4.26,9,13,20,33,0,0,33,0,33,0,0,0,0,0,0,0,0,0,0,0,0,
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Kalinestie am Czeremosch,,5.58,11,39,30,69,13,23,33,0,36,28,5,0,7,0,0,0,0,0,0,0,0,7) Darunter 7 Griechisch-unierte.
+1890,39,26,Storożynetz,Stanestie,gutsgebiete,gutsgebiet,,Stanestie am Czeremosch,,29.82,46,157,137,294,121,90,82,1,88,95,0,111,57,0,0,0,0,105,0,0,0,8) Darunter 57 Griechisch-unierte. - 9) Darunter 105 Polnisch.
+1890,39,26,Storożynetz,Stanestie,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,115,324,322,646,175,180,265,26,317,187,19,122,,,,,,,,,,
+1890,39,26,Storożynetz,Stanestie,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Stanestie,,,4306,10215,9997,20212,542,16997,2527,146,2769,15717,1430,287,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Althütte,Dorf,7.71,213,562,561,1123,997,126,0,0,830,6,119,167,0,0,0,0,0,23,0,0,0,shared area *: * Die Gemeinden Althütte und Neuhütte haben zusammen 7.71 km². 10) Darunter 23 Polnisch.
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Augustendorf,Dorf,4.72,77,201,224,425,393,26,6,0,387,19,17,2,0,0,0,0,0,0,0,0,0,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,"Banilla, Moldauisch-",,67.55,831,2113,2136,4249,707,2920,622,0,685,1241,1881,439,164,0,0,0,0,431,0,0,0,11) Darunter 164 Griechisch-unierte. - 12) Darunter 431 Polnisch.
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-","Banilla, Moldauisch-",Dorf,,507,1241,1290,2531,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Dunawetz,Dorftheil,,40,117,102,219,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Hilcze,Dorftheil,,41,124,105,229,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Hoiniczeny,Dorftheil,,36,100,99,199,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Koszczuja,Dorftheil,,24,66,72,138,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Laurenka,Dorftheil,,23,65,49,114,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Pantyn,Dorftheil,,19,56,55,111,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Plaj,Dorftheil,,33,80,82,162,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Poliany,Dorftheil,,13,36,33,69,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Riwnia,Dorftheil,,24,39,52,91,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Solonetz,Dorftheil,,58,154,160,314,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Banilla, Moldauisch-",Struhingiu,Dorftheil,,13,35,37,72,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,"Broszkoutz, Alt-",,38.54,499,1159,1133,2292,245,1906,137,4,158,361,1763,6,195,0,0,0,0,0,0,0,0,13) Darunter 195 Griechisch-unierte.
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Broszkoutz, Alt-","Broszkoutz, Alt-",Dorf,,478,1099,1098,2197,,,,,,,,,,,,,,,,,,
+1890,39,26,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,"Broszkoutz, Alt-",Krywa,Dorftheil,,21,60,35,95,,,,,,,,,,,,,,,,,,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,"Broszkoutz, Neu-",Dorf,13.81,327,765,762,1527,34,1445,47,1,48,792,670,16,17,0,0,0,0,16,0,0,0,1) Darunter 17 Griechisch-unierte. - 2) Darunter 16 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Budenitz,Dorf,10.62,213,481,460,941,45,822,73,1,17,3,919,2,0,0,0,0,0,0,0,0,0,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Cziresz,Dorf,6.22,199,496,523,1019,97,827,94,1,44,20,918,37,0,0,0,0,0,37,0,0,0,3) Darunter 37 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Czudyn,Markt,17.69,458,1194,1137,2331,307,1577,434,13,388,18,1870,52,21,0,0,0,0,49,0,0,0,4) Darunter 21 Griechisch-unierte. - 5) Darunter 49 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Davideny,Dorf,12.76,359,964,917,1881,124,1599,158,0,118,252,1479,32,46,0,0,0,0,32,0,0,0,6) Darunter 46 Griechisch-unierte. - 7) Darunter 32 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Idzestie,Dorf,26.2,569,1188,1175,2363,5,2121,237,0,58,0,2304,0,0,0,0,0,0,0,0,0,0,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Jordanestie,Dorf,23.3,398,839,916,1755,61,1566,126,2,11,25,1700,19,10,0,0,0,0,19,0,0,0,8) Darunter 10 Griechisch-unierte. - 9) Darunter 19 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Karapcziu am Sereth,Dorf,8.24,213,534,531,1065,11,1007,46,1,0,12,1038,15,0,0,0,0,0,14,0,0,0,10) Darunter 14 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Komarestie,Dorf,3.95,218,486,470,956,2,872,82,0,14,938,4,0,0,0,0,0,0,0,0,0,0,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,"Komarestie, Slobodzia-",Dorf,2.43,143,401,351,752,19,699,34,0,31,684,37,0,0,0,0,0,0,0,0,0,0,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Korczestie,Dorf,10.55,253,561,565,1126,6,1085,35,0,42,219,862,3,0,0,0,0,0,0,0,0,0,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Krasna-Ilski,Dorf,22.29,326,730,704,1434,51,1335,48,0,87,17,1330,0,0,0,0,0,0,0,0,0,0,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Krasna-Putna,Dorf,10.75,288,671,688,1359,65,1075,219,0,273,13,1062,11,0,0,0,0,0,11,0,0,0,11) Darunter 11 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Kupka,Dorf,18.77,385,881,858,1739,83,1572,84,0,9,1,1689,40,16,0,0,0,0,40,0,0,0,12) Darunter 16 Griechisch-unierte. - 13) Darunter 40 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Neuhütte,Dorf,7.71,92,246,235,481,312,168,1,0,293,40,134,13,0,0,0,0,0,13,0,0,0,shared area *: * Die Gemeinden Althütte und Neuhütte haben zusammen 7.71 km². 14) Darunter 13 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Panka,Dorf,10.19,392,950,912,1862,297,1479,86,0,91,1746,1,24,20,0,0,0,0,24,0,0,0,15) Darunter 20 Griechisch-unierte. - 16) Darunter 24 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Petroutz,Dorf,36.46,879,1613,1711,3324,125,3025,174,0,187,37,3031,69,0,0,0,0,0,69,0,0,0,17) Darunter 69 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Presekareny,Dorf,4.19,145,331,343,674,31,614,29,0,5,5,659,4,25,0,0,0,0,0,0,0,0,18) Darunter 25 Griechisch-unierte.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Ropcze,,17.3,451,1024,997,2021,37,1863,121,0,0,4,2017,0,13,0,0,0,0,0,0,0,0,19) Darunter 13 Griechisch-unierte.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,Ropcze,Ropcze,Dorf,,434,976,958,1934,,,,,,,,,,,,,,,,,,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,Ropcze,Slobodzia-Ropcze,Dorftheil,,17,48,39,87,,,,,,,,,,,,,,,,,,
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Storożynetz,Markt,18.32,1080,2824,2850,5674,1297,2280,1993,104,2387,902,1932,431,465,0,89,0,0,423,0,0,0,20) Darunter 465 Griechisch-unierte. - 21) Darunter 89 Evangelische. - 22) Darunter 423 Polnisch.
+1890,40,27,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Suczaweny,Dorf,10.22,184,434,454,888,5,802,81,0,0,5,883,0,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,ortsgemeinden,gemeinde,,Zadowa,,29.99,661,1480,1494,2974,62,2565,347,0,357,2523,51,43,0,0,0,0,0,43,0,0,0,1) Darunter 43 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,Zadowa,Beckiw,Dorftheil,,41,97,98,195,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,ortsgemeinden,ortschaft,Zadowa,Zadowa,Markt,,620,1383,1396,2779,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,summary,sum_gemeinden,,Summe der Gemeinden,,,9853,23128,23107,46235,5418,35376,5314,127,6520,9883,28370,1425,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Banilla-Moldauisch,,10.06,16,38,50,88,17,28,43,0,31,46,9,2,14,0,0,0,0,0,0,0,0,2) Darunter 14 Griechisch-unierte.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Budenitz,,14.96,7,25,30,55,20,23,12,0,11,7,17,20,0,0,0,0,0,16,0,0,0,3) Darunter 16 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Cziresz-Abrahamowicz,,14.68,13,124,76,200,62,67,71,0,36,107,37,20,29,0,0,0,0,20,0,0,0,4) Darunter 29 Griechisch-unierte. - 5) Darunter 20 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Cziresz-Grigorcea,,5.2,19,85,68,153,74,33,46,0,53,59,16,21,29,0,0,0,0,20,0,0,0,6) Darunter 29 Griechisch-unierte. - 7) Darunter 20 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Cziresz-Sachnowicz,,3.21,3,8,6,14,0,10,4,0,0,4,10,0,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Davideny,,24.24,5,7,9,16,3,0,13,0,4,9,0,3,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Hilcze,,26.35,7,22,35,57,15,14,28,0,33,8,10,6,0,0,0,0,0,6,0,0,0,8) Darunter 6 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Idzestie,,4.27,9,16,24,40,1,14,25,0,13,0,27,0,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Karapcziu am Sereth,,10.87,24,77,65,142,44,28,65,5,0,0,131,7,30,0,0,0,0,7,0,0,0,9) Darunter 30 Griechisch-unierte. - 10) Darunter 7 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Karapcziu am Sereth,Jordanestie,,,7,21,20,41,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Karapcziu am Sereth,Karapcziu am Sereth,,,17,56,45,101,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Komarestie-Beckow,,14.34,18,62,46,108,7,45,42,14,56,41,7,4,0,0,14,0,0,0,0,0,0,11) Darunter 14 Evangelische.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Komarestie-Halpern,,5.2,39,125,102,227,127,87,13,0,13,130,73,11,116,0,0,0,0,11,0,0,0,12) Darunter 116 Griechisch-unierte. - 13) Darunter 11 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Komarestie-Halpern,Komarestie,,,12,29,21,50,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Komarestie-Halpern,"Komarestie, Slobodzia-",,,27,96,81,177,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Komarestie-Wassilko,,45.98,37,109,101,210,49,74,87,0,114,72,7,17,0,0,0,0,0,17,0,0,0,14) Darunter 17 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Koszczuja,,48.0,44,110,112,222,28,138,55,1,69,146,7,0,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Krasna-Ilski,,48.02,130,338,318,656,209,336,111,0,301,20,263,71,0,0,0,0,0,65,0,0,0,15) Darunter 65 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Krasna-Ilski,Krasna-Ilski,,,58,129,125,254,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Krasna-Ilski,Lunka,Weiler,,17,56,53,109,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Krasna-Ilski,Seretzel,Weiler,,55,153,140,293,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Kupka,,23.02,8,22,20,42,16,12,14,0,26,10,2,4,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Kupka,Jordanestie,,,1,2,1,3,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Kupka,Karapcziu,,,1,3,2,5,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Kupka,Korczestie,,,2,5,5,10,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Kupka,Kupka,,,3,10,9,19,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Kupka,Suczaweny,,,1,2,3,5,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Neuhütte,,31.76,21,71,72,143,61,5,76,1,129,6,1,7,0,0,0,0,0,7,0,0,0,16) Darunter 7 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Neuhütte,Althütte,,,3,8,11,19,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Neuhütte,Czudyn,,,8,32,20,52,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Neuhütte,Krasna-Putna,,,2,3,5,8,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Neuhütte,Neuhütte,,,8,28,36,64,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Panka-Janosz,,14.02,15,46,38,84,34,21,29,0,39,23,4,18,0,0,0,0,0,18,0,0,0,17) Darunter 18 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Panka-Wassilko,,19.12,24,67,76,143,12,56,70,5,70,62,3,2,0,0,0,0,0,0,0,0,0,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Petroutz,,31.22,30,62,47,109,44,12,53,0,61,6,7,35,6,0,0,0,0,35,0,0,0,18) Darunter 6 Griechisch-unierte. - 19) Darunter 35 Polnisch.
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Petroutz,Petroutz I,,,16,43,37,80,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,ortschaft,Petroutz,Petroutz II,,,14,19,10,29,,,,,,,,,,,,,,,,,,
+1890,41,28,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Presekareny,,18.08,16,43,44,87,19,37,30,1,18,3,58,3,0,0,0,0,0,0,0,0,0,
+1890,42,29,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Ropcze-Achner,,7.79,19,91,57,148,86,15,47,0,50,58,10,30,52,0,0,0,0,30,0,0,0,1) Darunter 52 Griechisch-unierte. - 2) Darunter 30 Polnisch.
+1890,42,29,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Ropcze-Barbul,,6.04,22,58,58,116,7,57,52,0,4,0,112,0,7,0,0,0,0,0,0,0,0,3) Darunter 7 Griechisch-unierte.
+1890,42,29,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Storożynetz-Munteni,,28.84,50,128,103,231,71,77,72,11,94,80,39,18,40,0,11,0,0,18,0,0,0,4) Darunter 40 Griechisch-unierte. - 5) Darunter 11 Evangelische. - 6) Darunter 18 Polnisch.
+1890,42,29,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Storożynetz-Ohrenstein,,16.77,14,28,27,55,7,4,37,7,45,6,1,3,0,0,7,0,0,0,0,0,0,7) Darunter 7 Evangelische.
+1890,42,29,Storożynetz,Storożynetz,gutsgebiete,gutsgebiet,,Zadowa,,29.25,142,452,396,848,249,90,153,356,732,81,19,14,12,0,356,0,0,14,0,0,0,8) Darunter 12 Griechisch-unierte. - 9) Darunter 356 Evangelische. - 10) Darunter 14 Polnisch.
+1890,42,29,Storożynetz,Storożynetz,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,732,2214,1980,4194,1262,1283,1248,401,2002,984,870,316,,,,,,,,,,
+1890,42,29,Storożynetz,Storożynetz,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Storożynetz,,,10585,25342,25087,50429,6680,36659,6562,528,8522,10867,29240,1741,,,,,,,,,,
+1890,42,29,Storożynetz,,summary,sum_district,,Summe der Bezirks-Hauptmannschaft Storożynetz,,,14891,35557,35084,70641,7222,53656,9089,674,11291,26584,30670,2028,,,,,,,,,,
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Bajaschestie,Dorf,8.93,221,567,562,1129,62,984,80,3,141,6,976,6,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Berkischestie,Dorf,11.65,266,637,628,1265,0,1210,55,0,55,0,1210,0,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Bori,Dorf,6.48,47,149,147,296,295,0,0,1,294,0,0,2,0,0,0,0,0,0,0,0,0,Sch.
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Brajestie,Dorf,2.87,134,322,322,644,19,589,28,8,45,6,593,0,0,0,0,0,0,0,0,0,0,
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Braschka,Dorf,2.78,109,236,235,471,2,386,7,76,85,0,386,0,0,0,76,0,0,0,0,0,0,11) Darunter 76 Evangelische.
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Dragojestie,Dorf,18.48,383,902,832,1734,22,1652,22,38,77,0,1657,0,0,0,33,0,0,0,0,0,0,"Dorf mit Mhof Seci; G.-o. Pf., Sch. — 12) Darunter 33 Evangelische."
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Gurahumora,Markt,24.61,590,1695,1807,3502,1689,534,1206,73,2764,22,532,112,31,0,25,0,0,107,0,0,0,"R.-k. Pf., g.-o. Pf., 3 Sch. — P., Tel., Esb. — 13) Darunter 31 Griechisch-unierte. — 14) Darunter 25 Evangelische. — 15) Darunter 107 Polnisch."
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Illischestie,Dorf,30.11,653,1921,1805,3726,211,1697,109,1709,1996,2,1721,3,0,0,1689,0,0,0,0,0,0,"G.-o. Pf., ev. Pf. A. C., 2 Sch. — P., Tel., Esb. (Paltinossa). — 16) Darunter 1689 Evangelische."
+1890,42,29,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Joseffalva oder Tolova,Dorf,7.06,210,498,494,992,591,356,28,17,80,0,351,561,0,0,17,0,0,0,561,0,0,"Dorf mit E.-H. Podul Tolovei; R.-k. Pf., Sch. — 17) Darunter 17 Evangelische. — 18) Darunter 561 Magyarisch."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Kapukimpului,Dorf,51.67,260,527,577,1104,17,1065,22,0,32,5,1065,2,0,0,0,0,0,0,0,0,0,G.-o. Pf.
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Kapukodrului,,30.23,564,1327,1366,2693,400,2168,84,41,460,10,2177,46,0,0,36,0,0,46,0,0,0,1) Darunter 36 Evangelische. — 2) Darunter 46 Polnisch.
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,ortschaft,Kapukodrului,Kapukodrului,Dorf,,314,733,787,1520,36,1440,31,13,74,0,1445,1,,,,,,,,,,"G.-o. Pf., Sch. — P."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,ortschaft,Kapukodrului,Paltinossa,Dorf,,250,594,579,1173,364,728,53,28,386,10,732,45,,,,,,,,,,"Sch. — Tel., Esb."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Klosterhumora,Dorf,110.34,299,614,654,1268,42,1211,15,0,45,0,1202,16,0,0,0,0,0,16,0,0,0,"G.-o. Pf., Sch. — 3) Darunter 16 Polnisch."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Korlata,Dorf,5.79,150,354,325,679,45,458,16,160,221,0,458,0,0,0,160,0,0,0,0,0,0,4) Darunter 160 Evangelische.
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Lukaczestie,Dorf,7.97,61,164,132,296,26,259,11,0,32,4,260,0,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Mazanajestie,Dorf,5.31,131,354,333,687,89,570,13,15,117,6,564,0,0,0,15,0,0,0,0,0,0,"G.-o. Exp., Sch. — P. — 5) Darunter 15 Evangelische."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Plesch,Dorf,3.46,38,108,107,215,215,0,0,0,0,0,1,214,0,0,0,0,0,214,0,0,0,6) Darunter 214 Polnisch.
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Pojana Mikuli oder Buchenhain,Dorf,23.7,186,612,610,1222,1217,2,3,0,597,0,0,622,0,0,0,0,0,622,0,0,0,"R.-k. Pf., Sch. — 7) Darunter 622 Polnisch."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Stupka,Dorf,12.38,454,1123,1093,2216,69,2052,39,56,133,1,2075,7,0,0,56,0,0,0,0,0,0,"G.-o. Pf., Sch. — 8) Darunter 56 Evangelische."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Walesaka,,25.64,314,784,797,1581,119,1434,22,6,89,4,1483,5,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,ortschaft,Walesaka,Miron,Dorf,,66,161,173,334,1,331,2,0,3,0,331,0,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,ortschaft,Walesaka,Walesaka,Dorf,,248,623,624,1247,118,1103,20,6,86,4,1152,5,,,,,,,,,,"G.-o. Pf., Sch."
+1890,43,30,Suczawa,Gurahumora,ortsgemeinden,gemeinde,,Woronetz,Dorf,42.61,104,240,251,491,49,431,11,0,61,0,430,0,0,0,0,0,0,0,0,0,0,G.-o. Exp.
+1890,43,30,Suczawa,Gurahumora,summary,sum_gemeinden,,Summe der Gemeinden,,,5174,13134,13077,26211,5179,17058,1771,2203,7324,66,17141,1596,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Bajaschestie,,2.15,3,8,8,16,3,13,0,0,0,0,13,3,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Braschka,,0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"* Unbewohntes, aus Wäldern und Weiden bestehendes Gutsgebiet."
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Dragojestie,,8.75,6,16,11,27,0,4,23,0,22,1,4,0,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Dragojestie,Dragojestie mit Mhof La Kasoia,,,3,10,3,13,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Dragojestie,Lukaczestie mit Mhof Samusch in Bajaschestlor,,,3,6,8,14,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Gurahumora,,8.24,16,49,42,91,55,26,4,6,52,2,25,12,0,0,0,0,0,10,0,0,0,9) Darunter 10 Polnisch.
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Gurahumora,Gurahumora,,,12,40,27,67,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Gurahumora,Klosterhumora,,,2,4,10,14,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Gurahumora,Pojana Mikuli,,,1,3,2,5,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Gurahumora,Woronetz,,,1,2,3,5,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Illischestie,,5.87,2,5,5,10,7,2,0,1,8,0,2,0,0,0,0,0,0,0,0,0,0,mit E.-H. Opczina
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Kapukodrului,,10.4,9,24,25,49,18,14,15,2,35,0,14,0,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Kapukodrului,Berkischestie,,,3,11,10,21,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Kapukodrului,Kapukimpului,,,2,4,7,11,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Kapukodrului,Kapukodrului,,,3,8,6,14,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Kapukodrului,Paltinossa,,,1,1,2,3,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Kornoluncze oder Stanilestie,,3.99,7,22,16,38,4,22,12,0,14,3,21,0,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Steżeroja,,11.93,4,17,18,35,2,6,20,7,22,0,13,0,0,0,0,0,0,0,0,0,0,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Stupka,,15.84,13,64,42,106,23,41,11,31,63,3,30,4,0,0,31,0,0,0,0,0,0,10) Darunter 31 Evangelische.
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Stupka,Czokan,Mhof,,2,4,5,9,,,,,,,,,,,,,,,,,,
+1890,43,30,Suczawa,Gurahumora,gutsgebiete,ortschaft,Stupka,Dialu Mori,Mühlen,,3,5,6,11,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Gurahumora,gutsgebiete,ortschaft,Stupka,La Maschina,Mhof,,2,23,13,36,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Gurahumora,gutsgebiete,ortschaft,Stupka,Opczina,Rotte,,3,15,9,24,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Gurahumora,gutsgebiete,ortschaft,Stupka,Stupka mit E.-H. Czunbreana,,,3,17,9,26,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Tolova mica,,1.91,5,11,12,23,2,3,18,0,18,0,4,1,0,0,0,0,0,0,0,0,0,mit Mhof La Schipot (5)
+1890,44,31,Suczawa,Gurahumora,gutsgebiete,gutsgebiet,,Walesaka,,13.3,17,39,51,90,23,42,25,0,43,3,42,2,0,0,0,0,0,0,0,0,0,
+1890,44,31,Suczawa,Gurahumora,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,82,255,230,485,137,173,128,47,277,12,168,22,,,,,,,,,,
+1890,44,31,Suczawa,Gurahumora,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Gurahumora,,,5256,13389,13307,26696,5316,17231,1899,2250,7601,78,17309,1618,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Balaczana,,22.98,537,1149,1175,2324,64,1961,148,151,336,17,1960,11,11,0,151,0,0,11,0,0,0,1) Darunter 11 Griechisch-unierte. — 2) Darunter 151 Evangelische. — 3) Darunter 11 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Balaczana,Balaczana,Dorf,,533,1137,1162,2299,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Balaczana,Gropi,Colonie,,4,12,13,25,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Bossancze,,40.16,985,2185,2178,4363,150,4034,166,13,234,2,4015,112,0,0,13,0,0,107,0,0,0,4) Darunter 13 Evangelische. — 5) Darunter 107 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Bossancze,Dorf,,947,2114,2115,4229,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch. — P."
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Bulaia,Dorftheil,,15,35,37,72,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Bursuczi,Weiler,,2,1,1,2,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Frumosa,Weiler,,2,11,7,18,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Kaldaruscha,Weiler,,4,1,0,1,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Mora Karp,Mühle,,2,3,3,6,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Nemericzeni,Weiler,,3,6,5,11,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Putrida,Weiler,,7,13,10,23,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Bossancze,Strimba,Weiler,,3,1,0,1,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Bunestie,Dorf,1.16,53,141,105,246,30,216,0,0,14,4,216,12,0,0,0,0,0,12,0,0,0,6) Darunter 12 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Bunince,Dorf,6.82,170,388,369,757,47,684,16,10,29,22,679,27,17,0,10,0,0,27,0,0,0,Dorf mit E.-H. Pod birnowci; G.-o. Pf. — 7) Darunter 17 Griechisch-unierte. — 8) Darunter 10 Evangelische. — 9) Darunter 27 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Chilischeni,Dorf,0.89,55,129,123,252,15,231,6,0,10,1,232,9,0,0,0,0,0,9,0,0,0,Sch. — 10) Darunter 9 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Danila,Dorf,5.74,166,340,373,713,27,648,27,11,49,564,100,0,0,0,11,0,0,0,0,0,0,G.-o. Exp. — 11) Darunter 11 Evangelische.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Gaureni,Dorf,1.21,56,123,113,236,0,228,8,0,8,174,54,0,0,0,0,0,0,0,0,0,0,Dorf mit E.-E. [E.-H.] Czomaga
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Hatna,,11.79,488,1132,1131,2263,58,2165,28,12,73,2128,49,10,16,0,12,0,0,10,0,0,0,12) Darunter 16 Griechisch-unierte. — 13) Darunter 12 Evangelische. — 14) Darunter 10 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Hatna,Dermanestie,Dorf,,70,164,172,336,6,319,0,11,18,313,5,0,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Hatna,Hatna,Dorf,,418,968,959,1927,52,1846,28,1,55,1815,44,10,,,,,,,,,,"G.-o. Pf., Sch. — P., Tel., Esb."
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Illie St.,,15.09,276,724,678,1402,152,1220,19,11,47,109,1203,43,89,0,11,0,0,43,0,0,0,15) Darunter 89 Griechisch-unierte. — 16) Darunter 11 Evangelische. — 17) Darunter 43 Polnisch.
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Illie St.,Czeretei,Mhof,,2,9,7,16,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Illie St.,Frumosa,Mhof,,2,8,8,16,,,,,,,,,,,,,,,,,,
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,ortschaft,Illie St.,"Illie, St.",Dorf,,272,707,663,1370,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Ipotestie,Dorf,8.84,326,736,786,1522,17,1487,18,0,21,1491,10,0,15,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. — 18) Darunter 15 Griechisch-unierte."
+1890,44,31,Suczawa,Suczawa,ortsgemeinden,gemeinde,,"Itzkani, Bahnhof-",Dorf,1.42,95,345,366,711,301,88,276,46,429,26,2,190,29,0,39,0,0,190,0,0,0,"Sch. — P., Tel., Esb. — 19) Darunter 29 Griechisch-unierte. — 20) Darunter 39 Evangelische. — 21) Darunter 190 Polnisch."
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,"Itzkani, Neu-",Dorf,3.2,67,208,207,415,76,42,42,255,315,27,40,32,25,0,255,0,0,32,0,0,0,Sch. — 1) Darunter 25 Griechisch-unierte. — 2) Darunter 255 Evangelische. — 3) Darunter 32 Polnisch.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Jakobestie oder Fogodisten,,2.18,138,292,280,572,169,390,9,4,26,55,354,137,0,0,0,0,0,0,133,0,0,4) Darunter 133 Magyarisch.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Jakobestie oder Fogodisten,Gura Solczi,Dorf,,64,132,122,254,0,248,6,0,6,0,248,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Jakobestie oder Fogodisten,Jakobestie oder Fogodisten,Dorf,,74,160,158,318,169,142,3,4,20,55,106,137,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Kalinestie-Jenaki,Dorf,3.3,128,278,270,548,6,518,24,0,29,466,52,1,0,0,0,0,0,0,0,0,0,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Kalinestie-Kuparenko,,16.75,263,543,577,1120,221,861,38,0,39,735,346,0,215,0,0,0,0,0,0,0,0,5) Darunter 215 Griechisch-unierte.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Kalinestie-Kuparenko,Kalinestie-Kuparenko,Dorf,,208,436,458,894,8,854,32,0,33,524,337,0,,,,,,,,,,G.-o. Pf.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Kalinestie-Kuparenko,Wasilaki,Dorf,,55,107,119,226,213,7,6,0,6,211,9,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Komanestie,Dorf,9.44,289,611,636,1247,33,1061,153,0,163,0,1061,22,0,0,0,0,0,22,0,0,0,"G.-o. Pf., Sch. — EsbH. — 6) Darunter 22 Polnisch."
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Kostina,,10.87,337,701,779,1480,7,1433,37,3,42,0,1438,0,0,0,0,0,0,0,0,0,0,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Kostina,Berindestie,Dorf,,205,453,485,938,0,914,22,2,24,0,914,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Kostina,Kostina,Dorf,,132,248,294,542,7,519,15,1,18,0,524,0,,,,,,,,,,"G.-o. Pf., Sch."
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Lipoweni oder Sub Prisaca,Dorf,6.49,130,245,269,514,13,26,6,469,10,480,17,0,0,0,0,469,0,0,0,0,0,7) Darunter 469 Lippowaner.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Lisaura,Dorf,1.85,120,299,271,570,6,556,8,0,14,0,556,0,0,0,0,0,0,0,0,0,0,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Liteni,Dorf,9.05,169,352,349,701,12,664,14,11,26,0,675,0,0,0,0,0,0,0,0,0,0,Sch.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Ludihumora oder Liudzi,Dorf,7.58,214,457,469,926,27,864,35,0,51,6,864,5,11,0,0,0,0,0,0,0,0,Sch. — 8) Darunter 11 Griechisch-unierte.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Meretzei,,8.53,337,774,784,1558,24,1463,71,0,60,1452,16,10,0,0,0,0,0,10,0,0,0,"9) Polnisch. — [1894 printing erratum: male misprinted as 474; true value 774 proven by children 636+138=774, row total 774+784=1558, and Summe der Gemeinden male 27394.]"
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Meretzei,Meretzei,Dorf,,273,636,628,1264,18,1185,61,0,44,1174,16,10,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Meretzei,"Meretzei, Klein- oder Meretzeika",Dorf,,64,138,156,294,6,278,10,0,16,278,0,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Mihoweni,Dorf,1.39,257,555,540,1095,98,961,26,10,47,30,936,82,0,0,0,0,0,82,0,0,0,Sch. — P. — 9) Polnisch.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Mitoka-Dragomirna,,19.33,631,1560,1523,3083,452,2161,175,295,872,800,1361,46,56,0,290,0,0,45,0,0,0,10) Darunter 56 Griechisch-unierte. — 11) Darunter 290 Evangelisch. — 12) Darunter 45 Polnisch.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Mitoka-Dragomirna,Mitoka-Dragomirna,Dorf,,580,1388,1326,2714,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Mitoka-Dragomirna,"Mitoka, Neu-",Dorftheil,,51,172,197,369,,,,,,,,,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Parhoutz,Dorf,9.11,228,549,538,1087,22,1036,26,3,63,0,1024,0,0,0,0,0,0,0,0,0,0,G.-o. Pf. — EsbH.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Petroutz,Dorf,22.56,599,1304,1363,2667,57,2531,77,2,96,242,2287,42,0,0,0,0,0,40,0,0,0,"Dorf mit E.-H. Prisaka; G.-o. Pf., Sch. — 13) Darunter 40 Polnisch."
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Reuseni,,3.28,148,327,310,637,1,629,0,7,7,0,630,0,0,0,0,0,0,0,0,0,0,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Reuseni,Pojana,Dorf,,31,72,77,149,0,142,0,7,7,0,142,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Reuseni,Reuseni,Dorf,,87,192,174,366,0,366,0,0,0,0,366,0,,,,,,,,,,G.-o. Pf.
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Reuseni,"Silieny, auch Siliona oder Silion",Dorf,,30,63,59,122,1,121,0,0,0,0,122,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Romanestie,,3.08,145,298,316,614,11,595,8,0,11,33,565,5,0,0,0,0,0,0,0,0,0,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Romanestie,Rakowa,Dorftheil,,24,48,63,111,,,,,,,,,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Romanestie,Romanestie,Dorf,,121,250,253,503,,,,,,,,,,,,,,,,,,G.-o. Pf. — [1894 printing erratum: female misprinted as 243; true value 253 proven by 250+253=503 and parent female 63+253=316.]
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Russ-Manastiora,,5.5,184,394,419,813,26,779,7,1,24,11,768,7,0,0,0,0,0,0,0,0,0,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Russ-Manastiora,Lunkuschora,Dorf,,41,93,94,187,6,173,7,1,14,0,173,0,,,,,,,,,,
+1890,45,32,Suczawa,Suczawa,ortsgemeinden,ortschaft,Russ-Manastiora,Russ-Manastiora,Dorf,,143,301,325,626,20,606,0,0,10,11,595,7,,,,,,,,,,G.-o. Pf.
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Russ-Plavalar,,8.62,201,435,447,882,7,855,19,1,28,0,854,0,0,0,0,0,0,0,0,0,0,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Russ-Plavalar,Manastiora,Dorftheil,,7,18,24,42,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Russ-Plavalar,Russ-Plavalar,Dorf,,194,417,423,840,,,,,,,,,,,,,,,,,,Sch.
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Russ-Pojeni,Dorf,3.39,50,110,107,217,1,202,14,0,14,0,200,0,0,0,0,0,0,0,0,0,0,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Sekuriczeni,Dorf,1.88,40,93,81,174,0,174,0,0,0,0,174,0,0,0,0,0,0,0,0,0,0,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Skeja,Dorf,9.9,292,709,753,1462,20,1425,17,0,29,17,1416,0,10,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch. — 1) Darunter 10 Griechisch-unierte."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,"Slobodzia, auch Milleschoutz, Unter-",Dorf,2.59,104,228,228,456,25,421,10,0,25,386,35,10,0,0,0,0,0,10,0,0,0,2) Darunter 10 Polnisch.
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Solonetz,Dorf,5.48,178,417,400,817,6,783,20,8,28,0,789,0,0,0,0,0,0,0,0,0,0,Sch.
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Strojestie,Dorf,13.01,435,927,1025,1952,20,1870,46,16,67,7,1869,9,0,0,16,0,0,0,0,0,0,"G.-o. Pf., Sch. — 3) Darunter 16 Evangelische."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Suczawa,,23.03,1424,5100,5121,10221,3332,2622,3751,516,5965,644,2417,905,499,67,147,53,316,879,14,0,159,"159 Mil. (in Suczawa Stadt). — 4) Darunter 499 Griechisch-unierte und 67 Armenisch-unierte. — 5) Darunter 147 Evangelische, 316 Armenisch-unierte [1894 printing erratum in rel_other for Armenisch-orientalische] und 53 Lippowaner. — 6) Darunter 879 Polnisch und 14 Magyarisch."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Suczawa,"Itzkani, Alt-",Vorstadt,,207,656,674,1330,767,380,164,19,553,192,334,238,,,,,,,,,,Sch.
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Suczawa,Kut,,,232,734,760,1494,669,506,284,35,690,120,485,153,,,,,,,,,,"3rd-level parts: Kut (Vorstadt, 225 H, 714 M, 740 F, 1454 T); Tartarasch (Weiler, 7 H, 20 M, 20 F, 40 T)."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Suczawa,Scheptelicz,Vorstadt,,11,50,49,99,46,37,16,0,32,19,20,28,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Suczawa,Suczawa,Stadt,,690,2929,2814,5743,1266,1289,3011,177,3940,249,1025,345,,,,,,,,,,"R.-k. Pf., g.-k. Pf., a.-k. Pf., 2 g.-o. Pf., Gymn., Gew. Fortbsch., 4 Sch. — P., Tel., Esb. (Itzkany) — 159 Mil."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Suczawa,Zamka,,,284,731,824,1555,584,410,276,285,750,64,553,141,,,,,,,,,,"3rd-level parts: Mitoka, Armenisch-, auch Hatschkadar (Weiler, 3 H, 7 M, 7 F, 14 T); Zamka (Vorstadt, 278 H, 711 M, 794 F, 1505 T); Zotestie, auch Postulaki (Weiler, 3 H, 13 M, 23 F, 36 T)."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Teschoutz,Dorf,6.98,169,402,391,793,11,751,31,0,44,0,748,0,0,0,0,0,0,0,0,0,0,"G.-o. Exp., Sch."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Theodorestie,,9.11,192,478,442,920,17,880,22,1,36,0,884,0,0,0,0,0,0,0,0,0,0,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Theodorestie,Pietrosa,Dorf,,114,284,275,559,17,528,14,0,27,0,532,0,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,ortschaft,Theodorestie,Theodorestie,Dorf,,78,194,167,361,0,352,8,1,9,0,352,0,,,,,,,,,,"G.-o. Pf., Sch. — P., Tel., Esb."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Uidestie,Dorf,11.04,406,898,897,1795,49,1660,68,18,104,1,1679,4,0,0,18,0,0,0,0,0,0,"G.-o. Pf., Sch. — 7) Darunter 18 Evangelische."
+1890,46,33,Suczawa,Suczawa,ortsgemeinden,gemeinde,,Zaharestie,Dorf,10.3,189,458,443,901,48,844,9,0,17,0,839,40,0,0,0,0,0,40,0,0,0,"G.-o. Pf., Sch. — 8) Darunter 40 Polnisch."
+1890,46,33,Suczawa,Suczawa,summary,sum_gemeinden,,Summe der Gemeinden,,,11271,27394,27632,55026,5658,42019,5475,1874,9502,9930,33414,1771,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Balaczana,,0.81,2,6,6,12,4,1,7,0,8,0,4,0,0,0,0,0,0,0,0,0,0,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Bossancze,,37.0,26,78,62,140,22,97,21,0,25,2,98,15,0,0,0,0,0,15,0,0,0,9) Darunter 15 Polnisch.
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,"Bossancze mit E.-H. Kaldaruscha, Mora Karp",,,7,19,14,33,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,Burginestie,Weiler,,2,10,5,15,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,Frumosa,Weiler,,2,5,7,12,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,Parzik,Mhof,,6,16,11,27,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,Podeni,Weiler,,2,7,5,12,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,Roschia,Weiler,,3,8,5,13,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,ortschaft,Bossancze,Strimba,Einsch.,,4,13,15,28,,,,,,,,,,,,,,,,,,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Bunestie,,2.34,2,8,8,16,0,2,14,0,14,0,2,0,0,0,0,0,0,0,0,0,0,
+1890,46,33,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Chilischeni,,0.9,2,4,6,10,6,4,0,0,2,1,5,2,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Danila,,1.2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"* Unbewohnte, aus Wäldern und Weiden bestehende Gutsgebiete."
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Guramiressi,,1.71,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,"* Unbewohnte, aus Wäldern und Weiden bestehende Gutsgebiete."
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Hriatzka,,4.49,17,44,37,81,9,63,4,5,13,0,63,5,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,"Illie, St.",,5.26,19,54,52,106,28,41,27,10,46,14,38,7,14,0,10,0,0,0,0,0,0,1) Darunter 14 Griechisch-unierte. — 2) Darunter 10 Evangelische.
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,"Illie, St.",Frumosa,E.-H.,,2,4,5,9,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,"Illie, St.","Illie, St. mit E.-H. Czeretei, Ratusch",,,17,50,47,97,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Jakobestie oder Fogodisten,,6.64,12,33,24,57,3,29,22,3,22,0,31,3,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Kalinestie-Kuparenko,,6.06,1,7,7,14,11,2,0,1,7,2,0,5,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Kostina,,17.75,20,81,80,161,34,49,59,19,98,18,45,0,19,0,0,0,0,0,0,0,0,3) Darunter 19 Griechisch-unierte.
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Kostina,Hatna,,,5,12,22,34,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Kostina,Kalinestie-Jenaki,,,6,16,16,32,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Kostina,Kostina,,,9,53,42,95,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Liteni,,6.97,15,36,35,71,50,6,9,6,12,12,16,25,13,0,0,0,0,25,0,0,0,4) Darunter 13 Griechisch-unierte. — 5) Darunter 25 Polnisch.
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Meretzei,,7.71,16,15,31,46,0,3,43,0,42,3,0,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Parhoutz,,2.05,8,28,18,46,7,22,17,0,24,0,17,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Petroutz,,42.07,20,58,51,109,30,60,10,9,46,23,31,6,0,0,9,0,0,0,0,0,0,6) Darunter 9 Evangelische.
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Petroutz,Bunince,,,1,3,6,9,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Petroutz,Lipoweni,,,2,3,2,5,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Petroutz,Mihoweni mit E.-H. Florinta (2),,,3,8,9,17,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Petroutz,Mitoka mit E.-H. Dragomirna,,,11,37,19,56,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Petroutz,"Petroutz mit E.-H. Kruczana, Rakowetz",,,3,7,15,22,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Reuseni,,1.99,6,20,14,34,0,21,13,0,13,0,21,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Romanestie-Bohdanowicz,,4.01,8,16,18,34,26,0,8,0,17,3,0,14,3,7,0,0,0,14,0,0,0,7) Darunter 3 Griechisch-unierte und 7 Armenisch-unierte. — 8) Darunter 14 Polnisch.
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Romanestie-Bottuschan,,3.41,14,29,26,55,9,24,22,0,28,8,16,3,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Russ-Manastiora,,1.98,8,27,23,50,5,7,38,0,33,0,7,2,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Russ-Plavalar,,7.35,7,14,13,27,5,17,5,0,5,1,21,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Sekuriczeni,,1.43,1,5,6,11,0,10,0,1,0,0,11,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Skeja,,12.26,16,99,44,143,63,54,15,11,34,36,52,19,36,0,0,0,0,19,0,0,0,9) Darunter 36 Griechisch-unierte. — 10) Darunter 19 Polnisch.
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Skeja,Czereteia,Brennerei,,1,35,0,35,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Skeja,La Fenatz,Mhof,,1,13,11,24,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Skeja,Skeja mit E.-H. Putrida,,,14,51,33,84,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,"Slobodzia, auch Milleschoutz, Unter-",,1.77,8,20,22,42,7,7,25,3,25,4,9,4,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Strojestie,,7.43,9,37,36,73,9,52,8,4,11,0,62,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Strojestie,Gropi,E.-H.,,4,17,22,39,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Strojestie,"Strojestie mit E.-H. Pripasna, Toloka",,,5,20,14,34,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Theodorestie,,21.62,24,84,75,159,17,100,29,13,55,2,96,1,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Theodorestie,Solonetz,,,6,20,18,38,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,ortschaft,Theodorestie,Theodorestie,,,18,64,57,121,,,,,,,,,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Theodorówka,,1.69,3,4,10,14,2,9,3,0,3,0,11,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,gutsgebiete,gutsgebiet,,Zaharestie,,3.62,4,12,5,17,0,8,9,0,9,0,8,0,0,0,0,0,0,0,0,0,0,
+1890,47,34,Suczawa,Suczawa,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,268,819,709,1528,347,688,408,85,592,129,664,111,,,,,,,,,,
+1890,47,34,Suczawa,Suczawa,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Suczawa,,,11539,28213,28341,56554,6005,42707,5883,1959,10094,10059,34078,1882,,,,,,,,,,
+1890,48,35,Suczawa,,summary,sum_district,,Summe der Bezirks-Hauptmannschaft Suczawa,,,16795,41602,41648,83250,11321,59938,7782,4209,17695,10137,51387,3500,,,,,,,,,,Recapitulation Gerichts-Bezirke: Gurahumora (26696) + Suczawa (56554).
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Dichtinetz,,29.8,329,771,808,1579,14,1453,110,2,114,1464,0,1,0,0,0,0,0,0,0,0,0,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dichtinetz,Dichtinetz,,,172,387,397,784,8,711,65,0,65,719,0,0,,,,,,,,,,"3rd-level parts: Besaszyn (Ried, 20 H, 61 M, 55 F, 116 T); Dichterka (Ried, 15 H, 25 M, 30 F, 55 T); Dichtinetz, Dorf mit E.-H. Gruń, Kyczerka (2), Sokoły (32 H, 42 M, 59 F, 101 T; G.-o. Pf., Sch.); Lypowec (Ried, 69 H, 177 M, 158 F, 335 T); Ruda (Ried, 28 H, 61 M, 69 F, 130 T); Tarnoczka mit Bukowynka (Ried, 8 H, 21 M, 26 F, 47 T)."
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dichtinetz,Greblena,,,157,384,411,795,6,742,45,2,49,745,0,1,,,,,,,,,,"3rd-level parts: Greblena, Dorf mit E.-H. Lypowec, Ruda (94 H, 233 M, 236 F, 469 T); Gruń (Ried, 21 H, 59 M, 58 F, 117 T); Kyczerka (Ried, 27 H, 58 M, 73 F, 131 T); Manczyly mit Gropa (Ried, 11 H, 24 M, 32 F, 56 T); Sokoły (Ried, 4 H, 10 M, 12 F, 22 T)."
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Dolhopole,,13.11,220,510,553,1063,11,965,87,0,80,982,0,1,0,0,0,0,0,0,0,0,0,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dolhopole,Dolhopole,Dorf,,130,313,329,642,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch. — P."
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dolhopole,Domenkowata,Ried,,24,45,64,109,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dolhopole,Hencerewa-Kyczera,Ried,,31,82,76,158,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dolhopole,Reikale,Ried,,27,52,66,118,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Dolhopole,Wipczyna,Ried,,8,18,18,36,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Jablonitza,,65.3,258,590,600,1190,20,1002,168,0,168,1022,0,0,19,0,0,0,0,0,0,0,0,1) Darunter 19 Griechisch-unierte.
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Jablonitza,Holoszyna,Weiler,,32,93,77,170,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Jablonitza,"Jablonitza, Dorf mit E.-H. Hrebenysztyj",Dorf,,144,325,348,673,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Jablonitza,Jałowiczora,Weiler,,24,48,53,101,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Jablonitza,Plaj,Ried,,58,124,122,246,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Kisselitze,,27.98,190,388,389,777,10,692,75,0,75,702,0,0,0,0,0,0,0,0,0,0,0,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Bakiw,Ried,,4,12,17,29,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Biskiw,Ried,,2,7,8,15,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Czeczuliwka-Kyczera,Ried,,2,3,2,5,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Czeczuliwski gruń,Ried,,14,30,30,60,,,,,,,,,,,,,,,,,,
+1890,48,35,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Dichtinetz,Ried,,11,19,23,42,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,"Kisselitze, Dorf mit E.-H. Wekliw",Dorf,,51,92,92,184,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Liskowetz,Ried,,2,5,4,9,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Misteczko,Ried,,18,39,39,78,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Moczerky,Ried,,4,7,5,12,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Mojsiwka,Ried,,23,56,57,113,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Płoszcza,Ried,,11,34,22,56,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Płoszcza nad hainariwskim potokom,Ried,,9,14,18,32,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Kisselitze,Sokole,Ried,,39,70,72,142,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Koniatyn,,21.46,234,545,546,1091,4,1015,72,0,72,1019,0,0,0,0,0,0,0,0,0,0,0,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Koniatyn,Koniatyn,,,95,223,242,465,0,397,68,0,68,397,0,0,,,,,,,,,,"3rd-level parts: Hliboka (Ried, 4 H, 10 M, 14 F, 24 T); Koniatyn (Dorf, 81 H, 188 M, 205 F, 393 T; G.-o. Pf., Sch.); Pleta, auch Plyta (Ried, 10 H, 25 M, 23 F, 48 T)."
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Koniatyn,Semakowa,,,139,322,304,626,4,618,4,0,4,622,0,0,,,,,,,,,,"3rd-level parts: Hliboka (Ried, 9 H, 27 M, 21 F, 48 T); Pleta, auch Plyta (Ried, 7 H, 15 M, 18 F, 33 T); Rosicznyj (Ried, 27 H, 70 M, 65 F, 135 T); Semakowa (Dorf, 96 H, 210 M, 200 F, 410 T)."
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Ploska,,69.06,228,487,525,1012,15,853,143,1,143,864,0,5,13,0,0,0,0,0,0,0,0,1) Darunter 13 Griechisch-unierte.
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Ploska,Jalowiczora,,,19,37,44,81,0,81,0,0,0,81,0,0,,,,,,,,,,"3rd-level parts: Kalenska kyczera (Ried, 4 H, 11 M, 10 F, 21 T); Odzirna (Ried, 2 H, 6 M, 10 F, 16 T); Poleńskyj (Ried, 9 H, 14 M, 18 F, 32 T); Stih (Ried, 4 H, 6 M, 6 F, 12 T)."
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Ploska,Ploska,,,209,450,481,931,15,772,143,1,143,783,0,5,,,,,,,,,,"3rd-level parts: Bahna pid borhynow (Ried, 8/23/14/37); Budin (Ried, 5/13/11/24); Hrebin (Einsch., 3/5/4/9); Komarne (Ried, 14/33/24/57); Krasnyj dił (Ried, 18/41/44/85); Lasowa (Ried, 3/5/7/12); Minty (Ried, 12/26/38/64); Na Ploska (Weiler, 42/103/105/208); Pid demen (Ried, 16/24/28/52); Ploska, Dorf mit E.-H. Suszyci (19/31/45/76; G.-o. Pf., Sch.); Polenczukiwskyj gruń (Ried, 8/25/22/47); Rosicznyj (Ried, 9/13/18/31); Szerokyj (Ried, 4/12/10/22); Wipczynka (Ried, 2/4/5/9); Wiszenka (Ried, 8/17/15/32); Wołoskyj gruń (Ried, 21/29/38/67); Za Ploskou (Ried, 17/46/53/99)."
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Sergie,,102.25,446,988,990,1978,64,1688,225,1,229,1742,0,7,54,0,0,0,0,0,0,0,0,2) Darunter 54 Griechisch-unierte.
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Bahna logosziwska,Ried,,3,6,7,13,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Borhenia,Rotte,,2,16,3,19,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Czorałek,Ried,,7,20,17,37,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Froszky,Weiler,,46,97,115,212,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Hrebiń,Ried,,30,64,78,142,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Klewkiwska kyczera,Ried,,3,6,11,17,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Knysziw,Ried,,10,17,21,38,,,,,,,,,,,,,,,,,,
+1890,49,36,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Krasnyj dił,Weiler,,33,70,73,143,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Logosziwskyj gruń,Ried,,16,27,30,57,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Losowa,Rotte,,2,3,5,8,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Pelepkowa,Ried,,6,15,14,29,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Pleszyncze,Ried,,24,42,54,96,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Płoskyj,Ried,,9,14,24,38,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Pohar,Ried,,7,13,14,27,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Ripeń,Ried,,22,44,42,86,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Riża sergijska,Ried,,20,30,40,70,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Rosisznyj,Ried,,7,20,20,40,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,"Sergie, Dorf mit E.-H. Bukowec, Gerzoj, Stajka",Dorf,,103,286,210,496,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,"Skiriwska kyczera, auch Riża",Ried,,13,36,37,73,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Tonenki,Ried,,3,12,13,25,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Tysnickyj,Ried,,47,85,96,181,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Sergie,Wipczyna sergijska,Ried,,33,65,66,131,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Stebne mit Szpetki,,11.7,138,317,309,626,0,608,18,0,19,607,0,0,0,0,0,0,0,0,0,0,0,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Stebne mit Szpetki,Stebne,,,94,234,232,466,0,457,9,0,10,456,0,0,,,,,,,,,,"3rd-level parts: Gruńi (Ried, 7 H, 13 M, 19 F, 32 T); Proczerk (Ried, 13 H, 19 M, 22 F, 41 T); Stebne (Dorf, 74 H, 202 M, 191 F, 393 T; G.-o. Pf., Sch.)."
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Stebne mit Szpetki,Szpetki,Dorf,,44,83,77,160,0,151,9,0,9,151,0,0,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Storonetz-Putilla,,69.34,367,803,847,1650,156,1178,316,0,325,1300,0,25,130,0,0,0,0,25,0,0,0,1) Darunter 130 Griechisch-unierte. — 2) Darunter 25 Polnisch.
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Storonetz-Putilla,Putilla,,,90,179,210,389,19,341,29,0,29,357,0,3,,,,,,,,,,"3rd-level parts: Bukowec (Ried, 8/14/15/29); Hrabusna (Ried, 26/58/61/119); Porkulen (Weiler, 47/88/113/201); Zabsze (Ried, 8/17/20/37); Zharec (E.-H., 1/2/1/3)."
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Storonetz-Putilla,Storonetz,,,277,624,637,1261,137,837,287,0,296,943,0,22,,,,,,,,,,"3rd-level parts: Bahna pid sadom (Ried, 16/34/22/56); Bokacz (Ried, 15/30/40/70); Cibeny (Ried, 10/50/32/82); Maksymec (Ried, 6/3/4/7); Riża paleny (Ried, 9/19/24/43); Storonetz, Dorf mit E.-H. Hrabusna, Porkulen (3) (205/459/484/943; G.-k. Loc., g.-o. Pf., Sch. — P.,* Tel.* [Putilla*]); Streżynskyj (Ried, 10/24/30/54); Wipczyna (Ried, 6/5/1/6)."
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Toraki,,24.37,198,430,454,884,40,733,106,5,107,768,0,9,27,0,0,0,0,0,0,0,0,3) Darunter 27 Griechisch-unierte.
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Hrebiń,Ried,,19,53,56,109,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Jany,Ried,,5,10,10,20,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Liskowacz,Ried,,3,9,4,13,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Riża,Ried,,4,5,8,13,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Riża henczariwska,Rotte,,9,11,12,23,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Rosisznyj,Ried,,8,19,28,47,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Sokole henczariwska,Ried,,20,40,48,88,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Swyneńkyj,Weiler,,32,65,63,128,,,,,,,,,,,,,,,,,,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Toraki,Toraki,Dorf,,98,218,225,443,,,,,,,,,,,,,,,,,,G.-o. Exp.
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,gemeinde,,Uście-Putilla,,26.86,168,413,385,798,19,629,150,0,169,623,0,6,0,0,0,0,0,0,0,0,0,
+1890,50,37,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Uście-Putilla,Biskeu,,,54,117,123,240,0,230,10,0,10,230,0,0,,,,,,,,,,"3rd-level parts (printed on p. 38): Biskeu (Dorf, 38 H, 82 M, 82 F, 164 T); Rosisznyj (Ried, 16 H, 35 M, 41 F, 76 T)."
+1890,51,38,Wiżnitz,Uście Putilla,ortsgemeinden,ortschaft,Uście-Putilla,Uście-Putilla,Dorf,,114,296,262,558,19,399,140,0,159,393,0,6,,,,,,,,,,"G.-o. Pf., Sch. — P."
+1890,51,38,Wiżnitz,Uście Putilla,summary,sum_gemeinden,,Summe der Gemeinden,,,2776,6242,6406,12648,353,10816,1470,9,1501,11093,0,54,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,gutsgebiet,,Putilla,,80.8,28,49,52,101,61,22,10,8,44,32,0,24,12,0,8,0,0,22,0,0,0,1) Darunter 12 Griechisch-unierte. — 2) Darunter 8 Evangelische. — 3) Darunter 22 Polnisch.
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Dichtinetz,Einsch.,,1,0,0,0,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Dolhopole,Einsch.,,2,10,8,18,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Jablonitza,Ried,,8,8,8,16,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Koniatyn,Ried,,2,0,0,0,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Ploska,Einsch.,,3,7,6,13,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Sergie,Ried,,3,2,3,5,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,gutsgebiete,ortschaft,Putilla,Storonetz,Ried,,9,22,27,49,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,summary,sum_gutsgebiete,,Summe des Gutsgebietes,,,28,49,52,101,61,22,10,8,44,32,0,24,,,,,,,,,,
+1890,51,38,Wiżnitz,Uście Putilla,summary,sum_court,,Summe der Gemeinden und des Gutsgebietes des Gerichts-Bezirkes Uście-Putilla,,,2804,6291,6458,12749,414,10838,1480,17,1545,11125,0,78,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Bahna,,33.23,188,433,432,865,30,807,28,0,28,825,0,10,18,0,0,0,0,10,0,0,0,"shared area *: *) Die Gemeinden Bahna, Czornohuzy, Riwna, Wiżenka und Wiżnitz haben zusammen 33.23 km². — 4) Darunter 18 Griechisch-unierte. — 5) Darunter 10 Polnisch."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Bahna,Bahna,Dorf,,174,393,398,791,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Bahna,Solonetz,Weiler,,14,40,34,74,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,"Banilla, Russisch-",,21.34,923,2339,2334,4673,300,3417,954,2,962,3549,2,160,64,68,0,0,0,160,0,0,0,6) Darunter 64 Griechisch-unierte und 68 Armenisch-unierte. — 7) Darunter 160 Polnisch.
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,"Banilla, Russisch-","Banilla, Russisch-",Dorf,,847,2140,2156,4296,300,3042,952,2,960,3174,2,160,,,,,,,,,,"G.-o. Pf., Sch. — P."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,"Banilla, Russisch-",Bereżnica,Dorf,,76,199,178,377,0,375,2,0,2,375,0,0,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,"Banilla, Slobodzia- oder Pańska dolyna",Dorf,2.88,183,441,454,895,39,574,282,0,282,592,5,16,10,12,0,0,0,16,0,0,0,"G.-o. Pf., Sch. — 8) Darunter 10 Griechisch-unierte und 12 Armenisch-unierte. — 9) Darunter 16 Polnisch."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Berhometh am Sereth,,99.21,869,2313,2239,4552,230,3747,496,79,584,3859,4,94,63,0,79,0,0,94,0,0,0,10) Darunter 63 Griechisch-unierte. — 11) Darunter 79 Evangelische. — 12) Darunter 94 Polnisch.
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Berhometh am Sereth,Berhometh am Sereth,Markt,,616,1623,1561,3184,139,2628,410,7,426,2686,4,57,,,,,,,,,,"G.-o. Pf., Sch. — P., Tel., Esb."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Berhometh am Sereth,Czereszenka,Dorf,,93,233,240,473,30,354,17,72,89,376,0,8,,,,,,,,,,G.-o. Exp.
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Berhometh am Sereth,"Lapuschna, auch Lopuszna",Dorf,,160,457,438,895,61,765,69,0,69,797,0,29,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Czornohuzy,,33.23,290,682,730,1412,101,1145,166,0,112,1242,0,58,41,0,0,0,0,58,0,0,0,"shared area *: *) Die Gemeinden Bahna, Czornohuzy, Riwna, Wiżenka und Wiżnitz haben zusammen 33.23 km². — 13) [printed 12) in table] Darunter 41 Griechisch-unierte. — 14) Darunter 58 Polnisch."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Czornohuzy,Czornohuzy,Dorf,,287,674,722,1396,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Czornohuzy,Luh,Ried,,3,8,8,16,,,,,,,,,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Ispas,,28.4,835,1986,2061,4047,234,3512,301,0,301,3723,0,23,126,0,0,0,0,23,0,0,0,15) Darunter 126 Griechisch-unierte. — 16) Darunter 23 Polnisch.
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Ispas,Czornohuzy-Ispas,Dorf,,85,199,195,394,12,358,24,0,24,367,0,3,,,,,,,,,,
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Ispas,Ispas,Dorf,,701,1661,1742,3403,125,3001,277,0,277,3115,0,11,,,,,,,,,,"G.-o. Pf., Sch. — P., Tel."
+1890,51,38,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Ispas,Majdan-Ispas,Dorf,,49,126,124,250,97,153,0,0,0,241,0,9,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Karapcziu am Czeremosch,,34.46,908,2003,2014,4017,118,3512,387,0,391,3585,11,30,19,0,0,0,0,30,0,0,0,1) Darunter 19 Griechisch-unierte. — 2) Darunter 30 Polnisch.
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Karapcziu am Czeremosch,Babin,Ried,,26,53,66,119,,,,,,,,,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Karapcziu am Czeremosch,Karapcziu am Czeremosch,Dorf,,882,1950,1948,3898,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Lukawetz am Sereth,,24.84,563,1335,1375,2710,83,1981,348,298,357,2311,8,34,37,0,0,294,0,34,0,0,0,3) Darunter 37 Griechisch-unierte. — 4) Darunter 294 Lippowaner. — 5) Darunter 34 Polnisch.
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Lukawetz am Sereth,Lipoweni,Colonie,,60,155,143,298,0,4,0,294,0,298,0,0,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Lukawetz am Sereth,Lukawetz-Majdan,Dorf,,64,143,134,277,2,246,29,0,29,248,0,0,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Lukawetz am Sereth,"Lukawetz, Ober-",,,193,458,455,913,8,799,106,0,99,804,5,5,,,,,,,,,,"3rd-level parts: Lukawetz, Ober- (Dorf, 7 H, 17 M, 17 F, 34 T; G.-o. Pf., Esb. [Lukawetz]); Manasteryszcze (Weiler, 110 H, 231 M, 238 F, 469 T); Wowczynec (Weiler, 76 H, 210 M, 200 F, 410 T)."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Lukawetz am Sereth,"Lukawetz, Unter-",,,246,579,643,1222,73,932,213,4,229,961,3,29,,,,,,,,,,"3rd-level parts: Burdiwskij (Ried, 19/43/41/84); Dubrowa (Ried, 20/35/49/84); Issari (Ried, 44/90/115/205); Kossowanka (Ried, 16/35/38/73); Lukawetz, Unter- (Dorf, 13/30/36/66; G.-o. Pf., Sch.); Seleszcze (Ried, 76/196/217/413); Seratinec (Ried, 58/150/147/297)."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Marenicze,,33.72,176,392,405,797,11,734,52,0,52,744,1,0,10,0,0,0,0,0,0,0,0,6) Darunter 10 Griechisch-unierte.
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Marenicze,Biskeu,Dorf,,33,67,80,147,2,144,1,0,1,146,0,0,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Marenicze,Marenicze,,,143,325,325,650,9,590,51,0,51,598,1,0,,,,,,,,,,"3rd-level parts: Boczkiw (Ried, 4/10/6/16); Lubok (Ried, 7/15/19/34); Marenicze (Dorf, 120/267/282/549; G.-o. Pf.); Zharczyny (Dorftheil, 12/33/18/51)."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Mega,Dorf,2.3,92,220,200,420,0,411,9,0,9,411,0,0,0,0,0,0,0,0,0,0,0,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Mihowa,,6.43,436,1095,1099,2194,51,1764,378,1,381,1805,7,1,45,0,0,0,0,0,0,0,0,7) Darunter 45 Griechisch-unierte.
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Mihowa,Lewkow,,,55,146,146,292,5,258,29,0,32,260,0,0,,,,,,,,,,"3rd-level parts: Bahna (Ried, 2/4/9/13); Lewkow (Dorf, 53/142/137/279)."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Mihowa,Mihowa-Majdan,,,34,70,73,143,10,127,5,1,5,138,0,0,,,,,,,,,,"3rd-level parts: Babiczowa (Ried, 7/16/21/37); Mihowa-Majdan, Dorf mit E.-H. Bahna (27/54/52/106)."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Mihowa,"Mihowa, Ober-",,,181,465,463,928,12,715,201,0,201,724,2,1,,,,,,,,,,"3rd-level parts: Babiczowa (Ried, 2/5/5/10); Bahna (Ried, 48/121/117/238); Mihowa, Ober- (Dorf, 114/308/305/613); Usole (Ried, 17/31/36/67)."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Mihowa,"Mihowa, Unter-",,,140,332,346,678,5,534,139,0,139,539,0,0,,,,,,,,,,"3rd-level parts: Babiczowa (Ried, 55/133/144/277); Bahna (Ried, 16/41/40/81); Mihowa, Unter- (Dorf, 69/158/162/320; G.-o. Pf.,* Sch.* [Mihowa*])."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Mihowa,Wilsek,Dorf,,26,82,71,153,19,130,4,0,4,144,5,0,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Millie,,11.26,375,959,1064,2023,53,1699,271,0,271,1714,0,38,0,0,0,0,0,38,0,0,0,8) Darunter 38 Polnisch.
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Millie,Bereznycia,Weiler,,37,101,113,214,,,,,,,,,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Millie,Czaryna-Lazok,Ried,,7,19,24,43,,,,,,,,,,,,,,,,,,
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Millie,Millie,Dorf,,331,839,927,1766,,,,,,,,,,,,,,,,,,"G.-o. Pf., Sch."
+1890,52,39,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Petrasze,,13.28,102,237,257,494,3,485,6,0,6,488,0,0,0,0,0,0,0,0,0,0,0,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Petrasze,Petrasze,Dorf,,77,185,199,384,3,375,6,0,6,378,0,0,,,,,,,,,,"G.-o. Pf., Sch."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Petrasze,"Towarenka, auch Biłyj potok, Dorf mit Weiler Sadkiw (25)",Dorf,,25,52,58,110,0,110,0,0,0,110,0,0,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Podzaharycz,,10.95,258,520,555,1075,1,1010,64,0,64,1010,0,1,0,0,0,0,0,0,0,0,0,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Podzaharycz,Małyneszne,Dorf,,25,46,51,97,0,97,0,0,0,97,0,0,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Podzaharycz,Meżybrody,Dorf,,50,106,110,216,0,196,20,0,20,196,0,0,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Podzaharycz,Podzaharycz,,,183,368,394,762,1,717,44,0,44,717,0,1,,,,,,,,,,"3rd-level parts: Charowiw (Weiler, 30/67/61/128); Podzaharycz (Dorf, 138/267/296/563; G.-o. Pf., Sch.); Smuchar (Weiler, 15/34/37/71)."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Riwna,,33.23,115,262,243,505,13,421,71,0,71,429,0,5,0,0,0,0,0,0,0,0,0,"shared area *: *) Die Gemeinden Bahna, Czornohuzy, Riwna, Wiżenka und Wiżnitz haben zusammen 33.23 km²."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Riwna,Piabuk,Ried,,12,29,29,58,,,,,,,,,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Riwna,Riwna,Dorf,,103,233,214,447,,,,,,,,,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Rostoki,,56.07,367,884,899,1783,55,1516,212,0,213,1567,0,3,46,0,0,0,0,0,0,0,0,1) Darunter 46 Griechisch-unierte.
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Rostoki,Rostoki,,,268,649,665,1314,26,1090,198,0,199,1112,0,3,,,,,,,,,,"3rd-level parts: Czereszniw (Ried, 11/30/26/56); Rostoki (Dorf, 212/510/523/1033; G.-o. Pf., Sch. — P.); Smuchar (Weiler, 45/109/116/225)."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Rostoki,Towarnitza,,,99,235,234,469,29,426,14,0,14,455,0,0,,,,,,,,,,"3rd-level parts: Jenczeło (Ried, 8/18/18/36); Okolena (Ried, 22/49/61/110); Towarnitza (Dorf, 69/168/155/323)."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,"Szipoth am Sereth, auch Szipoth, Privat-",,17.12,106,306,280,586,13,549,24,0,24,555,1,0,10,0,0,0,0,0,0,0,0,2) Darunter 10 Griechisch-unierte.
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,"Szipoth am Sereth, auch Szipoth, Privat-",Bursukiw,Rotte,,5,10,10,20,,,,,,,,,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,"Szipoth am Sereth, auch Szipoth, Privat-","Szipoth am Sereth, auch Szipoth, Privat-",Dorf,,101,296,270,566,,,,,,,,,,,,,,,,,,G.-o. Pf.
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Waschkoutz am Czeremosch,Markt,19.73,957,2368,2419,4787,936,3060,790,1,879,3200,1,706,144,14,0,0,0,706,0,0,0,"R.-k. Pf., g.-k. Loc., g.-o. Pf., 2 Sch. — P. — 3) Darunter 144 Griechich-unierte und 14 Armenisch-unierte. — 4) Darunter 706 Polnisch."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Willawcze,,29.1,742,1714,1730,3444,30,2837,577,0,577,2863,4,0,0,0,0,0,0,0,0,0,0,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Willawcze,Bereżnica,Dorf,,18,38,42,80,0,71,9,0,9,71,0,0,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Willawcze,Willawcze,Dorf,,724,1676,1688,3364,30,2766,568,0,568,2792,4,0,,,,,,,,,,"G.-o. Pf., Sch."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Wiżenka,,33.23,276,829,806,1635,164,983,484,4,500,1061,0,74,54,0,0,0,0,73,0,0,0,"shared area *: *) Die Gemeinden Bahna, Czornohuzy, Riwna, Wiżenka und Wiżnitz haben zusammen 33.23 km². — 5) Darunter 54 Griechisch-unierte. — 6) Darunter 73 Polnisch."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Wiżenka,Wiżenka,,,214,656,661,1317,164,665,484,4,500,743,0,74,,,,,,,,,,"3rd-level parts: Kurykiw (Rotte, 2/9/13/22); Wiżenka (Dorf, 212/647/648/1295; Sch.)."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,ortschaft,Wiżenka,"Wiżenka, Klein-, oder Wiżenka mała, Dorf mit E.-H. Kurykiw",Dorf,,62,173,145,318,0,318,0,0,0,318,0,0,,,,,,,,,,
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Wiżnitz,Markt,33.23,589,2367,2363,4730,307,169,4247,7,4286,254,3,175,115,0,0,0,0,175,0,0,0,"shared area *: *) Die Gemeinden Bahna, Czornohuzy, Riwna, Wiżenka und Wiżnitz haben zusammen 33.23 km². — R.-k. Pf., g.-k. Loc, 2 g.-o. Pf., 3 Sch. — P., Tel. — 7) Darunter 115 Griechisch-unierte. — 8) Darunter 175 Polnisch."
+1890,53,40,Wiżnitz,Wiżnitz,ortsgemeinden,gemeinde,,Zamostie,Dorf,21.61,320,729,718,1447,36,1265,146,0,151,1292,1,3,0,0,0,0,0,0,0,0,0,"G.-o. Pf., Sch."
+1890,53,40,Wiżnitz,Wiżnitz,summary,sum_gemeinden,,Summe der Gemeinden,,,9670,24414,24677,49091,2808,35598,10293,392,10501,37079,48,1431,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,"Banilla, Russisch-",,31.48,13,92,66,158,38,51,69,0,69,58,0,31,8,26,0,0,0,31,0,0,0,1) Darunter 8 Griechisch-unierte und 26 Armenisch-unierte. — 2) Darunter 31 Polnisch.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Berhometh am Sereth,,200.45,166,676,639,1315,243,285,333,454,794,228,96,150,24,0,410,0,0,134,0,0,0,3) Darunter 24 Griechisch-unierte. — 4) Darunter 410 Evangelische. — 5) Darunter 134 Polnisch.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Alexandersdorf,Colonie,,22,69,81,150,,,,,,,,,,,,,,,,,,Sch.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Berhometh am Sereth,,,25,96,96,192,,,,,,,,,,,,,,,,,,EsbH. [Suchy]
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Czereszenka,Einsch.,,2,10,6,16,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Czereszenka,Zigeunercolonie,,17,44,53,97,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Katharinendorf,Colonie,,38,128,133,261,,,,,,,,,,,,,,,,,,Sch.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,"Lapuschna, auch Lopuszna",Badeort,,27,109,86,195,,,,,,,,,,,,,,,,,,EsbH. [Teplica]
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Meżebrody,Fabriksort,,15,127,93,220,,,,,,,,,,,,,,,,,,Sch. — Esb.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Mihodra,Colonie,,10,25,27,52,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Berhometh am Sereth,Szipoth,Mühlen,,10,68,64,132,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Ispas,,35.68,25,93,101,194,169,25,0,0,0,63,0,131,34,0,0,0,0,131,0,0,0,6) Darunter 34 Griechisch-unierte. — 7) Darunter 131 Polnisch.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Ispas,Czernohuzy-Ipas,E.-H.,,1,3,4,7,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Ispas,Ispas,,,21,65,76,141,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Ispas,Majdan-Ispas oder Zhar,Ried,,3,25,21,46,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Karapcziu am Czeremosch,,25.9,28,97,73,170,72,36,62,0,65,68,0,36,31,10,0,0,0,36,0,0,0,mit Mhof Kovatsóvka. — 8) Darunter 31 Griechisch-unierte und 10 Armenisch-unierte. — 9) Darunter 36 Polnisch.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Lukawetz,,42.2,17,45,43,88,22,26,40,0,47,17,13,8,0,0,0,0,0,0,0,0,0,"mit E.-H. Dombrowa (2), Issari, Majdan, Nad Kossowankow, Seleszcze (5), Serafyna, Teplycia (3)"
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Lukawetz-Majdan,,4.14,4,17,9,26,3,8,15,0,12,8,0,3,0,0,0,0,0,0,0,0,0,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Mega,,16.74,14,38,44,82,16,16,50,0,61,16,1,4,0,0,0,0,0,0,0,0,0,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Mega,Makowa,Dampfsäge,,6,18,21,39,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Mega,Mega,,,8,20,23,43,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Mihowa-Osadca,,13.4,22,48,45,93,20,28,45,0,45,41,0,7,13,5,0,0,0,0,0,0,0,mit E.-H. Lewkiw. — 10) Darunter 13 Griechisch-unierte und 5 Armenisch-unierte.
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Mihowa-Wassilko Basil,,35.4,11,36,29,65,9,9,47,0,47,11,2,5,0,0,0,0,0,0,0,0,0,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Mihowa-Wassilko Basil,Mihowa-Wassilko Basil,,,8,23,17,40,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,ortschaft,Mihowa-Wassilko Basil,Wowcze,Eisenwerk,,3,13,12,25,,,,,,,,,,,,,,,,,,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Mihowa-Wassilko Catinka,,15.43,9,51,30,81,22,30,26,3,29,44,0,8,0,0,0,0,0,0,0,0,0,
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Millie-Bohosiewicz,,4.12,17,54,55,109,37,1,71,0,74,1,0,34,0,0,0,0,0,34,0,0,0,"mit E.-H. Bereżnycia, Caryna Lazok. — 11) Darunter 34 Polnisch."
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Millie-Flondor I.,,2.94,6,8,16,24,5,10,9,0,9,11,4,0,0,0,0,0,0,0,0,0,0,mit E.-H. Bereżnycia
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Millie-Flondor II.,,3.63,9,18,25,43,10,2,31,0,31,2,0,10,0,0,0,0,0,10,0,0,0,"mit E.-H. Bereżnycia, Caryna Lazok. — 12) Darunter 10 Polnisch."
+1890,54,41,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Waschkoutz am Czeremosch,,14.75,48,110,108,218,90,23,102,3,120,47,0,51,21,0,0,0,0,51,0,0,0,mit Mhof Na wynohradi. — 13) Darunter 21 Griechisch-unierte. — 14) Darunter 51 Polnisch.
+1890,55,42,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Willawcze,,10.01,8,15,12,27,0,5,22,0,22,5,0,0,0,0,0,0,0,0,0,0,0,mit Jagdschloss Semiatyn
+1890,55,42,Wiżnitz,Wiżnitz,gutsgebiete,gutsgebiet,,Wiżnitz,,46.04,30,101,106,207,75,43,85,4,92,64,4,47,24,0,0,0,0,47,0,0,0,1) Darunter 24 Griechisch-unierte. — 2) Darunter 47 Polnisch.
+1890,55,42,Wiżnitz,Wiżnitz,summary,sum_gutsgebiete,,Summe der Gutsgebiete,,,427,1499,1401,2900,831,598,1007,464,1517,684,120,525,,,,,,,,,,
+1890,55,42,Wiżnitz,Wiżnitz,summary,sum_court,,Summe der Gemeinden und Gutsgebiete des Gerichts-Bezirkes Wiżnitz,,,10097,25913,26078,51991,3639,36196,11300,856,12018,37763,168,1956,,,,,,,,,,
+1890,55,42,Wiżnitz,,summary,sum_district,,Summe der Bezirks-Hauptmannschaft Wiżnitz,,,12901,32204,32536,64740,4053,47034,12780,873,13563,48888,168,2034,,,,,,,,,,Recapitulation Gerichts-Bezirke: Uście Putilla (12749) + Wiżnitz (51991).
+1890,55,42,BUKOWINA,,summary,sum_land,,Bukowina Summe,,,128088,324469,322122,646591,92946,450773,82717,20155,133501,268367,208301,32326,,,,,,,,,,"Änderungen, welche seit dem Zeitpunkte der Zählung, 31. December 1890, in der politischen und gerichtlichen Eintheilung vorgekommen sind: 1) Die Ortsgemeinden Karapcziu am Czeremosch, Russisch-Banilla, Waschkoutz am Czeremosch und Willawcze sammt den gleichnamigen Gutsgebieten, ferner die Ortsgemeinden Slobodzia-Banilla und Zamostie werden aus dem Gerichts-Bezirke Wiżnitz ausgeschieden und daraus der Gerichts-Bezirk Waschkoutz am Czeremosch gebildet. L. G. Bl. 1893. XVII. St., Nr. 17. (Zu Seite 38–42.) 2) Der Gerichts-Bezirk Gurahumora wird von der Bezirks-Hauptmannschaft Suczawa, der Gerichts-Bezirk Solka von der Bezirks-Hauptmannschaft Radautz abgetrennt und aus denselben die Bezirks-Hauptmannschaft Gurahumora gebildet. L. G. Bl. 1893. XXII. St., Nr. 24. (Zu Seite 21, 29–31.)"

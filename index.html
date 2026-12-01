@@ -134,9 +134,13 @@
     <!-- Dedicated Mobile Top Bar (Compact single-row header for smartphones) -->
     <header id="mobile-top-bar" class="mobile-top-bar" role="toolbar" aria-label="Comenzi rapide mobil">
       <img src="./favicon.svg" width="24" height="24" alt="" aria-hidden="true" class="mob-emblem" />
+      <div class="mob-year-wrap">
+        <label for="mobile-select-census-year" class="sr-only">Anul recensământului</label>
+        <select id="mobile-select-census-year" name="mob_census_year" class="mobile-year-select" aria-label="Anul recensământului"></select>
+      </div>
       <div class="mob-select-wrap">
         <label for="mobile-select-view-mode" class="sr-only">Informație tematică afișată</label>
-        <select id="mobile-select-view-mode" class="mobile-view-select" aria-label="Informație tematică afișată"></select>
+        <select id="mobile-select-view-mode" name="mob_view_mode" class="mobile-view-select" aria-label="Informație tematică afișată"></select>
       </div>
       <button type="button" id="mobile-btn-mode" class="mob-chip-btn is-classic" aria-label="Comută între harta clasică Nistor și harta modernă Positron">
         <span id="mobile-lbl-mode">Clasic</span>
@@ -181,6 +185,15 @@
           <option value="hu"><span class="lang-opt-code">HU</span><span class="visually-hidden"> — </span><span class="lang-opt-name">Magyar</span></option>
           <option value="he"><span class="lang-opt-code">HE</span><span class="visually-hidden"> — </span><span class="lang-opt-name" dir="rtl" lang="he">עברית</span></option>
         </select>
+      </div>
+
+      <div class="dock-year-wrap" id="dock-year-wrap">
+        <label for="select-census-year" id="lbl-desktop-year" class="sr-only">Anul recensământului afișat pe hartă</label>
+        <svg class="dock-year-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2.5"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <select id="select-census-year" name="census_year" class="dock-year-select"></select>
       </div>
 
       <div class="dock-select-wrap" id="dock-view-wrap">
@@ -319,6 +332,7 @@
         </div>
       </div>
 
+      <p id="hc-status-note" class="hc-status-note" hidden></p>
       <div id="hc-breakdown-pills" class="hc-pills"></div>
 
       <div class="hc-chart-title" id="hc-chart-title">Comparație etnică 1900 vs. 1910</div>
@@ -355,12 +369,18 @@
       </div>
 
       <div class="insp-body">
+        <div id="insp-status-note" class="insp-status-note" hidden></div>
         <div class="insp-metrics" id="insp-metrics"></div>
 
         <div class="insp-history-box">
           <p id="insp-history" class="insp-history-text"></p>
           <div id="insp-links" class="insp-links"></div>
           <p id="insp-disclaimer" class="insp-disclaimer">Notă: descrierile localităților au fost preluate automat din surse deschise (Wikipedia / Wikidata) și mai pot apărea inexactități.</p>
+        </div>
+
+        <div class="insp-chart-block">
+          <h3 class="insp-sec-title" id="insp-sec-title-0">Evoluția multidecenală a populației (1869–1910)</h3>
+          <div id="insp-chart-longitudinal" class="insp-uplot"></div>
         </div>
 
         <div class="insp-chart-block">
@@ -470,8 +490,11 @@
             <div class="tabpanel-inner">
               <div class="table-controls-bar">
                 <div id="table-census-group" class="dock-segment table-census-switch" role="group" aria-label="Recensământ afișat în tabel">
-                  <button type="button" id="btn-tbl-1910" class="seg-btn is-active" aria-pressed="true" data-year="1910">Recensământ 1910</button>
-                  <button type="button" id="btn-tbl-1900" class="seg-btn" aria-pressed="false" data-year="1900">Recensământ 1900</button>
+                  <button type="button" id="btn-tbl-1910" class="seg-btn is-active" aria-pressed="true" data-year="1910">1910</button>
+                  <button type="button" id="btn-tbl-1900" class="seg-btn" aria-pressed="false" data-year="1900">1900</button>
+                  <button type="button" id="btn-tbl-1890" class="seg-btn" aria-pressed="false" data-year="1890">1890</button>
+                  <button type="button" id="btn-tbl-1880" class="seg-btn" aria-pressed="false" data-year="1880">1880</button>
+                  <button type="button" id="btn-tbl-1869" class="seg-btn" aria-pressed="false" data-year="1869">1869</button>
                 </div>
                 <input type="search" id="table-filter-input" class="search-input" placeholder="Filtrează după nume român, german, ucrainean sau căpitănie…" aria-label="Filtrează localitățile în tabel" />
                 <select id="table-filter-district" class="panel-select" aria-label="Filtrează după căpitănia din 1910">

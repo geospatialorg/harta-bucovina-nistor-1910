@@ -1,11 +1,18 @@
 /**
  * Interactive uPlot charts for locality mouseover hovercards, detail inspectors,
- * and province-wide 1900 <-> 1910 demographic comparisons (RO / DE / EN).
+ * and province-wide 1869 <-> 1910 longitudinal demographic comparisons across 7 languages.
  */
 
 import uPlot from 'uplot';
 import 'uplot/dist/uPlot.min.css';
-import { ETHNIC_GROUPS, CONFESSION_1900_GROUPS, formatNum } from './config.js';
+import {
+  ETHNIC_GROUPS,
+  ETHNIC_1880_GROUPS,
+  CONFESSION_GROUPS,
+  CONFESSION_1880_GROUPS,
+  formatNum,
+} from './config.js';
+import { getEffectivePopForYear, getSlicesForYearAndTheme } from './pie-sprites.js';
 
 function createGroupedBarsPlugin({ seriesColors }) {
   return {
@@ -61,20 +68,81 @@ function makeNumericYAxis(size = 44) {
 }
 
 /**
- * Renders a compact, interactive 1900 vs 1910 uPlot bar chart inside the hovercard or inspector.
+ * Renders a compact, interactive 5-census longitudinal trajectory chart (1869 -> 1880 -> 1890 -> 1900 -> 1910)
+ * for any locality inside the hovercard or inspector!
  */
-export function renderLocalityComparisonChart(container, loc, { lang = 'ro', width = 316, height = 152, expandSuburbs = false } = {}) {
+export function renderLocalityLongitudinalChart(container, loc, { lang = 'ro', width = 340, height = 148, expandSuburbs = false } = {}) {
   container.innerHTML = '';
-  const useMetro = !expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_breakdown_1910;
-  const b1910 = useMetro ? loc.cernauti_metro_breakdown_1910 : null;
-  const b1900 = (!expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_breakdown_1900)
-    ? loc.cernauti_metro_breakdown_1900
-    : null;
+  const years = ['1869', '1880', '1890', '1900', '1910'];
+  const xVals = [0, 1, 2, 3, 4];
+  const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
 
-  const activeGroups = ETHNIC_GROUPS.map((g) => {
-    const v10 = b1910 ? (b1910[g.key] || 0) : (loc[`${g.key}_1910`] || 0);
-    const v00 = b1900 ? (b1900[g.key] || 0) : (loc[`${g.key}_1900`] || 0);
-    return { ...g, v10, v00, maxV: Math.max(v10, v00) };
+  const yPop = years.map((yr) => {
+    if (yr === '1880' && !loc.has_1880 && !isMetroCz) return null;
+    if (yr === '1869' && !loc.has_1869 && !isMetroCz) return null;
+    const v = getEffectivePopForYear(loc, yr, expandSuburbs);
+    return v > 0 ? v : null;
+  });
+
+  const validVals = yPop.filter((v) => v != null);
+  if (validVals.length === 0) return null;
+  const maxVal = Math.max(...validVals, 10);
+  const minVal = Math.min(...validVals);
+
+  const yrWord = ({ ro: 'Recensământ', de: 'Zählung', en: 'Census', pl: 'Spis', uk: 'Перепис', hu: 'Népszáml.', he: 'מפקד' })[lang] || 'Recensământ';
+  const popWord = ({ ro: 'Populație', de: 'Bevölkerung', en: 'Population', pl: 'Ludność', uk: 'Населення', hu: 'Népesség', he: 'אוכלוסייה' })[lang] || 'Populație';
+
+  const opts = {
+    width,
+    height,
+    padding: [10, 12, 4, 4],
+    legend: { show: true, live: true },
+    cursor: { drag: { x: false, y: false } },
+    scales: {
+      x: { time: false, min: -0.25, max: 4.25 },
+      y: { min: Math.max(0, Math.floor(minVal * 0.72)), max: maxVal * 1.14 },
+    },
+    axes: [
+      makeCategoryXAxis(xVals, years),
+      makeNumericYAxis(46),
+    ],
+    series: [
+      { label: yrWord, value: (u, v) => (v != null && years[v] ? years[v] : '—') },
+      {
+        label: popWord,
+        stroke: '#b83728',
+        fill: 'rgba(184, 55, 40, 0.14)',
+        width: 2.3,
+        spanGaps: true,
+        points: { show: true, size: 7, fill: '#df5643', stroke: '#231c18', width: 1.2 },
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
+      },
+    ],
+  };
+
+  return new uPlot(opts, [xVals, yPop], container);
+}
+
+/**
+ * Renders a compact, interactive baseYear vs 1910 uPlot bar chart inside the hovercard or inspector.
+ */
+export function renderLocalityComparisonChart(container, loc, { lang = 'ro', baseYear = '1900', width = 316, height = 152, expandSuburbs = false } = {}) {
+  container.innerHTML = '';
+  const byr = (baseYear === '1890' || baseYear === '1880') ? baseYear : '1900';
+  if (byr === '1880' && !loc.has_eth_1880 && !(!expandSuburbs && loc.id === 'cernauti_urban_00')) {
+    return renderLocalityLongitudinalChart(container, loc, { lang, width, height, expandSuburbs });
+  }
+
+  const slices10 = Object.fromEntries(getSlicesForYearAndTheme(loc, '1910', 'ethnographic', expandSuburbs).map((s) => [s.key, s.val]));
+  const slicesBase = Object.fromEntries(getSlicesForYearAndTheme(loc, byr, 'ethnographic', expandSuburbs).map((s) => [s.key, s.val]));
+  const palette = byr === '1880' ? ETHNIC_1880_GROUPS : ETHNIC_GROUPS;
+
+  const activeGroups = palette.map((g) => {
+    const v10 = byr === '1880' && g.key === 'altii'
+      ? ((slices10.poloni || 0) + (slices10.maghiari || 0) + (slices10.lipoveni || 0) + (slices10.altii || 0))
+      : (slices10[g.key] || 0);
+    const vBase = slicesBase[g.key] || 0;
+    return { ...g, v10, vBase, maxV: Math.max(v10, vBase) };
   })
     .filter((g) => g.maxV > 0)
     .sort((a, b) => b.v10 - a.v10)
@@ -83,14 +151,14 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
   if (activeGroups.length === 0) return null;
 
   const xVals = activeGroups.map((_, i) => i);
-  const y1900 = activeGroups.map((g) => g.v00);
+  const yBase = activeGroups.map((g) => g.vBase);
   const y1910 = activeGroups.map((g) => g.v10);
   const shortLabels = activeGroups.map((g) => {
     const nm = g[lang] || g.ro;
     return nm.length > 8 ? `${nm.slice(0, 7)}.` : nm;
   });
 
-  const maxVal = Math.max(...y1900, ...y1910, 10);
+  const maxVal = Math.max(...yBase, ...y1910, 10);
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#9ca3af', '#c2410c'] });
   const grpLblMap = { ro: 'Grup', de: 'Gruppe', en: 'Group', pl: 'Grupa', uk: 'Група', hu: 'Csoport', he: 'קבוצה' };
   const grpLbl = grpLblMap[lang] || 'Grup';
@@ -112,7 +180,7 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
     series: [
       { label: grpLbl, value: (u, v) => (v != null && activeGroups[v] ? (activeGroups[v][lang] || activeGroups[v].ro) : '—') },
       {
-        label: '1900',
+        label: byr,
         fill: 'rgba(120, 113, 108, 0.55)',
         stroke: '#57534e',
         width: 1,
@@ -129,27 +197,27 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', wid
     plugins: [plugin],
   };
 
-  return new uPlot(opts, [xVals, y1900, y1910], container);
+  return new uPlot(opts, [xVals, yBase, y1910], container);
 }
 
 /**
- * Renders the 1900 Official Austrian Umgangssprache (Gemeindelexikon) vs 1900 Ethnographic chart.
+ * Renders the Official Austrian Umgangssprache vs Ethnographic chart for 1910, 1900, 1890, or 1880.
  */
-export function renderMethodologyChart(container, loc, { lang = 'ro', width = 360, height = 175, expandSuburbs = true } = {}) {
+export function renderMethodologyChart(container, loc, { lang = 'ro', year = '1900', width = 360, height = 175, expandSuburbs = true } = {}) {
   container.innerHTML = '';
-  const useMetro = !expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_lang1900;
-  const mEth = useMetro ? loc.cernauti_metro_breakdown_1900 : null;
-  const mLng = useMetro ? loc.cernauti_metro_lang1900 : null;
+  const yr = ['1910', '1900', '1890', '1880'].includes(String(year)) ? String(year) : '1900';
+  const ethMap = Object.fromEntries(getSlicesForYearAndTheme(loc, yr, 'ethnographic', expandSuburbs).map((s) => [s.key, s.val]));
+  const umgMap = Object.fromEntries(getSlicesForYearAndTheme(loc, yr, 'umgangssprache', expandSuburbs).map((s) => [s.key, s.val]));
 
   const cats = [
-    { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  pl: 'Rumuń.',  uk: 'Румун.',  hu: 'Román',   he: 'רומנית',  eth: mEth ? mEth.romani : loc.romani_1900,     umg: mLng ? mLng.lang1900_romanian : loc.lang1900_romanian },
-    { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', pl: 'Rusiń.',  uk: 'Русин.',  hu: 'Rutén',   he: 'רותנית',  eth: mEth ? mEth.ruteni : loc.ruteni_1900,     umg: mLng ? mLng.lang1900_ruthenian : loc.lang1900_ruthenian },
-    { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', pl: 'Huculi',  uk: 'Гуцули',  hu: 'Huculok', he: 'הוצולים', eth: mEth ? mEth.hutani : loc.hutani_1900,     umg: 0 },
-    { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    pl: 'Żydzi',   uk: 'Євреї',   hu: 'Zsidók',  he: 'יהודים',  eth: mEth ? mEth.evrei : loc.evrei_1900,       umg: 0 },
-    { ro: 'Germană',  de: 'Deutsch', en: 'German',  pl: 'Niem.',   uk: 'Нім.',    hu: 'Német',   he: 'גרמנית',  eth: mEth ? mEth.germani : loc.germani_1900,   umg: mLng ? mLng.lang1900_german : loc.lang1900_german },
-    { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  pl: 'Polska',  uk: 'Польс.',  hu: 'Lengyel', he: 'פולנית',  eth: mEth ? mEth.poloni : loc.poloni_1900,     umg: mLng ? mLng.lang1900_polish : loc.lang1900_polish },
-    { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   pl: 'Węgier.', uk: 'Угор.',   hu: 'Magyar',  he: 'הונגרית', eth: mEth ? mEth.maghiari : loc.maghiari_1900, umg: mLng ? mLng.lang1900_magyar : loc.lang1900_magyar },
-    { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  pl: 'Lipow.',  uk: 'Липов.',  hu: 'Lipován', he: 'ליפובנים', eth: mEth ? mEth.lipoveni : loc.lipoveni_1900, umg: 0 },
+    { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  pl: 'Rumuń.',  uk: 'Румун.',  hu: 'Román',   he: 'רומנית',  eth: ethMap.romani || 0,   umg: umgMap.romanian || 0 },
+    { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', pl: 'Rusiń.',  uk: 'Русин.',  hu: 'Rutén',   he: 'רותנית',  eth: ethMap.ruteni || 0,   umg: umgMap.ruthenian || 0 },
+    { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', pl: 'Huculi',  uk: 'Гуцули',  hu: 'Huculok', he: 'הוצולים', eth: ethMap.hutani || 0,   umg: 0 },
+    { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    pl: 'Żydzi',   uk: 'Євреї',   hu: 'Zsidók',  he: 'יהודים',  eth: ethMap.evrei || 0,    umg: 0 },
+    { ro: 'Germană',  de: 'Deutsch', en: 'German',  pl: 'Niem.',   uk: 'Нім.',    hu: 'Német',   he: 'גרמנית',  eth: ethMap.germani || 0,  umg: umgMap.german || 0 },
+    { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  pl: 'Polska',  uk: 'Польс.',  hu: 'Lengyel', he: 'פולנית',  eth: ethMap.poloni || 0,   umg: umgMap.polish || (yr === '1880' ? (umgMap.other || 0) : 0) },
+    { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   pl: 'Węgier.', uk: 'Угор.',   hu: 'Magyar',  he: 'הונגרית', eth: ethMap.maghiari || 0, umg: umgMap.magyar || 0 },
+    { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  pl: 'Lipow.',  uk: 'Липов.',  hu: 'Lipován', he: 'ליפובנים', eth: ethMap.lipoveni || 0, umg: 0 },
   ].filter((c) => c.eth > 0 || c.umg > 0);
 
   if (cats.length === 0) return null;
@@ -166,23 +234,23 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#2563eb', '#df5643'] });
   const catLbl = ({ ro: 'Categorie', de: 'Kategorie', en: 'Category', pl: 'Kategoria', uk: 'Категорія', hu: 'Kategória', he: 'קטגוריה' })[lang] || 'Categorie';
   const s1Lbl = ({
-    ro: 'Limba vorbită (1900)',
-    de: 'Umgangssprache (1900)',
-    en: 'Spoken Lang. (1900)',
-    pl: 'Język potoczny (1900)',
-    uk: 'Розмовна мова (1900)',
-    hu: 'Társalgási nyelv (1900)',
-    he: 'שפת הדיבור (1900)',
-  })[lang] || 'Limba vorbită (1900)';
+    ro: `Limba vorbită (${yr})`,
+    de: `Umgangssprache (${yr})`,
+    en: `Spoken Lang. (${yr})`,
+    pl: `Język potoczny (${yr})`,
+    uk: `Розмовна мова (${yr})`,
+    hu: `Társalgási nyelv (${yr})`,
+    he: `שפת הדיבור (${yr})`,
+  })[lang] || `Limba vorbită (${yr})`;
   const s2Lbl = ({
-    ro: 'Etnografic (1900)',
-    de: 'Ethnographisch (1900)',
-    en: 'Ethnographic (1900)',
-    pl: 'Etnograficznie (1900)',
-    uk: 'Етнографічно (1900)',
-    hu: 'Néprajzi (1900)',
-    he: 'אתנוגרפי (1900)',
-  })[lang] || 'Etnografic (1900)';
+    ro: `Etnografic (${yr})`,
+    de: `Ethnographisch (${yr})`,
+    en: `Ethnographic (${yr})`,
+    pl: `Etnograficznie (${yr})`,
+    uk: `Етнографічно (${yr})`,
+    hu: `Néprajzi (${yr})`,
+    he: `אתנוגרפי (${yr})`,
+  })[lang] || `Etnografic (${yr})`;
 
   const opts = {
     width,
@@ -222,25 +290,27 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', width = 36
 }
 
 /**
- * Renders the 1900 Confessional Breakdown uPlot bar chart (colored per confession!).
+ * Renders the Confessional Breakdown uPlot bar chart for 1900, 1890, or 1880.
  */
-export function renderConfession1900Chart(container, loc, { lang = 'ro', width = 316, height = 152, expandSuburbs = false } = {}) {
+export function renderConfession1900Chart(container, loc, { lang = 'ro', year = '1900', width = 316, height = 152, expandSuburbs = false } = {}) {
   container.innerHTML = '';
-  const useMetro = !expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_rel1900;
-  const mRel = useMetro ? loc.cernauti_metro_rel1900 : null;
+  const yr = ['1900', '1890', '1880'].includes(String(year)) ? String(year) : '1900';
+  const sliceMap = Object.fromEntries(getSlicesForYearAndTheme(loc, yr, 'confession', expandSuburbs).map((s) => [s.key, s.val]));
+  const palette = yr === '1880' ? CONFESSION_1880_GROUPS : CONFESSION_GROUPS;
 
   const shortMap = {
-    rel1900_orthodox: { ro: 'Ortodocși', de: 'Orthod.', en: 'Orthodox', pl: 'Prawosł.', uk: 'Правосл.', hu: 'Ortodox', he: 'אורתוד׳' },
-    rel1900_greek_catholic: { ro: 'Gr.-Cat.', de: 'Gr.-Kath.', en: 'Gr.-Cath.', pl: 'Gr.-kat.', uk: 'Гр.-кат.', hu: 'Gör.-kat.', he: 'יוו׳־קת׳' },
-    evrei_1900: { ro: 'Mozaici', de: 'Israelit.', en: 'Jewish', pl: 'Mojżesz.', uk: 'Іудеї', hu: 'Izraelita', he: 'יהודים' },
-    rel1900_rom_cath_only: { ro: 'Rom.-Cat.', de: 'Röm.-K.', en: 'Rom.-Cath.', pl: 'Rzym.-kat.', uk: 'Рим.-кат.', hu: 'Róm.-kat.', he: 'רומ׳־קת׳' },
-    rel1900_other_est: { ro: 'Evang./Lip.', de: 'Ev./Lip.', en: 'Luth./Lip.', pl: 'Ewang./Lip.', uk: 'Єванг./Лип.', hu: 'Ev./Lip.', he: 'אוונ׳/ליפ׳' },
+    orthodox: { ro: 'Ortodocși', de: 'Orthod.', en: 'Orthodox', pl: 'Prawosł.', uk: 'Правосл.', hu: 'Ortodox', he: 'אורתוד׳' },
+    greek_catholic: { ro: 'Gr.-Cat.', de: 'Gr.-Kath.', en: 'Gr.-Cath.', pl: 'Gr.-kat.', uk: 'Гр.-кат.', hu: 'Gör.-kat.', he: 'יוו׳־קת׳' },
+    catholic_all: { ro: 'Catolici', de: 'Kathol.', en: 'Catholics', pl: 'Katolicy', uk: 'Католики', hu: 'Katolik.', he: 'קתולים' },
+    jewish: { ro: 'Mozaici', de: 'Israelit.', en: 'Jewish', pl: 'Mojżesz.', uk: 'Іудеї', hu: 'Izraelita', he: 'יהודים' },
+    rom_cath_only: { ro: 'Rom.-Cat.', de: 'Röm.-K.', en: 'Rom.-Cath.', pl: 'Rzym.-kat.', uk: 'Рим.-кат.', hu: 'Róm.-kat.', he: 'רומ׳־קת׳' },
+    other_est: { ro: 'Evang./Lip.', de: 'Ev./Lip.', en: 'Luth./Lip.', pl: 'Ewang./Lip.', uk: 'Єванг./Лип.', hu: 'Ev./Lip.', he: 'אוונ׳/ליפ׳' },
   };
 
-  const items = CONFESSION_1900_GROUPS.map((g) => ({
+  const items = palette.map((g) => ({
     ...g,
     short: shortMap[g.key] ? (shortMap[g.key][lang] || shortMap[g.key].ro) : (g[lang] || g.ro).slice(0, 8),
-    val: mRel ? (mRel[g.key] || 0) : (loc[g.key] || 0),
+    val: sliceMap[g.key] || 0,
   })).filter((x) => x.val > 0);
 
   if (items.length === 0) return null;
@@ -279,14 +349,14 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
 
   const confLbl = ({ ro: 'Confesiune', de: 'Konfession', en: 'Confession', pl: 'Wyznanie', uk: 'Конфесія', hu: 'Felekezet', he: 'דת / עדה' })[lang] || 'Confesiune';
   const adhLbl = ({
-    ro: 'Credincioși (1900)',
-    de: 'Gläubige (1900)',
-    en: 'Adherents (1900)',
-    pl: 'Wierni (1900)',
-    uk: 'Віряни (1900)',
-    hu: 'Hívek (1900)',
-    he: 'מאמינים (1900)',
-  })[lang] || 'Credincioși (1900)';
+    ro: `Credincioși (${yr})`,
+    de: `Gläubige (${yr})`,
+    en: `Adherents (${yr})`,
+    pl: `Wierni (${yr})`,
+    uk: `Віряни (${yr})`,
+    hu: `Hívek (${yr})`,
+    he: `מאמינים (${yr})`,
+  })[lang] || `Credincioși (${yr})`;
 
   const opts = {
     width,
@@ -318,6 +388,70 @@ export function renderConfession1900Chart(container, loc, { lang = 'ro', width =
   };
 
   return new uPlot(opts, [xVals, yVals], container);
+}
+
+/**
+ * Renders the province-wide 5-census demographic evolution chart (1869..1910) for the Duchy of Bukovina.
+ */
+export function renderCrownlandEvolutionChart(container, crownlandSeries, { lang = 'ro', width = 760, height = 220 } = {}) {
+  container.innerHTML = '';
+  if (!Array.isArray(crownlandSeries) || crownlandSeries.length === 0) return null;
+
+  const xVals = crownlandSeries.map((_, i) => i);
+  const labels = crownlandSeries.map((c) => String(c.year));
+  const yTotal = crownlandSeries.map((c) => c.total);
+  const yCz = crownlandSeries.map((c) => c.cernauti_metro);
+  const maxVal = Math.max(...yTotal, 100000);
+
+  const yrLbl = ({ ro: 'Recensământ', de: 'Volkszählung', en: 'Census', pl: 'Spis', uk: 'Перепис', hu: 'Népszámlálás', he: 'מפקד' })[lang] || 'Recensământ';
+  const bukLbl = ({ ro: 'Ducatul Bucovinei', de: 'Herzogtum Bukowina', en: 'Duchy of Bukovina', pl: 'Księstwo Bukowiny', uk: 'Герцогство Буковина', hu: 'Bukovina Hercegség', he: 'דוכסות בוקובינה' })[lang] || 'Ducatul Bucovinei';
+  const czLbl = ({ ro: 'Cernăuți (cu suburbii)', de: 'Czernowitz (mit Vorst.)', en: 'Czernowitz (with suburbs)', pl: 'Czerniowce (z przedm.)', uk: 'Чернівці (з передм.)', hu: 'Csernovic (elővárosokkal)', he: 'צ׳רנוביץ (עם פרברים)' })[lang] || 'Cernăuți';
+
+  const barPath = uPlot.paths.bars({ size: [0.42, 54], align: 0 });
+
+  const opts = {
+    width,
+    height,
+    padding: [10, width < 480 ? 8 : 16, 4, 4],
+    legend: { show: true, live: true },
+    cursor: { drag: { x: false, y: false } },
+    scales: {
+      x: { time: false, min: -0.5, max: crownlandSeries.length - 0.5 },
+      y: { min: 0, max: maxVal * 1.12 },
+    },
+    axes: [
+      makeCategoryXAxis(xVals, labels),
+      {
+        size: width < 480 ? 42 : 54,
+        font: width < 480 ? '9.5px "IBM Plex Mono", monospace' : '11px "IBM Plex Mono", monospace',
+        stroke: '#44403c',
+        grid: { stroke: 'rgba(120, 108, 95, 0.18)', width: 1 },
+        values: (u, vals) => vals.map((v) => `${Math.round(v / 1000)}k`),
+      },
+    ],
+    series: [
+      { label: yrLbl, value: (u, v) => (v != null && labels[v] ? labels[v] : '—') },
+      {
+        label: bukLbl,
+        fill: 'rgba(223, 86, 67, 0.84)',
+        stroke: '#7a2218',
+        width: 1.2,
+        paths: barPath,
+        points: { show: false },
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
+      },
+      {
+        label: czLbl,
+        stroke: '#1e3a8a',
+        fill: 'rgba(30, 58, 138, 0.12)',
+        width: 2.4,
+        points: { show: true, size: 7.5, fill: '#2563eb', stroke: '#ffffff', width: 1.4 },
+        value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
+      },
+    ],
+  };
+
+  return new uPlot(opts, [xVals, yTotal, yCz], container);
 }
 
 /**

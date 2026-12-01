@@ -12,4 +12,5 @@ __pycache__/
 # Large regenerable raster intermediates & external reference PDFs
 data/georef/*.tif
 data/georef/*.aux.xml
+data/*.pdf
 references/

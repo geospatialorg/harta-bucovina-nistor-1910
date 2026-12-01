@@ -13,18 +13,31 @@ import {
   LOCALE_BY_LANG,
   formatNum,
   ETHNIC_GROUPS,
-  UMGANGSSPRACHE_1900_GROUPS,
-  CONFESSION_1900_GROUPS,
-  VIEW_MODES,
+  ETHNIC_1880_GROUPS,
+  UMGANGSSPRACHE_GROUPS,
+  UMGANGSSPRACHE_1880_GROUPS,
+  CONFESSION_GROUPS,
+  CONFESSION_1880_GROUPS,
+  POPULATION_TIER_GROUPS,
+  CENSUS_YEARS,
+  MAP_THEMES,
+  MULTI_YEAR_UI,
+  getActiveModeDescription,
   I18N,
 } from './config.js';
 import { loadAppDatasets, buildLocalitiesGeoJSON } from './data-loader.js';
-import { syncAllPieSprites } from './pie-sprites.js';
+import {
+  getEffectivePopForYear,
+  getSlicesForYearAndTheme,
+  syncAllPieSprites,
+} from './pie-sprites.js';
 import { ClassicCartographicFrame } from './classic-frame.js';
 import {
+  renderLocalityLongitudinalChart,
   renderLocalityComparisonChart,
   renderMethodologyChart,
   renderConfession1900Chart,
+  renderCrownlandEvolutionChart,
   renderDistrictOverviewChart,
 } from './charts.js';
 import {
@@ -67,8 +80,9 @@ function detectInitialLanguage() {
 
 const state = {
   mapMode: 'classic',               // 'classic' | 'modern'
-  lang: detectInitialLanguage(),    // 'ro' | 'de' | 'en' | 'pl' | 'uk'
-  viewMode: 'nistor_1910',          // see VIEW_MODES
+  lang: detectInitialLanguage(),    // 'ro' | 'de' | 'en' | 'pl' | 'uk' | 'hu' | 'he'
+  censusYear: '1910',               // '1910' | '1900' | '1890' | '1880' | '1869'
+  theme: 'ethnographic',            // 'ethnographic' | 'umgangssprache' | 'confession' | 'population' | 'comparison'
   selectedEthnics: new Set(),       // multi-select ethnic/group filter!
   modernLegendCollapsed: false,
   rasterOverlay: 'none',            // 'none' | 'ro' | 'de'
@@ -82,7 +96,7 @@ const state = {
   showCartouches: true,
   showAdminBorders: true,
   showRivers: true,
-  tableCensusYear: '1910',          // '1910' | '1900'
+  tableCensusYear: '1910',          // '1910' | '1900' | '1890' | '1880' | '1869'
   selectedLocalityId: null,
   hoveredLocalityId: null,
 };
@@ -92,10 +106,14 @@ let classicFrame = null;
 let localities = [];
 let localitiesById = new Map();
 let districts = [];
+let districtsPre1893 = [];
+let historicalSeries = null;
 let positronLayerIds = [];
 let hoverChartInst = null;
+let inspLongChart = null;
 let inspDecadeChart = null;
 let inspMethodChart = null;
+let crownlandChartInst = null;
 let overviewChartInst = null;
 let modalInitialized = false;
 
@@ -103,9 +121,97 @@ const isMobileLayout = () => window.innerWidth < 768;
 const isSheetLayout = () => window.innerWidth < 900;
 const isTouchOrCompact = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 
-const getLocDistrict = (loc, lang = state.lang) => (
-  ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk, hu: loc.district_hu, he: loc.district_he })[lang] || loc.district_ro
-);
+const PRE1893_DISTRICT_LABELS = {
+  cernauti_urban: {
+    ro: 'Cernăuți (oraș cu statut propriu)',
+    de: 'Stadt Czernowitz',
+    en: 'Czernowitz (Autonomous City)',
+    pl: 'Czerniowce (miasto stat.)',
+    uk: 'Чернівці (місто з власним стат.)',
+    hu: 'Csernovic (törvényhatósági város)',
+    he: 'צ׳רנוביץ (עיר אוטונומית)',
+  },
+  cernauti_rural: {
+    ro: 'Cernăuți (căpitănie)',
+    de: 'Czernowitz (Landbezirk)',
+    en: 'Czernowitz (Rural District)',
+    pl: 'Czerniowce (powiat)',
+    uk: 'Чернівці (повіт)',
+    hu: 'Csernovic (vidéki járás)',
+    he: 'צ׳רנוביץ (נפה כפרית)',
+  },
+  campulung: {
+    ro: 'Câmpulung (incl. Dorna)',
+    de: 'Kimpolung (inkl. Dorna)',
+    en: 'Kimpolung (incl. Dorna)',
+    pl: 'Kimpulung (z Dorną)',
+    uk: 'Кимполунг (з Дорною)',
+    hu: 'Moldvahosszúmező (Dornával)',
+    he: 'קימפולונג (כולל דורנה)',
+  },
+  cotman: {
+    ro: 'Coțmani (incl. Zastavna)',
+    de: 'Kotzman (inkl. Zastawna)',
+    en: 'Kotzman (incl. Zastawna)',
+    pl: 'Kocmań (z Zastawną)',
+    uk: 'Кіцмань (із Заставною)',
+    hu: 'Kocmán (Zasztavnával)',
+    he: 'קוצמן (כולל זסטבנה)',
+  },
+  radauti: {
+    ro: 'Rădăuți (incl. Solca)',
+    de: 'Radautz (inkl. Solka)',
+    en: 'Radautz (incl. Solca)',
+    pl: 'Radowce (z Solką)',
+    uk: 'Радівці (із Солкою)',
+    hu: 'Radóc (Szolkával)',
+    he: 'רדאוץ (כולל סולקה)',
+  },
+  siret: {
+    ro: 'Siret',
+    de: 'Sereth',
+    en: 'Sereth',
+    pl: 'Seret',
+    uk: 'Сірет',
+    hu: 'Szeretvásár',
+    he: 'סירט',
+  },
+  storojinet: {
+    ro: 'Storojineț (incl. Stănești)',
+    de: 'Storożynetz (inkl. Stanestie)',
+    en: 'Storożynetz (incl. Stanestie)',
+    pl: 'Storożyniec (ze Stanești)',
+    uk: 'Сторожинець (зі Станівцями)',
+    hu: 'Sztorozsinec (Sztanesztyével)',
+    he: 'סטורוז׳ינץ (כולל סטנשטי)',
+  },
+  suceava: {
+    ro: 'Suceava (incl. Gura Humorului)',
+    de: 'Suczawa (inkl. Gurahumora)',
+    en: 'Suczawa (incl. Gurahumora)',
+    pl: 'Suczawa (z Gurahumorą)',
+    uk: 'Сучава (з Ґура-Гуморою)',
+    hu: 'Szucsáva (Gurahumorával)',
+    he: 'סוצ׳אווה (כולל גורה הומורה)',
+  },
+  vijnita: {
+    ro: 'Vijnița (incl. Vășcăuți)',
+    de: 'Wiżnitz (inkl. Waschkoutz)',
+    en: 'Wiżnitz (incl. Waschkoutz)',
+    pl: 'Wyżnica (z Waszkowcami)',
+    uk: 'Вижниця (із Вашківцями)',
+    hu: 'Vizsnica (Vaskóccal)',
+    he: 'ויז׳ניץ (כולל ושקאוץ)',
+  },
+};
+
+const getLocDistrict = (loc, lang = state.lang, censusYear = state.censusYear) => {
+  if (Number(censusYear) < 1893 && loc.district_pre1893 && PRE1893_DISTRICT_LABELS[loc.district_pre1893]) {
+    const mapLbl = PRE1893_DISTRICT_LABELS[loc.district_pre1893];
+    return mapLbl[lang] || mapLbl.ro;
+  }
+  return ({ ro: loc.district_ro, de: loc.district_de, en: loc.district_en, pl: loc.district_pl, uk: loc.district_uk, hu: loc.district_hu, he: loc.district_he })[lang] || loc.district_ro;
+};
 const getLocAdmin = (loc, lang = state.lang) => (
   ({ ro: loc.admin_today_ro, de: loc.admin_today_de, en: loc.admin_today_en, pl: loc.admin_today_pl, uk: loc.admin_today_uk, hu: loc.admin_today_hu, he: loc.admin_today_he })[lang] || loc.admin_today_ro
 );
@@ -155,12 +261,26 @@ const getLocWikiUrl = (loc, lang = state.lang) => {
   }
   return ({ ro: loc.wikipedia_url, de: loc.wikipedia_url_de, en: loc.wikipedia_url_en, pl: loc.wikipedia_url_pl, uk: loc.wikipedia_url_uk, hu: loc.wikipedia_url_hu, he: loc.wikipedia_url_he })[lang] || loc.wikipedia_url;
 };
-const getVmDesc = (vm, lang = state.lang) => (
-  ({ ro: vm.desc_ro, de: vm.desc_de, en: vm.desc_en, pl: vm.desc_pl, uk: vm.desc_uk, hu: vm.desc_hu, he: vm.desc_he })[lang] || vm.desc_ro
-);
 const getNeighborField = (lang = state.lang) => (
   ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk', hu: 'label_hu', he: 'label_he' })[lang] || 'label_ro'
 );
+
+function getLocalityHistoricalNote(loc, yr = state.censusYear, lang = state.lang, expandSuburbs = state.expandSuburbs) {
+  const mu = MULTI_YEAR_UI[lang] || MULTI_YEAR_UI.ro;
+  const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
+  if (yr === '1880' && !loc.has_1880 && !isMetroCz) {
+    return mu.missing1880Note;
+  }
+  if ((yr === '1880' || yr === '1869') && loc.id === 'cernauti_urban_03') {
+    return mu.mergedSuburbNote(yr);
+  }
+  if (yr === '1869' && !loc.has_1869 && !isMetroCz) {
+    return loc.status_1869 && loc.status_1869.includes('split')
+      ? mu.preSplit1869Note
+      : mu.createdAfter1869Note;
+  }
+  return '';
+}
 
 function syncInitialLoaderTexts() {
   const t = I18N[state.lang];
@@ -322,6 +442,8 @@ async function initApp() {
   const datasets = await loadAppDatasets();
   localities = datasets.localities;
   districts = datasets.districts;
+  districtsPre1893 = datasets.districtsPre1893 || [];
+  historicalSeries = datasets.historicalSeries || null;
   localitiesById = new Map(localities.map((l) => [l.id, l]));
 
   setLoaderStep(I18N[state.lang].loaderStepEngine);
@@ -391,7 +513,8 @@ async function initApp() {
   });
 
   syncAllPieSprites(map, localities, {
-    mode: state.viewMode,
+    censusYear: state.censusYear,
+    theme: state.theme,
     highlightGroups: state.selectedEthnics,
     expandSuburbs: state.expandSuburbs,
     classicStyle: state.mapMode === 'classic',
@@ -399,7 +522,11 @@ async function initApp() {
 
   map.addSource('localities-live', {
     type: 'geojson',
-    data: buildLocalitiesGeoJSON(localities, { expandSuburbs: state.expandSuburbs, lang: state.lang }),
+    data: buildLocalitiesGeoJSON(localities, {
+      expandSuburbs: state.expandSuburbs,
+      lang: state.lang,
+      censusYear: state.censusYear,
+    }),
   });
 
   // 2. Add Classic Paper & Thematic Vector Layers
@@ -443,6 +570,35 @@ async function initApp() {
         [
           'interpolate', ['linear'],
           ['/', ['get', 'ruteni_1910'], ['max', 1, ['get', 'total_1910']]],
+          0.35, '#d5e5c8',
+          0.88, '#6b9c4a',
+        ],
+      ],
+      'fill-opacity': 0.34,
+    },
+  });
+
+  map.addLayer({
+    id: 'districts-choropleth-pre1893',
+    type: 'fill',
+    source: 'bukovina-pmtiles',
+    'source-layer': 'bukovina_districts_pre1893',
+    layout: { visibility: 'none' },
+    paint: {
+      'fill-color': [
+        'case',
+        ['>', ['get', 'romani_1890'], ['+', ['get', 'ruteni_1890'], ['get', 'hutani_1890']]],
+        [
+          'interpolate', ['linear'],
+          ['/', ['get', 'romani_1890'], ['max', 1, ['get', 'total_1890']]],
+          0.35, '#f9d5ce',
+          0.75, '#df5643',
+        ],
+        ['>', ['get', 'hutani_1890'], ['get', 'ruteni_1890']],
+        '#d7de65',
+        [
+          'interpolate', ['linear'],
+          ['/', ['get', 'ruteni_1890'], ['max', 1, ['get', 'total_1890']]],
           0.35, '#d5e5c8',
           0.88, '#6b9c4a',
         ],
@@ -762,6 +918,7 @@ function setVis(layerId, visible) {
 
 function syncLayerVisibilities() {
   const isClassic = state.mapMode === 'classic';
+  const pre1893 = Number(state.censusYear) < 1893;
 
   for (const id of positronLayerIds) {
     if (!map.getLayer(id)) continue;
@@ -784,6 +941,13 @@ function syncLayerVisibilities() {
   setVis('classic-rivers-line', isClassic && state.showRivers);
   setVis('classic-rivers-label', isClassic && state.showRivers && state.showLabels);
 
+  if (map.getLayer('borders-district')) {
+    map.setFilter('borders-district', ['==', ['get', 'border_class'], pre1893 ? 'district_pre1893' : 'district']);
+  }
+  if (map.getLayer('borders-subdistrict')) {
+    map.setFilter('borders-subdistrict', ['==', ['get', 'border_class'], pre1893 ? 'subdistrict_pre1893' : 'subdistrict']);
+  }
+
   setVis('classic-bukovina-halo', isClassic && state.showAdminBorders);
   setVis('borders-modern-glow', !isClassic && state.showAdminBorders);
   setVis('borders-subdistrict', state.showAdminBorders);
@@ -791,7 +955,8 @@ function syncLayerVisibilities() {
   setVis('borders-outer-base', state.showAdminBorders);
   setVis('borders-outer-ticks', state.showAdminBorders);
 
-  setVis('districts-choropleth', state.showDistrictChoro);
+  setVis('districts-choropleth', state.showDistrictChoro && !pre1893);
+  setVis('districts-choropleth-pre1893', state.showDistrictChoro && pre1893);
   setVis('border-modern-ro-ua', state.showModernBorder);
   setVis('osm-railways', state.showRailways);
 
@@ -941,44 +1106,66 @@ function updateUITexts() {
     fitBtn.title = t.fitBukovinaTitle;
   }
 
-  // Thematic View Mode Selectors (Desktop Customizable Select & Mobile Native Select)
+  // Option B Dual Selectors: Census Year (#select-census-year) + Theme (#select-view-mode)
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
+  const isRtl = state.lang === 'he';
+  const pre1893 = Number(state.censusYear) < 1893;
+
+  const deskYearLbl = document.getElementById('lbl-desktop-year');
+  if (deskYearLbl) deskYearLbl.textContent = mu.ariaYearSelect;
   const deskViewLbl = document.getElementById('lbl-desktop-view');
-  if (deskViewLbl && t.ariaViewSelect) {
-    deskViewLbl.textContent = t.ariaViewSelect;
+  if (deskViewLbl) deskViewLbl.textContent = mu.ariaThemeSelect || t.ariaViewSelect;
+
+  const deskYearHtml = `<button><selectedcontent></selectedcontent></button>` + CENSUS_YEARS.map((y) => {
+    const sub = y[state.lang] || y.ro;
+    return `<option value="${y.id}"><span class="yr-opt-code">${y.id}</span><span class="visually-hidden"> — </span><span class="yr-opt-sub"${isRtl ? ' dir="rtl" lang="he"' : ''}>${sub}</span></option>`;
+  }).join('');
+  const mobYearHtml = CENSUS_YEARS.map((y) => `<option value="${y.id}">${y.id}</option>`).join('');
+
+  const yearSel = document.getElementById('select-census-year');
+  if (yearSel) {
+    yearSel.innerHTML = deskYearHtml;
+    yearSel.value = state.censusYear;
+    yearSel.title = mu.ariaYearSelect;
   }
-  const compareWordByLang = {
-    ro: 'Comparație',
-    de: 'Vergleich',
-    en: 'Comparison',
-    pl: 'Porównanie',
-    uk: 'Порівняння',
-    hu: 'Összehasonlítás',
-    he: 'השוואה',
+  const mobYearSel = document.getElementById('mobile-select-census-year');
+  if (mobYearSel) {
+    mobYearSel.innerHTML = mobYearHtml;
+    mobYearSel.value = state.censusYear;
+  }
+
+  const yrObj = CENSUS_YEARS.find((y) => y.id === state.censusYear) || CENSUS_YEARS[0];
+  const getThemeLabel = (m) => {
+    if (m.id === 'population' && state.censusYear === '1910') return mu.popOnly1910;
+    if (m.id === 'comparison') return state.censusYear === '1910' ? mu.cmp1900_1910 : mu.cmpWith1910(state.censusYear);
+    return m[state.lang] || m.ro;
   };
-  const deskOptionsHtml = `<button><selectedcontent></selectedcontent></button>` + VIEW_MODES.map((m) => {
-    const full = m[state.lang] || m.ro;
-    const isRtl = state.lang === 'he';
-    if (m.id === 'compare_1900_1910') {
-      const cmpWord = compareWordByLang[state.lang] || 'Comparație';
-      return `<option value="${m.id}"><span class="vm-opt-tag">1900↔1910</span><span class="visually-hidden"> · </span><span class="vm-opt-lbl vm-opt-only-open"${isRtl ? ' dir="rtl" lang="he"' : ''}>${cmpWord}</span></option>`;
-    }
-    const spaceIdx = full.indexOf(' ');
-    const yrTag = spaceIdx > 0 ? full.slice(0, spaceIdx) : '';
-    const restLbl = spaceIdx > 0 ? full.slice(spaceIdx + 1) : full;
-    return `<option value="${m.id}"><span class="vm-opt-tag">${yrTag}</span><span class="visually-hidden"> </span><span class="vm-opt-lbl"${isRtl ? ' dir="rtl" lang="he"' : ''}>${restLbl}</span></option>`;
+
+  const deskOptionsHtml = `<button><selectedcontent></selectedcontent></button>` + MAP_THEMES.map((m) => {
+    const enabled = yrObj.themes.includes(m.id);
+    const lbl = getThemeLabel(m);
+    const code = (m.code && (m.code[state.lang] || m.code.ro)) || m.id.slice(0, 3).toUpperCase();
+    const unavailTxt = state.censusYear === '1869' ? mu.unavail1869 : mu.unavail1910;
+    return `<option value="${m.id}"${enabled ? '' : ' disabled'}><span class="vm-opt-tag">${code}</span><span class="visually-hidden"> — </span><span class="vm-opt-lbl"${isRtl ? ' dir="rtl" lang="he"' : ''}>${lbl}</span>${enabled ? '' : `<span class="visually-hidden"> (</span><span class="vm-opt-unavail"${isRtl ? ' dir="rtl" lang="he"' : ''}>${unavailTxt}</span><span class="visually-hidden">)</span>`}</option>`;
   }).join('');
 
-  const mobOptionsHtml = VIEW_MODES.map((m) => `<option value="${m.id}">${m[state.lang]}</option>`).join('');
+  const mobOptionsHtml = MAP_THEMES.map((m) => {
+    const enabled = yrObj.themes.includes(m.id);
+    const lbl = getThemeLabel(m);
+    const unavailTxt = state.censusYear === '1869' ? mu.unavail1869 : mu.unavail1910;
+    return `<option value="${m.id}"${enabled ? '' : ' disabled'}>${enabled ? lbl : `${lbl} (${unavailTxt})`}</option>`;
+  }).join('');
+
   const sel = document.getElementById('select-view-mode');
-  const prevVal = state.viewMode;
   if (sel) {
     sel.innerHTML = deskOptionsHtml;
-    sel.value = prevVal;
+    sel.value = state.theme;
+    sel.title = mu.ariaThemeSelect || t.ariaViewSelect;
   }
   const mobSel = document.getElementById('mobile-select-view-mode');
   if (mobSel) {
     mobSel.innerHTML = mobOptionsHtml;
-    mobSel.value = prevVal;
+    mobSel.value = state.theme;
   }
 
   const mobModeBtn = document.getElementById('mobile-btn-mode');
@@ -1031,8 +1218,10 @@ function updateUITexts() {
   setAria('mobile-bottom-bar', t.ariaMobBotBar);
   setAria('dock-lang-group', t.ariaLangGroup);
   setAria('mobile-select-lang', t.ariaLangGroup);
-  setAria('select-view-mode', t.ariaViewSelect);
-  setAria('mobile-select-view-mode', t.ariaViewSelect);
+  setAria('select-census-year', mu.ariaYearSelect);
+  setAria('mobile-select-census-year', mu.ariaYearSelect);
+  setAria('select-view-mode', mu.ariaThemeSelect || t.ariaViewSelect);
+  setAria('mobile-select-view-mode', mu.ariaThemeSelect || t.ariaViewSelect);
   setAria('control-drawer', t.ariaDrawer);
   setAria('modern-legend-panel', t.ariaModernLegend);
   setAria('app-loader-progress', t.ariaLoaderProgress);
@@ -1061,14 +1250,14 @@ function updateUITexts() {
 
   setTxt('lbl-interactive-legend', t.filterGroupsLabel);
   setTxt('btn-reset-ethnic', t.resetBtnShort);
-  setTxt('lbl-district-choro', t.districtChoroLabel);
+  setTxt('lbl-district-choro', pre1893 ? mu.districtChoroPre1893 : mu.districtChoro1910);
   setTxt('lbl-modern-border', t.modernBorderToggle);
   setTxt('lbl-railways', t.railwaysToggle);
   setTxt('lbl-suburbs', t.suburbsToggle);
   setTxt('lbl-pies', t.piesToggle);
   setTxt('lbl-labels', t.labelsToggle);
   setTxt('lbl-cartouches', t.cartouchesToggle);
-  setTxt('lbl-admin-borders', t.adminBordersToggle);
+  setTxt('lbl-admin-borders', pre1893 ? mu.adminBordersPre1893 : mu.adminBorders1910);
   setTxt('lbl-rivers', t.riversToggle);
 
   // Hovercard & Inspector Disclaimers
@@ -1092,16 +1281,29 @@ function updateUITexts() {
     renderModalArticles();
   }
 
-  if (classicFrame) classicFrame.setViewMode(state.viewMode);
+  if (classicFrame) classicFrame.setYearAndTheme(state.censusYear, state.theme);
   syncEthnicFilterUI();
   renderDrawerEthnicGrid();
   renderModernLegend();
   renderMobileLegendSheet();
 }
 
-function getActivePaletteForMode(mode) {
-  if (mode === 'umgangssprache_1900') return UMGANGSSPRACHE_1900_GROUPS;
-  if (mode === 'confession_1900') return CONFESSION_1900_GROUPS;
+function getActivePaletteForState(censusYear = state.censusYear, theme = state.theme) {
+  const yr = String(censusYear);
+  if (theme === 'population' || (yr === '1869' && theme !== 'comparison')) {
+    return POPULATION_TIER_GROUPS;
+  }
+  if (theme === 'umgangssprache') {
+    if (yr === '1880') return UMGANGSSPRACHE_1880_GROUPS;
+    if (yr === '1890') return UMGANGSSPRACHE_GROUPS.filter((g) => g.key !== 'bms');
+    return UMGANGSSPRACHE_GROUPS;
+  }
+  if (theme === 'confession') {
+    return yr === '1880' ? CONFESSION_1880_GROUPS : CONFESSION_GROUPS;
+  }
+  if (theme === 'ethnographic' && yr === '1880') {
+    return ETHNIC_1880_GROUPS;
+  }
   return ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
 }
 
@@ -1111,13 +1313,15 @@ function refreshGeoJSONLabelsOnly() {
     src.setData(buildLocalitiesGeoJSON(localities, {
       expandSuburbs: state.expandSuburbs,
       lang: state.lang,
+      censusYear: state.censusYear,
     }));
   }
 }
 
 function refreshSpritesAndSource() {
   syncAllPieSprites(map, localities, {
-    mode: state.viewMode,
+    censusYear: state.censusYear,
+    theme: state.theme,
     highlightGroups: state.selectedEthnics,
     expandSuburbs: state.expandSuburbs,
     classicStyle: state.mapMode === 'classic',
@@ -1132,8 +1336,8 @@ function syncEthnicFilterUI() {
   const pill = document.getElementById('active-filter-pill');
   const pillTxt = document.getElementById('active-filter-text');
   const resetBtn = document.getElementById('btn-reset-ethnic');
-  const palette = getActivePaletteForMode(state.viewMode);
-  const byKey = Object.fromEntries([...ETHNIC_GROUPS, ...UMGANGSSPRACHE_1900_GROUPS, ...CONFESSION_1900_GROUPS].map((g) => [g.key, g]));
+  const palette = getActivePaletteForState();
+  const byKey = Object.fromEntries(palette.map((g) => [g.key, g]));
 
   if (state.selectedEthnics.size > 0) {
     const names = [...state.selectedEthnics]
@@ -1193,7 +1397,7 @@ function clearEthnicFilters() {
 function renderDrawerEthnicGrid() {
   const grid = document.getElementById('drawer-ethnic-grid');
   if (!grid) return;
-  const palette = getActivePaletteForMode(state.viewMode);
+  const palette = getActivePaletteForState();
   grid.innerHTML = palette.map((g) => {
     const sel = state.selectedEthnics.has(g.key);
     return `
@@ -1219,20 +1423,28 @@ function renderModernLegend() {
   panel.hidden = false;
 
   const t = I18N[state.lang];
-  const palette = getActivePaletteForMode(state.viewMode);
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
+  const palette = getActivePaletteForState();
   const hasFilter = state.selectedEthnics.size > 0;
+  const baseCmpYr = state.censusYear === '1910' ? '1900' : state.censusYear;
 
   let specialModeHtml = '';
-  if (state.viewMode === 'compare_1900_1910') {
+  if (state.theme === 'comparison') {
     specialModeHtml = `
       <div class="mleg-special-box">
-        <div class="mleg-subnote">${t.modLegCompareNote}</div>
+        <div class="mleg-subnote">${mu.compareRingNote(baseCmpYr)}</div>
         <div class="mleg-growth-row">
           <span><i style="border-color:#15803d"></i> ≥+15%</span>
           <span><i style="border-color:#65a30d"></i> +5..15%</span>
           <span><i style="border-color:#a8a29e"></i> ±5%</span>
           <span><i style="border-color:#dc2626"></i> ≤−3%</span>
         </div>
+      </div>
+    `;
+  } else if (state.censusYear === '1880') {
+    specialModeHtml = `
+      <div class="mleg-special-box" title="${mu.missing1880Note}">
+        <div class="mleg-subnote">⊘ ${mu.missing1880Legend}</div>
       </div>
     `;
   }
@@ -1383,7 +1595,8 @@ function renderMobileLegendSheet() {
   if (!body) return;
 
   const t = I18N[state.lang];
-  const vm = VIEW_MODES.find((m) => m.id === state.viewMode) || VIEW_MODES[0];
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
+  const thmObj = MAP_THEMES.find((m) => m.id === state.theme) || MAP_THEMES[0];
   const scaleByLang = {
     ro: 'Scara 1:300.000',
     de: 'Maßstab 1:350.000',
@@ -1395,34 +1608,42 @@ function renderMobileLegendSheet() {
   };
   const scaleLabel = scaleByLang[state.lang] || scaleByLang.ro;
   if (subEl) {
-    subEl.textContent = `${vm[state.lang]} · ${scaleLabel}`;
+    subEl.textContent = `${state.censusYear} · ${thmObj[state.lang] || thmObj.ro} · ${scaleLabel}`;
   }
 
-  const palette = getActivePaletteForMode(state.viewMode);
+  const palette = getActivePaletteForState();
   const hasFilter = state.selectedEthnics.size > 0;
   const coatSrc = state.lang === 'de' ? './assets/stema-de.svg' : './assets/stema-ro.svg';
   const bannerTitleByLang = {
-    ro: 'HARTA ETNOGRAFICĂ A BUCOVINEI (I. Nistor · 1910)',
-    de: 'ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (I. Nistor)',
-    en: 'ETHNOGRAPHIC MAP OF BUKOVINA (I. Nistor · 1910)',
-    pl: 'MAPA ETNOGRAFICZNA BUKOWINY (I. Nistor · 1910)',
-    uk: 'ЕТНОГРАФІЧНА КАРТА БУКОВИНИ (І. Ністор · 1910)',
-    hu: 'BUKOVINA NÉPRAJZI TÉRKÉPE (I. Nistor · 1910)',
-    he: 'המפה האתנוגרפית של בוקובינה (י׳ ניסטור · 1910)',
+    ro: `HARTA ETNOGRAFICĂ A BUCOVINEI (${state.censusYear})`,
+    de: `ETHNOGRAPHISCHE LANDKARTE DER BUKOWINA (${state.censusYear})`,
+    en: `ETHNOGRAPHIC MAP OF BUKOVINA (${state.censusYear})`,
+    pl: `MAPA ETNOGRAFICZNA BUKOWINY (${state.censusYear})`,
+    uk: `ЕТНОГРАФІЧНА КАРТА БУКОВИНИ (${state.censusYear})`,
+    hu: `BUKOVINA NÉPRAJZI TÉRKÉPE (${state.censusYear})`,
+    he: `המפה האתנוגרפית של בוקובינה (${state.censusYear})`,
   };
   const bannerTitle = bannerTitleByLang[state.lang] || bannerTitleByLang.ro;
+  const baseCmpYr = state.censusYear === '1910' ? '1900' : state.censusYear;
 
   let specialModeHtml = '';
-  if (state.viewMode === 'compare_1900_1910') {
+  if (state.theme === 'comparison') {
     specialModeHtml = `
       <div class="mleg-special-box">
-        <div class="mleg-subnote">${t.modLegCompareNote}</div>
+        <div class="mleg-subnote">${mu.compareRingNote(baseCmpYr)}</div>
         <div class="mleg-growth-row">
           <span><i style="border-color:#15803d"></i> ≥+15%</span>
           <span><i style="border-color:#65a30d"></i> +5..15%</span>
           <span><i style="border-color:#a8a29e"></i> ±5%</span>
           <span><i style="border-color:#dc2626"></i> ≤−3%</span>
         </div>
+      </div>
+    `;
+  } else if (state.censusYear === '1880') {
+    specialModeHtml = `
+      <div class="mleg-special-box">
+        <div class="mleg-subnote">⊘ ${mu.missing1880Legend}</div>
+        <div style="font-size:0.68rem;color:var(--ink-muted)">${mu.missing1880Note}</div>
       </div>
     `;
   }
@@ -1432,7 +1653,7 @@ function renderMobileLegendSheet() {
       <img src="${coatSrc}" width="44" height="54" alt="" aria-hidden="true" />
       <div>
         <strong>${bannerTitle}</strong>
-        <p>${getVmDesc(vm, state.lang)}</p>
+        <p>${getActiveModeDescription(state.censusYear, state.theme, state.lang)}</p>
       </div>
     </div>
 
@@ -1504,9 +1725,38 @@ function renderMobileLegendSheet() {
   });
 }
 
-function applyViewModeSelection(nextMode) {
-  state.viewMode = nextMode;
+function applyCensusYearSelection(nextYear) {
+  const yrObj = CENSUS_YEARS.find((y) => y.id === String(nextYear));
+  if (!yrObj) return;
+  state.censusYear = yrObj.id;
+  state.tableCensusYear = yrObj.id;
+
+  if (!yrObj.themes.includes(state.theme)) {
+    state.theme = yrObj.themes[0];
+    state.selectedEthnics.clear();
+  } else {
+    const validKeys = new Set(getActivePaletteForState(state.censusYear, state.theme).map((g) => g.key));
+    for (const k of [...state.selectedEthnics]) {
+      if (!validKeys.has(k)) state.selectedEthnics.delete(k);
+    }
+  }
+
+  hideHoverCard();
+  syncLayerVisibilities();
+  updateUITexts();
+  refreshSpritesAndSource();
+  if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
+    const wasExp = document.getElementById('locality-inspector').classList.contains('is-expanded');
+    openLocalityInspector(localitiesById.get(state.selectedLocalityId), { keepExpanded: wasExp });
+  }
+}
+
+function applyThemeSelection(nextTheme) {
+  const yrObj = CENSUS_YEARS.find((y) => y.id === state.censusYear) || CENSUS_YEARS[0];
+  if (!yrObj.themes.includes(nextTheme)) return;
+  state.theme = nextTheme;
   state.selectedEthnics.clear();
+  hideHoverCard();
   updateUITexts();
   refreshSpritesAndSource();
   if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
@@ -1535,13 +1785,20 @@ function initControlsUI() {
     setLanguage(e.target.value);
   });
 
+  document.getElementById('select-census-year')?.addEventListener('change', (e) => {
+    applyCensusYearSelection(e.target.value);
+  });
+  document.getElementById('mobile-select-census-year')?.addEventListener('change', (e) => {
+    applyCensusYearSelection(e.target.value);
+  });
+
   document.getElementById('select-view-mode').addEventListener('change', (e) => {
-    applyViewModeSelection(e.target.value);
+    applyThemeSelection(e.target.value);
   });
 
   // Mobile Top Bar controls
   document.getElementById('mobile-select-view-mode')?.addEventListener('change', (e) => {
-    applyViewModeSelection(e.target.value);
+    applyThemeSelection(e.target.value);
   });
 
   document.getElementById('mobile-btn-mode')?.addEventListener('click', () => {
@@ -1803,17 +2060,22 @@ function positionHoverCard(clientX, clientY) {
 function showHoverCard(loc, pointEvt) {
   const card = document.getElementById('hover-card');
   const t = I18N[state.lang];
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
+  const yr = state.censusYear;
+  const thm = state.theme;
+
   const isRo = loc.country_today === 'RO';
   const cBadge = document.getElementById('hc-country-badge');
   cBadge.className = `country-badge ${isRo ? 'is-ro' : 'is-ua'}`;
   cBadge.textContent = isRo ? t.hcRoToday : t.hcUaToday;
 
-  document.getElementById('hc-district-badge').textContent = getLocDistrict(loc);
+  document.getElementById('hc-district-badge').textContent = getLocDistrict(loc, state.lang, yr);
 
   const isMetroCz = !state.expandSuburbs && loc.id === 'cernauti_urban_00' && loc.cernauti_metro_1910;
-  const p1910 = isMetroCz ? loc.cernauti_metro_1910 : loc.total_1910;
-  const p1900 = isMetroCz ? loc.cernauti_metro_1900 : loc.total_1900;
-  const pct = p1900 > 0 ? (((p1910 - p1900) / p1900) * 100).toFixed(1) : '0.0';
+  const p1910 = getEffectivePopForYear(loc, '1910', state.expandSuburbs);
+  const p1900 = getEffectivePopForYear(loc, '1900', state.expandSuburbs);
+  const pYr = getEffectivePopForYear(loc, yr, state.expandSuburbs);
+  const isMissingYr = (yr === '1880' && !loc.has_1880 && !isMetroCz) || (yr === '1869' && !loc.has_1869 && !isMetroCz);
 
   const heNm = getHebrewName(loc);
   const hcTitleEl = document.getElementById('hc-title');
@@ -1834,60 +2096,83 @@ function showHoverCard(loc, pointEvt) {
   subParts.push(getLocAdmin(loc));
   document.getElementById('hc-subtitle').textContent = subParts.join(' · ');
 
-  const is1900Focus = state.viewMode === 'nistor_1900' || state.viewMode === 'umgangssprache_1900' || state.viewMode === 'confession_1900';
   const popLblEl = card.querySelector('.hc-pop-lbl');
-  if (popLblEl) popLblEl.textContent = is1900Focus ? '1900' : '1910';
-  const activePop = is1900Focus ? p1900 : p1910;
-  document.getElementById('hc-pop-1910').textContent = formatNum(activePop, state.lang);
+  if (popLblEl) popLblEl.textContent = yr;
+  document.getElementById('hc-pop-1910').textContent = isMissingYr ? '—' : formatNum(pYr, state.lang);
 
   const deltaEl = document.getElementById('hc-pop-delta');
-  const numPct = Number(pct);
-  deltaEl.className = `hc-pop-delta ${numPct >= 0 ? 'is-pos' : 'is-neg'}`;
-  deltaEl.textContent = is1900Focus
-    ? `1910: ${formatNum(p1910, state.lang)} (${numPct >= 0 ? '+' : ''}${pct}%)`
-    : `${numPct >= 0 ? '+' : ''}${pct}% vs 1900`;
+  if (yr === '1910') {
+    const pct00 = p1900 > 0 ? (((p1910 - p1900) / p1900) * 100).toFixed(1) : '0.0';
+    const nPct = Number(pct00);
+    deltaEl.className = `hc-pop-delta ${nPct >= 0 ? 'is-pos' : 'is-neg'}`;
+    deltaEl.textContent = `${nPct >= 0 ? '+' : ''}${pct00}% vs 1900`;
+  } else if (isMissingYr || pYr <= 0) {
+    deltaEl.className = 'hc-pop-delta';
+    deltaEl.textContent = `1910: ${formatNum(p1910, state.lang)}`;
+  } else {
+    const pctYr = (((p1910 - pYr) / pYr) * 100).toFixed(1);
+    const nPct = Number(pctYr);
+    deltaEl.className = `hc-pop-delta ${nPct >= 0 ? 'is-pos' : 'is-neg'}`;
+    deltaEl.textContent = `1910: ${formatNum(p1910, state.lang)} (${nPct >= 0 ? '+' : ''}${pctYr}%)`;
+  }
 
-  let pills = [];
+  const hcNoteEl = document.getElementById('hc-status-note');
+  const noteTxt = getLocalityHistoricalNote(loc, yr, state.lang, state.expandSuburbs);
+  if (hcNoteEl) {
+    hcNoteEl.hidden = !noteTxt;
+    hcNoteEl.textContent = noteTxt;
+  }
+
+  const pillsBox = document.getElementById('hc-breakdown-pills');
   let chartTitle = t.chartEthCompare;
 
-  if (state.viewMode === 'umgangssprache_1900') {
-    const srcLng = isMetroCz ? loc.cernauti_metro_lang1900 : null;
-    pills = UMGANGSSPRACHE_1900_GROUPS.map((g) => ({
-      ...g,
-      val: srcLng ? (srcLng[g.key] || 0) : (loc[g.key] || 0),
-    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
-    chartTitle = t.chartLang1900;
-  } else if (state.viewMode === 'confession_1900') {
-    const srcRel = isMetroCz ? loc.cernauti_metro_rel1900 : null;
-    pills = CONFESSION_1900_GROUPS.map((g) => ({
-      ...g,
-      val: srcRel ? (srcRel[g.key] || 0) : (loc[g.key] || 0),
-    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
-    chartTitle = t.chartConf1900;
-  } else if (state.viewMode === 'nistor_1900') {
-    const b00 = isMetroCz ? loc.cernauti_metro_breakdown_1900 : null;
-    pills = ETHNIC_GROUPS.map((g) => ({
-      ...g,
-      val: b00 ? (b00[g.key] || 0) : (loc[`${g.key}_1900`] || 0),
-    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+  if (isMissingYr) {
+    pillsBox.innerHTML = '';
+    chartTitle = mu.inspLongChartTitle;
+  } else if (thm === 'population' || yr === '1869') {
+    const housesVal = loc[`houses_${yr}`] || 0;
+    const maleVal = loc[`male_${yr}`] || 0;
+    const femVal = loc[`female_${yr}`] || 0;
+    const demoPills = [];
+    if (housesVal > 0) demoPills.push(`<span class="hc-pill">${mu.housesLbl(yr)}: <strong>${formatNum(housesVal, state.lang)}</strong></span>`);
+    if (maleVal > 0) demoPills.push(`<span class="hc-pill">${mu.maleLbl}: <strong>${formatNum(maleVal, state.lang)}</strong></span>`);
+    if (femVal > 0) demoPills.push(`<span class="hc-pill">${mu.femaleLbl}: <strong>${formatNum(femVal, state.lang)}</strong></span>`);
+    if (demoPills.length === 0 && loc.density_1910_km2) {
+      demoPills.push(`<span class="hc-pill">${t.density}: <strong>${formatNum(loc.density_1910_km2, state.lang)} ${t.densityUnit}</strong></span>`);
+    }
+    pillsBox.innerHTML = demoPills.join('');
+    chartTitle = mu.inspLongChartTitle;
   } else {
-    const b10 = isMetroCz ? loc.cernauti_metro_breakdown_1910 : null;
-    pills = ETHNIC_GROUPS.map((g) => ({
-      ...g,
-      val: b10 ? (b10[g.key] || 0) : (loc[`${g.key}_1910`] || 0),
-    })).filter((x) => x.val > 0).sort((a, b) => b.val - a.val);
+    const sliceTheme = thm === 'comparison' ? 'ethnographic' : thm;
+    const sliceYr = (yr === '1910' && thm === 'comparison') ? '1910' : yr;
+    const sliceDenom = getEffectivePopForYear(loc, sliceYr, state.expandSuburbs) || 1;
+    const palette = getActivePaletteForState(sliceYr, sliceTheme);
+    const byKey = Object.fromEntries(palette.map((g) => [g.key, g]));
+    const slices = getSlicesForYearAndTheme(loc, sliceYr, sliceTheme, state.expandSuburbs)
+      .map((s) => ({ ...s, meta: byKey[s.key] || ETHNIC_GROUPS.find((g) => g.key === s.key) }))
+      .filter((s) => s.val > 0 && s.meta)
+      .sort((a, b) => b.val - a.val);
+
+    pillsBox.innerHTML = slices.map((s) => {
+      const share = ((s.val / Math.max(1, sliceDenom)) * 100).toFixed(1);
+      return `<span class="hc-pill"><span class="eth-dot" style="background:${s.color};width:8px;height:8px"></span>${s.meta[state.lang] || s.meta.ro}: <strong>${formatNum(s.val, state.lang)}</strong> (${share}%)</span>`;
+    }).join('');
+
+    if (thm === 'umgangssprache') {
+      chartTitle = yr === '1900' ? t.chartLang1900 : mu.classicColorLangYr(yr);
+    } else if (thm === 'confession') {
+      chartTitle = yr === '1900' ? t.chartConf1900 : mu.classicColorConfYr(yr);
+    } else {
+      const baseYr = yr === '1910' ? '1900' : yr;
+      chartTitle = baseYr === '1900' ? t.chartEthCompare : mu.cmpWith1910(baseYr);
+    }
   }
 
   document.getElementById('hc-chart-title').textContent = chartTitle;
-  document.getElementById('hc-breakdown-pills').innerHTML = pills.map((p) => {
-    const share = ((p.val / Math.max(1, activePop)) * 100).toFixed(1);
-    return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p[state.lang]}: <strong>${formatNum(p.val, state.lang)}</strong> (${share}%)</span>`;
-  }).join('');
-
   document.getElementById('hc-history').textContent = getLocHistory(loc);
 
   card.hidden = false;
-  const hoverKey = `${loc.id}:${state.viewMode}:${state.lang}:${state.expandSuburbs}`;
+  const hoverKey = `${loc.id}:${yr}:${thm}:${state.lang}:${state.expandSuburbs}`;
   if (state.hoveredLocalityId !== hoverKey) {
     state.hoveredLocalityId = hoverKey;
     if (hoverChartInst) {
@@ -1895,16 +2180,25 @@ function showHoverCard(loc, pointEvt) {
       hoverChartInst = null;
     }
     const hcBox = document.getElementById('hc-uplot');
-    if (state.viewMode === 'umgangssprache_1900') {
-      hoverChartInst = renderMethodologyChart(hcBox, loc, {
+    if (isMissingYr || yr === '1869' || thm === 'population') {
+      hoverChartInst = renderLocalityLongitudinalChart(hcBox, loc, {
         lang: state.lang,
         width: 316,
         height: 142,
         expandSuburbs: state.expandSuburbs,
       });
-    } else if (state.viewMode === 'confession_1900') {
+    } else if (thm === 'umgangssprache') {
+      hoverChartInst = renderMethodologyChart(hcBox, loc, {
+        lang: state.lang,
+        year: yr,
+        width: 316,
+        height: 142,
+        expandSuburbs: state.expandSuburbs,
+      });
+    } else if (thm === 'confession') {
       hoverChartInst = renderConfession1900Chart(hcBox, loc, {
         lang: state.lang,
+        year: yr,
         width: 316,
         height: 142,
         expandSuburbs: state.expandSuburbs,
@@ -1912,6 +2206,7 @@ function showHoverCard(loc, pointEvt) {
     } else {
       hoverChartInst = renderLocalityComparisonChart(hcBox, loc, {
         lang: state.lang,
+        baseYear: yr === '1910' ? '1900' : yr,
         width: 316,
         height: 138,
         expandSuburbs: state.expandSuburbs,
@@ -1960,6 +2255,11 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
 
   const insp = document.getElementById('locality-inspector');
   const t = I18N[state.lang];
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
+  const yr = state.censusYear;
+  const thm = state.theme;
+  const pre1893 = Number(yr) < 1893;
+
   if (!keepExpanded) {
     insp.classList.remove('is-expanded');
   }
@@ -1975,7 +2275,8 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   const cBadge = document.getElementById('insp-country-badge');
   cBadge.className = `country-badge ${isRo ? 'is-ro' : 'is-ua'}`;
   cBadge.textContent = isRo ? t.inspRoToday : t.inspUaToday;
-  document.getElementById('insp-district-badge').textContent = `${t.districtPrefix}: ${getLocDistrict(loc)}`;
+  const distTxt = getLocDistrict(loc, state.lang, yr);
+  document.getElementById('insp-district-badge').textContent = `${t.districtPrefix}: ${distTxt}${pre1893 && loc.court_pre1893 ? ` · Jud. ${loc.court_pre1893}` : ''}`;
 
   const heNameInsp = getHebrewName(loc);
   let inspPrimary = loc.name_1910_ro;
@@ -1998,45 +2299,92 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
     getLocAdmin(loc),
   ].filter(Boolean).join(' · ');
 
+  const inspNoteEl = document.getElementById('insp-status-note');
+  const noteTxt = getLocalityHistoricalNote(loc, yr, state.lang, true);
+  if (inspNoteEl) {
+    inspNoteEl.hidden = !noteTxt;
+    inspNoteEl.textContent = noteTxt;
+  }
+
+  const p1910 = loc.total_1910;
+  const pYr = getEffectivePopForYear(loc, yr, true);
+  const isMissingYr = (yr === '1880' && !loc.has_1880) || (yr === '1869' && !loc.has_1869);
   const diffSign = loc.pop_diff_1900_1910 >= 0 ? '+' : '';
 
   // Populate Mobile Peek Summary Bar
-  const is1900Focus = state.viewMode === 'nistor_1900' || state.viewMode === 'umgangssprache_1900' || state.viewMode === 'confession_1900';
-  const peekBasePop = is1900Focus ? loc.total_1900 : loc.total_1910;
   const peekSummaryEl = document.getElementById('insp-peek-summary');
   const peekPillsEl = document.getElementById('insp-mobile-pills');
   if (peekSummaryEl) {
-    peekSummaryEl.innerHTML = `
-      <span><strong>${is1900Focus ? '1900' : '1910'}:</strong> ${formatNum(peekBasePop, state.lang)} ${t.locShort}</span>
-      <span class="${loc.pop_diff_1900_1910 >= 0 ? 'is-pos' : 'is-neg'}">${diffSign}${loc.pop_pct_change_1900_1910}% (1900→1910)</span>
-    `;
+    if (yr === '1910' || yr === '1900') {
+      const peekPop = yr === '1900' ? loc.total_1900 : loc.total_1910;
+      peekSummaryEl.innerHTML = `
+        <span><strong>${yr}:</strong> ${formatNum(peekPop, state.lang)} ${t.locShort}</span>
+        <span class="${loc.pop_diff_1900_1910 >= 0 ? 'is-pos' : 'is-neg'}">${diffSign}${loc.pop_pct_change_1900_1910}% (1900→1910)</span>
+      `;
+    } else if (isMissingYr || pYr <= 0) {
+      peekSummaryEl.innerHTML = `
+        <span><strong>${yr}:</strong> —</span>
+        <span>1910: ${formatNum(p1910, state.lang)} ${t.locShort}</span>
+      `;
+    } else {
+      const pct = (((p1910 - pYr) / pYr) * 100).toFixed(1);
+      const sgn = Number(pct) >= 0 ? '+' : '';
+      peekSummaryEl.innerHTML = `
+        <span><strong>${yr}:</strong> ${formatNum(pYr, state.lang)} ${t.locShort}</span>
+        <span class="${Number(pct) >= 0 ? 'is-pos' : 'is-neg'}">${sgn}${pct}% (${yr}→1910)</span>
+      `;
+    }
   }
   if (peekPillsEl) {
-    let peekItems = [];
-    if (state.viewMode === 'umgangssprache_1900') {
-      peekItems = UMGANGSSPRACHE_1900_GROUPS.map((g) => ({ ...g, val: loc[g.key] || 0 }));
-    } else if (state.viewMode === 'confession_1900') {
-      peekItems = CONFESSION_1900_GROUPS.map((g) => ({ ...g, val: loc[g.key] || 0 }));
-    } else if (state.viewMode === 'nistor_1900') {
-      peekItems = ETHNIC_GROUPS.map((g) => ({ ...g, val: loc[`${g.key}_1900`] || 0 }));
+    if (isMissingYr || yr === '1869' || thm === 'population') {
+      const hs = loc[`houses_${yr}`] || 0;
+      peekPillsEl.innerHTML = hs > 0
+        ? `<span class="hc-pill">${mu.housesLbl(yr)}: <strong>${formatNum(hs, state.lang)}</strong></span>`
+        : '';
     } else {
-      peekItems = ETHNIC_GROUPS.map((g) => ({ ...g, val: loc[`${g.key}_1910`] || 0 }));
+      const sliceThm = thm === 'comparison' ? 'ethnographic' : thm;
+      const palette = getActivePaletteForState(yr, sliceThm);
+      const byKey = Object.fromEntries(palette.map((g) => [g.key, g]));
+      const topPeek = getSlicesForYearAndTheme(loc, yr, sliceThm, true)
+        .map((s) => ({ ...s, meta: byKey[s.key] }))
+        .filter((s) => s.val > 0 && s.meta)
+        .sort((a, b) => b.val - a.val)
+        .slice(0, 4);
+      const denom = Math.max(1, pYr || p1910);
+      peekPillsEl.innerHTML = topPeek.map((p) => {
+        const sh = ((p.val / denom) * 100).toFixed(1);
+        return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p.meta[state.lang] || p.meta.ro}: <strong>${sh}%</strong></span>`;
+      }).join('');
     }
-    const topPeek = peekItems.filter((x) => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 4);
-    peekPillsEl.innerHTML = topPeek.map((p) => {
-      const sh = ((p.val / Math.max(1, peekBasePop)) * 100).toFixed(1);
-      return `<span class="hc-pill"><span class="eth-dot" style="background:${p.color};width:8px;height:8px"></span>${p[state.lang]}: <strong>${sh}%</strong></span>`;
-    }).join('');
   }
 
-  document.getElementById('insp-metrics').innerHTML = `
-    <div class="insp-metric-card"><span>${t.pop1910}</span><strong>${formatNum(loc.total_1910, state.lang)}</strong></div>
-    <div class="insp-metric-card"><span>${t.pop1900}</span><strong>${formatNum(loc.total_1900, state.lang)}</strong></div>
-    <div class="insp-metric-card"><span>${t.deltaDecade}</span><strong>${diffSign}${loc.pop_pct_change_1900_1910}% (${diffSign}${formatNum(loc.pop_diff_1900_1910, state.lang)})</strong></div>
-    <div class="insp-metric-card"><span>${t.areaHa}</span><strong>${loc.area_ha ? `${formatNum(loc.area_ha, state.lang)} ha` : '—'}</strong></div>
-    <div class="insp-metric-card"><span>${t.density}</span><strong>${loc.density_1910_km2 ? `${formatNum(loc.density_1910_km2, state.lang)} ${t.densityUnit}` : '—'}</strong></div>
-    <div class="insp-metric-card"><span>${t.houses1900}</span><strong>${loc.houses_1900 ? formatNum(loc.houses_1900, state.lang) : '—'}</strong></div>
-  `;
+  if (yr === '1910' || yr === '1900') {
+    const p69 = loc.has_1869 && loc.total_1869 > 0 ? formatNum(loc.total_1869, state.lang) : '—';
+    const p90 = loc.total_1890 > 0 ? formatNum(loc.total_1890, state.lang) : '—';
+    document.getElementById('insp-metrics').innerHTML = `
+      <div class="insp-metric-card"><span>${t.pop1910}</span><strong>${formatNum(loc.total_1910, state.lang)}</strong></div>
+      <div class="insp-metric-card"><span>${t.pop1900}</span><strong>${formatNum(loc.total_1900, state.lang)}</strong></div>
+      <div class="insp-metric-card"><span>${t.deltaDecade}</span><strong>${diffSign}${loc.pop_pct_change_1900_1910}% (${diffSign}${formatNum(loc.pop_diff_1900_1910, state.lang)})</strong></div>
+      <div class="insp-metric-card"><span>1890 / 1869</span><strong>${p90} / ${p69}</strong></div>
+      <div class="insp-metric-card"><span>${t.density}</span><strong>${loc.density_1910_km2 ? `${formatNum(loc.density_1910_km2, state.lang)} ${t.densityUnit}` : '—'}</strong></div>
+      <div class="insp-metric-card"><span>${t.houses1900}</span><strong>${loc.houses_1900 ? formatNum(loc.houses_1900, state.lang) : '—'}</strong></div>
+    `;
+  } else {
+    const diffYr = (!isMissingYr && pYr > 0) ? (p1910 - pYr) : null;
+    const pctYr = diffYr !== null ? (((p1910 - pYr) / pYr) * 100).toFixed(1) : null;
+    const sgnYr = diffYr !== null && diffYr >= 0 ? '+' : '';
+    const hsYr = loc[`houses_${yr}`] || 0;
+    const mYr = loc[`male_${yr}`] || 0;
+    const fYr = loc[`female_${yr}`] || 0;
+    document.getElementById('insp-metrics').innerHTML = `
+      <div class="insp-metric-card"><span>${mu.popLbl(yr)}</span><strong>${isMissingYr ? '—' : formatNum(pYr, state.lang)}</strong></div>
+      <div class="insp-metric-card"><span>${t.pop1910}</span><strong>${formatNum(p1910, state.lang)}</strong></div>
+      <div class="insp-metric-card"><span>Δ ${yr}→1910</span><strong>${pctYr !== null ? `${sgnYr}${pctYr}% (${sgnYr}${formatNum(diffYr, state.lang)})` : '—'}</strong></div>
+      <div class="insp-metric-card"><span>${mu.housesLbl(yr)}</span><strong>${hsYr > 0 ? formatNum(hsYr, state.lang) : '—'}</strong></div>
+      <div class="insp-metric-card"><span>${mu.maleLbl} / ${mu.femaleLbl}</span><strong>${mYr > 0 || fYr > 0 ? `${formatNum(mYr, state.lang)} / ${formatNum(fYr, state.lang)}` : '—'}</strong></div>
+      <div class="insp-metric-card"><span>${t.areaHa}</span><strong>${loc.area_ha ? `${formatNum(loc.area_ha, state.lang)} ha` : '—'}</strong></div>
+    `;
+  }
 
   document.getElementById('insp-history').textContent = getLocHistory(loc);
   const links = [];
@@ -2050,114 +2398,173 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
   links.push(`<a href="https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lon}#map=13/${loc.lat}/${loc.lon}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>`);
   document.getElementById('insp-links').innerHTML = links.join('');
 
-  if (inspDecadeChart) inspDecadeChart.destroy();
-  if (inspMethodChart) inspMethodChart.destroy();
+  if (inspLongChart) { inspLongChart.destroy(); inspLongChart = null; }
+  if (inspDecadeChart) { inspDecadeChart.destroy(); inspDecadeChart = null; }
+  if (inspMethodChart) { inspMethodChart.destroy(); inspMethodChart = null; }
 
+  const secTitle0 = document.getElementById('insp-sec-title-0');
   const secTitle1 = document.getElementById('insp-sec-title-1');
   const secTitle2 = document.getElementById('insp-sec-title-2');
   const chartW = Math.max(252, Math.min(356, (insp.clientWidth || Math.min(window.innerWidth - 16, 392)) - 30));
 
-  if (state.viewMode === 'confession_1900') {
-    secTitle1.textContent = t.chartConf1900;
-    secTitle2.textContent = t.inspSecEthEvolution;
+  if (secTitle0) secTitle0.textContent = mu.inspLongChartTitle;
+  inspLongChart = renderLocalityLongitudinalChart(document.getElementById('insp-chart-longitudinal'), loc, {
+    lang: state.lang,
+    width: chartW,
+    height: 146,
+    expandSuburbs: true,
+  });
+
+  const chartYr = (yr === '1869' || (yr === '1880' && !loc.has_1880)) ? '1900' : yr;
+  const baseCmpYr = chartYr === '1910' ? '1900' : chartYr;
+
+  if (thm === 'confession' && ['1900', '1890', '1880'].includes(chartYr)) {
+    secTitle1.textContent = chartYr === '1900' ? t.chartConf1900 : mu.classicColorConfYr(chartYr);
+    secTitle2.textContent = baseCmpYr === '1900' ? t.inspSecEthEvolution : mu.cmpWith1910(baseCmpYr);
     inspDecadeChart = renderConfession1900Chart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
+      year: chartYr,
       width: chartW,
       height: 156,
       expandSuburbs: true,
     });
     inspMethodChart = renderLocalityComparisonChart(document.getElementById('insp-chart-method'), loc, {
       lang: state.lang,
+      baseYear: baseCmpYr,
       width: chartW,
       height: 156,
       expandSuburbs: true,
     });
-  } else if (state.viewMode === 'umgangssprache_1900') {
-    secTitle1.textContent = t.chartLang1900;
-    secTitle2.textContent = t.inspSecEthEvolution;
+  } else if (thm === 'umgangssprache' && ['1910', '1900', '1890', '1880'].includes(chartYr)) {
+    secTitle1.textContent = chartYr === '1900' ? t.chartLang1900 : mu.classicColorLangYr(chartYr);
+    secTitle2.textContent = baseCmpYr === '1900' ? t.inspSecEthEvolution : mu.cmpWith1910(baseCmpYr);
     inspDecadeChart = renderMethodologyChart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
+      year: chartYr,
       width: chartW,
       height: 156,
       expandSuburbs: true,
     });
     inspMethodChart = renderLocalityComparisonChart(document.getElementById('insp-chart-method'), loc, {
       lang: state.lang,
+      baseYear: baseCmpYr,
       width: chartW,
       height: 156,
       expandSuburbs: true,
     });
   } else {
-    secTitle1.textContent = t.inspSecEthEvolution;
-    secTitle2.textContent = t.chartLang1900;
+    secTitle1.textContent = baseCmpYr === '1900' ? t.inspSecEthEvolution : mu.cmpWith1910(baseCmpYr);
+    secTitle2.textContent = chartYr === '1900' ? t.chartLang1900 : mu.classicColorLangYr(chartYr);
     inspDecadeChart = renderLocalityComparisonChart(document.getElementById('insp-chart-decade'), loc, {
       lang: state.lang,
+      baseYear: baseCmpYr,
       width: chartW,
       height: 156,
       expandSuburbs: true,
     });
     inspMethodChart = renderMethodologyChart(document.getElementById('insp-chart-method'), loc, {
       lang: state.lang,
+      year: chartYr,
       width: chartW,
       height: 156,
       expandSuburbs: true,
     });
   }
 
-  // Detailed numeric table inside inspector (adapts to Confession / Language / Ethnographic mode!)
-  if (state.viewMode === 'confession_1900') {
-    const confRows = CONFESSION_1900_GROUPS.map((g) => {
-      const v = loc[g.key] || 0;
-      if (v === 0) return '';
-      const pct = ((v / Math.max(1, loc.total_1900)) * 100).toFixed(1);
+  // Detailed numeric table inside inspector (adapts to Confession / Language / 5-Census Summary / Ethnographic!)
+  if (yr === '1869' || thm === 'population' || (yr === '1880' && !loc.has_1880)) {
+    const censusRows = ['1869', '1880', '1890', '1900', '1910'].map((cy) => {
+      const miss = (cy === '1880' && !loc.has_1880) || (cy === '1869' && !loc.has_1869);
+      const tot = miss ? null : getEffectivePopForYear(loc, cy, true);
+      const hs = miss ? null : (loc[`houses_${cy}`] || null);
+      const m = miss ? null : (loc[`male_${cy}`] || null);
+      const f = miss ? null : (loc[`female_${cy}`] || null);
       return `
-        <tr>
-          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-          <td><strong>${formatNum(v, state.lang)}</strong></td>
-          <td>${pct}%</td>
+        <tr${cy === yr ? ' style="background:rgba(184,55,40,0.07);font-weight:700"' : ''}>
+          <td><strong>${cy}</strong></td>
+          <td style="font-family:var(--font-mono)">${hs ? formatNum(hs, state.lang) : '—'}</td>
+          <td style="font-family:var(--font-mono)">${m ? formatNum(m, state.lang) : '—'}</td>
+          <td style="font-family:var(--font-mono)">${f ? formatNum(f, state.lang) : '—'}</td>
+          <td style="font-family:var(--font-mono)"><strong>${tot ? formatNum(tot, state.lang) : '—'}</strong></td>
         </tr>
       `;
     }).join('');
+    const yrColHdr = ({ ro: 'An', de: 'Jahr', en: 'Year', pl: 'Rok', uk: 'Рік', hu: 'Év', he: 'שנה' })[state.lang] || 'An';
+    const hsColHdr = ({ ro: 'Case', de: 'Häuser', en: 'Houses', pl: 'Domy', uk: 'Будинки', hu: 'Házak', he: 'בתים' })[state.lang] || 'Case';
+    const totColHdr = ({ ro: 'Populație', de: 'Bevölk.', en: 'Pop.', pl: 'Ludność', uk: 'Насел.', hu: 'Népesség', he: 'אוכ׳' })[state.lang] || 'Total';
     document.getElementById('insp-breakdown-table').innerHTML = `
       <table class="insp-mini-table">
         <thead>
-          <tr><th>${t.tblColConf1900}</th><th>${t.tblColBelievers}</th><th>${t.tblColShare1900}</th></tr>
+          <tr><th>${yrColHdr}</th><th>${hsColHdr}</th><th>${mu.maleLbl}</th><th>${mu.femaleLbl}</th><th>${totColHdr}</th></tr>
+        </thead>
+        <tbody>${censusRows}</tbody>
+      </table>
+    `;
+  } else if (thm === 'confession') {
+    const palette = getActivePaletteForState(yr, 'confession');
+    const byKey = Object.fromEntries(palette.map((g) => [g.key, g]));
+    const denom = Math.max(1, pYr || 1);
+    const confRows = getSlicesForYearAndTheme(loc, yr, 'confession', true)
+      .filter((s) => s.val > 0 && byKey[s.key])
+      .map((s) => {
+        const g = byKey[s.key];
+        const pct = ((s.val / denom) * 100).toFixed(1);
+        return `
+          <tr>
+            <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang] || g.ro}</td>
+            <td><strong>${formatNum(s.val, state.lang)}</strong></td>
+            <td>${pct}%</td>
+          </tr>
+        `;
+      }).join('');
+    document.getElementById('insp-breakdown-table').innerHTML = `
+      <table class="insp-mini-table">
+        <thead>
+          <tr><th>${yr === '1900' ? t.tblColConf1900 : `${t.modLegColors} (${yr})`}</th><th>${t.tblColBelievers}</th><th>% (${yr})</th></tr>
         </thead>
         <tbody>${confRows}</tbody>
       </table>
     `;
-  } else if (state.viewMode === 'umgangssprache_1900') {
-    const lngRows = UMGANGSSPRACHE_1900_GROUPS.map((g) => {
-      const v = loc[g.key] || 0;
-      if (v === 0) return '';
-      const pct = ((v / Math.max(1, loc.total_1900)) * 100).toFixed(1);
-      return `
-        <tr>
-          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-          <td><strong>${formatNum(v, state.lang)}</strong></td>
-          <td>${pct}%</td>
-        </tr>
-      `;
-    }).join('');
+  } else if (thm === 'umgangssprache') {
+    const palette = getActivePaletteForState(yr, 'umgangssprache');
+    const byKey = Object.fromEntries(palette.map((g) => [g.key, g]));
+    const denom = Math.max(1, pYr || 1);
+    const lngRows = getSlicesForYearAndTheme(loc, yr, 'umgangssprache', true)
+      .filter((s) => s.val > 0 && byKey[s.key])
+      .map((s) => {
+        const g = byKey[s.key];
+        const pct = ((s.val / denom) * 100).toFixed(1);
+        return `
+          <tr>
+            <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang] || g.ro}</td>
+            <td><strong>${formatNum(s.val, state.lang)}</strong></td>
+            <td>${pct}%</td>
+          </tr>
+        `;
+      }).join('');
     document.getElementById('insp-breakdown-table').innerHTML = `
       <table class="insp-mini-table">
         <thead>
-          <tr><th>${t.tblColLang1900}</th><th>${t.tblColSpeakers}</th><th>${t.tblColShare1900}</th></tr>
+          <tr><th>${yr === '1900' ? t.tblColLang1900 : `${t.modLegColors} (${yr})`}</th><th>${t.tblColSpeakers}</th><th>% (${yr})</th></tr>
         </thead>
         <tbody>${lngRows}</tbody>
       </table>
     `;
   } else {
-    const rowsHtml = ETHNIC_GROUPS.map((g) => {
-      const v00 = loc[`${g.key}_1900`] || 0;
-      const v10 = loc[`${g.key}_1910`] || 0;
-      if (v00 === 0 && v10 === 0) return '';
-      const d = v10 - v00;
+    const baseTblYr = (yr === '1890' || yr === '1880') ? yr : '1900';
+    const pal = baseTblYr === '1880' ? ETHNIC_1880_GROUPS : ETHNIC_GROUPS;
+    const rowsHtml = pal.map((g) => {
+      const vBase = loc[`${g.key}_${baseTblYr}`] || 0;
+      const v10 = baseTblYr === '1880' && g.key === 'altii'
+        ? ((loc.poloni_1910 || 0) + (loc.maghiari_1910 || 0) + (loc.lipoveni_1910 || 0) + (loc.altii_1910 || 0))
+        : (loc[`${g.key}_1910`] || 0);
+      if (vBase === 0 && v10 === 0) return '';
+      const d = v10 - vBase;
       const pct = ((v10 / Math.max(1, loc.total_1910)) * 100).toFixed(1);
       return `
         <tr>
-          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang]}</td>
-          <td>${formatNum(v00, state.lang)}</td>
+          <td><span class="eth-dot" style="display:inline-block;background:${g.color};width:9px;height:9px;margin-right:5px"></span>${g[state.lang] || g.ro}</td>
+          <td>${formatNum(vBase, state.lang)}</td>
           <td><strong>${formatNum(v10, state.lang)}</strong></td>
           <td>${pct}%</td>
           <td style="color:${d >= 0 ? '#15803d' : '#b91c1c'}">${d >= 0 ? '+' : ''}${formatNum(d, state.lang)}</td>
@@ -2168,7 +2575,7 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
     document.getElementById('insp-breakdown-table').innerHTML = `
       <table class="insp-mini-table">
         <thead>
-          <tr><th>${t.tblColEthnic}</th><th>1900</th><th>1910</th><th>${t.tblColShare1910}</th><th>Δ</th></tr>
+          <tr><th>${t.tblColEthnic}</th><th>${baseTblYr}</th><th>1910</th><th>${t.tblColShare1910}</th><th>Δ</th></tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
       </table>
@@ -2243,6 +2650,20 @@ function mountOrResizeOverviewChart() {
   if (!dialog || !dialog.open) return;
   const comparePanel = document.getElementById('panel-compare');
   if (comparePanel && comparePanel.hasAttribute('hidden')) return;
+
+  const crownBox = document.getElementById('overview-crownland-chart');
+  if (crownBox && crownBox.clientWidth > 0 && historicalSeries?.crownland) {
+    if (crownlandChartInst) {
+      crownlandChartInst.destroy();
+      crownlandChartInst = null;
+    }
+    crownlandChartInst = renderCrownlandEvolutionChart(crownBox, historicalSeries.crownland, {
+      lang: state.lang,
+      width: Math.min(960, Math.max(256, crownBox.clientWidth - 12)),
+      height: window.innerWidth < 600 ? 195 : 220,
+    });
+  }
+
   const chartBox = document.getElementById('overview-districts-chart');
   if (chartBox && chartBox.clientWidth > 0) {
     if (overviewChartInst) {
@@ -2262,15 +2683,26 @@ function renderCompareDashboard() {
   if (!dash || localities.length === 0) return;
 
   const t = I18N[state.lang];
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
   const tot1910 = localities.reduce((s, l) => s + l.total_1910, 0);
   const tot1900 = localities.reduce((s, l) => s + l.total_1900, 0);
+  const tot1869 = historicalSeries?.crownland?.find((c) => c.year === 1869)?.total
+    || localities.reduce((s, l) => s + (l.total_1869 || 0), 0);
   const roPop1910 = localities.filter((l) => l.country_today === 'RO').reduce((s, l) => s + l.total_1910, 0);
   const uaPop1910 = tot1910 - roPop1910;
 
+  if (crownlandChartInst) {
+    crownlandChartInst.destroy();
+    crownlandChartInst = null;
+  }
   if (overviewChartInst) {
     overviewChartInst.destroy();
     overviewChartInst = null;
   }
+
+  const c1880 = historicalSeries?.crownland?.find((c) => c.year === 1880) || null;
+  const nameKeyDist = ({ ro: 'name_ro', de: 'name_de', en: 'name_en', pl: 'name_pl', uk: 'name_uk', hu: 'name_hu', he: 'name_he' })[state.lang] || 'name_ro';
+  const sortedPre1893 = [...districtsPre1893].sort((a, b) => b.total_1890 - a.total_1890);
 
   dash.innerHTML = `
     <div class="compare-grid">
@@ -2285,6 +2717,11 @@ function renderCompareDashboard() {
         <div class="stat-card-sub">${t.dashCard2SubPrefix} +${formatNum(tot1910 - tot1900, state.lang)} (+${(((tot1910 - tot1900) / tot1900) * 100).toFixed(1)}%)</div>
       </div>
       <div class="stat-card">
+        <div class="stat-card-lbl">${mu.dashCard1869Lbl}</div>
+        <div class="stat-card-val">${formatNum(tot1869, state.lang)}</div>
+        <div class="stat-card-sub">${mu.dashCard1869Sub}</div>
+      </div>
+      <div class="stat-card">
         <div class="stat-card-lbl">${t.dashCard3Lbl}</div>
         <div class="stat-card-val">${formatNum(roPop1910, state.lang)}</div>
         <div class="stat-card-sub">${((roPop1910 / tot1910) * 100).toFixed(1)}% ${t.dashCard3SubSuffix}</div>
@@ -2297,44 +2734,92 @@ function renderCompareDashboard() {
     </div>
 
     <div class="chart-card">
+      <h2>${mu.dashLongChartTitle}</h2>
+      <div id="overview-crownland-chart"></div>
+    </div>
+
+    <div class="chart-card">
       <h2>${t.dashDistChartTitle}</h2>
       <div id="overview-districts-chart"></div>
     </div>
 
     <div class="chart-card">
-      <h2>${t.dashEthTableTitle}</h2>
-      <table class="insp-mini-table" style="font-size:0.83rem">
+      <h2>${mu.dashEthMultiTitle}</h2>
+      <table class="insp-mini-table" style="font-size:0.82rem">
         <thead>
           <tr>
             <th>${t.dashColGroup}</th>
-            <th>${t.dashCol1900}</th>
-            <th>${t.dashCol1910}</th>
-            <th>${t.dashColDiff}</th>
-            <th>${t.dashColRate}</th>
+            <th>1880*</th>
+            <th>1890</th>
+            <th>1900</th>
+            <th>1910</th>
+            <th>Δ 1890→1910</th>
             <th>${t.dashColShare}</th>
           </tr>
         </thead>
         <tbody>
           ${ETHNIC_GROUPS.map((g) => {
+            const s90 = localities.reduce((a, l) => a + (l[`${g.key}_1890`] || 0), 0);
             const s00 = localities.reduce((a, l) => a + (l[`${g.key}_1900`] || 0), 0);
             const s10 = localities.reduce((a, l) => a + (l[`${g.key}_1910`] || 0), 0);
-            const diff = s10 - s00;
-            const rate = s00 > 0 ? (((s10 - s00) / s00) * 100).toFixed(1) : '—';
+            let txt80 = '—';
+            if (c1880) {
+              if (g.key === 'romani') txt80 = formatNum(c1880.romani, state.lang);
+              else if (g.key === 'ruteni') txt80 = `${formatNum(c1880.ruteni_all, state.lang)}*`;
+              else if (g.key === 'evrei') txt80 = formatNum(c1880.evrei, state.lang);
+              else if (g.key === 'germani') txt80 = formatNum(c1880.germani, state.lang);
+              else if (g.key === 'poloni') txt80 = `${formatNum(c1880.altii_pol_mag, state.lang)}*`;
+            }
+            const diff = s10 - s90;
             const share = ((s10 / tot1910) * 100).toFixed(2);
             return `
               <tr>
                 <td><span class="eth-dot" style="display:inline-block;background:${g.color};margin-right:6px"></span><strong>${g[state.lang]}</strong></td>
+                <td style="font-family:var(--font-mono)">${txt80}</td>
+                <td style="font-family:var(--font-mono)">${formatNum(s90, state.lang)}</td>
                 <td style="font-family:var(--font-mono)">${formatNum(s00, state.lang)}</td>
                 <td style="font-family:var(--font-mono)"><strong>${formatNum(s10, state.lang)}</strong></td>
                 <td style="font-family:var(--font-mono);color:${diff >= 0 ? '#15803d' : '#b91c1c'}">${diff >= 0 ? '+' : ''}${formatNum(diff, state.lang)}</td>
-                <td style="font-family:var(--font-mono)">${s00 > 0 ? `${diff >= 0 ? '+' : ''}${rate}%` : '—'}</td>
                 <td style="font-family:var(--font-mono)">${share}%</td>
               </tr>
             `;
           }).join('')}
         </tbody>
       </table>
+      <p style="margin:8px 0 0;font-size:0.74rem;color:var(--ink-muted)">* 1880 (<em>Landes-Summarium</em>, p. 26): rutenii și huțanii apar cumulați (239.690), iar polonii, maghiarii și cehii/armenii apar în rubrica „Alte limbi” (33.156).</p>
     </div>
+
+    ${sortedPre1893.length > 0 ? `
+      <div class="chart-card">
+        <h2>${mu.dashPre1893DistTitle}</h2>
+        <table class="insp-mini-table" style="font-size:0.82rem">
+          <thead>
+            <tr>
+              <th>${t.thDistrict} (pre-1893)</th>
+              <th>1869</th>
+              <th>1880</th>
+              <th>1890</th>
+              <th>Δ 1869→1890</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sortedPre1893.map((d) => {
+              const diff = d.total_1890 - d.total_1869;
+              const pct = d.total_1869 > 0 ? (((d.total_1890 - d.total_1869) / d.total_1869) * 100).toFixed(1) : '0.0';
+              return `
+                <tr>
+                  <td><strong>${d[nameKeyDist] || d.name_ro}</strong></td>
+                  <td style="font-family:var(--font-mono)">${formatNum(d.total_1869, state.lang)}</td>
+                  <td style="font-family:var(--font-mono)">${formatNum(d.total_1880, state.lang)}</td>
+                  <td style="font-family:var(--font-mono)"><strong>${formatNum(d.total_1890, state.lang)}</strong></td>
+                  <td style="font-family:var(--font-mono);color:${diff >= 0 ? '#15803d' : '#b91c1c'}">${diff >= 0 ? '+' : ''}${pct}% (${diff >= 0 ? '+' : ''}${formatNum(diff, state.lang)})</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : ''}
   `;
 
   mountOrResizeOverviewChart();
@@ -2357,6 +2842,89 @@ function reorderSortableRows(container, orderedRows) {
   }
 }
 
+function getTableRowColumnsForYear(loc, yr) {
+  if (yr === '1869') {
+    const ok69 = Boolean(loc.has_1869);
+    const ok80 = Boolean(loc.has_1880);
+    const basePop = ok69 ? loc.total_1869 : null;
+    const pct = basePop && basePop > 0 ? Number((((loc.total_1910 - basePop) / basePop) * 100).toFixed(1)) : null;
+    return {
+      col5: basePop,
+      pct,
+      vals: [
+        ok69 ? loc.houses_1869 : null,
+        ok69 ? loc.male_1869 : null,
+        ok69 ? loc.female_1869 : null,
+        ok80 ? loc.total_1880 : null,
+        loc.total_1890,
+        loc.total_1900,
+        loc.houses_1900,
+      ],
+    };
+  }
+  if (yr === '1880') {
+    const ok80 = Boolean(loc.has_1880);
+    const basePop = ok80 ? loc.total_1880 : null;
+    const pct = basePop && basePop > 0 ? Number((((loc.total_1910 - basePop) / basePop) * 100).toFixed(1)) : null;
+    return {
+      col5: basePop,
+      pct,
+      vals: ok80
+        ? [loc.romani_1880, loc.ruteni_1880, loc.hutani_1880, loc.evrei_1880, loc.germani_1880, loc.altii_1880, loc.houses_1880]
+        : [null, null, null, null, null, null, null],
+    };
+  }
+  if (yr === '1890') {
+    const basePop = loc.total_1890;
+    const pct = basePop > 0 ? Number((((loc.total_1910 - basePop) / basePop) * 100).toFixed(1)) : null;
+    return {
+      col5: basePop,
+      pct,
+      vals: [
+        loc.romani_1890, loc.ruteni_1890, loc.hutani_1890, loc.evrei_1890,
+        loc.germani_1890, loc.poloni_1890, loc.maghiari_1890 + loc.lipoveni_1890,
+      ],
+    };
+  }
+  const is1900 = yr === '1900';
+  const sfx = is1900 ? '1900' : '1910';
+  return {
+    col5: loc.total_1900,
+    pct: loc.pop_pct_change_1900_1910,
+    vals: [
+      loc[`romani_${sfx}`], loc[`ruteni_${sfx}`], loc[`hutani_${sfx}`], loc[`evrei_${sfx}`],
+      loc[`germani_${sfx}`], loc[`poloni_${sfx}`], loc[`maghiari_${sfx}`] + loc[`lipoveni_${sfx}`],
+    ],
+  };
+}
+
+function applySortableTableFilter() {
+  const tbody = document.getElementById('loc-table-body');
+  const distSelect = document.getElementById('table-filter-district');
+  const countrySelect = document.getElementById('table-filter-country');
+  const filterInput = document.getElementById('table-filter-input');
+  const countBadge = document.getElementById('table-count-badge');
+  if (!tbody || !distSelect || !countrySelect || !filterInput) return;
+
+  const t = I18N[state.lang];
+  const pre1893 = Number(state.tableCensusYear) < 1893;
+  const q = filterInput.value.trim().toLowerCase();
+  const dVal = distSelect.value;
+  const cVal = countrySelect.value;
+  let vis = 0;
+  for (const row of tbody.rows) {
+    const okQ = !q || row.dataset.search.includes(q);
+    const rowDist = pre1893 ? row.dataset.districtPre1893 : row.dataset.district;
+    const okD = dVal === 'all' || rowDist === dVal;
+    const okC = cVal === 'all' || row.dataset.country === cVal;
+    const show = okQ && okD && okC;
+    row.hidden = !show;
+    if (show) vis++;
+  }
+  if (countBadge) countBadge.textContent = `${vis} ${t.tblCountSuffix}`;
+  updateSortableTableFooter();
+}
+
 function updateSortableTableFooter() {
   const tbody = document.getElementById('loc-table-body');
   const tfoot = document.getElementById('loc-table-foot');
@@ -2364,18 +2932,12 @@ function updateSortableTableFooter() {
 
   const t = I18N[state.lang];
   const yr = state.tableCensusYear;
-  const is1900 = yr === '1900';
 
   let visCount = 0;
   let sum1910 = 0;
-  let sum1900 = 0;
-  let sumRom = 0;
-  let sumRut = 0;
-  let sumHut = 0;
-  let sumEvr = 0;
-  let sumGer = 0;
-  let sumPol = 0;
-  let sumMagLip = 0;
+  let sumCol5 = 0;
+  let sumBaseComparable1910 = 0;
+  const sums = [0, 0, 0, 0, 0, 0, 0];
 
   for (const row of tbody.rows) {
     if (row.hidden) continue;
@@ -2383,17 +2945,17 @@ function updateSortableTableFooter() {
     if (!loc) continue;
     visCount++;
     sum1910 += loc.total_1910;
-    sum1900 += loc.total_1900;
-    sumRom += is1900 ? loc.romani_1900 : loc.romani_1910;
-    sumRut += is1900 ? loc.ruteni_1900 : loc.ruteni_1910;
-    sumHut += is1900 ? loc.hutani_1900 : loc.hutani_1910;
-    sumEvr += is1900 ? loc.evrei_1900 : loc.evrei_1910;
-    sumGer += is1900 ? loc.germani_1900 : loc.germani_1910;
-    sumPol += is1900 ? loc.poloni_1900 : loc.poloni_1910;
-    sumMagLip += is1900 ? (loc.maghiari_1900 + loc.lipoveni_1900) : (loc.maghiari_1910 + loc.lipoveni_1910);
+    const rowData = getTableRowColumnsForYear(loc, yr);
+    if (rowData.col5 !== null && rowData.col5 > 0) {
+      sumCol5 += rowData.col5;
+      sumBaseComparable1910 += loc.total_1910;
+    }
+    for (let i = 0; i < 7; i++) {
+      if (rowData.vals[i] !== null) sums[i] += rowData.vals[i];
+    }
   }
 
-  const pct = sum1900 > 0 ? Number((((sum1910 - sum1900) / sum1900) * 100).toFixed(1)) : 0;
+  const pct = sumCol5 > 0 ? Number((((sumBaseComparable1910 - sumCol5) / sumCol5) * 100).toFixed(1)) : null;
 
   tfoot.innerHTML = `
     <tr>
@@ -2401,15 +2963,9 @@ function updateSortableTableFooter() {
       <td>—</td>
       <td>—</td>
       <td style="font-family:var(--font-mono)">${formatNum(sum1910, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sum1900, state.lang)}</td>
-      <td style="font-family:var(--font-mono);color:${pct >= 0 ? '#15803d' : '#b91c1c'}">${sum1900 > 0 ? `${pct >= 0 ? '+' : ''}${pct}%` : '—'}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumRom, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumRut, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumHut, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumEvr, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumGer, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumPol, state.lang)}</td>
-      <td style="font-family:var(--font-mono)">${formatNum(sumMagLip, state.lang)}</td>
+      <td style="font-family:var(--font-mono)">${sumCol5 > 0 ? formatNum(sumCol5, state.lang) : '—'}</td>
+      <td style="font-family:var(--font-mono);color:${pct !== null && pct >= 0 ? '#15803d' : '#b91c1c'}">${pct !== null ? `${pct >= 0 ? '+' : ''}${pct}%` : '—'}</td>
+      ${sums.map((v) => `<td style="font-family:var(--font-mono)">${formatNum(v, state.lang)}</td>`).join('')}
     </tr>
   `;
 }
@@ -2424,25 +2980,20 @@ function syncSortableTableLanguage({ resort = false } = {}) {
   const countBadge = document.getElementById('table-count-badge');
   const captionEl = document.getElementById('loc-table-caption');
   const censusGrp = document.getElementById('table-census-group');
-  const btn1910 = document.getElementById('btn-tbl-1910');
-  const btn1900 = document.getElementById('btn-tbl-1900');
   if (!table || !tbody || localities.length === 0) return;
 
   const t = I18N[state.lang];
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
   const yr = state.tableCensusYear;
-  const is1900 = yr === '1900';
+  const pre1893 = Number(yr) < 1893;
+  const is1910 = yr === '1910';
 
   if (censusGrp && t.tblSwitchAria) censusGrp.setAttribute('aria-label', t.tblSwitchAria);
-  if (btn1910) {
-    btn1910.textContent = t.tblSwitch1910;
-    btn1910.classList.toggle('is-active', !is1900);
-    btn1910.setAttribute('aria-pressed', String(!is1900));
-  }
-  if (btn1900) {
-    btn1900.textContent = t.tblSwitch1900;
-    btn1900.classList.toggle('is-active', is1900);
-    btn1900.setAttribute('aria-pressed', String(is1900));
-  }
+  document.querySelectorAll('#table-census-group [data-year]').forEach((btn) => {
+    const active = btn.dataset.year === yr;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 
   if (filterInput) {
     filterInput.placeholder = t.tblSearchPlaceholder;
@@ -2452,20 +3003,28 @@ function syncSortableTableLanguage({ resort = false } = {}) {
   if (countrySelect && t.tblFilterCountryAria) countrySelect.setAttribute('aria-label', t.tblFilterCountryAria);
   if (captionEl) captionEl.textContent = t.tblCaption;
 
-  // Update district dropdown preserving active selection
+  // Update district dropdown (switches dynamically between 12 units in 1900/1910 and 9 pre-1893 units!)
+  let filterResetNeeded = false;
   if (distSelect) {
     const prevDist = distSelect.value || 'all';
     const seenD = new Set();
     const distPairs = [];
     for (const l of localities) {
-      if (!seenD.has(l.district_code)) {
-        seenD.add(l.district_code);
-        distPairs.push([l.district_code, getLocDistrict(l, state.lang)]);
+      const code = pre1893 ? (l.district_pre1893 || l.district_code) : l.district_code;
+      if (!seenD.has(code)) {
+        seenD.add(code);
+        distPairs.push([code, getLocDistrict(l, state.lang, yr)]);
       }
     }
-    distSelect.innerHTML = `<option value="all">${t.tblAllDistricts}</option>` +
+    const allLbl = pre1893 ? mu.tblAllDistrictsPre1893 : t.tblAllDistricts;
+    distSelect.innerHTML = `<option value="all">${allLbl}</option>` +
       distPairs.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
-    distSelect.value = prevDist;
+    if (prevDist === 'all' || seenD.has(prevDist)) {
+      distSelect.value = prevDist;
+    } else {
+      distSelect.value = 'all';
+      filterResetNeeded = true;
+    }
   }
 
   // Update country dropdown preserving active selection
@@ -2475,25 +3034,42 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     countrySelect.options[2].textContent = t.tblCountryUaOpt;
   }
 
-  // Highlight active census population header (Pop. 1910 vs Pop. 1900)
+  // Highlight active census population header (Col 4 for 1910, Col 5 for 1900/1890/1880/1869)
   const headCells = table.tHead.rows[0].cells;
-  if (headCells[3]) headCells[3].classList.toggle('is-active-census-col', !is1900);
-  if (headCells[4]) headCells[4].classList.toggle('is-active-census-col', is1900);
+  if (headCells[3]) headCells[3].classList.toggle('is-active-census-col', is1910);
+  if (headCells[4]) headCells[4].classList.toggle('is-active-census-col', !is1910);
 
-  // Update 13 sortable column headers & mobile stacked-card CSS variables (--label-2 .. --label-13)
-  const thKeys = [
-    'thLocality', 'thDistrict', 'thCountry', 'thPop1910', 'thPop1900', 'thDelta',
-    'thRomani', 'thRuteni', 'thHutani', 'thEvrei', 'thGermani', 'thPoloni', 'thMagLip',
+  // Build adaptive 13 column headers for active census year
+  const col5Lbl = is1910 ? t.thPop1900 : mu.thPopYr(yr);
+  let dynCols7to13 = [t.thRomani, t.thRuteni, t.thHutani, t.thEvrei, t.thGermani, t.thPoloni, t.thMagLip];
+  if (yr === '1880') {
+    dynCols7to13 = [t.thRomani, t.thRuteni, t.thHutani, t.thEvrei, t.thGermani, mu.thOther1880, mu.thHousesYr('1880')];
+  } else if (yr === '1869') {
+    dynCols7to13 = [mu.thHousesYr('1869'), mu.maleLbl, mu.femaleLbl, mu.thPopYr('1880'), mu.thPopYr('1890'), mu.thPopYr('1900'), mu.thHousesYr('1900')];
+  }
+
+  const thLabels = [
+    t.thLocality,
+    t.thDistrict,
+    t.thCountry,
+    t.thPop1910,
+    col5Lbl,
+    t.thDelta,
+    ...dynCols7to13,
   ];
-  thKeys.forEach((key, idx) => {
+  thLabels.forEach((lblTxt, idx) => {
     const colNum = idx + 1;
     const span = document.getElementById(`th-lbl-${colNum}`);
-    if (span) span.textContent = t[key];
+    if (span) span.textContent = lblTxt;
     if (colNum >= 2) {
-      const mobileLbl = colNum >= 7 ? `${t[key]} (${yr})` : t[key];
+      const mobileLbl = (colNum >= 7 && yr !== '1869') ? `${lblTxt} (${yr})` : lblTxt;
       table.style.setProperty(`--label-${colNum}`, JSON.stringify(mobileLbl));
     }
   });
+
+  if (filterResetNeeded) {
+    applySortableTableFilter();
+  }
 
   // Update existing <tr> cells in-place without rebuilding tbody (preserves sort order, focus & state!)
   let visCount = 0;
@@ -2501,27 +3077,44 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     if (!row.hidden) visCount++;
     const loc = localitiesById.get(row.dataset.id);
     if (!loc) continue;
-    const distName = getLocDistrict(loc, state.lang);
-    const rom = is1900 ? loc.romani_1900 : loc.romani_1910;
-    const rut = is1900 ? loc.ruteni_1900 : loc.ruteni_1910;
-    const hut = is1900 ? loc.hutani_1900 : loc.hutani_1910;
-    const evr = is1900 ? loc.evrei_1900 : loc.evrei_1910;
-    const ger = is1900 ? loc.germani_1900 : loc.germani_1910;
-    const pol = is1900 ? loc.poloni_1900 : loc.poloni_1910;
-    const magLip = is1900 ? (loc.maghiari_1900 + loc.lipoveni_1900) : (loc.maghiari_1910 + loc.lipoveni_1910);
+    const distName = getLocDistrict(loc, state.lang, yr);
+    const rowData = getTableRowColumnsForYear(loc, yr);
 
     row.cells[1].dataset.value = distName;
     row.cells[1].textContent = distName;
     row.cells[3].textContent = formatNum(loc.total_1910, state.lang);
-    row.cells[4].textContent = formatNum(loc.total_1900, state.lang);
-    row.cells[3].classList.toggle('is-active-census-col', !is1900);
-    row.cells[4].classList.toggle('is-active-census-col', is1900);
 
-    const ethVals = [rom, rut, hut, evr, ger, pol, magLip];
-    for (let i = 0; i < ethVals.length; i++) {
+    if (rowData.col5 === null) {
+      row.cells[4].dataset.value = '-1';
+      row.cells[4].textContent = '—';
+    } else {
+      row.cells[4].dataset.value = String(rowData.col5);
+      row.cells[4].textContent = formatNum(rowData.col5, state.lang);
+    }
+
+    if (rowData.pct === null) {
+      row.cells[5].dataset.value = '-9999';
+      row.cells[5].style.color = 'var(--ink-muted)';
+      row.cells[5].textContent = '—';
+    } else {
+      row.cells[5].dataset.value = String(rowData.pct);
+      row.cells[5].style.color = rowData.pct >= 0 ? '#15803d' : '#b91c1c';
+      row.cells[5].textContent = `${rowData.pct >= 0 ? '+' : ''}${rowData.pct}%`;
+    }
+
+    row.cells[3].classList.toggle('is-active-census-col', is1910);
+    row.cells[4].classList.toggle('is-active-census-col', !is1910);
+
+    for (let i = 0; i < 7; i++) {
       const c = row.cells[6 + i];
-      c.dataset.value = String(ethVals[i]);
-      c.textContent = formatNum(ethVals[i], state.lang);
+      const v = rowData.vals[i];
+      if (v === null) {
+        c.dataset.value = '-1';
+        c.textContent = '—';
+      } else {
+        c.dataset.value = String(v);
+        c.textContent = formatNum(v, state.lang);
+      }
     }
   }
 
@@ -2529,11 +3122,11 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     let activeTh = table.tHead.rows[0].querySelector('th[aria-sort]');
     if (activeTh) {
       const dir = activeTh.getAttribute('aria-sort');
-      if (is1900 && activeTh.cellIndex === 3 && headCells[4]) {
+      if (!is1910 && activeTh.cellIndex === 3 && headCells[4]) {
         activeTh.removeAttribute('aria-sort');
         headCells[4].setAttribute('aria-sort', dir);
         activeTh = headCells[4];
-      } else if (!is1900 && activeTh.cellIndex === 4 && headCells[3]) {
+      } else if (is1910 && activeTh.cellIndex === 4 && headCells[3]) {
         activeTh.removeAttribute('aria-sort');
         headCells[3].setAttribute('aria-sort', dir);
         activeTh = headCells[3];
@@ -2558,10 +3151,7 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     }
   }
 
-  if (countBadge) {
-    countBadge.textContent = `${visCount} ${t.tblCountSuffix}`;
-  }
-  updateSortableTableFooter();
+  applySortableTableFilter();
 }
 
 function initExplorerModal() {
@@ -2584,7 +3174,7 @@ function initExplorerModal() {
     });
     selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
 
-    if (selectedTab.id === 'tab-btn-compare' && !overviewChartInst) {
+    if (selectedTab.id === 'tab-btn-compare' && (!overviewChartInst || !crownlandChartInst)) {
       mountOrResizeOverviewChart();
     }
   };
@@ -2608,7 +3198,7 @@ function initExplorerModal() {
 
   const dialog = document.getElementById('explorer-dialog');
   const observer = new MutationObserver(() => {
-    if (dialog.open && !overviewChartInst) {
+    if (dialog.open && (!overviewChartInst || !crownlandChartInst)) {
       mountOrResizeOverviewChart();
     }
   });
@@ -2639,12 +3229,14 @@ function populateSortableTable() {
     const tr = document.createElement('tr');
     tr.dataset.id = l.id;
     tr.dataset.district = l.district_code;
+    tr.dataset.districtPre1893 = l.district_pre1893 || l.district_code;
     tr.dataset.country = l.country_today;
-    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu} ${l.district_he}`.toLowerCase();
+    const preLbls = PRE1893_DISTRICT_LABELS[l.district_pre1893] ? Object.values(PRE1893_DISTRICT_LABELS[l.district_pre1893]).join(' ') : '';
+    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu} ${l.district_he} ${preLbls} ${l.court_pre1893 || ''}`.toLowerCase();
 
     const magLip = l.maghiari_1910 + l.lipoveni_1910;
     const pct = l.pop_pct_change_1900_1910;
-    const distName = getLocDistrict(l, state.lang);
+    const distName = getLocDistrict(l, state.lang, state.tableCensusYear);
     const modClean = cleanModernRoName(l);
 
     tr.innerHTML = `
@@ -2671,16 +3263,15 @@ function populateSortableTable() {
   tbody.appendChild(frag);
   syncSortableTableLanguage();
 
-  const btn1910 = document.getElementById('btn-tbl-1910');
-  const btn1900 = document.getElementById('btn-tbl-1900');
   const setTableCensusYear = (yr) => {
-    if (yr !== '1910' && yr !== '1900') return;
+    if (!['1910', '1900', '1890', '1880', '1869'].includes(yr)) return;
     if (state.tableCensusYear === yr) return;
     state.tableCensusYear = yr;
     syncSortableTableLanguage({ resort: true });
   };
-  if (btn1910) btn1910.addEventListener('click', () => setTableCensusYear('1910'));
-  if (btn1900) btn1900.addEventListener('click', () => setTableCensusYear('1900'));
+  document.querySelectorAll('#table-census-group [data-year]').forEach((btn) => {
+    btn.addEventListener('click', () => setTableCensusYear(btn.dataset.year));
+  });
 
   const sortBy = (button) => {
     const t = I18N[state.lang];
@@ -2718,27 +3309,9 @@ function populateSortableTable() {
     }
   }
 
-  const applyTableFilter = () => {
-    const t = I18N[state.lang];
-    const q = filterInput.value.trim().toLowerCase();
-    const dVal = distSelect.value;
-    const cVal = countrySelect.value;
-    let vis = 0;
-    for (const row of tbody.rows) {
-      const okQ = !q || row.dataset.search.includes(q);
-      const okD = dVal === 'all' || row.dataset.district === dVal;
-      const okC = cVal === 'all' || row.dataset.country === cVal;
-      const show = okQ && okD && okC;
-      row.hidden = !show;
-      if (show) vis++;
-    }
-    countBadge.textContent = `${vis} ${t.tblCountSuffix}`;
-    updateSortableTableFooter();
-  };
-
-  filterInput.addEventListener('input', applyTableFilter);
-  distSelect.addEventListener('change', applyTableFilter);
-  countrySelect.addEventListener('change', applyTableFilter);
+  filterInput.addEventListener('input', applySortableTableFilter);
+  distSelect.addEventListener('change', applySortableTableFilter);
+  countrySelect.addEventListener('change', applySortableTableFilter);
 }
 
 initApp().catch((err) => {

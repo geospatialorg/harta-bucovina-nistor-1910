@@ -437,6 +437,20 @@ progress.loading-spinner:indeterminate {
   line-height: 1.25;
 }
 
+.nt-hist-badge {
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid rgba(184, 55, 40, 0.52);
+  border-radius: 999px;
+  background: rgba(184, 55, 40, 0.09);
+  color: #8f2419;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
 /* Coat of Arms top-right */
 .classic-coat-box {
   top: 50px;
@@ -504,6 +518,20 @@ progress.loading-spinner:indeterminate {
 
 .classic-color-item.is-dimmed {
   opacity: 0.48;
+}
+
+.classic-color-item.is-static-note {
+  cursor: help;
+  border-top: 1px dashed rgba(35, 28, 24, 0.22);
+  border-radius: 0;
+  margin-top: 3px;
+  padding-top: 5px;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.classic-color-item.is-static-note:hover {
+  background: transparent;
 }
 
 .classic-color-item:focus-visible {
@@ -661,6 +689,7 @@ progress.loading-spinner:indeterminate {
 .seg-btn:focus-visible,
 .dock-btn:focus-visible,
 .dock-select:focus-visible,
+.dock-year-select:focus-visible,
 .dock-lang-select:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
@@ -668,12 +697,14 @@ progress.loading-spinner:indeterminate {
 
 .dock-segment,
 .dock-lang-wrap,
+.dock-year-wrap,
 .dock-select-wrap,
 .dock-actions {
   flex: 0 0 auto;
 }
 
 .dock-lang-wrap,
+.dock-year-wrap,
 .dock-select-wrap {
   position: relative;
   display: inline-flex;
@@ -681,6 +712,7 @@ progress.loading-spinner:indeterminate {
 }
 
 .dock-lang-icon,
+.dock-year-icon,
 .dock-view-icon {
   position: absolute;
   left: 9px;
@@ -693,6 +725,7 @@ progress.loading-spinner:indeterminate {
 }
 
 .dock-lang-select,
+.dock-year-select,
 .dock-select {
   background-color: #f5efe2;
   border: 1px solid rgba(35, 28, 24, 0.22);
@@ -710,6 +743,7 @@ progress.loading-spinner:indeterminate {
 }
 
 .dock-lang-select:hover,
+.dock-year-select:hover,
 .dock-select:hover {
   background-color: #ece3d0;
   border-color: rgba(35, 28, 24, 0.34);
@@ -719,12 +753,15 @@ progress.loading-spinner:indeterminate {
 @supports (appearance: base-select) {
   .dock-lang-select,
   .dock-lang-select::picker(select),
+  .dock-year-select,
+  .dock-year-select::picker(select),
   .dock-select,
   .dock-select::picker(select) {
     appearance: base-select;
   }
 
   .dock-lang-select,
+  .dock-year-select,
   .dock-select {
     display: inline-flex;
     align-items: center;
@@ -733,26 +770,34 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-lang-select {
-    min-inline-size: 78px;
+    min-inline-size: 76px;
+  }
+
+  .dock-year-select {
+    min-inline-size: 86px;
   }
 
   .dock-select {
-    min-inline-size: 162px;
+    min-inline-size: 142px;
   }
 
   .dock-lang-select::picker-icon,
+  .dock-year-select::picker-icon,
   .dock-select::picker-icon {
     color: var(--ink-muted);
     font-size: 0.68rem;
   }
 
-  /* Keep closed language pill compact (code only); keep closed thematic pill showing year + label */
+  /* Keep closed pills compact: hide secondary subtitles/codes/notes inside <selectedcontent> */
   .dock-lang-select selectedcontent .lang-opt-name,
-  .dock-select selectedcontent .vm-opt-only-open {
+  .dock-year-select selectedcontent .yr-opt-sub,
+  .dock-select selectedcontent .vm-opt-tag,
+  .dock-select selectedcontent .vm-opt-unavail {
     display: none;
   }
 
   .dock-lang-select::picker(select),
+  .dock-year-select::picker(select),
   .dock-select::picker(select) {
     background-color: #fcfaf5;
     color: var(--ink-dark);
@@ -768,11 +813,16 @@ progress.loading-spinner:indeterminate {
     min-inline-size: 176px;
   }
 
+  .dock-year-select::picker(select) {
+    min-inline-size: 256px;
+  }
+
   .dock-select::picker(select) {
-    min-inline-size: 264px;
+    min-inline-size: 276px;
   }
 
   .dock-lang-select option,
+  .dock-year-select option,
   .dock-select option {
     display: flex;
     align-items: center;
@@ -786,11 +836,22 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-lang-select option:hover,
+  .dock-year-select option:hover,
   .dock-select option:hover {
     background-color: #f0e9d8;
   }
 
+  .dock-select option:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .dock-select option:disabled:hover {
+    background-color: transparent;
+  }
+
   .dock-lang-select option::checkmark,
+  .dock-year-select option::checkmark,
   .dock-select option::checkmark {
     visibility: hidden;
     color: var(--accent-red);
@@ -798,11 +859,13 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-lang-select option:checked::checkmark,
+  .dock-year-select option:checked::checkmark,
   .dock-select option:checked::checkmark {
     visibility: visible;
   }
 
   .dock-lang-select option:checked,
+  .dock-year-select option:checked,
   .dock-select option:checked {
     background-color: #f3dfd9;
     outline: 1.5px solid rgba(184, 55, 40, 0.45);
@@ -811,12 +874,15 @@ progress.loading-spinner:indeterminate {
 
   .dock-lang-select option:checked .lang-opt-code,
   .dock-lang-select option:checked .lang-opt-name,
+  .dock-year-select option:checked .yr-opt-code,
+  .dock-year-select option:checked .yr-opt-sub,
   .dock-select option:checked .vm-opt-tag,
   .dock-select option:checked .vm-opt-lbl {
     font-weight: 700;
   }
 
   .dock-lang-select .lang-opt-code,
+  .dock-year-select .yr-opt-code,
   .dock-select .vm-opt-tag {
     display: inline-block;
     font-family: var(--font-mono);
@@ -829,23 +895,33 @@ progress.loading-spinner:indeterminate {
     min-inline-size: 24px;
   }
 
-  .dock-select .vm-opt-tag {
-    min-inline-size: 62px;
+  .dock-year-select .yr-opt-code {
+    min-inline-size: 38px;
   }
 
-  .dock-lang-select selectedcontent .lang-opt-code {
-    min-inline-size: 0;
-    font-family: var(--font-sans);
+  .dock-year-select .yr-opt-sub {
     font-size: 0.75rem;
-    color: var(--ink-dark);
+    color: var(--ink-muted);
   }
 
-  .dock-select selectedcontent .vm-opt-tag {
+  .dock-select .vm-opt-tag {
+    min-inline-size: 32px;
+  }
+
+  .dock-select .vm-opt-unavail {
+    margin-inline-start: auto;
+    font-size: 0.68rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  .dock-lang-select selectedcontent .lang-opt-code,
+  .dock-year-select selectedcontent .yr-opt-code {
     min-inline-size: 0;
-    font-family: var(--font-sans);
-    font-size: 0.74rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--ink-dark);
-    margin-inline-end: 4px;
   }
 
   .dock-select selectedcontent .vm-opt-lbl {
@@ -1300,6 +1376,23 @@ input[type="checkbox"][switch]:focus-visible {
   margin-bottom: 7px;
 }
 
+.hc-status-note,
+.insp-status-note {
+  margin: 0 0 7px;
+  padding: 6px 9px;
+  background: #f6efe0;
+  border-inline-start: 3px solid var(--accent-red);
+  border-radius: 5px;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: #3d3129;
+}
+
+.hc-status-note[hidden],
+.insp-status-note[hidden] {
+  display: none;
+}
+
 .hc-pill {
   display: inline-flex;
   align-items: center;
@@ -1697,10 +1790,11 @@ dialog::backdrop {
   }
   .table-census-switch {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(5, 1fr);
     width: 100%;
   }
   .table-census-switch .seg-btn {
+    padding-inline: 4px;
     text-align: center;
     justify-content: center;
   }
@@ -2397,6 +2491,7 @@ th[aria-sort="descending"] .sort-icon::after {
   }
 
   .dock-lang-select,
+  .dock-year-select,
   .dock-select {
     font-size: 0.72rem;
     padding-inline: 27px 8px;
@@ -2413,7 +2508,7 @@ th[aria-sort="descending"] .sort-icon::after {
   }
 }
 
-@media (width >= 768px) and (width < 820px) {
+@media (width >= 768px) and (width < 920px) {
   .top-control-dock {
     flex-wrap: wrap;
     border-radius: 18px;
@@ -2586,6 +2681,25 @@ html[dir="rtl"] .stat-card-val {
     flex: 0 0 auto;
     width: 26px;
     height: 26px;
+  }
+
+  .mob-year-wrap {
+    flex: 0 0 auto;
+  }
+
+  /* 16px (1rem) prevents iOS Safari auto-zoom on <select> focus */
+  .mobile-year-select {
+    height: 40px;
+    min-block-size: 40px;
+    padding: 4px 7px;
+    border-radius: 9px;
+    border: 1px solid rgba(184, 55, 40, 0.36);
+    background: #f7efe2;
+    color: var(--accent-red);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
   }
 
   .mob-select-wrap {

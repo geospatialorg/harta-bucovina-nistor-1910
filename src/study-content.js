@@ -756,6 +756,30 @@ export const DATA_HTML_BY_LANG = {
       <strong>Recensământul din 31 dec. 1900 (Gemeindelexikon)</strong>
       <span>Cele 817 înregistrări primare: comune (Ortsgemeinden) și moșii (Gutsgebiete) din ediția vieneză 1907 (~172 KB)</span>
     </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1890</span>
+      <strong>Recensământul din 31 dec. 1890 (Special-Orts-Repertorium)</strong>
+      <span>Cele 1.244 înregistrări (comune, moșii, cătune și 203 note de subsol etno-confesionale), Viena 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1880</span>
+      <strong>Recensământul din 31 dec. 1880 (Special-Orts-Repertorium)</strong>
+      <span>Cele 603 înregistrări din ediția Viena 1885 + recapitularea generală pe toate cele 9 unități (571.671 loc., ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1869</span>
+      <strong>Recensământul din 31 dec. 1869 (Orts-Repertorium)</strong>
+      <span>Cele 602 înregistrări integrale (case și populație pe sexe: 511.965 loc. civili), Cernăuți 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
+      <strong>Serie longitudinală reconciliată (5 recensăminte · 341 localități)</strong>
+      <span>Tabelul unificat 1869–1880–1890–1900–1910 aliniat pe cele 341 de localități ale Hărții Ion Nistor (~60 KB)</span>
+    </a>
   </div>
 
   <h3>2. Pachete geospațiale GIS standard — GeoPackage (GPKG · EPSG:4326) &amp; GeoJSON</h3>
@@ -855,6 +879,30 @@ export const DATA_HTML_BY_LANG = {
       <span class="dl-badge dl-csv">CSV · 1900</span>
       <strong>Volkszählung vom 31. Dez. 1900 (Gemeindelexikon)</strong>
       <span>Die 817 Primäreinträge: Ortsgemeinden und Gutsgebiete der Wiener Ausgabe von 1907 (~172 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1890</span>
+      <strong>Volkszählung vom 31. Dez. 1890 (Special-Orts-Repertorium)</strong>
+      <span>Alle 1.244 Einträge (Gemeinden, Gutsgebiete, Ortschaften & 203 Fußnoten), Wien 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1880</span>
+      <strong>Volkszählung vom 31. Dez. 1880 (Special-Orts-Repertorium)</strong>
+      <span>603 Einträge der Wiener Ausgabe von 1885 inkl. vollständigem Landes-Summarium (571.671 Einw., ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1869</span>
+      <strong>Volkszählung vom 31. Dez. 1869 (Orts-Repertorium)</strong>
+      <span>Alle 602 Einträge (Häuser & Geschlechtergliederung: 511.965 Zivilpersonen), Czernowitz 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
+      <strong>Harmonisierte Längsschnittreihe (5 Zählungen · 341 Orte)</strong>
+      <span>Abgeglichene Zeitreihe 1869–1880–1890–1900–1910 für alle 341 Orte der Karte von Ion Nistor (~60 KB)</span>
     </a>
   </div>
 
@@ -956,6 +1004,30 @@ export const DATA_HTML_BY_LANG = {
       <strong>31 Dec. 1900 Census (Gemeindelexikon)</strong>
       <span>All 817 primary entries: communes (Ortsgemeinden) and manorial estates (Gutsgebiete) from the 1907 Vienna edition (~172 KB)</span>
     </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1890</span>
+      <strong>31 Dec. 1890 Census (Special-Orts-Repertorium)</strong>
+      <span>All 1,244 entries (communes, estates, hamlets & 203 ethno-confessional footnotes), Vienna 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1880</span>
+      <strong>31 Dec. 1880 Census (Special-Orts-Repertorium)</strong>
+      <span>603 entries from the 1885 Vienna edition + complete Crownland district summary (571,671 inh., ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1869</span>
+      <strong>31 Dec. 1869 Census (Orts-Repertorium)</strong>
+      <span>All 602 entries (housing stock & population by sex: 511,965 civil inh.), Czernowitz 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
+      <strong>Harmonized Longitudinal Series (5 Censuses · 341 Localities)</strong>
+      <span>Cross-walked 1869–1880–1890–1900–1910 series linked to all 341 localities of Ion Nistor’s map (~60 KB)</span>
+    </a>
   </div>
 
   <h3>2. Standard Desktop GIS Packages — GeoPackage (GPKG · EPSG:4326) &amp; GeoJSON</h3>
@@ -1055,6 +1127,30 @@ export const DATA_HTML_BY_LANG = {
       <span class="dl-badge dl-csv">CSV · 1900</span>
       <strong>Spis z 31 grudnia 1900 r. (Gemeindelexikon)</strong>
       <span>Wszystkie 817 rekordów źródłowych: gminy (Ortsgemeinden) i obszary dworskie (Gutsgebiete) z wydania wiedeńskiego z 1907 r. (~172 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1890</span>
+      <strong>Spis z 31 grudnia 1890 r. (Special-Orts-Repertorium)</strong>
+      <span>Wszystkie 1 244 rekordy (gminy, obszary dworskie, przysiółki i 203 przypisy), Wiedeń 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1880</span>
+      <strong>Spis z 31 grudnia 1880 r. (Special-Orts-Repertorium)</strong>
+      <span>603 rekordy z wydania wiedeńskiego z 1885 r. wraz z pełnym zestawieniem powiatowym (571 671 mieszk., ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1869</span>
+      <strong>Spis z 31 grudnia 1869 r. (Orts-Repertorium)</strong>
+      <span>Wszystkie 602 rekordy (domy i ludność wg płci: 511 965 mieszk. cywilnych), Czerniowce 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
+      <strong>Zharmonizowany szereg czasowy (5 spisów · 341 miejscowości)</strong>
+      <span>Ujednolicona tabela 1869–1880–1890–1900–1910 dla wszystkich 341 miejscowości mapy Iona Nistora (~60 KB)</span>
     </a>
   </div>
 
@@ -1156,6 +1252,30 @@ export const DATA_HTML_BY_LANG = {
       <strong>Перепис від 31 грудня 1900 р. (Gemeindelexikon)</strong>
       <span>Усі 817 первинних записів: громади (Ortsgemeinden) та фільваркові території (Gutsgebiete) віденського видання 1907 р. (~172 KB)</span>
     </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1890</span>
+      <strong>Перепис від 31 грудня 1890 р. (Special-Orts-Repertorium)</strong>
+      <span>Усі 1 244 записи (громади, фільварки, присілки та 203 етноконфесійні примітки), Відень 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1880</span>
+      <strong>Перепис від 31 грудня 1880 р. (Special-Orts-Repertorium)</strong>
+      <span>603 записи віденського видання 1885 р. + повні підсумки по всіх повітах Буковини (571 671 жит., ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1869</span>
+      <strong>Перепис від 31 грудня 1869 р. (Orts-Repertorium)</strong>
+      <span>Усі 602 записи (будинки та населення за статтю: 511 965 цивільних жителів), Чернівці 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
+      <strong>Узгоджений часовий ряд (5 переписів · 341 поселення)</strong>
+      <span>Зведена таблиця 1869–1880–1890–1900–1910 для всіх 341 поселень карти Йона Ністора (~60 KB)</span>
+    </a>
   </div>
 
   <h3>2. Стандартні пакети настільних ГІС — GeoPackage (GPKG · EPSG:4326) і GeoJSON</h3>
@@ -1256,6 +1376,30 @@ export const DATA_HTML_BY_LANG = {
       <strong>1900. december 31-i népszámlálás (Gemeindelexikon)</strong>
       <span>Az 1907-es bécsi kiadás mind a 817 alaprekordja: községek (Ortsgemeinden) és uradalmi területek (Gutsgebiete) (~172 KB)</span>
     </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1890</span>
+      <strong>1890. december 31-i népszámlálás (Special-Orts-Repertorium)</strong>
+      <span>Mind az 1 244 rekord (községek, uradalmak, telepek és 203 lábjegyzet), Bécs 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1880</span>
+      <strong>1880. december 31-i népszámlálás (Special-Orts-Repertorium)</strong>
+      <span>Az 1885-ös bécsi kiadás 603 rekordja + teljes járási összesítés (571 671 fő, ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1869</span>
+      <strong>1869. december 31-i népszámlálás (Orts-Repertorium)</strong>
+      <span>Mind a 602 rekord (házak és népesség nemek szerint: 511 965 polgári lakos), Csernovic 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
+      <strong>Harmonizált idősor (5 népszámlálás · 341 település)</strong>
+      <span>Egységesített 1869–1880–1890–1900–1910 táblázat Ion Nistor térképének 341 településére (~60 KB)</span>
+    </a>
   </div>
 
   <h3>2. Szabványos asztali GIS csomagok — GeoPackage (GPKG · EPSG:4326) és GeoJSON</h3>
@@ -1355,6 +1499,30 @@ export const DATA_HTML_BY_LANG = {
       <span class="dl-badge dl-csv" dir="ltr">CSV · 1900</span>
       <strong>מפקד האוכלוסין מ־31 בדצמבר 1900 (Gemeindelexikon)</strong>
       <span>כל 817 הרשומות הראשוניות: מועצות מקומיות (Ortsgemeinden) ואחוזות (Gutsgebiete) מן המהדורה הווינאית מ־1907 (~172 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1890-recensamant.csv" download="bukovina-1890-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1890</span>
+      <strong>מפקד האוכלוסין מ־31 בדצמבר 1890 (Special-Orts-Repertorium)</strong>
+      <span>כל 1,244 הרשומות (רשויות, אחוזות, כפרים ו־203 הערות שוליים אתנו־דתיות), וינה 1894 (~189 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1880-recensamant.csv" download="bukovina-1880-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1880</span>
+      <strong>מפקד האוכלוסין מ־31 בדצמבר 1880 (Special-Orts-Repertorium)</strong>
+      <span>603 רשומות ממהדורת וינה 1885 כולל סיכום מלא לכל נפות בוקובינה (571,671 תושבים, ~71 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-recensamant.csv" download="bukovina-1869-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1869</span>
+      <strong>מפקד האוכלוסין מ־31 בדצמבר 1869 (Orts-Repertorium)</strong>
+      <span>כל 602 הרשומות (מספר בתים ואוכלוסייה לפי מין: 511,965 אזרחים), צ׳רנוביץ 1872 (~56 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1869–1910</span>
+      <strong>סדרת עיתים משולבת (5 מפקדים · 341 יישובים)</strong>
+      <span>טבלה מאוחדת 1869–1880–1890–1900–1910 המותאמת לכל 341 היישובים שבמפת יון ניסטור (~60 KB)</span>
     </a>
   </div>
 

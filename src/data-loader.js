@@ -27,7 +27,7 @@ function toNum(v) {
 }
 
 export async function loadAppDatasets() {
-  const [locBuf, distBuf, frameMeta] = await Promise.all([
+  const [locBuf, distBuf, distPreBuf, frameMeta, historicalSeries] = await Promise.all([
     fetch('./data/localities.parquet').then((r) => {
       if (!r.ok) throw new Error(`Failed loading localities.parquet: ${r.status}`);
       return r.arrayBuffer();
@@ -36,11 +36,17 @@ export async function loadAppDatasets() {
       if (!r.ok) throw new Error(`Failed loading districts.parquet: ${r.status}`);
       return r.arrayBuffer();
     }),
+    fetch('./data/districts-pre1893.parquet').then((r) => {
+      if (!r.ok) throw new Error(`Failed loading districts-pre1893.parquet: ${r.status}`);
+      return r.arrayBuffer();
+    }),
     fetch('./data/frame-metadata.json').then((r) => r.json()),
+    fetch('./data/historical-series.json').then((r) => r.json()),
   ]);
 
   const rawLocs = await parquetReadObjects({ file: locBuf });
   const rawDists = await parquetReadObjects({ file: distBuf });
+  const rawDistsPre = await parquetReadObjects({ file: distPreBuf });
 
   const localities = rawLocs.map((row) => {
     const wkbCoords = parseWkbPoint(row.geometry);
@@ -55,10 +61,14 @@ export async function loadAppDatasets() {
     const romCathOnly = Math.max(0, cathAll - gk1900);
     const otherRel1900 = Math.max(0, tot1900 - (orth1900 + gk1900 + romCathOnly + jew1900));
 
-    let metro1910 = null;
-    let metro1900 = null;
-    let metroLang1900 = null;
-    let metroRel1900 = null;
+    const cathAll90 = toNum(row.rel1890_catholic_all);
+    const gk1890 = toNum(row.rel1890_greek_catholic);
+    const orth1890 = toNum(row.rel1890_orthodox);
+    const jew1890 = toNum(row.evrei_1890);
+    const tot1890 = toNum(row.total_1890);
+    const romCathOnly90 = Math.max(0, cathAll90 - gk1890);
+    const otherRel1890 = toNum(row.rel1890_other_col) || Math.max(0, tot1890 - (orth1890 + gk1890 + romCathOnly90 + jew1890));
+
     const parseJsonField = (val) => {
       if (!val) return null;
       try {
@@ -67,10 +77,17 @@ export async function loadAppDatasets() {
         return null;
       }
     };
-    metro1910 = parseJsonField(row.cernauti_metro_breakdown_1910);
-    metro1900 = parseJsonField(row.cernauti_metro_breakdown_1900);
-    metroLang1900 = parseJsonField(row.cernauti_metro_lang1900);
-    metroRel1900 = parseJsonField(row.cernauti_metro_rel1900);
+    const metro1910 = parseJsonField(row.cernauti_metro_breakdown_1910);
+    const metroLang1910 = parseJsonField(row.cernauti_metro_lang1910);
+    const metro1900 = parseJsonField(row.cernauti_metro_breakdown_1900);
+    const metroLang1900 = parseJsonField(row.cernauti_metro_lang1900);
+    const metroRel1900 = parseJsonField(row.cernauti_metro_rel1900);
+    const metro1890 = parseJsonField(row.cernauti_metro_breakdown_1890);
+    const metroLang1890 = parseJsonField(row.cernauti_metro_lang1890);
+    const metroRel1890 = parseJsonField(row.cernauti_metro_rel1890);
+    const metro1880 = parseJsonField(row.cernauti_metro_breakdown_1880);
+    const metroLang1880 = parseJsonField(row.cernauti_metro_lang1880);
+    const metroRel1880 = parseJsonField(row.cernauti_metro_rel1880);
 
     return {
       id: row.id,
@@ -161,12 +178,82 @@ export async function loadAppDatasets() {
       pop_diff_1900_1910: toNum(row.pop_diff_1900_1910),
       pop_pct_change_1900_1910: Number(row.pop_pct_change_1900_1910 || 0),
 
+      district_pre1893: row.district_pre1893 || row.district_code,
+      court_pre1893: row.court_pre1893 || '',
+
+      status_1890: row.status_1890 || 'exact_1to1',
+      has_eth_1890: toNum(row.has_eth_1890),
+      houses_1890: toNum(row.houses_1890),
+      male_1890: toNum(row.male_1890),
+      female_1890: toNum(row.female_1890),
+      total_1890: tot1890,
+      romani_1890: toNum(row.romani_1890),
+      ruteni_1890: toNum(row.ruteni_1890),
+      hutani_1890: toNum(row.hutani_1890),
+      evrei_1890: jew1890,
+      germani_1890: toNum(row.germani_1890),
+      poloni_1890: toNum(row.poloni_1890),
+      maghiari_1890: toNum(row.maghiari_1890),
+      lipoveni_1890: toNum(row.lipoveni_1890),
+      altii_1890: toNum(row.altii_1890),
+      dominant_1890: row.dominant_1890 || 'none',
+      lang1890_romanian: toNum(row.lang1890_romanian),
+      lang1890_ruthenian: toNum(row.lang1890_ruthenian),
+      lang1890_german: toNum(row.lang1890_german),
+      lang1890_polish: toNum(row.lang1890_polish),
+      lang1890_magyar: toNum(row.lang1890_magyar),
+      lang1890_bms: 0,
+      lang1890_other: toNum(row.lang1890_other),
+      rel1890_orthodox: orth1890,
+      rel1890_greek_catholic: gk1890,
+      rel1890_rom_cath_only: romCathOnly90,
+      rel1890_other_est: otherRel1890,
+      rel1890_evangelical: toNum(row.rel1890_evangelical),
+
+      status_1880: row.status_1880 || 'missing_1880_pdf_pp17_24',
+      has_1880: toNum(row.has_1880),
+      has_eth_1880: toNum(row.has_eth_1880),
+      houses_1880: toNum(row.houses_1880),
+      male_1880: toNum(row.male_1880),
+      female_1880: toNum(row.female_1880),
+      total_1880: toNum(row.total_1880),
+      romani_1880: toNum(row.romani_1880),
+      ruteni_1880: toNum(row.ruteni_1880),
+      hutani_1880: toNum(row.hutani_1880),
+      evrei_1880: toNum(row.evrei_1880),
+      germani_1880: toNum(row.germani_1880),
+      altii_1880: toNum(row.altii_1880),
+      lang1880_romanian: toNum(row.lang1880_romanian),
+      lang1880_ruthenian: toNum(row.lang1880_ruthenian),
+      lang1880_german: toNum(row.lang1880_german),
+      lang1880_other: toNum(row.lang1880_other),
+      rel1880_orthodox: toNum(row.rel1880_orthodox),
+      rel1880_catholic_all: toNum(row.rel1880_catholic_all),
+      rel1880_other_col: toNum(row.rel1880_other_col),
+
+      status_1869: row.status_1869 || 'exact_1to1',
+      has_1869: toNum(row.has_1869),
+      houses_1869: toNum(row.houses_1869),
+      male_1869: toNum(row.male_1869),
+      female_1869: toNum(row.female_1869),
+      total_1869: toNum(row.total_1869),
+
       cernauti_metro_1910: toNum(row.cernauti_metro_1910),
       cernauti_metro_1900: toNum(row.cernauti_metro_1900),
+      cernauti_metro_1890: toNum(row.cernauti_metro_1890),
+      cernauti_metro_1880: toNum(row.cernauti_metro_1880),
+      cernauti_metro_1869: toNum(row.cernauti_metro_1869),
       cernauti_metro_breakdown_1910: metro1910,
+      cernauti_metro_lang1910: metroLang1910,
       cernauti_metro_breakdown_1900: metro1900,
       cernauti_metro_lang1900: metroLang1900,
       cernauti_metro_rel1900: metroRel1900,
+      cernauti_metro_breakdown_1890: metro1890,
+      cernauti_metro_lang1890: metroLang1890,
+      cernauti_metro_rel1890: metroRel1890,
+      cernauti_metro_breakdown_1880: metro1880,
+      cernauti_metro_lang1880: metroLang1880,
+      cernauti_metro_rel1880: metroRel1880,
 
       wikidata_id: row.wikidata_id || '',
       wikipedia_url: row.wikipedia_url || '',
@@ -288,22 +375,60 @@ export async function loadAppDatasets() {
     lipoveni_1910: toNum(d.lipoveni_1910),
   }));
 
-  return { localities, districts, frameMeta };
+  const districtsPre1893 = rawDistsPre.map((d) => ({
+    district_key: d.district_key,
+    name_ro: d.name_ro,
+    name_de: d.name_de,
+    name_en: DISTRICT_EN_NAMES[d.district_key] || d.name_ro,
+    name_pl: DISTRICT_PL_NAMES[d.district_key] || d.name_ro,
+    name_uk: DISTRICT_UK_NAMES[d.district_key] || d.name_ro,
+    name_hu: DISTRICT_HU_NAMES[d.district_key] || d.name_ro,
+    name_he: DISTRICT_HE_NAMES[d.district_key] || d.name_ro,
+    localities_count: toNum(d.localities_count),
+    total_1869: toNum(d.total_1869),
+    total_1880: toNum(d.total_1880),
+    total_1890: toNum(d.total_1890),
+    romani_1880: toNum(d.romani_1880),
+    ruteni_1880: toNum(d.ruteni_1880),
+    evrei_1880: toNum(d.evrei_1880),
+    romani_1890: toNum(d.romani_1890),
+    ruteni_1890: toNum(d.ruteni_1890),
+    hutani_1890: toNum(d.hutani_1890),
+    evrei_1890: toNum(d.evrei_1890),
+    germani_1890: toNum(d.germani_1890),
+    poloni_1890: toNum(d.poloni_1890),
+    maghiari_1890: toNum(d.maghiari_1890),
+    lipoveni_1890: toNum(d.lipoveni_1890),
+  }));
+
+  return { localities, districts, districtsPre1893, frameMeta, historicalSeries };
 }
 
 /**
  * Builds the GeoJSON FeatureCollection for MapLibre rendering, optionally aggregating
- * Cernăuți's 5 suburbs into the single Nistor "Cernăuți cu 85.000 locuitori" symbol.
+ * Cernăuți's 5 suburbs into the single Nistor "Cernăuți cu 85.000 locuitori" symbol,
+ * and updating Căpitănie vs. Judecătorie capital ranks dynamically for pre-1893 censuses.
  */
-export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang = 'ro' } = {}) {
-  const DISTRICT_CAPITALS = new Set([
-    'cernauti_urban_00', 'cotman_00', 'vascauti_00', 'vijnita_00', 'storojinet_00',
-    'siret_00', 'radauti_00', 'suceava_00', 'gura_humorului_00', 'campulung_00', 'campulung_27',
-  ]);
-  const SUBDISTRICT_CAPITALS = new Set([
-    'zastavna_00', 'cernauti_rural_33', 'cernauti_rural_02', 'vascauti_13',
-    'storojinet_09', 'radauti_20', 'gura_humorului_27', 'campulung_24',
-  ]);
+export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang = 'ro', censusYear = '1910' } = {}) {
+  const pre1893 = Number(censusYear) < 1893;
+  const DISTRICT_CAPITALS = pre1893
+    ? new Set([
+        'cernauti_urban_00', 'cotman_00', 'vijnita_00', 'storojinet_00',
+        'siret_00', 'radauti_00', 'suceava_00', 'campulung_00',
+      ])
+    : new Set([
+        'cernauti_urban_00', 'cotman_00', 'vascauti_00', 'vijnita_00', 'storojinet_00',
+        'siret_00', 'radauti_00', 'suceava_00', 'gura_humorului_00', 'campulung_00', 'campulung_27',
+      ]);
+  const SUBDISTRICT_CAPITALS = pre1893
+    ? new Set([
+        'zastavna_00', 'gura_humorului_00', 'campulung_27', 'cernauti_rural_33',
+        'vascauti_12', 'radauti_20', 'gura_humorului_27', 'vijnita_18',
+      ])
+    : new Set([
+        'zastavna_00', 'cernauti_rural_33', 'cernauti_rural_02', 'vascauti_13',
+        'storojinet_09', 'radauti_20', 'gura_humorului_27', 'campulung_24',
+      ]);
 
   const CLASSIC_DE_CAPITALS = {
     cernauti_urban_00: 'CZERNOWITZ',

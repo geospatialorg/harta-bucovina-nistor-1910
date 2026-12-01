@@ -1,0 +1,342 @@
+id,district_code,district_ro,name_ro,status_1869,houses_1869,total_1869,status_1880,houses_1880,total_1880,romani_1880,ruteni_1880,hutani_1880,evrei_1880,germani_1880,lang_other_pol_mag_1880,rel1880_orthodox,rel1880_catholic_all,status_1890,houses_1890,total_1890,romani_1890,ruteni_1890,hutani_1890,evrei_1890,germani_1890,poloni_1890,maghiari_1890,lipoveni_1890,altii_1890,rel1890_orthodox,rel1890_catholic_all,rel1890_greek_catholic,rel1890_evangelical,houses_1900,total_1900,total_1910
+cernauti_urban_00,cernauti_urban,Cernăuți (oraș cu suburbii),Cernăuți (oraș),exact_1to1_vorstadt,1684,23360,exact_1to1_vorstadt,2038,32346,,,,,,,,,exact_1to1_vorstadt,2352,38179,,,,,,,,,,,,,,2896,47575,61360
+cernauti_urban_01,cernauti_urban,Cernăuți (oraș cu suburbii),Horecea,exact_1to1_vorstadt,114,593,exact_1to1_vorstadt,137,640,,,,,,,,,exact_1to1_vorstadt,160,734,,,,,,,,,,,,,,176,933,960
+cernauti_urban_02,cernauti_urban,Cernăuți (oraș cu suburbii),Caliceanca,exact_1to1_vorstadt,372,2133,exact_1to1_vorstadt,284,1599,,,,,,,,,exact_1to1_vorstadt,305,1813,,,,,,,,,,,,,,363,2465,3060
+cernauti_urban_03,cernauti_urban,Cernăuți (oraș cu suburbii),Clocucica,exact_1to1_vorstadt,246,1350,exact_1to1_vorstadt,546,3320,,,,,,,,,exact_1to1_vorstadt,649,4300,,,,,,,,,,,,,,771,5542,6861
+cernauti_urban_04,cernauti_urban,Cernăuți (oraș cu suburbii),Mănăsterisca,merged_in_rosch_vorstadt,,,merged_in_rosch_vorstadt,,,,,,,,,,,exact_1to1_vorstadt,393,2548,,,,,,,,,,,,,,487,3654,4946
+cernauti_urban_05,cernauti_urban,Cernăuți (oraș cu suburbii),Roșa,combined_rosch_manasteriska,1134,6448,combined_rosch_manasteriska,1409,7695,,,,,,,,,exact_1to1_vorstadt,1147,6597,,,,,,,,,,,,,,1241,7453,8271
+cernauti_rural_01,cernauti_rural,Cernăuți (district),Bila,exact_1to1,63,288,exact_1to1,69,332,0,315,0,11,4,2,315,2,exact_1to1,72,347,4,308,0,20,12,0,0,0,3,318,4,3,0,87,399,422
+cernauti_rural_02,cernauti_rural,Cernăuți (district),Boian,exact_1to1,1100,5196,exact_1to1,1049,5476,3593,303,0,893,100,568,3309,1273,exact_1to1,1216,6442,3828,1055,0,1016,223,232,0,0,88,4071,1346,672,0,1353,7018,7340
+cernauti_rural_03,cernauti_rural,Cernăuți (district),Buda,exact_1to1,155,759,exact_1to1,180,781,482,249,0,38,2,10,721,22,exact_1to1,217,926,769,78,0,51,4,24,0,0,0,844,31,9,0,244,1102,1200
+cernauti_rural_04,cernauti_rural,Cernăuți (district),Camena,exact_1to1,363,1663,exact_1to1,429,1906,15,1764,0,83,20,24,1745,78,exact_1to1,484,2096,42,1932,0,92,12,14,0,0,4,1930,71,23,0,535,2245,2281
+cernauti_rural_05,cernauti_rural,Cernăuți (district),Ceahor,exact_1to1,365,1845,exact_1to1,415,1873,510,1300,0,41,4,15,1789,20,exact_1to1,484,2070,916,1070,0,51,3,30,0,0,0,1974,45,11,0,508,2358,2496
+cernauti_rural_06,cernauti_rural,Cernăuți (district),Cernauca,exact_1to1,308,1669,exact_1to1,433,1986,188,1475,0,144,78,100,1538,298,exact_1to1,459,2287,78,1769,0,205,36,196,0,0,3,1708,369,148,0,512,2388,2506
+cernauti_rural_07,cernauti_rural,Cernăuți (district),Chicera,exact_1to1,101,529,exact_1to1,131,539,0,508,0,19,0,12,419,101,exact_1to1,129,654,0,612,0,21,1,19,0,0,1,582,46,39,0,156,777,809
+cernauti_rural_08,cernauti_rural,Cernăuți (district),Corovia,exact_1to1,268,1207,exact_1to1,316,1336,250,1058,0,21,7,0,1291,10,exact_1to1,352,1481,750,704,0,15,12,0,0,0,0,1448,17,8,0,351,1659,1665
+cernauti_rural_09,cernauti_rural,Cernăuți (district),Cotul Bainschi,exact_1to1,62,235,exact_1to1,71,277,42,231,0,4,0,0,271,2,exact_1to1,82,327,25,288,0,6,8,0,0,0,0,314,7,0,0,91,430,437
+cernauti_rural_10,cernauti_rural,Cernăuți (district),Cotul Ostriței,exact_1to1,220,1102,exact_1to1,249,1141,1033,18,0,59,2,29,1057,25,exact_1to1,278,1211,1094,22,0,80,2,13,0,0,0,1115,16,9,0,321,1462,1643
+cernauti_rural_11,cernauti_rural,Cernăuți (district),Cuciur-Mare,exact_1to1,1623,6497,exact_1to1,1826,7788,818,6350,0,320,77,220,6998,444,exact_1to1,1984,8677,1864,6135,0,411,47,207,0,0,13,7830,401,165,35,2109,9529,9768
+cernauti_rural_12,cernauti_rural,Cernăuți (district),Dobronăuți,exact_1to1,259,1434,exact_1to1,328,1516,3,1398,0,48,19,48,1347,121,exact_1to1,362,1695,0,1545,0,83,23,39,0,0,5,1484,128,32,0,411,1829,1876
+cernauti_rural_13,cernauti_rural,Cernăuți (district),Gogolina,exact_1to1,95,398,exact_1to1,92,415,13,341,0,17,6,38,357,39,exact_1to1,96,449,84,309,0,31,0,23,0,0,2,362,56,25,0,128,617,661
+cernauti_rural_14,cernauti_rural,Cernăuți (district),Jucica Nouă,exact_1to1,354,1817,exact_1to1,379,2177,4,1532,0,503,0,85,1278,390,exact_1to1,422,2239,0,1375,0,533,0,271,0,0,60,1135,568,98,0,495,2818,2961
+cernauti_rural_15,cernauti_rural,Cernăuți (district),Jucica Veche,exact_1to1,500,2511,exact_1to1,577,2821,0,2546,0,202,51,16,2470,141,exact_1to1,629,3519,150,2919,0,213,140,81,7,0,9,2975,319,60,0,718,3338,3959
+cernauti_rural_16,cernauti_rural,Cernăuți (district),Lehucenii Teutului,exact_1to1,83,438,exact_1to1,121,581,2,425,0,40,5,109,425,116,exact_1to1,140,689,24,489,0,24,0,152,0,0,0,506,159,13,0,168,889,947
+cernauti_rural_17,cernauti_rural,Cernăuți (district),Lencăuți Privat,exact_1to1,221,953,exact_1to1,219,1035,9,957,0,48,1,20,920,66,exact_1to1,240,1100,2,1019,0,49,7,23,0,0,0,1004,47,12,0,266,1313,1394
+cernauti_rural_18,cernauti_rural,Cernăuți (district),Lencăuți Cameral,exact_1to1,96,453,exact_1to1,100,440,0,349,0,38,35,18,326,65,exact_1to1,119,555,0,382,0,102,22,49,0,0,0,372,77,4,0,127,703,948
+cernauti_rural_19,cernauti_rural,Cernăuți (district),Ludihorecea,exact_1to1,107,508,exact_1to1,114,507,262,210,0,19,9,7,462,21,exact_1to1,137,630,252,305,0,37,22,0,0,0,14,549,41,10,0,133,679,749
+cernauti_rural_20,cernauti_rural,Cernăuți (district),Lucavița,exact_1to1,165,1343,exact_1to1,302,1419,7,1333,0,45,5,28,1331,43,exact_1to1,370,1605,18,1503,0,67,4,0,0,0,13,1515,23,0,0,361,1641,1522
+cernauti_rural_21,cernauti_rural,Cernăuți (district),Mahala,exact_1to1,324,1611,exact_1to1,373,1656,1515,43,0,80,3,15,1553,23,exact_1to1,415,1947,1789,25,0,95,5,28,0,0,5,1806,46,0,0,484,2204,2413
+cernauti_rural_22,cernauti_rural,Cernăuți (district),Mamaiești Noi,exact_1to1,455,2203,exact_1to1,517,2454,0,2337,0,93,3,21,2326,35,exact_1to1,568,2659,5,2523,0,117,2,12,0,0,0,2494,48,17,0,592,2811,2900
+cernauti_rural_23,cernauti_rural,Cernăuți (district),Mamaiești Vechi,exact_1to1,332,1621,exact_1to1,377,1817,0,1725,0,55,5,32,1710,52,exact_1to1,416,1985,0,1912,0,56,7,10,0,0,0,1902,26,0,0,439,2040,2097
+cernauti_rural_24,cernauti_rural,Cernăuți (district),Mamornița,exact_1to1,104,443,exact_1to1,115,500,3,455,0,27,0,15,453,20,exact_1to1,131,602,0,540,0,57,0,0,0,0,5,529,16,13,0,131,612,580
+cernauti_rural_25,cernauti_rural,Cernăuți (district),Mihalcea,exact_1to1,488,2284,exact_1to1,522,2439,107,2236,0,84,12,0,2293,60,exact_1to1,641,2701,317,2233,0,139,4,0,0,0,8,2383,179,154,0,588,2917,3015
+cernauti_rural_26,cernauti_rural,Cernăuți (district),Molodia,exact_1to1,795,3953,exact_1to1,916,4282,1828,1093,0,175,1135,50,2853,1191,exact_1to1,1070,4985,2168,1077,0,265,1453,19,0,0,3,3190,1515,39,15,1143,5289,5219
+cernauti_rural_27,cernauti_rural,Cernăuți (district),Nouă Sulițe,exact_1to1,97,517,exact_1to1,112,560,281,151,0,68,11,49,425,62,exact_1to1,156,1123,472,149,0,383,56,63,0,0,0,592,129,39,0,246,1724,2104
+cernauti_rural_28,cernauti_rural,Cernăuți (district),Ostrița,exact_1to1,360,1700,exact_1to1,408,1755,1578,51,0,115,11,0,1616,17,exact_1to1,454,1949,1834,17,0,92,6,0,0,0,0,1835,22,15,0,469,2156,2383
+cernauti_rural_29,cernauti_rural,Cernăuți (district),Rarancea,exact_1to1,806,3681,exact_1to1,874,3815,4,3551,0,206,7,47,3404,201,exact_1to1,986,4328,69,3869,0,245,4,118,0,0,23,3360,722,521,0,1107,4872,5147
+cernauti_rural_30,cernauti_rural,Cernăuți (district),Slobozia Rarancei,exact_1to1,176,792,exact_1to1,200,898,0,840,0,13,19,26,839,46,exact_1to1,232,1170,40,1063,0,45,13,9,0,0,0,1085,40,0,0,272,1309,1310
+cernauti_rural_31,cernauti_rural,Cernăuți (district),Revna,merged_into_1910,224,1050,exact_1to1,241,1079,0,1046,0,21,7,5,1040,17,exact_1to1,273,1230,0,1139,0,73,15,0,0,0,3,1131,26,6,0,290,1365,1465
+cernauti_rural_32,cernauti_rural,Cernăuți (district),Rohozna,exact_1to1,669,3655,exact_1to1,686,3790,21,3103,0,1400,0,68,1913,475,exact_1to1,689,3967,9,2218,0,1322,0,427,0,0,0,2038,605,77,0,746,4295,4207
+cernauti_rural_33,cernauti_rural,Cernăuți (district),Sadagura,exact_1to1,569,4679,exact_1to1,658,5019,13,758,0,3964,35,190,530,521,exact_1to1,602,5016,54,796,0,3807,0,241,0,0,118,655,544,144,0,637,4614,4439
+cernauti_rural_34,cernauti_rural,Cernăuți (district),Șerăuți de jos,exact_1to1,174,805,exact_1to1,163,770,3,708,0,58,1,0,616,96,exact_1to1,182,868,3,790,0,54,0,14,0,0,7,757,57,24,0,205,898,913
+cernauti_rural_35,cernauti_rural,Cernăuți (district),Șerăuți de sus,exact_1to1,320,1445,exact_1to1,380,1660,0,1559,0,46,1,54,1485,128,exact_1to1,448,1856,3,1642,0,65,8,118,0,0,20,1609,180,38,0,445,1848,1988
+cernauti_rural_36,cernauti_rural,Cernăuți (district),Șubraneț,exact_1to1,326,1491,exact_1to1,377,1610,21,1512,0,31,2,44,1521,57,exact_1to1,393,1720,3,1639,0,37,0,41,0,0,0,1629,54,14,0,405,1963,1886
+cernauti_rural_37,cernauti_rural,Cernăuți (district),Strilețchi Cut,exact_1to1,248,1211,exact_1to1,282,1344,0,1312,0,32,0,0,1311,1,exact_1to1,318,1477,0,1448,0,29,0,0,0,0,0,1440,8,0,0,373,1796,1884
+cernauti_rural_38,cernauti_rural,Cernăuți (district),Toporăuți,exact_1to1,779,4017,exact_1to1,916,4415,29,3890,0,372,43,80,3855,188,exact_1to1,1045,5216,9,4649,0,466,20,63,0,0,9,4519,229,98,0,1194,5674,5460
+cernauti_rural_39,cernauti_rural,Cernăuți (district),Țureni,exact_1to1,169,822,exact_1to1,188,843,613,42,0,122,26,40,635,83,exact_1to1,195,861,75,617,0,115,22,28,0,0,4,675,66,6,0,194,820,833
+cernauti_rural_40,cernauti_rural,Cernăuți (district),Văslăuți,exact_1to1,439,2012,exact_1to1,464,2132,0,1954,0,120,3,55,1881,131,exact_1to1,531,2310,1,2097,0,145,10,56,0,0,1,1996,161,93,0,533,2357,2395
+cernauti_rural_41,cernauti_rural,Cernăuți (district),Voloca,exact_1to1,598,2710,exact_1to1,681,2978,2854,0,0,69,31,23,2834,69,exact_1to1,761,3335,3167,12,0,90,24,42,0,0,0,3169,76,0,0,832,3738,4027
+cernauti_rural_42,cernauti_rural,Cernăuți (district),Zadobruvca,exact_1to1,195,820,exact_1to1,208,835,0,811,0,3,0,21,796,36,exact_1to1,230,933,0,888,0,18,0,25,0,0,2,881,34,7,0,245,942,1057
+campulung_00,campulung,Câmpulung,Câmpulung,exact_1to1,1115,5561,exact_1to1,1412,5534,3630,0,101,799,868,46,3613,1053,exact_1to1,1443,6402,4035,0,114,1165,999,35,0,0,54,4028,1147,120,53,1687,8028,8726
+campulung_01,campulung,Câmpulung,Argel,exact_1to1,73,308,exact_1to1,84,364,0,0,355,9,0,0,347,3,exact_1to1,97,375,0,0,359,12,3,0,0,0,1,359,4,0,0,108,461,520
+campulung_02,campulung,Câmpulung,Breaza,exact_1to1,218,1233,exact_1to1,298,1421,81,0,1289,47,0,0,1358,16,exact_1to1,392,1672,128,0,1499,39,5,0,0,0,1,1619,13,9,0,406,1746,2027
+campulung_03,campulung,Câmpulung,Bucșoaia,exact_1to1,125,758,exact_1to1,138,670,426,30,0,45,169,0,436,189,exact_1to1,150,754,508,0,0,48,196,0,0,0,2,502,187,0,11,188,944,1028
+campulung_04,campulung,Câmpulung,Cârlibaba,exact_1to1,134,718,exact_1to1,164,791,57,0,439,95,179,0,484,154,exact_1to1,178,860,56,0,371,178,173,0,0,0,82,460,149,0,71,171,843,927
+campulung_05,campulung,Câmpulung,Ciocănești,exact_1to1,118,603,exact_1to1,149,673,581,0,16,34,37,2,604,21,exact_1to1,211,835,700,0,10,48,67,0,0,0,10,712,45,6,30,224,1050,1138
+campulung_06,campulung,Câmpulung,Ciumârna,exact_1to1,55,242,exact_1to1,69,276,0,0,269,7,0,0,269,0,exact_1to1,75,309,25,0,284,3,0,0,0,0,0,306,0,0,0,91,374,410
+campulung_07,campulung,Câmpulung,Deia,exact_1to1,56,271,exact_1to1,69,287,282,0,0,5,0,0,282,0,exact_1to1,87,340,330,0,0,10,0,0,0,0,0,330,0,0,0,100,461,571
+campulung_08,campulung,Câmpulung,Dorna Candrenilor,exact_1to1,362,1775,exact_1to1,417,1895,1655,7,0,81,100,1,1658,128,exact_1to1,568,2228,1726,4,0,210,146,0,0,0,142,1800,185,0,25,662,2600,2634
+campulung_09,campulung,Câmpulung,Dorotea Plotonița,exact_1to1,107,611,exact_1to1,112,709,696,2,0,10,1,0,698,1,exact_1to1,174,853,824,7,0,12,4,0,0,0,6,829,12,0,0,213,1009,1242
+campulung_10,campulung,Câmpulung,Frasin,exact_1to1,140,720,exact_1to1,151,794,177,0,420,25,166,0,594,156,exact_1to1,207,1008,497,0,219,88,192,0,0,0,12,734,168,0,18,291,1609,1834
+campulung_11,campulung,Câmpulung,Frumosul,exact_1to1,169,841,exact_1to1,216,1069,969,0,0,55,8,37,969,43,exact_1to1,283,1639,1139,0,63,212,92,42,0,0,91,1156,243,107,28,335,1826,1926
+campulung_12,campulung,Câmpulung,Fundul Moldovei,exact_1to1,424,1818,exact_1to1,501,1958,1817,0,33,38,62,6,1843,77,exact_1to1,580,2509,2174,0,29,147,131,8,0,0,20,2162,155,0,45,850,3870,4213
+campulung_13,campulung,Câmpulung,Gemine,merged_into_1910,183,956,merged_into_1910,196,961,24,0,568,27,341,1,586,348,merged_into_1910,224,1183,164,0,455,73,460,12,0,0,19,624,459,0,27,280,1338,897
+campulung_14,campulung,Câmpulung,Iacobeni,exact_1to1,448,2267,exact_1to1,506,2463,571,11,0,160,1714,6,563,574,exact_1to1,579,2858,608,97,0,251,1889,4,0,0,9,618,629,0,1360,648,3495,3261
+campulung_15,campulung,Câmpulung,Negrileasa,exact_1to1,77,410,exact_1to1,94,507,401,1,0,11,84,10,402,94,exact_1to1,119,718,505,24,0,68,83,17,0,0,21,555,87,9,0,145,777,791
+campulung_16,campulung,Câmpulung,Ostra,exact_1to1,67,308,exact_1to1,104,523,34,0,338,14,128,6,358,143,exact_1to1,132,631,133,0,297,30,145,19,0,0,7,405,196,14,0,126,665,823
+campulung_17,campulung,Câmpulung,Poiana Stampei,exact_1to1,175,794,exact_1to1,194,925,809,6,0,45,24,5,813,56,exact_1to1,250,1073,914,5,0,53,60,3,0,0,38,934,73,19,13,323,1259,1390
+campulung_18,campulung,Câmpulung,Pojorâta,exact_1to1,565,2458,exact_1to1,623,2468,1216,6,0,122,1114,5,1221,651,exact_1to1,705,2801,1367,11,0,232,1110,20,0,0,61,1347,667,0,555,575,2513,2491
+campulung_19,campulung,Câmpulung,Prisaca (Eisenau),elevated_from_gutsgebiet,122,705,elevated_from_gutsgebiet,137,775,3,1,0,14,756,1,0,159,elevated_from_gutsgebiet,153,786,1,4,0,18,757,0,0,0,6,5,135,0,624,160,999,486
+campulung_20,campulung,Câmpulung,Rușii Moldoviței,exact_1to1,297,1405,exact_1to1,368,1484,18,0,1347,105,14,0,1367,12,exact_1to1,444,2244,84,0,1525,168,175,175,0,0,117,1751,269,9,56,608,3246,3297
+campulung_21,campulung,Câmpulung,Rușii pe Boul,exact_1to1,156,724,exact_1to1,170,729,1,0,711,25,0,0,704,0,exact_1to1,200,846,313,0,452,35,14,21,0,0,11,762,49,0,0,227,992,1132
+campulung_22,campulung,Câmpulung,Sadova,exact_1to1,314,1217,exact_1to1,373,1204,1180,6,0,6,12,0,1186,12,exact_1to1,400,1310,1291,0,0,4,15,0,0,0,0,1291,15,0,0,415,1592,1809
+campulung_23,campulung,Câmpulung,Slătioara,exact_1to1,62,277,exact_1to1,76,311,290,5,0,6,7,0,298,7,exact_1to1,84,348,322,0,0,6,12,0,0,0,8,330,12,0,0,101,398,491
+campulung_24,campulung,Câmpulung,Stulpicani,exact_1to1,240,1138,exact_1to1,280,1298,1016,0,45,62,142,22,1030,203,exact_1to1,306,1567,1231,0,21,118,120,0,0,0,77,1195,250,0,0,372,1904,2371
+campulung_25,campulung,Câmpulung,Valea Putnei,exact_1to1,72,267,exact_1to1,86,348,262,8,0,10,66,2,267,68,exact_1to1,91,335,301,0,0,28,6,0,0,0,0,266,40,0,0,139,929,337
+campulung_26,campulung,Câmpulung,Vama,exact_1to1,549,2782,exact_1to1,579,3118,2485,0,6,278,331,10,2495,286,exact_1to1,732,3582,2530,0,19,501,478,0,0,0,54,2564,422,21,93,895,3931,5306
+campulung_27,campulung,Câmpulung,Vatra Dornei,exact_1to1,725,3254,exact_1to1,763,3980,2588,0,37,494,460,53,2588,780,exact_1to1,859,4309,2761,0,17,739,592,17,0,0,183,2738,640,43,181,1156,5159,5431
+campulung_28,campulung,Câmpulung,Vatra Moldoviței,exact_1to1,226,1137,exact_1to1,270,1167,675,0,13,65,408,6,697,191,exact_1to1,308,1457,1086,0,2,134,213,15,0,0,7,822,285,0,216,343,1670,1855
+cotman_00,cotman,Coțman,Coțman,exact_1to1,730,3706,exact_1to1,884,4156,22,3399,0,324,108,292,2911,915,exact_1to1,954,4702,5,3829,0,483,92,283,0,0,10,3322,889,254,0,1017,5007,5577
+cotman_01,cotman,Coțman,Berhomet pe Prut,exact_1to1,147,717,exact_1to1,163,803,0,724,0,54,0,18,716,33,exact_1to1,170,811,0,727,0,80,1,0,0,0,3,707,24,4,0,184,869,946
+cotman_02,cotman,Coțman,Clivești,exact_1to1,231,1138,exact_1to1,280,1192,6,1136,0,18,3,29,1109,64,exact_1to1,304,1293,3,1210,0,63,3,14,0,0,0,1199,31,16,0,311,1345,1302
+cotman_03,cotman,Coțman,Clivodin,exact_1to1,302,1398,exact_1to1,358,1424,0,1363,0,61,0,0,1345,18,exact_1to1,402,1595,10,1459,0,126,0,0,0,0,0,1442,27,0,0,424,1820,1919
+cotman_04,cotman,Coțman,Davidești,exact_1to1,217,969,exact_1to1,231,965,5,921,0,39,0,0,923,3,exact_1to1,240,986,0,941,0,45,0,0,0,0,0,941,0,0,0,270,1131,1239
+cotman_05,cotman,Coțman,Dubăuți,exact_1to1,250,1044,exact_1to1,233,1069,0,970,0,48,12,32,945,75,exact_1to1,272,1179,0,1100,0,66,2,11,0,0,0,1073,34,0,5,262,1226,1372
+cotman_06,cotman,Coțman,Havrilești,exact_1to1,194,909,exact_1to1,226,980,0,887,0,61,7,25,881,33,exact_1to1,219,1090,0,987,0,60,24,19,0,0,0,990,36,0,4,245,1093,1109
+cotman_07,cotman,Coțman,Iujineț,exact_1to1,167,786,exact_1to1,219,957,4,858,0,80,1,14,856,21,exact_1to1,210,1067,0,955,0,112,0,0,0,0,0,952,3,3,0,244,1128,1148
+cotman_08,cotman,Coțman,Ivancăuți,exact_1to1,380,1755,exact_1to1,416,1728,6,1522,0,152,12,35,1484,83,exact_1to1,431,1945,0,1849,0,156,0,24,0,0,0,1702,77,34,10,457,1986,2027
+cotman_09,cotman,Coțman,Lașcuvca,merged_into_1910,327,1589,exact_1to1,341,1675,0,1533,0,117,0,25,1453,105,exact_1to1,366,1748,10,1538,0,129,3,66,0,0,2,1532,87,0,0,409,1775,1710
+cotman_10,cotman,Coțman,Lujeni,exact_1to1,407,1883,exact_1to1,473,2127,2,2020,0,228,0,8,1772,125,exact_1to1,536,2505,0,2171,0,247,20,56,0,0,11,2132,121,0,5,625,2847,3363
+cotman_11,cotman,Coțman,Malatinești,exact_1to1,245,1137,exact_1to1,287,1124,1,1067,0,31,13,8,1059,27,exact_1to1,303,1294,0,1221,0,47,12,8,0,0,6,1215,27,4,5,295,1380,1355
+cotman_12,cotman,Coțman,Nepolocăuți,exact_1to1,208,946,exact_1to1,254,1210,80,720,0,347,13,40,774,75,exact_1to1,253,1314,0,788,0,463,30,22,0,0,11,770,58,22,23,249,1293,1479
+cotman_13,cotman,Coțman,Orășeni,exact_1to1,519,2286,exact_1to1,516,2508,0,2205,0,231,9,58,2152,119,exact_1to1,544,2574,1,2286,0,242,0,44,0,0,1,2248,83,20,0,564,2677,2913
+cotman_14,cotman,Coțman,Oșechlib,exact_1to1,306,1520,exact_1to1,348,1572,0,1477,0,61,4,25,1422,89,exact_1to1,389,1776,0,1619,0,115,1,30,0,0,11,1592,69,7,0,385,1819,1832
+cotman_15,cotman,Coțman,Piedecăuți,exact_1to1,205,934,exact_1to1,204,957,120,672,0,151,1,10,766,40,exact_1to1,246,1198,1,939,0,229,7,16,0,0,6,882,87,38,0,239,1281,1231
+cotman_16,cotman,Coțman,Revăcăuți,exact_1to1,173,750,exact_1to1,187,817,0,765,0,41,0,11,742,34,exact_1to1,187,791,0,714,0,64,6,0,0,0,7,700,27,9,0,166,756,806
+cotman_17,cotman,Coțman,Șișicăuți,exact_1to1,285,1267,exact_1to1,322,1380,14,1282,0,63,3,18,1287,30,exact_1to1,344,1501,0,1405,0,81,0,6,0,0,9,1394,26,12,0,356,1587,1546
+cotman_18,cotman,Coțman,Stăuceni,exact_1to1,444,2050,exact_1to1,598,2264,3,2063,0,178,0,34,2031,52,exact_1to1,565,2426,0,2138,0,231,13,44,0,0,0,2133,49,0,12,550,2492,2408
+cotman_19,cotman,Coțman,Șipeniți,exact_1to1,603,2736,exact_1to1,539,2785,5,2578,0,168,9,20,2576,37,exact_1to1,646,2980,2,2770,0,170,14,16,0,0,8,2766,44,0,0,725,3353,3437
+cotman_20,cotman,Coțman,Suchoverchov,exact_1to1,344,1590,exact_1to1,391,1606,0,1529,0,60,8,9,1505,41,exact_1to1,414,1766,0,1653,0,101,1,6,0,0,5,1627,38,0,0,441,1901,2061
+cotman_21,cotman,Coțman,Valava,exact_1to1,383,1882,exact_1to1,493,2079,0,1895,0,103,3,77,1851,125,exact_1to1,493,2192,0,2029,0,133,0,30,0,0,0,1953,105,21,0,533,2232,2258
+cotman_22,cotman,Coțman,Viteleuca,exact_1to1,107,535,exact_1to1,116,557,0,506,0,19,15,17,482,56,exact_1to1,124,630,6,560,0,20,2,42,0,0,0,563,47,6,0,144,630,588
+cotman_23,cotman,Coțman,Zeleneu,merged_into_1910,242,1154,exact_1to1,295,1273,13,1169,0,83,0,8,1163,27,exact_1to1,291,1322,12,1231,0,77,0,0,0,0,2,1229,16,0,0,288,1429,1481
+gura_humorului_00,gura_humorului,Gura Humorului,Gura Humorului,exact_1to1,442,2690,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,606,3593,557,24,0,1210,1606,117,0,0,79,560,1744,31,25,743,4240,5257
+gura_humorului_01,gura_humorului,Gura Humorului,Arbore,exact_1to1,813,4217,exact_1to1,982,4398,3636,19,0,155,588,0,3636,321,exact_1to1,1097,4896,3996,10,0,267,606,0,0,0,17,3993,390,0,246,1184,5678,5959
+gura_humorului_02,gura_humorului,Gura Humorului,Băieșești,exact_1to1,169,917,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,231,1183,1010,9,0,92,63,0,0,0,9,1019,69,0,0,278,1212,1517
+gura_humorului_03,gura_humorului,Gura Humorului,Berchișești,exact_1to1,203,1098,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,266,1265,1210,0,0,55,0,0,0,0,0,1210,0,0,0,312,1434,1617
+gura_humorului_04,gura_humorului,Gura Humorului,Bori,exact_1to1,32,250,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,47,296,0,0,0,0,294,0,0,0,2,0,295,0,0,54,298,558
+gura_humorului_05,gura_humorului,Gura Humorului,Botușana,exact_1to1,303,1634,exact_1to1,342,1624,1515,0,0,35,51,23,1516,72,exact_1to1,404,1838,1752,7,0,24,34,21,0,0,0,1753,61,0,0,432,2025,2261
+gura_humorului_06,gura_humorului,Gura Humorului,Brăiești,exact_1to1,104,565,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,134,644,593,6,0,28,17,0,0,0,0,589,19,0,0,147,802,876
+gura_humorului_07,gura_humorului,Gura Humorului,Brașca,exact_1to1,87,447,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,109,471,386,0,0,7,78,0,0,0,0,386,2,0,76,118,547,614
+gura_humorului_08,gura_humorului,Gura Humorului,Cacica,exact_1to1,264,1395,exact_1to1,292,1487,347,540,0,14,146,440,343,1114,exact_1to1,324,1572,414,509,0,22,127,499,0,0,1,397,1130,427,20,427,1836,2029
+gura_humorului_09,gura_humorului,Gura Humorului,Capu Câmpului,exact_1to1,211,1093,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,260,1104,1065,5,0,22,10,0,0,0,2,1065,17,0,0,306,1314,1441
+gura_humorului_10,gura_humorului,Gura Humorului,Capu Codrului,exact_1to1,412,2274,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,573,2742,2191,10,0,99,396,46,0,0,0,2182,418,0,36,625,3112,3346
+gura_humorului_11,gura_humorului,Gura Humorului,Cașvana,exact_1to1,369,1801,exact_1to1,432,1932,1914,0,0,28,0,0,1904,0,exact_1to1,479,2209,2172,4,0,29,4,0,0,0,0,2172,5,0,0,534,2555,2808
+gura_humorului_12,gura_humorului,Gura Humorului,Clit,exact_1to1,158,824,exact_1to1,184,899,145,295,0,14,437,8,170,715,exact_1to1,210,1006,130,393,0,11,466,0,0,0,6,219,775,303,0,251,1223,1299
+gura_humorului_13,gura_humorului,Gura Humorului,Corlata,exact_1to1,99,586,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,150,679,458,0,0,16,205,0,0,0,0,458,45,0,160,171,781,761
+gura_humorului_14,gura_humorului,Gura Humorului,Dealul Ederei (Lichtenberg),exact_1to1,34,309,exact_1to1,47,364,0,0,0,6,358,0,0,358,exact_1to1,62,404,0,0,0,6,389,0,0,0,9,0,398,0,0,83,485,497
+gura_humorului_15,gura_humorului,Gura Humorului,Dragoiești,exact_1to1,260,1415,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,389,1761,1661,1,0,45,54,0,0,0,0,1656,22,0,33,433,2121,2297
+gura_humorului_16,gura_humorului,Gura Humorului,Iaslovăț,exact_1to1,263,1432,exact_1to1,323,1488,1424,0,0,41,18,4,1424,11,exact_1to1,367,1682,1608,0,0,48,26,0,0,0,0,1606,8,0,20,397,1732,1905
+gura_humorului_17,gura_humorului,Gura Humorului,Ilișești,exact_1to1,472,2916,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,655,3736,1723,2,0,109,1895,0,0,0,7,1699,218,0,1689,743,4099,4284
+gura_humorului_18,gura_humorului,Gura Humorului,Ioseffalva,exact_1to1,178,895,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,215,1015,355,0,0,46,52,0,561,0,1,359,593,0,17,250,1204,1129
+gura_humorului_19,gura_humorului,Gura Humorului,Lucacești,exact_1to1,43,224,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,61,296,260,4,0,11,21,0,0,0,0,259,26,0,0,80,389,421
+gura_humorului_20,gura_humorului,Gura Humorului,Mănăstirea Humorului,exact_1to1,185,1148,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,299,1268,1202,0,0,15,30,16,0,0,5,1211,42,0,0,337,1547,1750
+gura_humorului_21,gura_humorului,Gura Humorului,Măzănești,exact_1to1,89,498,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,131,687,564,6,0,13,104,0,0,0,0,570,89,0,15,155,758,843
+gura_humorului_22,gura_humorului,Gura Humorului,Pârtești de jos,exact_1to1,378,2004,exact_1to1,452,2093,2040,16,0,5,24,8,2035,52,exact_1to1,540,2466,2358,17,0,25,49,17,0,0,0,2341,94,15,0,632,2734,3069
+gura_humorului_23,gura_humorului,Gura Humorului,Pârtești de sus,exact_1to1,181,942,exact_1to1,203,1017,957,0,0,20,9,31,957,40,exact_1to1,254,1163,1089,13,0,18,20,23,0,0,0,1089,55,0,0,301,1301,1531
+gura_humorului_24,gura_humorului,Gura Humorului,Pleșa,exact_1to1,25,190,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,38,215,1,0,0,0,0,214,0,0,0,0,215,0,0,47,210,254
+gura_humorului_25,gura_humorului,Gura Humorului,Poiana Micului,exact_1to1,128,992,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,186,1222,0,0,0,3,594,622,0,0,3,2,1217,0,0,216,1189,1333
+gura_humorului_26,gura_humorului,Gura Humorului,Poieni,exact_1to1,207,1082,exact_1to1,233,1223,1211,5,0,5,0,2,1211,7,exact_1to1,285,1382,1360,5,0,8,2,0,0,0,7,1367,7,0,0,337,1613,1869
+gura_humorului_27,gura_humorului,Gura Humorului,Solca,exact_1to1,406,2092,exact_1to1,415,2015,1082,55,0,71,609,198,1073,851,exact_1to1,518,2404,1293,16,0,163,686,232,0,0,14,1267,950,52,10,604,2975,3253
+gura_humorului_28,gura_humorului,Gura Humorului,Solonețul Nou,exact_1to1,83,640,exact_1to1,126,752,2,96,0,6,0,648,2,744,exact_1to1,197,889,2,124,0,8,30,725,0,0,0,6,875,137,0,183,1035,1041
+gura_humorului_29,gura_humorului,Gura Humorului,Stupca,exact_1to1,317,1794,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,467,2322,2105,4,0,50,146,0,0,0,17,2093,92,0,87,531,2589,2545
+gura_humorului_30,gura_humorului,Gura Humorului,Valea-Sacă,exact_1to1,180,1101,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,331,1671,1525,7,0,47,85,0,0,0,7,1476,142,0,0,408,1938,2253
+gura_humorului_31,gura_humorului,Gura Humorului,Voroneț,exact_1to1,80,482,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,108,526,443,0,0,31,52,0,0,0,0,437,51,0,0,127,641,625
+radauti_00,radauti,Rădăuți,Rădăuți,exact_1to1,1487,9429,exact_1to1,1748,11162,2985,441,0,3452,3912,306,3049,4282,exact_1to1,1995,12895,3203,443,0,4235,4295,478,17,0,224,3516,4712,420,342,2345,14403,16604
+radauti_01,radauti,Rădăuți,Andreasfalva,exact_1to1,415,2268,exact_1to1,493,2547,22,1,0,40,16,2468,25,1745,exact_1to1,488,2040,18,35,0,73,165,25,1712,0,12,24,1549,15,392,506,2241,2425
+radauti_02,radauti,Rădăuți,Badeuț român,combined_pre_split_1869,210,1063,exact_1to1,187,791,770,9,0,7,0,5,777,7,exact_1to1,188,891,868,3,0,14,6,0,0,0,0,868,9,0,0,213,1003,1062
+radauti_03,radauti,Rădăuți,Badeuț nemțesc,included_in_sibling_1869,,,exact_1to1,64,365,7,1,0,3,353,1,7,48,exact_1to1,61,327,5,0,0,14,308,0,0,0,0,5,13,0,295,68,372,409
+radauti_04,radauti,Rădăuți,Bilca,exact_1to1,490,2439,exact_1to1,572,2515,2430,0,0,42,43,0,2430,42,exact_1to1,664,2784,2720,0,0,26,36,0,0,0,2,2699,36,0,23,695,3307,3480
+radauti_05,radauti,Rădăuți,Burla,exact_1to1,285,1343,exact_1to1,340,1457,1374,61,0,17,5,0,1435,0,exact_1to1,372,1641,1450,159,0,32,0,0,0,0,0,1609,0,0,0,423,1798,1866
+radauti_06,radauti,Rădăuți,Carlsberg,exact_1to1,127,755,exact_1to1,160,889,6,0,0,22,855,6,6,861,exact_1to1,197,942,0,0,0,59,863,0,0,0,20,0,882,0,0,232,1219,1384
+radauti_07,radauti,Rădăuți,Costișa,exact_1to1,182,959,exact_1to1,226,1115,1087,6,0,10,11,1,1091,14,exact_1to1,269,1149,1094,20,0,20,15,0,0,0,0,1091,37,26,0,333,1584,1735
+radauti_08,radauti,Rădăuți,Frătăuții Noi,exact_1to1,546,2753,exact_1to1,695,3222,2662,44,0,185,298,33,2639,264,exact_1to1,839,3482,2888,76,0,147,299,56,0,0,16,2935,288,44,109,897,4071,4866
+radauti_09,radauti,Rădăuți,Frătăuții Vechi românești,exact_1to1,551,2846,exact_1to1,671,3143,2620,14,0,57,173,279,2620,342,exact_1to1,718,3316,3012,0,0,125,81,0,97,0,1,2806,261,18,124,800,3821,4060
+radauti_10,radauti,Rădăuți,Frătăuții Vechi nemțești,exact_1to1,185,1108,exact_1to1,205,1239,25,0,0,55,1142,17,32,148,exact_1to1,223,1273,36,0,0,83,1146,0,0,0,8,41,151,0,983,236,1321,1358
+radauti_11,radauti,Rădăuți,Fürstenthal,exact_1to1,101,645,exact_1to1,192,1124,136,29,0,24,923,12,162,885,exact_1to1,217,1478,129,56,0,57,1170,51,0,0,15,152,1201,43,68,206,1227,1425
+radauti_12,radauti,Rădăuți,Galanești,created_after_1869,,,exact_1to1,119,550,536,0,0,0,14,0,536,10,exact_1to1,147,627,591,0,0,18,18,0,0,0,0,585,17,0,0,163,772,836
+radauti_13,radauti,Rădăuți,Horodnic de jos,exact_1to1,362,1738,exact_1to1,398,1763,1750,0,0,7,6,0,1749,2,exact_1to1,446,2100,2084,0,0,4,12,0,0,0,0,2084,12,0,0,525,2458,2636
+radauti_14,radauti,Rădăuți,Horodnic de sus,exact_1to1,518,2373,exact_1to1,574,2346,2271,0,0,11,64,0,2271,64,exact_1to1,627,2592,2497,0,0,22,67,0,0,0,6,2497,69,0,0,680,2901,3540
+radauti_15,radauti,Rădăuți,Marginea,exact_1to1,527,2589,exact_1to1,662,2956,2757,0,0,61,138,0,2757,132,exact_1to1,776,3468,3028,24,0,142,179,17,0,0,78,3064,258,0,0,785,3736,4094
+radauti_16,radauti,Rădăuți,Milișăuți,exact_1to1,482,2345,exact_1to1,553,2358,1461,720,0,41,132,3,2165,36,exact_1to1,620,2564,566,1697,0,52,238,0,0,0,11,2270,42,0,200,648,2723,2838
+radauti_17,radauti,Rădăuți,Putna,exact_1to1,196,1047,exact_1to1,258,1207,980,10,0,24,186,2,985,192,exact_1to1,300,1359,1059,1,0,71,221,0,0,0,7,1050,235,0,0,421,2632,2472
+radauti_18,radauti,Rădăuți,Satul Mare român,combined_pre_split_1869,405,2014,exact_1to1,265,1146,1060,0,0,30,23,33,1063,36,exact_1to1,283,1238,1165,0,0,35,26,0,12,0,0,1170,26,0,0,316,1452,1649
+radauti_19,radauti,Rădăuți,Satul Mare nemțesc,included_in_sibling_1869,,,exact_1to1,173,931,3,1,0,8,917,0,3,252,exact_1to1,194,1085,21,0,0,9,1047,0,0,0,8,24,346,0,706,214,1221,1150
+radauti_20,radauti,Rădăuți,Seletin,exact_1to1,460,2349,exact_1to1,531,2765,2,0,2535,173,51,4,2325,255,exact_1to1,703,3715,65,0,2813,476,127,41,0,0,193,2623,568,369,44,997,5069,5995
+radauti_21,radauti,Rădăuți,Straja,exact_1to1,357,2079,exact_1to1,431,2297,2110,0,0,61,126,0,2110,105,exact_1to1,550,2964,2614,8,0,145,165,12,0,0,20,2623,173,0,22,692,3680,3891
+radauti_22,radauti,Rădăuți,Sucevița,exact_1to1,150,778,exact_1to1,179,886,831,14,0,32,9,0,845,9,exact_1to1,200,1099,1012,0,0,62,23,0,0,0,2,1012,16,0,0,265,1389,1423
+radauti_23,radauti,Rădăuți,Șipotul Cameral,exact_1to1,348,1927,exact_1to1,513,2447,28,0,2070,152,118,26,2089,173,exact_1to1,786,2978,59,0,2381,253,210,0,0,0,75,2370,300,17,49,822,3388,3900
+radauti_24,radauti,Rădăuți,Vicov de jos,exact_1to1,430,2161,exact_1to1,543,2469,2223,3,0,81,137,21,2228,96,exact_1to1,598,2843,2578,0,0,107,138,20,0,0,0,2565,101,0,70,641,3189,3479
+radauti_25,radauti,Rădăuți,Vicov de sus,exact_1to1,880,4703,exact_1to1,1075,5245,4784,15,0,179,195,66,4787,259,exact_1to1,1231,6202,5683,19,0,318,52,49,0,0,81,5541,307,15,36,1431,6943,7395
+radauti_26,radauti,Rădăuți,Voitinel,exact_1to1,257,1362,exact_1to1,187,966,937,3,0,22,4,0,939,5,exact_1to1,238,1108,1083,0,0,7,11,0,0,0,7,1090,11,0,0,278,1368,1563
+radauti_27,radauti,Rădăuți,Volovăț,exact_1to1,437,2156,exact_1to1,501,2217,2158,0,0,26,33,0,2158,22,exact_1to1,552,2483,2378,4,0,50,45,0,0,0,6,2382,47,0,0,649,2864,3100
+siret_00,siret,Siret,Siret,exact_1to1,855,6486,exact_1to1,945,7240,660,1574,0,3122,1311,437,1840,2224,exact_1to1,994,7159,654,1666,0,3014,1332,422,0,0,71,1793,2305,475,39,1082,7614,7815
+siret_01,siret,Siret,Bahrinești,exact_1to1,200,1014,exact_1to1,223,1034,830,60,0,53,13,78,859,122,exact_1to1,237,1221,1004,30,0,62,18,98,0,0,9,1045,112,7,0,256,1267,1397
+siret_02,siret,Siret,Baineți,exact_1to1,118,683,exact_1to1,138,747,396,56,0,44,205,45,386,276,exact_1to1,155,736,365,38,0,31,245,56,0,0,1,365,297,8,36,171,793,1060
+siret_03,siret,Siret,Bălcăuți,exact_1to1,230,1252,exact_1to1,264,1234,131,1061,0,23,13,6,1185,26,exact_1to1,301,1386,39,1305,0,16,4,22,0,0,0,1335,35,0,0,355,1732,1865
+siret_04,siret,Siret,Băncești,exact_1to1,66,352,exact_1to1,78,347,330,10,0,5,0,2,338,4,exact_1to1,79,339,319,11,0,6,3,0,0,0,0,326,7,0,0,84,400,391
+siret_05,siret,Siret,Botușănița,exact_1to1,83,412,exact_1to1,100,423,171,238,0,4,10,0,410,4,exact_1to1,102,464,47,396,0,16,4,0,0,0,1,443,4,0,0,110,533,591
+siret_06,siret,Siret,Calafindești,exact_1to1,192,986,exact_1to1,233,1070,1043,0,0,21,4,1,1043,6,exact_1to1,294,1361,1236,42,0,50,24,9,0,0,0,1264,47,0,0,314,1433,1675
+siret_07,siret,Siret,Camenca,exact_1to1,579,2907,exact_1to1,701,3105,786,2185,0,52,23,55,2954,91,exact_1to1,756,3519,615,2750,0,92,29,33,0,0,0,3351,66,27,10,835,4020,4175
+siret_08,siret,Siret,Cândești,exact_1to1,115,553,exact_1to1,142,642,5,612,0,25,0,0,610,7,exact_1to1,143,684,22,624,0,33,4,0,0,0,1,640,8,0,0,148,710,806
+siret_09,siret,Siret,Cerepcăuți,exact_1to1,181,963,exact_1to1,206,1008,9,888,0,36,18,57,891,81,exact_1to1,238,1201,12,1021,0,52,54,62,0,0,0,995,142,42,0,276,1292,1397
+siret_10,siret,Siret,Climăuți,exact_1to1,255,1288,exact_1to1,260,1187,9,1137,0,21,15,5,47,41,exact_1to1,269,1309,1,52,0,22,10,0,0,1223,1,50,14,0,0,317,1455,1407
+siret_11,siret,Siret,Dimca,exact_1to1,139,608,exact_1to1,138,659,551,40,0,26,7,35,568,61,exact_1to1,151,785,652,55,0,45,13,20,0,0,0,677,63,19,0,173,883,918
+siret_12,siret,Siret,Fântâna Albă,exact_1to1,212,1020,exact_1to1,223,981,7,971,0,0,1,0,25,24,exact_1to1,222,997,0,7,0,0,3,0,0,972,15,18,7,0,0,249,1042,853
+siret_13,siret,Siret,Gherbăuți,exact_1to1,112,578,exact_1to1,123,598,0,587,0,9,2,0,565,24,exact_1to1,141,691,40,631,0,12,0,0,0,0,8,660,19,11,0,162,737,778
+siret_14,siret,Siret,Grănicești,exact_1to1,181,976,exact_1to1,212,1042,1004,1,0,36,0,1,1004,2,exact_1to1,240,1183,1124,0,0,58,0,13,0,0,0,1108,17,0,0,268,1330,1521
+siret_15,siret,Siret,Gropana,exact_1to1,42,277,exact_1to1,54,235,1,211,0,8,6,9,104,123,exact_1to1,61,294,1,266,0,16,5,0,0,0,6,144,133,122,0,63,296,361
+siret_16,siret,Siret,Hadicfalva,exact_1to1,552,3097,exact_1to1,722,3468,5,3,0,97,4,3349,10,3360,exact_1to1,683,3566,31,14,0,185,0,63,3255,0,18,46,3330,0,0,763,4097,4636
+siret_17,siret,Siret,Hliboca,exact_1to1,495,3072,exact_1to1,649,3287,121,2371,0,212,404,152,2134,586,exact_1to1,760,3947,157,2882,0,296,445,140,0,0,27,2528,665,523,456,896,4752,5549
+siret_18,siret,Siret,Mihuceni,exact_1to1,139,724,exact_1to1,147,726,10,663,0,36,3,14,668,22,exact_1to1,157,744,4,702,0,35,0,0,0,0,3,690,19,0,0,186,898,967
+siret_19,siret,Siret,Mușenița,exact_1to1,63,319,exact_1to1,62,300,274,11,0,5,9,1,285,10,exact_1to1,62,299,288,3,0,5,3,0,0,0,0,280,14,0,0,69,353,383
+siret_20,siret,Siret,Negostina,exact_1to1,191,1260,exact_1to1,243,1326,43,1168,0,26,82,7,1152,142,exact_1to1,246,1328,16,1231,0,43,24,13,0,0,1,1227,52,12,0,307,1571,1741
+siret_21,siret,Siret,Sf. Onufrei,exact_1to1,174,1029,exact_1to1,212,1100,676,87,0,31,297,9,695,331,exact_1to1,209,1147,693,87,0,29,323,7,0,0,8,716,363,39,39,233,1287,1397
+siret_22,siret,Siret,Oprișeni,exact_1to1,243,1300,exact_1to1,299,1388,992,258,0,59,0,83,1219,110,exact_1to1,328,1602,1385,22,0,79,2,114,0,0,0,1367,156,0,0,381,1823,1844
+siret_23,siret,Siret,Poieni (Siret),exact_1to1,84,430,exact_1to1,95,418,395,0,0,19,1,0,396,3,exact_1to1,106,500,476,0,0,39,0,0,0,0,0,444,17,0,0,130,566,685
+siret_24,siret,Siret,Prevorochi,exact_1to1,123,498,exact_1to1,111,487,474,2,0,10,0,1,476,1,exact_1to1,133,645,591,36,0,11,0,0,0,0,7,622,12,0,0,162,749,806
+siret_25,siret,Siret,Rogojești,exact_1to1,180,934,exact_1to1,219,1052,73,951,0,27,0,14,977,48,exact_1to1,228,1141,259,815,0,33,12,13,0,0,9,1058,50,0,0,242,1194,1283
+siret_26,siret,Siret,Sinăuți de jos,exact_1to1,176,932,exact_1to1,186,984,11,805,0,105,29,34,804,75,exact_1to1,188,1048,343,552,0,98,34,12,0,0,9,886,62,10,0,219,1136,1228
+siret_27,siret,Siret,Sinăuți de sus,exact_1to1,62,334,exact_1to1,69,358,272,33,0,23,15,10,299,36,exact_1to1,78,363,336,17,0,13,0,0,0,0,0,330,20,0,0,83,394,435
+siret_28,siret,Siret,Slobozia Berlincei,exact_1to1,39,176,exact_1to1,44,200,0,195,0,0,0,5,192,8,exact_1to1,62,324,26,256,0,16,16,10,0,0,0,277,30,0,0,71,369,408
+siret_29,siret,Siret,Stănești de jos (Siret),exact_1to1,109,542,exact_1to1,117,551,525,0,0,26,0,0,525,0,exact_1to1,139,655,639,0,0,14,2,0,0,0,0,641,0,0,0,155,809,879
+siret_30,siret,Siret,Stănești de sus (Siret),exact_1to1,111,598,exact_1to1,124,559,516,8,0,16,7,8,523,20,exact_1to1,143,662,580,24,0,34,1,16,0,0,7,596,32,0,0,156,690,762
+siret_31,siret,Siret,Stârcea,exact_1to1,97,542,exact_1to1,123,633,8,485,0,54,20,66,445,127,exact_1to1,140,699,51,511,0,41,7,89,0,0,0,516,135,43,0,158,742,797
+siret_32,siret,Siret,Șerbăuți,exact_1to1,260,1377,exact_1to1,299,1550,1205,236,0,26,13,62,1382,135,exact_1to1,343,1592,49,1433,0,68,16,16,0,0,10,1465,55,12,0,399,1818,1932
+siret_33,siret,Siret,Tărășeni,exact_1to1,170,891,exact_1to1,183,899,307,341,0,75,137,34,607,147,exact_1to1,206,1110,85,736,0,125,148,0,0,0,16,781,93,13,110,255,1342,1351
+siret_34,siret,Siret,Tereblecea română,combined_pre_split_1869,566,3511,exact_1to1,453,2371,1887,173,0,42,32,237,1919,401,exact_1to1,502,2600,1957,77,0,55,115,391,0,0,5,1964,525,86,56,574,3001,3176
+siret_35,siret,Siret,Tereblecea nemțească,included_in_sibling_1869,,,exact_1to1,209,1359,18,92,0,125,1020,87,62,372,exact_1to1,203,1369,55,83,0,112,1101,0,0,0,18,97,315,47,834,213,1312,1362
+siret_36,siret,Siret,Țibeni (Istensegits),exact_1to1,476,2615,exact_1to1,534,2701,3,7,0,17,14,2660,10,2670,exact_1to1,499,2558,10,6,0,79,156,20,2286,0,1,11,2329,0,139,549,2781,2981
+siret_37,siret,Siret,Vășcăuți pe Siret,exact_1to1,117,668,exact_1to1,141,688,97,495,0,25,12,56,539,124,exact_1to1,150,831,12,717,0,9,0,91,0,0,2,637,183,21,0,165,927,973
+siret_38,siret,Siret,Volcineț,exact_1to1,327,1725,exact_1to1,407,1847,959,812,0,51,0,26,1749,47,exact_1to1,453,2065,434,1556,0,52,1,16,0,0,6,1971,42,0,0,500,2443,2762
+storojinet_00,storojinet,Storojineț,Storojineț,exact_1to1,656,4350,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,1144,5960,1972,988,0,2102,424,441,0,0,33,2361,1375,505,107,1362,7182,10266
+storojinet_01,storojinet,Storojineț,Augustendorf,created_after_1869,,,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,77,425,17,19,0,6,381,0,0,0,2,26,393,0,0,104,550,724
+storojinet_02,storojinet,Storojineț,Bănila Moldovenească,exact_1to1,502,2816,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,891,4559,1897,1433,0,720,65,431,0,0,13,3086,752,178,0,1117,5140,6060
+storojinet_03,storojinet,Storojineț,Bobești,exact_1to1,313,1683,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,415,2017,116,1821,0,52,20,0,0,0,8,1917,39,15,0,470,2242,2344
+storojinet_04,storojinet,Storojineț,Broscăuții Noi,combined_pre_split_1869,626,2881,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,327,1527,670,792,0,47,1,16,0,0,1,1445,34,17,0,374,1603,1609
+storojinet_05,storojinet,Storojineț,Broscăuții Vechi,included_in_sibling_1869,,,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,499,2292,1763,361,0,137,21,0,0,0,10,1906,245,195,0,650,2636,3047
+storojinet_06,storojinet,Storojineț,Budeniț,exact_1to1,197,950,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,220,996,936,10,0,85,0,16,0,0,0,845,65,0,0,256,1142,1171
+storojinet_07,storojinet,Storojineț,Carapciu pe Siret,exact_1to1,165,888,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,237,1207,1169,12,0,111,0,21,0,0,0,1035,55,30,0,260,1314,1422
+storojinet_08,storojinet,Storojineț,Cireș,exact_1to1,196,1061,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,234,1386,981,190,0,215,0,77,0,0,0,937,233,58,0,254,1358,1254
+storojinet_09,storojinet,Storojineț,Ciudei,exact_1to1,314,1487,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,458,2331,1870,18,0,434,0,49,0,0,0,1577,307,21,0,540,2637,3167
+storojinet_10,storojinet,Storojineț,Comărești,exact_1to1,183,1022,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,312,1501,91,1181,0,224,0,28,0,0,0,1078,185,116,14,267,1258,1705
+storojinet_11,storojinet,Storojineț,Corcești,exact_1to1,223,996,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,253,1126,862,219,0,35,7,0,0,0,3,1085,6,0,0,281,1319,1462
+storojinet_12,storojinet,Storojineț,Crasna Ilschi,exact_1to1,371,1880,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,456,2090,1593,37,0,159,229,65,0,0,7,1671,260,0,0,513,2473,2593
+storojinet_13,storojinet,Storojineț,Crasna Putnei,exact_1to1,237,1128,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,288,1359,1062,13,0,219,54,11,0,0,0,1075,65,0,0,327,1629,1756
+storojinet_14,storojinet,Storojineț,Cupca,exact_1to1,322,1472,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,393,1781,1691,11,0,98,0,40,0,0,0,1584,99,16,0,443,1879,2126
+storojinet_15,storojinet,Storojineț,Davideni,exact_1to1,199,1004,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,364,1897,1479,261,0,171,0,32,0,0,0,1599,127,46,0,506,2637,3653
+storojinet_16,storojinet,Storojineț,Huta Nouă,exact_1to1,59,337,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,113,624,135,46,0,77,345,20,0,0,1,173,373,0,0,99,589,676
+storojinet_17,storojinet,Storojineț,Huta Veche,exact_1to1,144,783,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,213,1123,119,6,0,0,830,23,0,0,145,126,997,0,0,227,1225,1345
+storojinet_18,storojinet,Storojineț,Igești,exact_1to1,455,1998,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,578,2403,2331,0,0,262,0,0,0,0,0,2135,6,0,0,568,2582,2735
+storojinet_19,storojinet,Storojineț,Iordănești,exact_1to1,317,1539,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,398,1755,1700,25,0,126,0,19,0,0,0,1566,61,10,0,446,1915,2140
+storojinet_20,storojinet,Storojineț,Jadova,exact_1to1,477,2564,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,803,3822,70,2604,0,500,589,57,0,0,2,2655,311,12,356,964,4911,5123
+storojinet_21,storojinet,Storojineț,Panca,exact_1to1,352,1845,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,438,2146,18,1839,0,213,20,48,0,0,8,1570,358,20,0,439,2221,2339
+storojinet_22,storojinet,Storojineț,Pătrăuți pe Siret,exact_1to1,743,3199,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,909,3433,3038,43,0,227,21,104,0,0,0,3037,169,6,0,979,3997,4391
+storojinet_23,storojinet,Storojineț,Prisăcăreni,exact_1to1,133,781,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,161,761,717,8,0,59,0,0,0,0,0,651,50,25,0,185,904,964
+storojinet_24,storojinet,Storojineț,Ropcea,exact_1to1,390,1831,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,492,2285,2139,62,0,220,0,30,0,0,0,1935,130,72,0,546,2416,2674
+storojinet_25,storojinet,Storojineț,Slobozia Comăreștilor,exact_1to1,93,514,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,143,752,37,684,0,34,0,0,0,0,0,699,19,0,0,263,1383,1372
+storojinet_26,storojinet,Storojineț,Suceveni,exact_1to1,142,794,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,184,888,883,5,0,81,0,0,0,0,0,802,5,0,0,202,951,1029
+suceava_00,suceava,Suceava,Suceava,exact_1to1,1043,7450,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,1424,10221,2417,591,0,3751,2214,879,14,53,302,2622,3332,499,147,1547,10955,11314
+suceava_01,suceava,Suceava,Bălăceana,exact_1to1,432,2323,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,539,2336,1964,17,0,155,189,11,0,0,0,1962,68,11,151,588,2573,2709
+suceava_02,suceava,Suceava,Bosanci,exact_1to1,804,3890,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,1011,4503,4113,4,0,187,72,122,0,0,5,4131,172,0,13,1176,5317,5833
+suceava_03,suceava,Suceava,Bunești,exact_1to1,48,225,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,55,262,218,4,0,14,14,12,0,0,0,218,30,0,0,61,306,326
+suceava_04,suceava,Suceava,Buninți,exact_1to1,128,637,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,170,757,679,22,0,16,13,27,0,0,0,684,47,17,10,196,903,885
+suceava_05,suceava,Suceava,Călineștii lui Cuparencu,exact_1to1,216,1093,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,263,1120,346,735,0,38,1,0,0,0,0,861,221,215,0,274,1272,1375
+suceava_06,suceava,Suceava,Călineștii lui Ienachi,exact_1to1,75,427,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,129,562,52,468,0,24,12,0,0,0,6,520,17,0,0,131,624,722
+suceava_07,suceava,Suceava,Chilișeni,exact_1to1,49,218,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,57,262,237,2,0,6,6,9,0,0,2,235,21,0,0,66,288,348
+suceava_08,suceava,Suceava,Comănești,exact_1to1,206,1069,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,289,1247,1061,0,0,153,10,22,0,0,1,1061,33,0,0,300,1315,1502
+suceava_09,suceava,Suceava,Costâna,exact_1to1,300,1391,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,357,1641,1483,18,0,96,44,0,0,0,0,1482,41,19,0,368,1607,1534
+suceava_10,suceava,Suceava,Dănila,exact_1to1,116,637,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,166,713,100,564,0,27,22,0,0,0,0,648,27,0,11,188,893,933
+suceava_11,suceava,Suceava,Găureni,exact_1to1,94,379,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,56,236,54,174,0,8,0,0,0,0,0,228,0,0,0,64,282,290
+suceava_12,suceava,Suceava,Hatna,exact_1to1,376,2106,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,488,2263,49,2128,0,28,45,10,0,0,3,2165,58,16,12,528,2383,2596
+suceava_13,suceava,Suceava,Iacobești,exact_1to1,164,845,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,150,629,385,55,0,31,17,0,133,0,8,419,172,0,0,139,699,758
+suceava_14,suceava,Suceava,Sf. Ilie,exact_1to1,249,1402,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,295,1508,1241,123,0,46,47,43,0,0,8,1261,180,103,21,338,1588,1833
+suceava_15,suceava,Suceava,Ipotești,exact_1to1,249,1370,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,326,1522,10,1491,0,18,3,0,0,0,0,1487,17,15,0,359,1628,1788
+suceava_16,suceava,Suceava,Ițcani (gară),created_after_1869,,,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,95,711,2,26,0,276,153,190,0,0,64,88,301,29,39,211,1396,1674
+suceava_17,suceava,Suceava,Ițcani Noi,exact_1to1,45,450,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,67,415,40,27,0,42,273,32,0,0,1,42,76,25,255,99,656,761
+suceava_18,suceava,Suceava,Lipoveni,exact_1to1,96,458,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,130,514,17,11,0,6,4,0,0,469,7,26,13,0,0,141,606,518
+suceava_19,suceava,Suceava,Lisaura,exact_1to1,96,518,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,137,651,619,0,0,12,15,0,0,0,5,619,15,0,0,125,607,720
+suceava_20,suceava,Suceava,Liteni,exact_1to1,132,682,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,184,772,691,12,0,23,15,25,0,0,6,670,62,13,0,218,960,938
+suceava_21,suceava,Suceava,Liuzii Humorului,exact_1to1,167,813,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,214,926,864,6,0,35,16,0,0,0,5,864,27,11,0,217,1001,1086
+suceava_22,suceava,Suceava,Măriței,exact_1to1,252,1479,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,353,1604,16,1455,0,114,0,10,0,0,9,1466,24,0,0,373,1637,1757
+suceava_23,suceava,Suceava,Mihoveni,exact_1to1,195,989,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,257,1095,936,30,0,26,21,82,0,0,0,961,98,0,0,279,1266,1407
+suceava_24,suceava,Suceava,Mitocul Dragomirnei,exact_1to1,397,2168,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,631,3083,1361,800,0,175,697,45,0,0,5,2161,452,56,290,644,3008,3007
+suceava_25,suceava,Suceava,Părhăuți,exact_1to1,202,1050,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,236,1133,1041,0,0,43,44,0,0,0,5,1058,29,0,0,282,1311,1392
+suceava_26,suceava,Suceava,Pătrăuți pe Suceava,exact_1to1,442,2397,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,619,2776,2318,265,0,87,55,40,0,0,11,2591,87,0,9,662,2961,3161
+suceava_27,suceava,Suceava,Reuseni,exact_1to1,155,678,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,154,671,651,0,0,13,7,0,0,0,0,650,1,0,0,177,771,757
+suceava_28,suceava,Suceava,Românești,exact_1to1,131,637,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,167,703,581,44,0,38,18,14,0,0,8,619,46,3,0,173,759,825
+suceava_29,suceava,Suceava,Rușii Mănăstioarei,exact_1to1,157,763,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,192,863,775,11,0,45,12,0,0,0,20,786,31,0,0,199,954,958
+suceava_30,suceava,Suceava,Ruși-Plăvălari,exact_1to1,137,764,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,208,909,875,1,0,24,9,0,0,0,0,872,12,0,0,222,1023,1167
+suceava_31,suceava,Suceava,Ruși-Poieni,exact_1to1,35,145,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,50,217,200,0,0,14,0,0,0,0,3,202,1,0,0,54,218,263
+suceava_32,suceava,Suceava,Securiceni,exact_1to1,38,200,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,41,185,185,0,0,0,0,0,0,0,0,184,0,0,0,52,197,219
+suceava_33,suceava,Suceava,Șcheia,exact_1to1,257,1423,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,308,1605,1468,53,0,32,31,19,0,0,2,1479,83,46,0,348,1667,1690
+suceava_34,suceava,Suceava,Slobozia Milișăuțului,exact_1to1,74,420,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,112,498,44,390,0,35,15,10,0,0,4,428,32,0,0,106,537,541
+suceava_35,suceava,Suceava,Soloneț,exact_1to1,136,692,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,181,831,800,0,0,23,8,0,0,0,0,792,8,0,0,208,949,1075
+suceava_36,suceava,Suceava,Stroești,exact_1to1,304,1610,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,444,2025,1931,7,0,54,24,0,0,0,9,1922,29,0,16,472,2258,2320
+suceava_37,suceava,Suceava,Tișăuți,exact_1to1,109,615,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,169,793,748,0,0,31,13,0,0,0,1,751,11,0,0,169,838,855
+suceava_38,suceava,Suceava,Teodorești,exact_1to1,154,803,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,216,1079,980,2,0,51,40,0,0,0,6,980,34,0,0,242,1108,1320
+suceava_39,suceava,Suceava,Udești,exact_1to1,310,1475,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,406,1795,1679,1,0,68,36,0,0,0,11,1660,49,0,18,450,1934,2061
+suceava_40,suceava,Suceava,Zaharești,exact_1to1,134,757,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,193,918,847,0,0,18,8,40,0,0,5,852,48,0,0,234,1062,1190
+vascauti_00,vascauti,Vășcăuți,Vășcăuți pe Ceremuș,exact_1to1,765,3764,exact_1to1,883,4428,23,3048,0,840,34,483,2694,854,exact_1to1,1005,5005,1,3247,0,892,107,757,0,0,1,3083,1026,165,0,1086,5278,5749
+vascauti_01,vascauti,Vășcăuți,Bărbești,exact_1to1,256,1301,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,383,1815,12,1616,0,189,0,0,0,0,0,1620,6,0,0,416,1939,2021
+vascauti_02,vascauti,Vășcăuți,Bănila Rusească,exact_1to1,752,3703,exact_1to1,849,4289,0,3191,0,818,5,271,3065,382,exact_1to1,936,4831,2,3607,0,1023,8,191,0,0,0,3468,338,72,0,1030,5225,5010
+vascauti_03,vascauti,Vășcăuți,Cabești,exact_1to1,209,821,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,204,971,78,702,0,181,0,10,0,0,0,771,17,6,0,229,1062,1035
+vascauti_04,vascauti,Vășcăuți,Călinești pe Ceremuș,exact_1to1,151,736,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,200,948,6,842,0,80,4,16,0,0,0,837,31,7,0,218,1043,997
+vascauti_05,vascauti,Vășcăuți,Carapciu pe Ceremuș,exact_1to1,717,3061,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,936,4187,11,3653,0,449,7,66,0,0,1,3548,190,50,0,1030,4739,5296
+vascauti_06,vascauti,Vășcăuți,Ciartoria,exact_1to1,124,577,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,154,743,3,654,0,76,0,10,0,0,0,644,23,11,0,172,765,766
+vascauti_07,vascauti,Vășcăuți,Costești,exact_1to1,519,1969,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,559,2515,1193,925,0,372,0,20,0,0,5,2122,21,0,0,564,2649,2540
+vascauti_08,vascauti,Vășcăuți,Drăcineț,exact_1to1,519,2525,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,699,3072,0,2784,0,202,34,50,0,0,2,2749,104,13,16,753,3573,3627
+vascauti_09,vascauti,Vășcăuți,Hlinița,exact_1to1,337,1807,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,415,2028,0,1766,0,230,3,27,0,0,2,1766,32,0,0,440,2196,2200
+vascauti_10,vascauti,Vășcăuți,Ostra pe Prut,exact_1to1,38,208,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,50,210,0,202,0,8,0,0,0,0,0,202,0,0,0,53,281,275
+vascauti_11,vascauti,Vășcăuți,Slobozia Bănilei,exact_1to1,146,734,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,183,895,5,592,0,282,0,16,0,0,0,574,39,10,0,204,933,1004
+vascauti_12,vascauti,Vășcăuți,Stănești de jos (Ceremuș),exact_1to1,464,2518,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,594,2996,5,1880,0,909,186,15,0,0,1,1843,127,15,117,675,3709,3606
+vascauti_13,vascauti,Vășcăuți,Stănești de sus (Ceremuș),exact_1to1,298,1171,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,391,1818,11,1508,0,182,6,105,0,0,6,1507,128,64,0,364,1731,1725
+vascauti_14,vascauti,Vășcăuți,Vilaucea,exact_1to1,583,2599,exact_1to1,675,3082,22,2543,0,468,1,47,2551,63,exact_1to1,750,3471,4,2868,0,599,0,0,0,0,0,2842,30,0,0,815,3650,3760
+vascauti_15,vascauti,Vășcăuți,Voloca pe Ceremuș,exact_1to1,187,908,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,242,1079,6,1017,0,46,0,10,0,0,0,1019,14,0,0,244,1059,963
+vascauti_16,vascauti,Vășcăuți,Zamoștie,exact_1to1,236,1069,exact_1to1,285,1333,1,1203,0,116,0,13,1176,38,exact_1to1,320,1447,1,1292,0,146,5,0,0,0,3,1265,36,0,0,352,1521,1678
+vijnita_00,vijnita,Vijnița,Vijnița,exact_1to1,419,3416,exact_1to1,553,4323,0,0,257,3847,14,186,156,313,exact_1to1,619,4937,7,0,318,4332,46,222,0,0,12,212,382,139,0,455,4653,5216
+vijnita_01,vijnita,Vijnița,Bahna,exact_1to1,149,727,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,188,865,0,0,825,28,0,10,0,0,2,807,30,18,0,239,1084,1347
+vijnita_02,vijnita,Vijnița,Berhomet pe Siret,merged_into_1910,636,3365,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,1035,5867,100,0,4087,829,549,228,0,0,74,4032,473,87,489,1072,5893,7296
+vijnita_03,vijnita,Vijnița,Ciornohuze,exact_1to1,215,1087,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,290,1412,0,0,1242,166,0,58,0,0,0,1145,101,41,0,314,1581,1620
+vijnita_04,vijnita,Vijnița,Chiselița,exact_1to1,179,628,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,190,777,0,0,702,75,0,0,0,0,0,692,10,0,0,187,793,842
+vijnita_05,vijnita,Vijnița,Coniatin,exact_1to1,214,870,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,234,1091,0,0,1019,72,0,0,0,0,0,1015,4,0,0,264,1140,1199
+vijnita_06,vijnita,Vijnița,Dichteniț,exact_1to1,304,1265,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,329,1579,0,0,1464,110,4,0,0,0,1,1453,14,0,0,333,1620,1713
+vijnita_07,vijnita,Vijnița,Dolhopole (Câmpulungul Rusesc),exact_1to1,217,935,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,220,1063,0,0,982,87,0,0,0,0,0,965,11,0,0,252,1118,1227
+vijnita_08,vijnita,Vijnița,Iablonița,exact_1to1,236,913,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,258,1190,0,0,1022,168,0,0,0,0,0,1002,20,19,0,335,1258,1288
+vijnita_09,vijnita,Vijnița,Ispas,exact_1to1,668,3368,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,860,4241,0,3786,0,301,0,154,0,0,0,3537,403,160,0,925,4701,4953
+vijnita_10,vijnita,Vijnița,Lucaveț pe Siret,merged_into_1910,414,2208,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,584,2824,21,0,2042,403,13,34,0,294,17,2015,108,37,0,714,3411,5149
+vijnita_11,vijnita,Vijnița,Marenice,exact_1to1,179,630,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,176,797,1,0,744,52,0,0,0,0,0,734,11,10,0,223,923,973
+vijnita_12,vijnita,Vijnița,Mega,exact_1to1,63,341,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,106,502,1,0,427,59,11,0,0,0,4,427,16,0,0,124,596,624
+vijnita_13,vijnita,Vijnița,Mihova,exact_1to1,327,1843,partial_1880_orphan_ortschaften,355,1845,,,,,,,,,exact_1to1,478,2433,9,0,1901,496,6,0,0,0,21,1831,102,58,0,570,3151,3491
+vijnita_14,vijnita,Vijnița,Milie,exact_1to1,317,1637,exact_1to1,371,1924,0,1609,0,297,0,18,1533,94,exact_1to1,407,2199,4,1728,0,382,3,82,0,0,0,1712,105,0,0,471,2338,2567
+vijnita_15,vijnita,Vijnița,Patraș,exact_1to1,94,414,exact_1to1,96,430,0,0,422,8,0,0,422,0,exact_1to1,102,494,0,0,488,6,0,0,0,0,0,485,3,0,0,136,550,555
+vijnita_16,vijnita,Vijnița,Plosca,exact_1to1,207,740,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,228,1012,0,0,864,143,0,0,0,0,5,853,15,13,0,289,1192,1258
+vijnita_17,vijnita,Vijnița,Podzaharici,exact_1to1,185,797,exact_1to1,202,887,0,0,847,40,0,0,842,5,exact_1to1,258,1075,0,0,1010,64,0,0,0,0,1,1010,1,0,0,311,1103,1221
+vijnita_18,vijnita,Vijnița,Putila (Uscie / Gura Putilei),exact_1to1,144,554,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,168,798,0,0,623,150,19,0,0,0,6,629,19,0,0,170,779,931
+vijnita_19,vijnita,Vijnița,Sergie (Serghieni),exact_1to1,416,1500,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,446,1978,0,0,1742,225,4,0,0,0,7,1688,64,54,0,573,2218,2319
+vijnita_20,vijnita,Vijnița,Rivna,exact_1to1,102,551,exact_1to1,116,533,0,0,481,52,0,0,461,20,exact_1to1,115,505,0,0,429,71,0,0,0,0,5,421,13,0,0,141,642,713
+vijnita_21,vijnita,Vijnița,Rostochi (Răstoace),merged_into_1910,394,1531,exact_1to1,402,1575,0,0,1437,161,0,2,1407,7,exact_1to1,367,1783,0,0,1567,212,1,0,0,0,3,1516,55,46,0,408,1881,2200
+vijnita_22,vijnita,Vijnița,Stebne,exact_1to1,97,413,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,138,626,0,0,607,18,1,0,0,0,0,608,0,0,0,198,695,767
+vijnita_23,vijnita,Vijnița,Storoneții Putilei,exact_1to1,321,1210,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,395,1751,0,0,1332,326,43,47,0,0,3,1200,217,142,8,424,1879,2027
+vijnita_24,vijnita,Vijnița,Șipotul privat,exact_1to1,71,548,exact_1to1,78,482,6,0,425,24,18,7,436,22,exact_1to1,106,586,1,0,555,24,0,0,0,0,6,549,13,10,0,149,806,913
+vijnita_25,vijnita,Vijnița,Torachi,exact_1to1,182,626,missing_1880_pdf_pp17_24,,,,,,,,,,,exact_1to1,198,884,0,0,768,106,1,0,0,0,9,733,40,27,0,214,922,1057
+vijnita_26,vijnita,Vijnița,Vijenca,exact_1to1,208,1130,exact_1to1,252,1385,0,0,972,339,68,6,926,118,exact_1to1,276,1635,0,0,1061,484,16,73,0,0,1,983,164,54,0,358,1895,1996
+zastavna_00,zastavna,Zastavna,Zastavna,exact_1to1,696,3360,exact_1to1,752,3592,2,2933,0,384,0,278,2645,562,exact_1to1,854,4202,1,3231,0,531,16,359,0,0,64,2886,781,310,0,924,4422,4622
+zastavna_01,zastavna,Zastavna,Babin,exact_1to1,298,1509,exact_1to1,342,1539,3,1279,0,214,0,47,1251,74,exact_1to1,366,1578,1,1308,0,224,4,35,0,0,6,1294,60,24,0,355,1770,1676
+zastavna_02,zastavna,Zastavna,Boianciuc,exact_1to1,310,1341,exact_1to1,322,1442,0,1301,0,94,0,48,1136,212,exact_1to1,339,1561,0,1417,0,127,0,0,0,0,17,1278,156,129,0,358,1637,1683
+zastavna_03,zastavna,Zastavna,Borăuți,exact_1to1,409,1827,exact_1to1,454,1846,8,1823,0,77,0,10,1720,49,exact_1to1,521,2096,6,1982,0,95,3,0,0,0,10,1975,26,10,0,432,1824,1929
+zastavna_04,zastavna,Zastavna,Brodoc,exact_1to1,280,1353,exact_1to1,317,1342,0,1312,0,29,1,0,1307,6,exact_1to1,378,1553,4,1510,0,39,0,0,0,0,0,1502,12,0,0,395,1618,1373
+zastavna_05,zastavna,Zastavna,Cadobești,exact_1to1,478,2142,exact_1to1,525,2305,0,2119,0,161,0,26,2066,78,exact_1to1,569,2701,0,2347,0,299,5,47,0,0,3,2256,145,78,0,609,2636,2857
+zastavna_06,zastavna,Zastavna,Chiseleu,exact_1to1,371,1864,exact_1to1,471,2048,8,2010,0,107,0,17,1896,45,exact_1to1,572,2260,0,2078,0,169,0,13,0,0,0,2031,60,47,0,557,2348,2515
+zastavna_07,zastavna,Zastavna,Crisceatec,exact_1to1,181,937,exact_1to1,206,1002,2,745,0,228,9,18,741,33,exact_1to1,204,1103,0,854,0,227,15,0,0,0,7,852,24,0,0,215,1092,1005
+zastavna_08,zastavna,Zastavna,Cincău,exact_1to1,317,1460,exact_1to1,369,1626,12,1390,0,191,7,26,1378,57,exact_1to1,384,1577,4,1427,0,118,0,28,0,0,0,1397,62,18,0,387,1649,1730
+zastavna_09,zastavna,Zastavna,Cuciur Mic,exact_1to1,433,2098,exact_1to1,484,2200,5,2095,0,59,0,47,2034,107,exact_1to1,542,2457,0,2260,0,113,5,79,0,0,0,2219,123,18,0,586,2587,2784
+zastavna_10,zastavna,Zastavna,Culeuți,exact_1to1,161,701,exact_1to1,170,714,5,684,0,5,0,20,679,30,exact_1to1,188,774,0,738,0,19,0,17,0,0,0,717,38,7,0,195,827,754
+zastavna_11,zastavna,Zastavna,Doroșăuți,exact_1to1,337,1656,exact_1to1,435,1998,0,1824,0,145,2,26,1775,78,exact_1to1,511,2273,0,2079,0,168,0,25,0,0,1,2038,67,35,0,531,2380,2280
+zastavna_12,zastavna,Zastavna,Horoșăuți,exact_1to1,304,1484,exact_1to1,360,1586,32,1454,0,53,3,44,1436,97,exact_1to1,392,1743,0,1655,0,73,0,0,0,0,15,1600,70,32,0,419,1817,1690
+zastavna_13,zastavna,Zastavna,Iurcăuți,exact_1to1,348,1623,exact_1to1,397,1805,9,1666,0,100,4,26,1632,73,exact_1to1,421,1885,2,1725,0,118,4,32,0,0,4,1658,109,50,0,478,2120,2103
+zastavna_14,zastavna,Zastavna,Luca,exact_1to1,125,607,exact_1to1,136,628,4,593,0,20,0,11,568,40,exact_1to1,136,641,10,598,0,24,0,0,0,0,9,574,43,12,0,147,702,661
+zastavna_15,zastavna,Zastavna,Mitcău,exact_1to1,175,844,exact_1to1,201,808,0,724,0,60,2,22,727,21,exact_1to1,219,937,0,858,0,59,0,13,0,0,7,855,23,0,0,226,949,919
+zastavna_16,zastavna,Zastavna,Mosoriuca,exact_1to1,116,549,exact_1to1,142,614,6,552,0,44,0,12,532,38,exact_1to1,163,700,0,626,0,70,1,0,0,0,3,599,31,11,0,169,687,622
+zastavna_17,zastavna,Zastavna,Ocna,exact_1to1,322,1640,exact_1to1,377,1656,0,1514,0,109,13,19,1461,86,exact_1to1,425,1937,1,1662,0,216,3,52,0,0,3,1583,138,83,0,461,2189,2174
+zastavna_18,zastavna,Zastavna,Onut,exact_1to1,164,878,exact_1to1,183,958,1,831,0,116,0,10,818,24,exact_1to1,221,1044,1,901,0,140,0,0,0,0,2,874,30,18,0,233,1022,933
+zastavna_19,zastavna,Zastavna,Părăul Negru (Cearni Potok),exact_1to1,231,1156,exact_1to1,261,1220,0,1063,0,142,0,16,1048,30,exact_1to1,304,1355,0,1226,0,119,0,10,0,0,0,1222,14,3,0,303,1287,1226
+zastavna_20,zastavna,Zastavna,Pohorlăuți,exact_1to1,316,1573,exact_1to1,397,1678,0,1530,0,107,6,34,1046,525,exact_1to1,448,2015,0,1838,0,121,3,53,0,0,0,1180,714,565,0,451,2074,2058
+zastavna_21,zastavna,Zastavna,Prelipce,exact_1to1,186,831,exact_1to1,203,870,0,819,0,35,0,16,782,53,exact_1to1,200,928,3,845,0,37,3,40,0,0,0,790,101,45,0,208,1057,1163
+zastavna_22,zastavna,Zastavna,Repujineț,exact_1to1,292,1250,exact_1to1,305,1384,8,1289,0,16,21,49,1262,105,exact_1to1,338,1613,3,1509,0,41,14,46,0,0,0,1460,112,51,0,349,1623,1472
+zastavna_23,zastavna,Zastavna,Samușeni,exact_1to1,147,736,exact_1to1,168,756,0,669,0,81,6,0,664,11,exact_1to1,217,894,0,815,0,76,2,0,0,0,1,804,14,8,0,220,895,811
+zastavna_24,zastavna,Zastavna,Toutri (Tăutri),exact_1to1,400,1932,exact_1to1,454,1871,0,1802,0,66,0,3,1793,12,exact_1to1,500,2157,0,2042,0,101,1,10,0,0,3,2023,33,10,0,524,2196,2127
+zastavna_25,zastavna,Zastavna,Vasileu,exact_1to1,337,1375,exact_1to1,311,1433,2,1122,0,289,6,12,1109,34,exact_1to1,356,1708,7,1295,0,356,15,30,0,0,5,1287,65,23,0,373,1766,1686
+zastavna_26,zastavna,Zastavna,Verbăuți,exact_1to1,209,925,exact_1to1,217,910,134,693,0,69,0,14,807,34,exact_1to1,208,976,0,888,0,79,0,0,0,0,9,869,28,0,0,222,999,1043
+zastavna_27,zastavna,Zastavna,Verenceanca,exact_1to1,615,2791,exact_1to1,698,3062,0,2829,0,237,0,108,2562,262,exact_1to1,752,3467,0,2988,0,346,11,121,0,0,1,2869,252,130,0,811,4039,3887
+zastavna_28,zastavna,Zastavna,Zvineace,exact_1to1,187,959,exact_1to1,197,986,3,700,0,266,1,15,678,42,exact_1to1,205,1222,0,817,0,329,15,60,0,0,1,773,120,57,0,235,1290,1358
