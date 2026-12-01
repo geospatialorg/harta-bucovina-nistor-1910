@@ -1,0 +1,395 @@
+pdf_page,printed_page,county,level,code,name_ro,has_asterisk,buildings_1941,pop_1941,pop_1930,footnote_num,footnote_text
+33,XXXII,Bucovina,sum_province,,Total Bucovina,0,203572,794858,854237,,
+220,173,Câmpulung,sum_county,,TOTAL GENERAL,0,25064,87846,93373,,
+220,173,Câmpulung,sum_urban,,Total orașe,0,7198,28809,29454,,
+220,173,Câmpulung,oras,1 Cl,Câmpulungul-Moldovenesc (capitala),0,2502,10703,10071,,
+220,173,Câmpulung,oras,2 Cl,Gura-Humorului,1,1333,5683,6309,1,"Orașul Gura-Humorului, incl. suburbia Boureni, care în 1930 a fost rec. separat, ca unitate distinctă, adică sat."
+220,173,Câmpulung,oras,3 Cl,Vama,1,1419,4206,5315,2,"Orașul Vama, incl. localitățile: 1. Molid și 2. Prisaca, care fac parte integrantă din oraș, ca suburbii."
+220,173,Câmpulung,oras,4 Cl,Vatra-Dornei,0,1944,8217,7759,3,"Orașul Vatra-Dornei, în 1930 incl. comuna suburbană Dorna."
+220,173,Câmpulung,sum_rural,,Total rural,0,17866,59037,63919,,
+220,173,Câmpulung,sat,31 Cl,Argel,0,213,712,612,,
+220,173,Câmpulung,sat,32 Cl,Breaza,0,618,2006,2545,4,"Breaza, incl. cătunele: 1. Benia și 2. Porșescul, care în 1930 au fost rec. împreună, sub denumirea: Benia-Porșescul."
+220,173,Câmpulung,sat,33 Cl,Bucșoaia,1,332,980,1246,,
+220,173,Câmpulung,sat,34 Cl,Capu-Câmpului,0,450,1924,1688,,
+220,173,Câmpulung,sat,35 Cl,Capu-Codrului,0,510,2320,2072,5,"Capu-Codrului, în 1910 incl. satul Capu-Codrului."
+220,173,Câmpulung,sat,36 Cl,Cârlibaba,1,269,650,1165,,
+220,173,Câmpulung,sat,37 Cl,Ciocănești,1,426,1180,1281,,
+220,173,Câmpulung,sat,38 Cl,Ciumârna,0,142,415,428,,
+220,173,Câmpulung,sat,39 Cl,Dârmoxa,0,40,167,113,6,"Dârmara, în 1912: Darmosu, făcea parte din jud. Suceava (Baia) din Moldova."
+220,173,Câmpulung,sat,40 Cl,Deia,0,180,769,703,,
+221,174,Câmpulung,sat,41 Cl,Dorna,0,658,2425,2067,7,"Dorna, în 1930 comună suburbană la orașul Vatra-Dornei."
+221,174,Câmpulung,sat,42 Cl,Dorna-Cândrenilor,1,985,3008,3052,8,"Dorna-Cândrenilor incl. cătunul Poiana-Negrii, care în 1930 a fost rec. ca unitate distinctă, adică sat."
+221,174,Câmpulung,sat,43 Cl,Dorotea,0,400,1608,1524,,
+221,174,Câmpulung,sat,44 Cl,Frasin,1,490,1615,2124,,
+221,174,Câmpulung,sat,45 Cl,Frumosul,0,524,2057,1869,,
+221,174,Câmpulung,sat,46 Cl,Fundul-Moldovei,1,1257,3604,4288,,
+221,174,Câmpulung,sat,47 Cl,Gemenea,0,289,949,1011,9,"Gemenea, incl. cătunul Târnicioara."
+221,174,Câmpulung,sat,48 Cl,Glodul,0,97,381,249,,
+221,174,Câmpulung,sat,49 Cl,Iacobeni,1,804,1165,3628,,
+221,174,Câmpulung,sat,50 Cl,Mănăstirea-Humorului,0,553,1902,2068,,
+221,174,Câmpulung,sat,51 Cl,Miron,0,160,620,573,10,"Miron, în 1910 înglobat la Valea-Seacă."
+221,174,Câmpulung,sat,52 Cl,Moldova-Sulița,0,510,1695,1103,11,"Moldova-Sulița, în 1910 înglobat la Șipotele Sucevei, jud. Rădăuți."
+221,174,Câmpulung,sat,53 Cl,Moldovița,1,811,2682,3219,,
+221,174,Câmpulung,sat,54 Cl,Neagra,0,405,1585,1268,12,"Neagra, în 1930: Neagra-Șarului."
+221,174,Câmpulung,sat,55 Cl,Negrileasa,1,219,750,950,,
+221,174,Câmpulung,sat,56 Cl,Ostra,1,284,910,1017,,
+221,174,Câmpulung,sat,57 Cl,Panaci,0,394,1561,1240,,
+221,174,Câmpulung,sat,58 Cl,Păltiniș,0,82,301,288,13,"Păltiniș, format prin contopirea satelor: Catrinari, Chifeni și Drăgoiasa, care în 1912 erau unități distincte în jud. Suceava (Baia) din Moldova."
+221,174,Câmpulung,sat,59 Cl,Păltinoasa,0,446,1720,1622,14,"Păltinoasa, incl. cătunul Bucovăț, în 1910 rec. la Capu-Codrului."
+222,175,Câmpulung,sat,60 Cl,Pleșa,0,82,290,260,,
+222,175,Câmpulung,sat,61 Cl,Poiana-Micului,1,401,1358,1636,,
+222,175,Câmpulung,sat,62 Cl,Poiana-Stampii,0,520,1704,1543,15,"Poiana-Stampii, incl. cătunele: 1. Pilugani (în 1930):"
+222,175,Câmpulung,sat,63 Cl,Pojorâta,1,745,1919,2762,,
+222,175,Câmpulung,sat,64 Cl,Sadova,0,525,1987,1831,,
+222,175,Câmpulung,sat,65 Cl,Sărișor,0,56,190,191,,
+222,175,Câmpulung,sat,66 Cl,Slătioara,0,143,576,549,,
+222,175,Câmpulung,sat,67 Cl,Stulpicani,1,657,2302,2610,,
+222,175,Câmpulung,sat,68 Cl,Șarul,0,303,1063,919,16,"Șarul, în 1930: Șar; în 1910: Șarul-Dornii, făcea parte din jud. Suceava (Baia)."
+222,175,Câmpulung,sat,69 Cl,Vadul-Negrilesei,1,115,373,486,,
+222,175,Câmpulung,sat,70 Cl,Valea-Boului,0,354,1235,1103,,
+222,175,Câmpulung,sat,71 Cl,Valea-Putnei,0,151,478,455,,
+222,175,Câmpulung,sat,72 Cl,Valea-Seacă,1,439,1658,1687,17,"Valea-Seacă, în 1910 incl. satul Miron."
+222,175,Câmpulung,sat,73 Cl,Vatra-Moldoviței,1,657,1628,2273,,
+222,175,Câmpulung,sat,74 Cl,Voroneț,0,170,615,601,,
+223,176,Cernăuți,sum_county,,TOTAL GENERAL,0,62799,267486,306194,,
+223,176,Cernăuți,sum_urban,,Total orașe,0,14904,90095,125449,,
+223,176,Cernăuți,oras,1 C,Cernăuți (capitala),0,11725,78825,112427,1,"Cernăuți, municipiu, incl. suburbiile: 1. Caliceanca, 2. Clocucica, 3. Horecea-Mănăstire, 4. Horecea-Urban, 5. Mănăstiriștea și 6. Roșa, care fac parte integrantă din oraș; suburbia Horecea-Mănăstire în 1910 a fost rec. separat ca unitate distinctă, adică sat."
+223,176,Cernăuți,oras,2 Cț,Cozmeni,0,1172,3855,4918,,
+223,176,Cernăuți,oras,3 Cț,Sadagura,0,744,2415,2988,2,"Sadagura, incl. comuna suburbană Șerăuții-de-Jos cu grupul de case Vemuș; în 1930 incl. comunele suburbane: 1. Jucica-Nouă, 2. Rohozna și 3. Șerăuții-de-Jos."
+223,176,Cernăuți,oras,4 Cț,Zastavna (Târgul-Nistrului),0,1263,5000,5116,,
+223,176,Cernăuți,suburbie_inclusa,11 Cț,Șerăuții-de-Jos,0,281,1058,1024,,
+223,176,Cernăuți,sum_rural,,Total rural,0,47895,177391,180745,,
+223,176,Cernăuți,sat,31 Cț,Babin,0,420,1459,1604,,
+223,176,Cernăuți,sat,32 Cț,Berhomet-pe-Prut,0,218,780,836,,
+223,176,Cernăuți,sat,33 Cț,Bila,0,123,470,530,,
+223,176,Cernăuți,sat,34 Cț,Boian,0,1283,5806,5714,3,"Boian, incl. cătunele: 1. Hlinița, 2. Hucău, 3. Lehăcenii-Mari, 4. Lehăceni-Gara și 5. Vatra; în 1930, Hlinița (pe Prut) rec. separat ca unitate distinctă, adică sat."
+223,176,Cernăuți,sat,35 Cț,Boianceni,0,460,1716,1640,,
+223,176,Cernăuți,sat,36 Cț,Borăuți,0,444,1924,1758,,
+223,176,Cernăuți,sat,37 Cț,Bordei,0,104,400,407,4,"Bordei, în 1910 înglobat la Revna-pe-Prut."
+223,176,Cernăuți,sat,38 Cț,Buda,0,307,1157,1158,,
+224,177,Cernăuți,sat,39 Cț,Cadobești,0,749,2915,2893,5,"Cadobești, incl. conacul Iosefufca."
+224,177,Cernăuți,sat,40 Cț,Camena,0,789,2683,2407,6,"Camena, incl. cătunul Criva."
+224,177,Cernăuți,sat,41 Cț,Ceahor,0,754,2768,2643,,
+224,177,Cernăuți,sat,42 Cț,Cernauca,0,696,2852,2589,,
+224,177,Cernăuți,sat,43 Cț,Chisălău,0,777,2987,2680,7,"Chisălău, incl. grupul de case Ștefănești."
+224,177,Cernăuți,sat,44 Cț,Cincău,0,521,1859,1834,8,"Cincău, incl. ferma Odaia."
+224,177,Cernăuți,sat,45 Cț,Clivești,0,312,1078,1171,,
+224,177,Cernăuți,sat,46 Cț,Clivodin,0,569,1877,2002,,
+224,177,Cernăuți,sat,47 Cț,Clocucica,0,110,413,418,9,"Clocucica, în 1910 înglobat la Piedecăuți."
+224,177,Cernăuți,sat,48 Cț,Corovia,0,471,1701,1708,,
+224,177,Cernăuți,sat,49 Cț,Costrujeni (Schit),0,157,560,824,,
+224,177,Cernăuți,sat,50 Cț,Cotul-Bainschi (Cotul Bainețului),0,124,468,410,,
+224,177,Cernăuți,sat,51 Cț,Cotul-Ostriței,0,452,1656,1670,,
+224,177,Cernăuți,sat,52 Cț,Cotul-Vânători,0,501,1952,1886,,
+224,177,Cernăuți,sat,53 Cț,Crișceatic,0,238,895,938,,
+224,177,Cernăuți,sat,54 Cț,Cuciurul-Mare,0,2890,10140,10286,10,"Cuciurul-Mare, incl. cătunele: 1. Adâncați, 2. Banci, 3. Crivei, 4. Dumănești, 5. Hadilău, 6. Horaița-Săliște, 7. Horaița-Tidăuți, 8. Horbi, 9. Osicica, 10. Panteni, 11. Rachinschi, 12. Rutca-Stânca, 13. Săliștea, 14. Sneci, 15. Șes, 16. Tisăuți și 17. Vascove."
+224,177,Cernăuți,sat,55 Cț,Cuciurul-Mic,0,682,2709,2599,11,"Cuciurul-Mic, incl. ferma Ana-Iacobovici."
+224,177,Cernăuți,sat,56 Cț,Culeuți,0,196,781,715,,
+224,177,Cernăuți,sat,57 Cț,Davidești,0,350,1283,1272,,
+224,177,Cernăuți,sat,58 Cț,Dobronăuți,0,459,1557,1728,,
+225,178,Cernăuți,sat,59 Cț,Doroșăuți,0,587,2108,2130,,
+225,178,Cernăuți,sat,60 Cț,Dubăuți,0,342,1361,1371,,
+225,178,Cernăuți,sat,61 Cț,Gavrilești,0,266,877,970,,
+225,178,Cernăuți,sat,62 Cț,Gogolina,0,137,592,640,,
+225,178,Cernăuți,sat,63 Cț,Horoșăuți,0,476,1895,1756,,
+225,178,Cernăuți,sat,64 Cț,Isvor,0,63,225,,12,"Isvor, în 1930 cătun la Oșehlib."
+225,178,Cernăuți,sat,65 Cț,Iurcăuți,0,638,2398,2373,,
+225,178,Cernăuți,sat,66 Cț,Ivăncăuți,0,539,1763,1765,,
+225,178,Cernăuți,sat,67 Cț,Jucica-Nouă,0,531,1848,2181,13,"Jucica-Nouă, în 1930 comună suburbană la Sadagura."
+225,178,Cernăuți,sat,68 Cț,Jucica-Veche,0,1162,3728,4643,14,"Jucica-Veche, incl. cătunele: 1. Doleana, 2. Denesiuca, 3. Moșii-Istini și 4. Seredena."
+225,178,Cernăuți,sat,69 Cț,Jujineț,0,328,1156,1211,15,"Jujineț, în 1930: Iujineți."
+225,178,Cernăuți,sat,70 Cț,Lașchiuca-Nouă,0,393,1437,1741,16,"Lașchiuca-Nouă, în 1930 rec. împreună cu satul Lașchiuca Veche, sub denumirea: Lașchiuca."
+225,178,Cernăuți,sat,71 Cț,Lașchiuca-Veche,0,59,213,,17,"Lașchiuca-Veche, în 1930 rec. împreună cu satul Lașchiuca-Nouă, sub denumirea: Lașchiuca."
+225,178,Cernăuți,sat,72 Cț,Lehăcenii-Tăutului,0,300,1255,1159,,
+225,178,Cernăuți,sat,73 Cț,Lențești,0,758,2541,2741,18,"Lențești, în 1930: 1. Lențești-de-Jos și 2. Lențești-de-Sus."
+225,178,Cernăuți,sat,74 Cț,Luca,0,176,705,657,19,"Luca, incl. cătunul Vicov."
+225,178,Cernăuți,sat,75 Cț,Lucavița,0,419,1452,1443,,
+225,178,Cernăuți,sat,76 Cț,Lujeni,0,853,2923,3592,,
+225,178,Cernăuți,sat,77 Cț,Mahala,0,629,1999,2416,,
+226,179,Cernăuți,sat,78 Cț,Malatineți (Malatinița),0,320,1241,1313,,
+226,179,Cernăuți,sat,79 Cț,Mamornița,0,164,582,593,,
+226,179,Cernăuți,sat,80 Cț,Mămăieștii-Noui,0,746,2559,2690,,
+226,179,Cernăuți,sat,81 Cț,Mămăieștii-Vechi,0,513,1814,1951,,
+226,179,Cernăuți,sat,82 Cț,Mihalcea,0,907,3634,3452,20,"Mihalcea, incl. cătunele: 1. Dubova, 2. Maliovanca, 3. Spasca și 4. Zavoloca."
+226,179,Cernăuți,sat,83 Cț,Mitcău,0,242,686,750,,
+226,179,Cernăuți,sat,84 Cț,Mosoreni,0,187,574,606,21,"Mosoreni, incl. ferma Socolovschi."
+226,179,Cernăuți,sat,85 Cț,Nepolocăuți,0,405,1353,1885,22,"Nepolocăuți, incl. cătunul Grigore-Ghica-Vodă (gară, vamă, etc.)"
+226,179,Cernăuți,sat,86 Cț,Ocna (Martinești),0,508,1650,1748,,
+226,179,Cernăuți,sat,87 Cț,Onut,0,340,1139,1153,,
+226,179,Cernăuți,sat,88 Cț,Orășeni,0,739,2614,2835,23,"Orășeni, incl. cătunul Slobozia."
+226,179,Cernăuți,sat,89 Cț,Ostrița,0,574,2181,2107,,
+226,179,Cernăuți,sat,90 Cț,Oșehlib (Deleni),0,473,1751,1856,24,"Oșehlib, în 1930 incl. cătunul Isvor, declarat ulterior ca sat."
+226,179,Cernăuți,sat,91 Cț,Pârâul-Negru,0,317,1094,1124,,
+226,179,Cernăuți,sat,92 Cț,Piedecăuți,0,225,972,1148,25,"Piedecăuți, în 1910 incl. satul Clocucica."
+226,179,Cernăuți,sat,93 Cț,Plaiul-Cosminului,1,972,3017,3845,26,"Plaiul-Cosminului, incl. cătunul Cosmin-Coteni; în 1910 incl. satul Valea-Cosminului și cătunul Codrul-Cosminului."
+226,179,Cernăuți,sat,94 Cț,Pohorlăuți,0,501,1888,1795,,
+226,179,Cernăuți,sat,95 Cț,Prelipcea,0,280,628,1182,,
+226,179,Cernăuți,sat,96 Cț,Prevoroche (Pridvoreni),0,248,1344,880,,
+227,180,Cernăuți,sat,97 Cț,Rarancea,0,1433,6569,4828,27,"Rarancea, incl. cătunul Buci."
+227,180,Cernăuți,sat,98 Cț,Răpugineți (Răpușeni),0,394,1599,1615,,
+227,180,Cernăuți,sat,99 Cț,Revăcăuți,0,205,764,893,,
+227,180,Cernăuți,sat,100 Cț,Revcăuți,0,200,906,735,28,"Revcăuți, în 1910 făcea parte din Basarabia, jud. Hotin."
+227,180,Cernăuți,sat,101 Cț,Revna-pe-Prut,0,276,1012,1047,29,"Revna-pe-Prut, în 1910 incl. satul Bordei."
+227,180,Cernăuți,sat,102 Cț,Rohozna,0,876,3148,3799,30,"Rohozna, în 1930 comună suburbană la Sadagura."
+227,180,Cernăuți,sat,103 Cț,Sămușeni,0,224,729,746,31,"Sămușeni, în 1930: Samușeni."
+227,180,Cernăuți,sat,104 Cț,Seliștea,0,313,1215,1053,32,"Seliștea, incl. cătunul Arboreni."
+227,180,Cernăuți,sat,105 Cț,Slobozia-Rarancea,0,345,1165,1419,33,"Slobozia-Rarancea, incl. Colonia-Arboreni."
+227,180,Cernăuți,sat,106 Cț,Stăuceni,0,637,2306,2395,,
+227,180,Cernăuți,sat,107 Cț,Subrănești (Subraneți),0,543,2110,2086,34,"Subrănești, în 1930: Șubraneți."
+227,180,Cernăuți,sat,108 Cț,Suhoverca (Suveica),0,548,2049,2013,,
+227,180,Cernăuți,sat,109 Cț,Șerăuții-de-Sus,0,551,2405,2153,,
+227,180,Cernăuți,sat,110 Cț,Șipeniți,0,762,2947,3560,35,"Șipeniți, în 1930 incl. satul Șipeniți-Lunca."
+227,180,Cernăuți,sat,111 Cț,Șipeniți-Lunca,0,130,517,,36,"Șipeniți-Lunca, în 1930 cătun la Șipeniți."
+227,180,Cernăuți,sat,112 Cț,Șișcăuți,0,431,1610,1631,,
+227,180,Cernăuți,sat,113 Cț,Tărășeni,0,345,977,1210,,
+227,180,Cernăuți,sat,114 Cț,Tăuteni,0,527,2063,2056,,
+227,180,Cernăuți,sat,115 Cț,Toporăuți,0,1168,4295,5093,37,"Toporăuți, incl. Colonia-Nistoreni."
+227,180,Cernăuți,sat,116 Cț,Țureni,0,209,784,698,,
+228,181,Cernăuți,sat,117 Cț,Vadul-Nistrului,0,357,935,1045,,
+228,181,Cernăuți,sat,118 Cț,Valea-Cosminului,1,359,1100,1386,38,"Valea-Cosminului, incl. cătunul Codrul-Cosminului; în 1910 și satul și cătunul erau înglobate la Plaiul-Cosminului."
+228,181,Cernăuți,sat,119 Cț,Valeva (Văleni),0,546,2067,2103,,
+228,181,Cernăuți,sat,120 Cț,Vasilău,0,405,1484,1594,,
+228,181,Cernăuți,sat,121 Cț,Văslăuți,0,651,3588,2469,39,"Văslăuți, incl. grupul de case Sovița, format din fermele Irina-Romașcan și Ana-Diaconu."
+228,181,Cernăuți,sat,122 Cț,Verbăuți,0,279,1114,1056,,
+228,181,Cernăuți,sat,123 Cț,Vintileanca,0,174,667,649,,
+228,181,Cernăuți,sat,124 Cț,Voloca-pe-Derelui,0,985,3668,3589,40,"Volova-pe-Derelui, incl. cătunele: 1. Hrușăuți și 2. Moacera."
+228,181,Cernăuți,sat,125 Cț,Vrânceni,0,821,3092,4066,41,"Vrânceni, în 1930 incl. cătunul Vrâncenii-Noui, declarat ulterior ca sat."
+228,181,Cernăuți,sat,126 Cț,Vrâncenii-Noui,0,218,882,,42,"Vrâncenii-Noui, în 1930 cătun la Vrânceni."
+228,181,Cernăuți,sat,127 Cț,Zadobreni,0,324,923,983,,
+228,181,Cernăuți,sat,128 Cț,Zviniace,0,186,658,753,,
+564,517,Rădăuți,sum_county,,TOTAL GENERAL,0,39809,152403,160778,,
+564,517,Rădăuți,sum_urban,,Total orașe,0,5908,24836,26693,,
+564,517,Rădăuți,oras,1 Rd,Rădăuți (capitala),0,3647,13537,16788,,
+564,517,Rădăuți,oras,2 Rd,Siret,0,2261,11299,9905,1,"Orașul Siret, incl. localitățile: 1. Ruina, 2. Ruși, 3. Tatarcina și 4. Verpolea, care fac parte integrantă din oraș, ca suburbii; orașul mai cuprinde și comunele suburbane: a) Mănăstioara și b) Vășcăuți; în 1930 și suburbia Verpolea era comună suburbană; în 1910, localitatea Verpolea făcea parte din jud. Dorohoi (Moldova), având la data recensământului din 1912 un număr de 438 locuitori, față de 514 locuitori în 1930."
+564,517,Rădăuți,suburbie_inclusa,11 Rd,Mănăstioara,0,349,1176,1725,2,"Mănăstioara, comună suburbană la orașul Siret; în 1930 incl. satul Băncești."
+564,517,Rădăuți,suburbie_inclusa,12 Rd,Vășcăuți,0,293,1138,1108,3,"Vășcăuți, incl. cătunele: 1. Laza și 2. Perjuleuca, comună suburbană la orașul Siret."
+564,517,Rădăuți,sum_rural,,Total rural,0,33901,127567,134085,,
+564,517,Rădăuți,sat,31 Rd,Baineț,1,238,750,1625,4,"Baineț, în 1930 incl. satul Vicșani, care în 1910 era cătun la Frătăuții-Noui."
+564,517,Rădăuți,sat,32 Rd,Bădeuți,1,364,1295,1496,5,"Bădeuți, incl. satul Bădeuții-Noui, rec. separat în 1910."
+564,517,Rădăuți,sat,33 Rd,Bădeuții-Noui,0,,,,6,"Bădeuții-Noui, rec. la Bădeuți; în 1930 înglobat la Bădeuți; în 1910 rec. separat."
+564,517,Rădăuți,sat,34 Rd,Băhrinești,0,371,1344,1635,7,"Băhrinești, incl. cătunele: 1. Fundătura și 2. Văleni."
+565,518,Rădăuți,sat,35 Rd,Bălcăuți,0,513,2034,1933,8,"Bălcăuți, incl. cătunul Ratoș."
+565,518,Rădăuți,sat,36 Rd,Băncești,0,,,,9,"Băncești, rec. la Mușenița; în 1930 înglobat la comuna suburbană Mănăstioara."
+565,518,Rădăuți,sat,37 Rd,Bilca,0,1014,4174,4005,,
+565,518,Rădăuți,sat,38 Rd,Bivolăria,0,259,1204,,10,"Bivolăria, în 1930 rec. la Vicovul-de-Sus."
+565,518,Rădăuți,sat,39 Rd,Botușănița,0,158,581,565,,
+565,518,Rădăuți,sat,40 Rd,Brodina,1,289,1000,1896,11,"Brodina, incl. cătunele și așezările gospodărești: 1. Brodina-de-Jos, 2. Cornul, 3. Cununschi, 4. Dubinschi, 5. Hepa, 6. Palten, 7. Plosci și 8. Sadău; în 1930 incl. satul Falcău; în 1910 înglobat la Seletin."
+565,518,Rădăuți,sat,41 Rd,Burla,0,546,2136,1940,12,"Burla, incl. cătunul Bodnareni."
+565,518,Rădăuți,sat,42 Rd,Calafindești,0,476,1796,1704,,
+565,518,Rădăuți,sat,43 Rd,Câmpulung-pe-Ceremuș,0,296,1225,1153,13,"Câmpulung-pe-Ceremuș, incl. cătunele și așezările gospodărești: 1. Flesova, 2. Greblena, 3. Semnecolata, 4. Stânca, 5. Șocoleț și 6. Zamobela. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+565,518,Rădăuți,sat,44 Rd,Cândești,0,226,895,866,,
+565,518,Rădăuți,sat,45 Rd,Cerepcăuți,0,381,1354,1337,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+565,518,Rădăuți,sat,46 Rd,Chiselițeni,0,242,900,905,14,"Chiselițeni, incl. cătunele și așezările gospodărești: 1. Ceciulivschi, 2. Mistesco, 3. Plosci, 4. Racova și 5. Socole. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+565,518,Rădăuți,sat,47 Rd,Climăuți,0,329,1327,1339,,
+565,518,Rădăuți,sat,48 Rd,Coniatin,0,130,453,1222,15,"Coniatin, incl. cătunele și așezările gospodărești: 1. Hliboca, 2. Pleta, și 3. Roșișnei. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+566,519,Rădăuți,sat,49 Rd,Costișa,0,592,2495,2082,16,"Costișa, incl. cătunul Iaz."
+566,519,Rădăuți,sat,50 Rd,Dihtineț,0,272,1127,1748,17,"Dihtineț, incl. cătunele și așezările gospodărești: 1. Beciciuschi, 2. Besajen, 3. Meși, 4. Pârâu, 5. Racova și 6. Tarnița; în 1930 incl. satul Greblena. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+566,519,Rădăuți,sat,51 Rd,Dornești,0,1045,4296,4934,,
+566,519,Rădăuți,sat,52 Rd,Falcău,0,119,344,,18,"Falcău, sat nou înf. în 1939 prin contopirea cătunelor Falcău și Frasin, cuprinzând și așezările gospodărești Arșița; în 1930 rec. la Brodina."
+566,519,Rădăuți,sat,53 Rd,Fântâna-Albă,0,218,841,819,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+566,519,Rădăuți,sat,54 Rd,Foschi,0,,,,19,"Foschi, incl. cătunele și așezările gospodărești: 1. Crasnodil, 2. Pleșa și 3. Surdin, rec. la Sârghieni; în 1930 cătun la Sârghieni. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+566,519,Rădăuți,sat,55 Rd,Frătăuții-Noui,0,1185,4776,4723,20,"Frătăuții-Noui, incl. cătunele: 1. Câmpu-Mare și 2. Vuliva; incl. cătunul Vicșani, înglobat în 1930 la Baineț și decl. după 1930 ca sat."
+566,519,Rădăuți,sat,56 Rd,Frătăuții-Vechi,1,735,2804,3137,21,"Frătăuții-Vechi, în 1910 incl. satul Hurjueni."
+566,519,Rădăuți,sat,57 Rd,Frătăuții-pe-Suceava,1,284,983,1083,,
+566,519,Rădăuți,sat,58 Rd,Gălănești,0,247,1007,992,,
+566,519,Rădăuți,sat,59 Rd,Gârbăuți,0,229,995,910,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+566,519,Rădăuți,sat,60 Rd,Grănicești,0,409,1893,1611,,
+566,519,Rădăuți,sat,61 Rd,Greblena,0,158,691,,22,"Greblena, sat nou înf. în 1939, incl. cătunele și așezările gospodărești: 1. Leta, 2. Lipovăț și 3. Zamojera; în 1930 rec. la Dihtineț. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+566,519,Rădăuți,sat,62 Rd,Gropeni,0,104,465,374,,
+567,520,Rădăuți,sat,63 Rd,Gura-Putilei,0,237,844,911,23,"Gura-Putilei, incl. cătunele și așezările gospodărești: 1. Bischiu, 2. Chize, 3. Cirepanca, 4. Horbei, 5. Reștica și 6. Roșișnei. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+567,520,Rădăuți,sat,64 Rd,Gura-Putnei,1,370,997,1569,,
+567,520,Rădăuți,sat,65 Rd,Horodnicul-de-Jos,0,733,3018,2786,24,"Horodnicul-de-Jos, incl. cătunele: 1. Brădet, 2. Călugărița și 3. Codrul Voevodesei (Hadictal)."
+567,520,Rădăuți,sat,66 Rd,Horodnicul-de-Sus,0,882,3615,3466,,
+567,520,Rădăuți,sat,67 Rd,Hurjueni,0,209,895,847,25,"Hurjueni, în 1910 înglobat la Frătăuții-Vechi."
+567,520,Rădăuți,sat,68 Rd,Iablonița,0,157,587,1475,26,"Iablonița, incl. cătunele: 1. Berdo, și 2. Hlibovschi; în 1930 incl. satele Plaiu și Semacova."
+567,520,Rădăuți,sat,69 Rd,Ialovicioara-de-Sus,0,,,,27,"Ialovicioara-de-Sus, sat nou înf. în 1939, incl. cătunele: 1. Ialovicioara-de-Jos și 2. Iarovița, rec. la Șipotele-Sucevei; în 1930 cătun la Șipotele-Sucevei."
+567,520,Rădăuți,sat,70 Rd,Isvor (Isvorul-Sucevei),0,372,1282,,28,"Isvor (Isvorul-Sucevei), sat nou înf. în 1939 din așezările gosp. cu acelaș nume, incl. cătunul Brodina; în 1930 rec. la Șipotele-Sucevei."
+567,520,Rădăuți,sat,71 Rd,Laura,0,646,2786,,29,"Laura, în 1930 rec. la Vicovul-de-Sus."
+567,520,Rădăuți,sat,72 Rd,Marginea,0,1086,4684,4501,,
+567,520,Rădăuți,sat,73 Rd,Măgura,0,,,,30,"Măgura, sat nou înf. în 1939 prin contopirea cătunelor Măgura și Lapcinț, incl. așezările gosp.: 1. Roșișnei și 2. Sălași, rec. la Seletin; în 1930 înglobat la Seletin, ca simplu cătun."
+567,520,Rădăuți,sat,74 Rd,Măneuți,0,569,2455,2557,,
+567,520,Rădăuți,sat,75 Rd,Milișăuți,0,769,2973,2928,,
+568,521,Rădăuți,sat,76 Rd,Mușenița,0,253,977,459,31,"Mușenița, incl. cătunul Hurjena și satul Băncești, care în 1930 era înglobat la comuna suburbană Mănăstioara."
+568,521,Rădăuți,sat,77 Rd,Negostina,0,490,1959,1957,,
+568,521,Rădăuți,sat,78 Rd,Nisipitul,0,211,721,531,32,"Nisipitul, incl. cătunele: 1. Ehriște și 2. Paltin; în 1930: Năsipitul; în 1910 înglobat la Seletin."
+568,521,Rădăuți,sat,79 Rd,Oprișeni,0,480,1750,1800,33,"Oprișeni, incl. așezările gospodărești: 1. Dolina, 2. Dumbrava și 3. Saracia. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+568,521,Rădăuți,sat,80 Rd,Plaiu,0,169,793,,34,"Plaiu, sat nou înf. în 1939, incl. cătunele și așezările gospodărești: 1. Holoșina, 2. Mariziuca, 3. Plai, 4. Rebinești și 5. Ștaica; în 1930 rec. la Iablonița. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+568,521,Rădăuți,sat,81 Rd,Plosca,0,341,1101,1211,35,"Plosca, incl. cătunele: 1. Borhenia, 2. Crasnodil, 3. Lustun și 4. Minte. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+568,521,Rădăuți,sat,82 Rd,Poieni,0,207,773,754,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+568,521,Rădăuți,sat,83 Rd,Putila,0,557,1425,1810,36,"Putila, incl. cătunele și așezările gospodărești: 1. Hrabușna, 2. Hrobești, 3. Porculeni, 4. Rija, 5. Vipcina și 6. Zapșa. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+568,521,Rădăuți,sat,84 Rd,Putna,1,641,1968,2990,37,"Putna, incl. Mănăstirea Putna și cătunele și așezările gospodărești: 1. Boderlău, 2. Glodul, 3. Putnișoara, 4. Valea-Morii și 5. Vițău."
+568,521,Rădăuți,sat,85 Rd,Rogojești,0,306,1232,1209,,
+568,521,Rădăuți,sat,86 Rd,Satu-Mare,1,558,1869,2781,38,"Satu-Mare, incl. cătunul Perdeli; în 1930 incl. satul Satu-Mare-Nou."
+568,521,Rădăuți,sat,87 Rd,Satu-Mare-Nou,0,143,419,,39,"Satu-Mare-Nou, în 1930 rec. la Satu-Mare."
+569,522,Rădăuți,sat,88 Rd,Sălășeni,0,189,747,693,40,"Sălășeni, incl. cătunele: 1. Bucoveanca, 2. Hliboca și 3. Plocer. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+569,522,Rădăuți,sat,89 Rd,Sârghieni,0,635,2080,2342,41,"Sârghieni, incl. cătunele și așezările gospodărești: 1. Hrebini, 2. Rija, 3. Ripeni, 4. Tesneța, 5. Torovna și 6. Vipcina, cuprinzând și satul Foschi, care în 1930 era cătun la Sârghieni. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+569,522,Rădăuți,sat,90 Rd,Seletin,0,687,1784,4157,42,"Seletin, incl. cătunele și așezările gospodărești: 1. Bahna, 2. Checera, 3. Costeleva, 4. Crasnodil, 5. Demen, 6. Haletiuca, 7. Lupcin, 8. Minte, 9. Plosca-de-Jos, 10. Porohna, 11. Ropocel, 12. Rusca și 13. Tonchei cuprinzând și satul Măgura; în 1930 incl. satele Măgura și Ulma; în 1910 incl. satele: Brodina și 2. Nisipitul (Năsipitul). [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+569,522,Rădăuți,sat,91 Rd,Semacova,0,187,740,,43,"Semacova, sat nou înf. în 1939, incl. cătunul Hrebești, în 1930 rec. la Iablonița. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+569,522,Rădăuți,sat,92 Rd,Sinăuții-de-Jos,0,290,1158,1149,,
+569,522,Rădăuți,sat,93 Rd,Sinăuții-de-Sus,0,118,479,477,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+569,522,Rădăuți,sat,94 Rd,Slobozia-Berlinților,0,150,534,574,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+569,522,Rădăuți,sat,95 Rd,Stăneștii-de-Jos-pe-Siret,0,261,949,955,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+569,522,Rădăuți,sat,96 Rd,Stăneștii-de-Sus-pe-Siret,0,200,670,715,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+569,522,Rădăuți,sat,97 Rd,Stârcea,0,238,932,984,*,La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.
+569,522,Rădăuți,sat,98 Rd,Straja,0,1076,4608,4662,44,"Straja, incl. cătunele și așezările gospodărești: 1. Arșița, 2. Balma, 3. Boimac și 4. Strâmtura."
+569,522,Rădăuți,sat,99 Rd,Sucevița,0,441,1194,1519,,
+569,522,Rădăuți,sat,100 Rd,Șipotele-Sucevei,0,550,1597,2850,45,"Șipotele-Sucevei, incl. cătunele și așezările gospodărești: 1. Chicea, 2. Hrodi, 3. Pârâu-Andrei, 4. Pârâu-Corban și 5. Sărata, precum și satul Ialovicioara-de-Sus; în 1930 incl. satele: Ialovicioara-de-Sus și Isvor (Isvorul-Sucevei); în 1910 incl. satul Moldova-Sulița, trecut ulterior la jud. Câmpulung. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+570,523,Rădăuți,sat,101 Rd,Tereblecea,1,1002,2752,4179,46,"Tereblecea, incl. cătunul Prisaca și satul Tereblecea-Nouă. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+570,523,Rădăuți,sat,102 Rd,Tereblecea-Nouă,0,,,,47,"Tereblecea-Nouă, inventariat la Tereblecea. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+570,523,Rădăuți,sat,103 Rd,Torăceni,0,329,1081,1043,48,"Torăceni, incl. cătunele și așezările gospodărești: 1. Cucujâlca, 2. Hodivschei, 3. Hrobesce, 4. Poliechilschi, 5. Roșișnei și 6. Șecoți. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+570,523,Rădăuți,sat,104 Rd,Țibeni,0,687,2616,3239,49,"Țibeni, incl. cătunele și așezările gospodărești: 1. Burdujeni și 2. Pomete."
+570,523,Rădăuți,sat,105 Rd,Ulma,0,312,1202,,50,"Ulma, incl. cătunul Opalnec, în 1930 înglobat la Seletin, ca simplu cătun."
+570,523,Rădăuți,sat,106 Rd,Vicovul-de-Jos,0,1031,4191,4180,,
+570,523,Rădăuți,sat,107 Rd,Vicovul-de-Sus,0,1224,5055,8552,51,"Vicovul-de-Sus, incl. cătunul Peste-Apă; în 1930 incl. satele Bivolăria și Laura."
+570,523,Rădăuți,sat,108 Rd,Vicșani,0,122,533,,52,"Vicșani, sat nou înf. în 1939; în 1930 înglobat la Baineț, iar în 1910 la Frătăuții-Noui, ca simplu cătun."
+570,523,Rădăuți,sat,109 Rd,Voevodeasa,1,419,755,1908,,
+570,523,Rădăuți,sat,110 Rd,Voitinel,0,452,1937,1800,,
+570,523,Rădăuți,sat,111 Rd,Volcineți,0,666,2410,2438,53,"Volcineți, incl. așezările gosp. Volcineții-Noui, decl. ca sat în 1939. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+571,524,Rădăuți,sat,112 Rd,Volcineții-Noui,0,,,,54,"Volcineții-Noui, sat nou înf. în 1939, rec. la Volcineți. [*) La data recensământului (6 Aprilie 1941) ocupate de U. R. S. S. și inventariate în luna Septembrie 1941.]"
+571,524,Rădăuți,sat,113 Rd,Volovăț,0,820,3255,3093,55,"Volovăț, incl. cătunele: 1. Lupășteni și 2. Vadul-Vlădichii."
+633,586,Storojineț,sum_county,,TOTAL GENERAL,0,44467,158199,169894,,
+633,586,Storojineț,sum_urban,,Total orașe,0,4522,15021,18830,,
+633,586,Storojineț,oras,1 St,Storojineț (capitala),0,1992,6610,8695,1,"Orașul Storojineț, incl. localitățile: 1. Albovăț, 2. Bilca, 3. Coșcova, 4. Criva I, 5. Criva II, 6. Galiția, 7. Lunca, 8. Maidan, 9. Plai și 10. Răcăuți, care fac parte integrantă din oraș, ca suburbii."
+633,586,Storojineț,oras,2 St,Vășcăuți-pe-Ceremuș,0,1895,5916,6336,2,"Orașul Vășcăuți-pe-Ceremuș, incl. localitățile: 1. Ceartoria și 2. Serafinești (Serafinți), care fac parte integrantă din oraș, ca suburbii; în 1910 suburbia Ceartoria rec. separat ca unitate distinctă."
+633,586,Storojineț,oras,3 St,Vijnița,0,635,2495,3799,3,"Orașul Vijnița (Vișnița), incl. partea de sud a satului Ciornohuzi, care face parte integrantă din oraș, ca suburbie."
+633,586,Storojineț,sum_rural,,Total rural,0,39945,143178,151064,,
+633,586,Storojineț,sat,31 St,Adâncata,1,1404,4619,5438,4,"Adâncata, incl. cătunele: 1. Cinstea, 2. Dumbrăvioara, 3. Gârla, 4. Poeni, 5. Valovia și 6. Ferma Ploșcea: se mai numește Hliboca."
+633,586,Storojineț,sat,32 St,Bahna,0,377,1369,1319,5,"Bahna, incl. cătunele și grupurile de case: 1. Camena, 2. Clin, 3. Curechiu, 4. Soloneț și 5. Sudilov."
+633,586,Storojineț,sat,33 St,Banila-pe-Ceremuș,0,1343,4667,4791,6,"Banila-pe-Ceremuș, incl. cătunul Berejnița."
+633,586,Storojineț,sat,34 St,Banila-pe-Siret,1,1546,5450,6845,7,"Banila-pe-Siret, incl. cătunele: 1. Chicera, 2. Coșciuia, 3. Coșuliuca, 4. Fundoaia, 5. Helgea, 6. Hoiniceni, 7. Jornei, 8. Laureanca, 9. Plaiu, 10. Poieni, 11. Proseanca, 12. Rivnea, 13. Socolița, 14. Soloneț și 15. Staica."
+634,587,Storojineț,sat,35 St,Bărbești,0,537,1925,2016,8,"Bărbești, incl. cătunele: 1. Gropana, și 2. Ostra."
+634,587,Storojineț,sat,36 St,Berhomete-pe-Siret,0,1694,6046,7369,9,"Berhomete-pe-Siret, incl. cătunele și grupurile de case: 1. Bahna, 2. Darie, 3. Divoc, 4. Lechecea, 5. Lunca, 6. Marginea, 7. Mejebrode, 8. Peste-Siret, 9. Pletna, 10. Soloneț, 11. Stebnec, 12. Suchei, 13. Vipcina-Mare și 14. Vipcina-Mică; în 1910 incl. satele: Catrineni și Cireșel."
+634,587,Storojineț,sat,37 St,Bobești,0,622,2443,2332,10,"Bobești, incl. cătunele: 1. Cotul-Vechiu, 2. Cozăceni, 3. Hrehoreni și 4. Viltar."
+634,587,Storojineț,sat,38 St,Broscăuții-Noui,0,463,1644,1646,11,"Broscăuții-Noui, incl. cătunele: 1. Costișa, 2. Dumbrăvița, 3. Iezătura (Stavoc), 4. Macoviște, 5. Păduricea (Liscăuți), 6. Râpe, 7. Sihastria și 8. Zarija."
+634,587,Storojineț,sat,39 St,Broscăuții-Vechi,0,947,3467,3053,12,"Broscăuții-Vechi, incl. cătunele: 1. Cireșel, 2. Criva I, 3. Criva II, 4. Livezi, 5. Satu-Nou, 6. Tăbărăștea, și 7. Zrub."
+634,587,Storojineț,sat,40 St,Budeniț,0,310,1044,1063,13,"Budeniț, incl. cătunele: 1. Bejenești, 2. Coșcova, 3. Harageni și 4. Perelisca."
+634,587,Storojineț,sat,41 St,Carapciu-pe-Ceremuș,0,1457,5361,5318,14,"Carapciu-pe-Ceremuș, incl. cătunele și grupurile de case: 1. Babin, 2. Chmeleschi, 3. Hlibicioc-Mic, 4. Horișe, 5. Hrabova, 6. Lesa-Hora, 7. Luh, 8. Maidan, 9. Odaia, 10. Ploschi, 11. Pohorileț, 12. Sat-Nou, 13. Seleșce, 14. Vale, 15. Vatra, și 16. Verboveț."
+634,587,Storojineț,sat,42 St,Carapciu-pe-Siret,0,388,1507,1636,15,"Carapciu-pe-Siret, incl. cătunele: 1. Cotul-de-Jos, 2. Hatni și 3. Opăițeni."
+634,587,Storojineț,sat,43 St,Catrineni,0,143,394,381,16,"Catrineni, incl. cătunele: 1. Alexandreni și 2. Mihodra; în 1910 înglobat la Berhomete-pe-Siret."
+635,588,Storojineț,sat,44 St,Căbești,0,272,862,978,17,"Căbești, incl. cătunele: 1. Bahna, 2. Luca, 3. Ordonația și 4. Toloacă."
+635,588,Storojineț,sat,45 St,Călinești,0,295,1043,1086,18,"Călinești (Călinești-pe-Ceremuș), incl. cătunul Lașinsca."
+635,588,Storojineț,sat,46 St,Ciornohuzi,0,412,1468,1130,19,"Ciornohuzi, exl. partea de sud a satului care face parte integrantă din orașul Vijnița, ca suburbie."
+635,588,Storojineț,sat,47 St,Cireș,0,383,1266,1379,20,"Cireș, incl. cătunele: 1. Capșuliuca, 2. Lojoc, 3. Mândra, 4. Opaițeni și 5. Sarub."
+635,588,Storojineț,sat,48 St,Cireșel,0,167,621,723,21,"Cireșel, incl. cătunele: 1. Sdrub și 2. Soloneț; în 1910 înglobat la Berhomete-pe-Siret."
+635,588,Storojineț,sat,49 St,Ciudeiu,1,916,2477,3777,22,"Ciudeiu, incl. cătunele și grupurile de case: 1. Burleni, 2. Iocaneni, 3. Pojogeni, 4. Pujdreni, 5. Racovăț și 6. Suseni."
+635,588,Storojineț,sat,50 St,Comărești,0,572,2236,1907,23,"Comărești, incl. cătunele: 1. Canada, 2. Dealul-lui-Minteci, 3. Dealul-de-Sus, 4. Heleșteu, 5. Odaii, 6. Ostalii, 7. Tisăuți, 8. Zrub și 9. Zrubul lui Barbir."
+635,588,Storojineț,sat,51 St,Corcești,0,422,1636,1595,24,"Corcești, incl. cătunele: 1. Berena, 2. Fundoaia, 3. Hului, 4. Podereu și 5. Polencovat."
+635,588,Storojineț,sat,52 St,Costești,0,608,2075,2265,25,"Costești, incl. cătunele: 1. Breslavăț, 2. Brusenca, 3. Hnela, 4. Câmpul-Dracineților și 5. Pidche."
+635,588,Storojineț,sat,53 St,Crasna-Ilschi (Crasna-de-Sus),1,775,2484,3215,26,"Crasna-Ilschi (Crasna-de-Sus), incl. cătunele: 1. Bilci, 2. Huta Ilschi, 3. Lunca-Frumoasă, 4. Runcul, 5. Slatina și 6. Traian."
+636,589,Storojineț,sat,54 St,Crasna-Putna (Crasna-de-Jos),1,475,1468,1937,27,"Crasna-Putna (Crasna-de-Jos), incl. cătunele: 1. Arșița, 2. Leorda și 3. Molitura."
+636,589,Storojineț,sat,55 St,Crăsnișoara-Nouă,1,166,194,768,,
+636,589,Storojineț,sat,56 St,Crăsnișoara-Veche,1,407,607,1584,28,"Crăsnișoara-Veche, incl. cătunele: 1. Surduc, și 2. Zubravița."
+636,589,Storojineț,sat,57 St,Cupca,0,538,2094,2130,29,"Cupca, incl. cătunele și grupurile de case: 1. Arini, 2. Arjavăț, 3. Bejanca, 4. Bodnării, 5. Bohorodici, 6. Calul-Cârstei, 7. Coastă, 8. Cornul, 9. Cotul-Roșu (pădure), 10. Dealul-Bisericii, 11. Dumbrava, 12. Făgetul, 13. Fundoaia, 14. La-Bordei, 15. La-Iaz, 16. La-Stejar, 17. Lazul (pădure), 18. Lunca, 19. Marginea-Mare, 20. Obârșia, 21. Olăriște, 22. Pariște, 23. Perjul, 24. Plaiul, 25. Poarta-Săliștei, 26. Podul-Bohorodicelui, 27. Săliște, 28. Șesul, 29. Tomescul, și 30. Unghiul-Mare."
+636,589,Storojineț,sat,58 St,Davideni,1,1031,4079,4190,30,"Davideni, incl. cătunele: 1. Bahna, 2. Zrub Nou și 3. Zrub Vechiu."
+636,589,Storojineț,sat,59 St,Drăcineț,0,1099,3738,3902,31,"Drăcineț, incl. cătunele: 1. Ariafim și 2. Dracineții-Noui."
+636,589,Storojineț,sat,60 St,Dumbrava-Roșie,0,228,785,777,32,"Dumbrava-Roșie, incl. cătunele: 1. Dumbrava și 2. Poșta-Veche."
+636,589,Storojineț,sat,61 St,Hlinița,0,557,2083,2190,33,"Hlinița, incl. cătunele: 1. Corostovata, 2. Spasca și 3. Stânca."
+636,589,Storojineț,sat,62 St,Igești,0,763,2905,2861,34,"Igești, incl. cătunele: 1. Cotul-de-Jos, 2. Cotul-de-Sus, 3. Dealul-Ivașcului, 4. Frăsiniș, 5. Niculici, 6. Obcina-Iaz, 7. Pârlitura și 8. Ursoaia."
+637,590,Storojineț,sat,63 St,Iordănești,0,549,2033,2127,35,"Iordănești, incl. cătunele: 1. Bahna-Blându, 2. Bahna-Iucina, 3. Blându, 4. Bostăneni, 5. Corn, 6. Corneț, 7. Crivăț, 8. Mihalacheni și 9. Tomiceni."
+637,590,Storojineț,sat,64 St,Ispas,0,1389,5283,5168,36,"Ispas, incl. cătunele și grupurile de case: 1. Câmpul-Mare, 2. Coretnița, 3. Cotul-de-Jos, 4. Cotul-de-Sus, 5. Dumbrava, 6. Lunca, 7. Maidan, 8. Mihodra și 9. Verboveț."
+637,590,Storojineț,sat,65 St,Jadova,0,918,3137,3458,37,"Jadova, incl. cătunele: 1. America, 2. Berezina, 3. Bețcău, 4. Cotul-Sadovei, 5. Hriboc, 6. Macova, 7. Maidan, 8. Sadova-de-Sus, 9. Sidoreni, 10. Vășcăuți, 11. Voronovăț, 12. Zrub, se mai numește: Sadova și Sadova-Veche; în 1910 incl. satul Jadova-Nouă."
+637,590,Storojineț,sat,66 St,Jadova-Nouă,1,482,1427,1895,38,"Jadova-Nouă, incl. cătunele: 1. Bahna, 2. Dumbrava-Germană, 3. Dumbrava-Română, 4. Poiana-lui-Andrei și 5. Vivoz; se mai numește: Sadova-Nouă; în 1910 înglobat la Jadova."
+637,590,Storojineț,sat,67 St,Lucavățul-de-Jos,0,1001,4138,3794,39,"Lucavățul-de-Jos, incl. cătunele și grupurile de case: 1. Burdiuschei, 2. Cosovanca, 3. Dumbrava, 4. Lipoveni, 5. Lunca, 6. Maidan, 7. Parcele, 8. Peste-Siret, 9. Vovcineț; în 1910 rec. împreună cu Lucavățul-de-Sus, sub denumirea: Lucavăț."
+637,590,Storojineț,sat,68 St,Lucavățul-de-Sus,0,553,1989,2379,40,"Lucavățul-de-Sus, incl. cătunele: 1. Leucova, 2. Nicolaeni și 3. Vilsec. Satul Lucavățul-de-Sus cuprinde și porțiunea înglobată după 1910 dela satul Mihova; în 1910 rec. împreună cu Lucavățul-de-Jos, sub denumirea: Lucavăț."
+637,590,Storojineț,sat,69 St,Mălinești,0,80,324,297,41,"Mălinești, se mai numește: Malinești-pe-Ceremuș și Ostra."
+638,591,Storojineț,sat,70 St,Măreniceni,0,248,913,944,42,"Măreniceni, incl. cătunele: 1. Bețchiu, 2. Luboc, 3. Riji și 4. Roșișnei."
+638,591,Storojineț,sat,71 St,Mega,0,185,856,738,43,"Mega, incl. cătunele: 1. Ivernic, și 2. Zrub."
+638,591,Storojineț,sat,72 St,Mesteceni,1,211,502,890,44,"Mesteceni, incl. cătunele: 1. Dunavăț, 2. Hotar, 3. Pantin, 4. Veju și 5. Zarea-Dealului."
+638,591,Storojineț,sat,73 St,Mihova,0,569,2654,2701,45,"Mihova, incl. cătunele și grupurile de case: 1. Ghivoc, 2. Mihova-de-Jos, 3. Mihova-de-Sus, 4. Soloneț și 5. Stojoc; în 1910 incl. porțiunea de sat trecută la Lucavățul-de-Sus."
+638,591,Storojineț,sat,74 St,Mihuceni,0,250,934,896,46,"Mihuceni, incl. cătunele: 1. Dumbrava și 2. Horodiștea."
+638,591,Storojineț,sat,75 St,Milie,0,639,2365,2398,47,"Milie, incl. cătunele: 1. Beresnița, 2. Chibachi, 3. Coretnița și 4. Țarina."
+638,591,Storojineț,sat,76 St,Panca,0,685,2632,2542,48,"Panca, incl. cătunele și grupurile de case: 1. Cotul-de-Jos, 2. Cotul-de-Sus, 3. Cotul-Goguleanca, 4. Zabahna și 5. Fabrica-de-Cherestea."
+638,591,Storojineț,sat,77 St,Pătrășeni,0,171,638,582,49,"Pătrășeni, incl. cătunul Pârâul-Alb; în 1930: Petrășeni."
+638,591,Storojineț,sat,78 St,Pătrăuții-de-Jos,0,772,3072,2771,50,"Pătrăuții-de-Jos, incl. cătunele: 1. Arșița, 2. Ilinca, 3. Jneamăt, 4. Maidan, 5. Obcina, 6. Săliștea, 7. Schiporeni și 8. Vuliva; în 1910 rec. împreună cu Pătrăuții-de-Sus, sub denumirea: Pătrăuții-pe-Siret."
+639,592,Storojineț,sat,79 St,Pătrăuții-de-Sus,0,788,2605,2735,51,"Pătrăuții-de-Sus, incl. cătunele: 1. Arșița, 2. Burleni, 3. Crăcana, 4. Fundoaia, 5. Leorda și 6. Pituleni; în 1910 rec. împreună cu Pătrăuții-de-Jos, sub denumirea Pătrăuții-pe-Siret."
+639,592,Storojineț,sat,80 St,Petriceni,0,1166,4733,4420,52,"Petriceni, incl. cătunele: 1. Cotul-de-Jos, 2. Cotul-de-Sus, 3. Fundoaia, 4. Gârla-Huțanului și 5. Petriceanca."
+639,592,Storojineț,sat,81 St,Prisăcăreni,0,283,1077,1083,53,"Prisăcăreni, incl. cătunele și grupurile de case: 1. Dumbrăvița, 2. Holița, 3. Săliștea și 4. Strâmtura."
+639,592,Storojineț,sat,82 St,Răstoace,0,606,2220,2160,54,"Răstoace, incl. cătunele și grupurile de case: 1. Bocichiu, 2. Borciu, 3. Bozna, 4. Chinasca, 5. Iame, 6. Ienciolova, 7. Ocolena, 8. Sadnesta, 9. Scabernei, 10. Siruc, 11. Slohar și 12. Tovarnița."
+639,592,Storojineț,sat,83 St,Revna,0,177,541,638,55,"Revna, în 1930: Revna-pe-Ceremuș."
+639,592,Storojineț,sat,84 St,Ropcea,0,769,2955,2791,56,"Ropcea, incl. cătunele: 1. Bahna I, 2. Bahna II, 3. Canada, 4. Costina, 5. Dumbrava, 6. Hlibicioc, 7. Hlineac, 8. Holub, 9. Humaria, 10. Priban, 11. Serbin și 12. Slobozia."
+639,592,Storojineț,sat,85 St,Slobozia-Banilei,0,255,892,1157,,
+639,592,Storojineț,sat,86 St,Slobozia-Comăreștilor,0,456,1805,1668,57,"Slobozia-Comăreștilor, incl. cătunele și grupurile de case: 1. Bahna, 2. Benda, 3. Dilca, 4. Cotrovereț, 5. Imaș, 6. Lozovăț, 7. Luncile, 8. Mihnata, 9. Romanca, 10. Siret, 11. Slobozia-Nouă, 12. Ferma Kreiger și 13. Ferma Iulianei."
+639,592,Storojineț,sat,87 St,Stăneștii-de-Jos-pe-Ceremuș,0,1054,3404,3773,58,"Stăneștii-de-Jos-pe-Ceremuș, incl. cătunele: 1. Brusnița, 2. Cerlena, 3. Ciorloia, 4. Hliboca, 5. Hruzca, 6. Vinohrad, 7. Vivoz și 8. Zadna."
+640,593,Storojineț,sat,88 St,Stăneștii-de-Sus-pe-Ceremuș,0,595,2258,2145,59,"Stăneștii-de-Sus-pe-Ceremuș, incl. cătunele și grupurile de case: 1. Breslavăț, 2. Camenește, 3. Crușnec, 4. Ialenca, 5. Iamca, 6. Lupeneșce, 7. Perevranei-Horb, 8. Plosca-Mare, 9. Plosca-Mică, 10. Pșeșce, 11. Rosteșce, 12. Scala și 13. Vișneva."
+640,593,Storojineț,sat,89 St,Suceveni,0,266,900,1021,60,"Suceveni, incl. cătunele: 1. Brădetul, 2. Cornul (La Corn), 3. Olăriște, 4. Tomești și 5. Ulița."
+640,593,Storojineț,sat,90 St,Șipotele-pe-Siret,0,404,1543,879,61,"Șipotele-pe-Siret, incl. cătunele și grupurile de case: 1. Antofiusca, 2. Argiu, 3. Bursuchiu, 4. Isvoraș, 5. Lăstun, 6. Părăul-Lăpușna, 7. Perehenca, 8. Petrovăț, 9. Prepipmecovata și 10. Zabraneț; se mai numește: Șipot și Șipotele-Siretului."
+640,593,Storojineț,sat,91 St,Trestiana,0,281,1146,1048,62,"Trestiana, incl. cătunele: 1. Putreda, și 2. Stânca."
+640,593,Storojineț,sat,92 St,Vijnicioara,0,350,1339,1620,63,"Vijnicioara, incl. cătunul Sudilov."
+640,593,Storojineț,sat,93 St,Vilaucea,0,1085,3640,3604,64,"Vilaucea (Valea-Luncei), incl. cătunele și grupurile de case: 1. Berejanca, 2. Berejnița, 3. Câmpul, 4. Hneleț, 5. Lunca și 6. Smotreci."
+640,593,Storojineț,sat,94 St,Voloca,0,261,938,917,65,"Voloca (Voloca-pe-Ceremuș), incl. cătunele: 1. Bucovenca, 2. Cereșenca, 3. Marcova, 4. Moste și 5. Scopana."
+640,593,Storojineț,sat,95 St,Zahariceni,0,337,1196,1205,66,"Zahariceni, incl. cătunele și grupurile de case: 1. Horovei, 2. Malinești, 3. Mejebrode, 4. Sadchivcec, 5. Zalotnei și 6. Zatin."
+641,594,Storojineț,sat,96 St,Zamostea,0,524,2050,1945,67,"Zamostea, incl. cătunele și grupurile de case: 1. Horbe, 2. Mânăstire, 3. Serafinești și 4. Velnețca."
+641,594,Storojineț,sat,97 St,Zeleneu,0,269,982,1074,68,"Zeleneu, se mai numește: Pleșenița."
+642,595,Suceava,sum_county,,TOTAL GENERAL,0,31433,128924,123998,,
+642,595,Suceava,sum_urban,,Total orașe,0,2781,15951,13029,,
+642,595,Suceava,oras,1 Su,Suceava (capitala),0,1983,13744,10207,1,"Orașul Suceava, incl. suburbia Bulai; în 1930 incl. comunele suburbane: 1. Ipotești, 2. Lisaura, 3. Sfântu-Ilie și 4. Șcheia (în 1930: Scheia), care în 1941 apar ca unități distincte, adică sate în plasa Dragomirna."
+642,595,Suceava,oras,2 Su,Solca,0,798,2207,2822,,
+642,595,Suceava,sum_rural,,Total rural,0,28652,112973,110969,,
+642,595,Suceava,sat,31 Su,Adâncata,0,487,2197,1879,2,"Adâncata, în 1930 făcea parte din județul Dorohoi (Moldova)."
+642,595,Suceava,sat,32 Su,Arbore,0,1414,5605,5941,3,"Arbore, incl. așezările gospodărești Arbore-pe-Clit; în 1930 incl. așezările gospodărești, din care s'a înființat noul sat Bodnăreni."
+642,595,Suceava,sat,33 Su,Baiașești,0,364,1647,1773,4,"Baiașești, în 1930 incl. cătunele Cornu-Luncii și Stănilești, care s'au contopit după 1910, formând satul Stănilești; după 1930, aceste 2 localități s'au despărțit din nou, formând 2 sate noui: 1. Cornu-Luncii și 2. Stănilești, care au trecut încă înainte de recensământul din 1941, la județul Baia (Moldova)."
+642,595,Suceava,sat,34 Su,Bălăceana,0,718,2765,2671,,
+642,595,Suceava,sat,35 Su,Berchișești,0,402,1724,1625,5,"Berchișești, incl. așezările gosp. Luncă."
+642,595,Suceava,sat,36 Su,Bodnăreni,0,59,221,,6,"Bodnăreni, sat nou înființat în 1939 din așezările gosp. cu același nume de pe teritoriul satului Arbore; în 1930 rec. la Arbore."
+643,596,Suceava,sat,37 Su,Bosanci,0,1174,4905,6676,7,"Bosanci, în 1930 incl. cătunele: 1. Moara-Carp, 2. Moara-Nică și 3. Podeni, declarate ulterior ca sate."
+643,596,Suceava,sat,38 Su,Botoșana,0,590,2758,2453,,
+643,596,Suceava,sat,39 Su,Brașca,0,137,516,574,,
+643,596,Suceava,sat,40 Su,Brăești,0,234,1075,974,,
+643,596,Suceava,sat,41 Su,Buninți,0,,,,8,"Buninți, rec. la Mihoveni, cu care împreună formează comuna Mihoveni și de care este alipit, având și biserică și școală comună."
+643,596,Suceava,sat,42 Su,Burdujeni,0,1222,5347,4836,9,"Burdujeni, în 1910 făcea parte din jud. Botoșani (Moldova); s'a format prin contopirea localităților: 1. Burdujeni-Sat, 2. Burdujeni-Târg și 3. Mitocel, cătun înglobat în 1912 la Burdujeni, iar în 1930 rec. separat, ca sat."
+643,596,Suceava,sat,43 Su,Cacica,0,553,1599,1882,,
+643,596,Suceava,sat,44 Su,Cajvana,0,842,3364,3273,,
+643,596,Suceava,sat,45 Su,Călineștii-Cuparencu,0,383,1374,1459,10,"Călineștii-Cuparencu, incl. cătunul Călineștii-Vasilache."
+643,596,Suceava,sat,46 Su,Călineștii-Ienache,0,251,888,965,,
+643,596,Suceava,sat,47 Su,Chilișeni,0,102,437,403,,
+643,596,Suceava,sat,48 Su,Clit,0,384,934,1373,,
+643,596,Suceava,sat,49 Su,Comănești,0,408,1465,1499,,
+643,596,Suceava,sat,50 Su,Corlata,0,208,641,823,,
+643,596,Suceava,sat,51 Su,Costâna,0,439,1611,1625,,
+643,596,Suceava,sat,52 Su,Dănila,0,242,992,908,,
+643,596,Suceava,sat,53 Su,Dărmănești,0,706,2835,2770,,
+643,596,Suceava,sat,54 Su,Dealul-Ederii,0,128,270,460,11,"Dealul-Ederii, incl. așezările gosp. Satu-Nou."
+643,596,Suceava,sat,55 Su,Drăgoești,0,642,2557,2429,,
+643,596,Suceava,sat,56 Su,Găureni,0,98,397,346,,
+644,597,Suceava,sat,57 Su,Iacobești,0,218,915,855,12,"Iacobești, incl. cătunul Gura-Solcii."
+644,597,Suceava,sat,58 Su,Iaslovăț,0,520,2129,2060,,
+644,597,Suceava,sat,59 Su,Ilișești,0,1023,2739,4228,13,"Ilișești, incl. cătunul Vârvata."
+644,597,Suceava,sat,60 Su,Ipotești,0,531,2259,1933,14,"Ipotești, în 1930 comună suburbană la orașul Suceava."
+644,597,Suceava,sat,61 Su,Ițcani,0,528,2012,2422,15,"Ițcani, în 1930: 1. Ițcani-Gară și 2. Ițcanii-Noui, rec. separat, ca două unități distincte."
+644,597,Suceava,sat,62 Su,Lipoveni,0,176,611,624,,
+644,597,Suceava,sat,63 Su,Lisaura,0,188,844,761,16,"Lisaura, în 1930 comună suburbană la orașul Suceava."
+644,597,Suceava,sat,64 Su,Liteni,0,264,952,902,,
+644,597,Suceava,sat,65 Su,Liuzii-Humorului,0,342,1200,1163,,
+644,597,Suceava,sat,66 Su,Lucăcești,0,130,588,531,,
+644,597,Suceava,sat,67 Su,Măriței,0,544,2036,2103,17,"Măriței, incl. cătunul Mărițeia-Mică."
+644,597,Suceava,sat,68 Su,Măzănăești,0,239,886,926,,
+644,597,Suceava,sat,69 Su,Mihoveni,0,598,2400,2341,18,"Mihoveni, incl. așezările gosp. Florinta și satul Buninți, rec. separat în 1930; satul Buninți e alipit de satul Mihoveni, având și biserică și școală comună."
+644,597,Suceava,sat,70 Su,Mitocaș,0,199,800,792,19,"Mitocaș, în 1930: Mitoc, făcea parte din județul Dorohoi (Moldova)."
+644,597,Suceava,sat,71 Su,Mitocul-Dragomirnei,0,735,2494,2761,20,"Mitocul-Dragomirnei, incl. așezările gosp. din jurul Mănăstirii Dragomirna."
+645,598,Suceava,sat,72 Su,Moara-Carp,0,193,928,,21,"Moara-Carp, sat nou înființat în 1939; în 1930 înglobat la Bosanci."
+645,598,Suceava,sat,73 Su,Moara-Nică,0,269,1237,,22,"Moara-Nică, sat nou înf. în 1932, cuprinzând și așezările gosp. Frumoasa; în 1930 înglobat la Bosanci."
+645,598,Suceava,sat,74 Su,Părhăuți,0,371,1699,1510,23,"Părhăuți, incl. cătunul Sârghești și așezările gosp. Staniște."
+645,598,Suceava,sat,75 Su,Părteștii-de-Jos,0,938,3367,3302,24,"Părteștii-de-Jos, incl. cătunul Strigoaia."
+645,598,Suceava,sat,76 Su,Părteștii-de-Sus,0,455,1764,1719,25,"Părteștii-de-Sus, incl. așezările gosp. Racova."
+645,598,Suceava,sat,77 Su,Pătrăuții-Sucevei (Pătrăuți-pe-Suceava),0,806,3191,3132,,
+645,598,Suceava,sat,78 Su,Plăvălari,0,280,1180,1108,26,"Plăvălari, incl. cătunul Mănăstioara-Schit."
+645,598,Suceava,sat,79 Su,Podeni,0,77,392,,27,"Podeni, sat nou înf. în 1939; în 1930 înglobat la Bosanci."
+645,598,Suceava,sat,80 Su,Poeni-Solca,0,537,2024,2083,28,"Poeni-Solca, incl. așezările gosp. Racova."
+645,598,Suceava,sat,81 Su,Poeni-Suceava,0,102,452,386,,
+645,598,Suceava,sat,82 Su,Răușeni,0,123,470,461,29,"Răușeni, în 1910 incl. cătunul Poiana-Silionului, trecut ulterior la Udești (în 1930: Uidești)."
+645,598,Suceava,sat,83 Su,Românești,0,224,936,872,30,"Românești, incl. cătunul Brahoaia și așezările gosp. Racova."
+645,598,Suceava,sat,84 Su,Rușii-Mănăstioarei,0,275,1181,1010,31,"Rușii-Mănăstioarei, incl. cătunul Luncușoara; în 1930 Rușii-Mănăstioara."
+645,598,Suceava,sat,85 Su,Securiceni,0,63,277,223,,
+646,599,Suceava,sat,86 Su,Sfântu-Ilie,0,593,2554,2243,32,"Sfântu-Ilie, incl. așezările gosp. 1. Ciritei, 2. Frumoasa, 3. Sfântu-Ilie-Nou și 4. Treimovili, în 1930 comună suburbană la orașul Suceava."
+646,599,Suceava,sat,87 Su,Slobozia-Pruncului,0,142,555,516,,
+646,599,Suceava,sat,88 Su,Soloneț,0,332,1468,1273,,
+646,599,Suceava,sat,89 Su,Solonețul-Nou,0,305,1286,1234,,
+646,599,Suceava,sat,90 Su,Stroești,0,613,2463,2272,33,"Stroești, incl. cătunul Gropi."
+646,599,Suceava,sat,91 Su,Stupca,0,659,2522,2582,,
+646,599,Suceava,sat,92 Su,Șcheia,0,437,2017,1884,34,"Șcheia, în 1930: Scheia, comună suburbană la orașul Suceava."
+646,599,Suceava,sat,93 Su,Șerbăuți,0,584,2139,2058,,
+646,599,Suceava,sat,94 Su,Tisăuți,0,230,963,889,,
+646,599,Suceava,sat,95 Su,Todirești,0,349,1606,1532,,
+646,599,Suceava,sat,96 Su,Udești,0,677,2687,2273,35,"Udești, incl. cătunul Poiana-Silionului, care în 1910 era înglobat la Reușeni, în 1930: Uidești."
+646,599,Suceava,sat,97 Su,Vorniceni,0,286,1282,1163,36,"Vorniceni, incl. cătunul Vornicenii-Mici."
+646,599,Suceava,sat,98 Su,Zăhărești,0,310,1344,1225,37,"Zăhărești, incl. așezările gosp. Pârâul-Vătavului."

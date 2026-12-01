@@ -8,6 +8,7 @@ import 'uplot/dist/uPlot.min.css';
 import {
   ETHNIC_GROUPS,
   ETHNIC_1880_GROUPS,
+  ETHNIC_1930_GROUPS,
   CONFESSION_GROUPS,
   CONFESSION_1880_GROUPS,
   formatNum,
@@ -68,18 +69,23 @@ function makeNumericYAxis(size = 44) {
 }
 
 /**
- * Renders a compact, interactive 5-census longitudinal trajectory chart (1869 -> 1880 -> 1890 -> 1900 -> 1910)
+ * Renders a compact, interactive 8-census longitudinal trajectory chart
+ * (1869 -> 1880 -> 1890 -> 1900 -> 1910 -> 1919 -> 1930 -> 1941)
  * for any locality inside the hovercard or inspector!
  */
 export function renderLocalityLongitudinalChart(container, loc, { lang = 'ro', width = 340, height = 148, expandSuburbs = false } = {}) {
   container.innerHTML = '';
-  const years = ['1869', '1880', '1890', '1900', '1910'];
-  const xVals = [0, 1, 2, 3, 4];
+  const years = ['1869', '1880', '1890', '1900', '1910', '1919', '1930', '1941'];
+  const xVals = years.map((_, i) => i);
+  const shortYrLabels = width < 320 ? ["'69", "'80", "'90", "'00", "'10", "'19", "'30", "'41"] : years;
   const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
 
   const yPop = years.map((yr) => {
     if (yr === '1880' && !loc.has_1880 && !isMetroCz) return null;
     if (yr === '1869' && !loc.has_1869 && !isMetroCz) return null;
+    if (yr === '1919' && !loc.has_1919 && !isMetroCz) return null;
+    if (yr === '1930' && !loc.has_1930 && !isMetroCz) return null;
+    if (yr === '1941' && !loc.has_1941 && !isMetroCz) return null;
     const v = getEffectivePopForYear(loc, yr, expandSuburbs);
     return v > 0 ? v : null;
   });
@@ -92,18 +98,21 @@ export function renderLocalityLongitudinalChart(container, loc, { lang = 'ro', w
   const yrWord = ({ ro: 'Recensământ', de: 'Zählung', en: 'Census', pl: 'Spis', uk: 'Перепис', hu: 'Népszáml.', he: 'מפקד' })[lang] || 'Recensământ';
   const popWord = ({ ro: 'Populație', de: 'Bevölkerung', en: 'Population', pl: 'Ludność', uk: 'Населення', hu: 'Népesség', he: 'אוכלוסייה' })[lang] || 'Populație';
 
+  const xAxis = makeCategoryXAxis(xVals, shortYrLabels);
+  xAxis.font = '600 9.5px "Public Sans", system-ui, sans-serif';
+
   const opts = {
     width,
     height,
-    padding: [10, 12, 4, 4],
+    padding: [10, 10, 4, 4],
     legend: { show: true, live: true },
     cursor: { drag: { x: false, y: false } },
     scales: {
-      x: { time: false, min: -0.25, max: 4.25 },
+      x: { time: false, min: -0.3, max: years.length - 0.7 },
       y: { min: Math.max(0, Math.floor(minVal * 0.72)), max: maxVal * 1.14 },
     },
     axes: [
-      makeCategoryXAxis(xVals, years),
+      xAxis,
       makeNumericYAxis(46),
     ],
     series: [
@@ -112,9 +121,9 @@ export function renderLocalityLongitudinalChart(container, loc, { lang = 'ro', w
         label: popWord,
         stroke: '#b83728',
         fill: 'rgba(184, 55, 40, 0.14)',
-        width: 2.3,
+        width: 2.2,
         spanGaps: true,
-        points: { show: true, size: 7, fill: '#df5643', stroke: '#231c18', width: 1.2 },
+        points: { show: true, size: 6.5, fill: '#df5643', stroke: '#231c18', width: 1.2 },
         value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
     ],
@@ -128,37 +137,47 @@ export function renderLocalityLongitudinalChart(container, loc, { lang = 'ro', w
  */
 export function renderLocalityComparisonChart(container, loc, { lang = 'ro', baseYear = '1900', width = 316, height = 152, expandSuburbs = false } = {}) {
   container.innerHTML = '';
-  const byr = (baseYear === '1890' || baseYear === '1880') ? baseYear : '1900';
-  if (byr === '1880' && !loc.has_eth_1880 && !(!expandSuburbs && loc.id === 'cernauti_urban_00')) {
+  const byr = ['1890', '1880', '1930'].includes(String(baseYear)) ? String(baseYear) : '1900';
+  const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
+  if ((byr === '1880' && !loc.has_eth_1880 && !isMetroCz) || (byr === '1930' && !loc.has_eth_1930 && !isMetroCz)) {
     return renderLocalityLongitudinalChart(container, loc, { lang, width, height, expandSuburbs });
   }
 
   const slices10 = Object.fromEntries(getSlicesForYearAndTheme(loc, '1910', 'ethnographic', expandSuburbs).map((s) => [s.key, s.val]));
   const slicesBase = Object.fromEntries(getSlicesForYearAndTheme(loc, byr, 'ethnographic', expandSuburbs).map((s) => [s.key, s.val]));
-  const palette = byr === '1880' ? ETHNIC_1880_GROUPS : ETHNIC_GROUPS;
+  const palette = byr === '1880' ? ETHNIC_1880_GROUPS : (byr === '1930' ? ETHNIC_1930_GROUPS : ETHNIC_GROUPS);
 
   const activeGroups = palette.map((g) => {
-    const v10 = byr === '1880' && g.key === 'altii'
-      ? ((slices10.poloni || 0) + (slices10.maghiari || 0) + (slices10.lipoveni || 0) + (slices10.altii || 0))
-      : (slices10[g.key] || 0);
+    let v10 = slices10[g.key] || 0;
+    if (byr === '1880' && g.key === 'altii') {
+      v10 = (slices10.poloni || 0) + (slices10.maghiari || 0) + (slices10.lipoveni || 0) + (slices10.altii || 0);
+    } else if (byr === '1930' && g.key === 'rusi') {
+      v10 = slices10.lipoveni || 0;
+    } else if (byr === '1930' && g.key === 'romi') {
+      v10 = 0;
+    }
     const vBase = slicesBase[g.key] || 0;
     return { ...g, v10, vBase, maxV: Math.max(v10, vBase) };
   })
     .filter((g) => g.maxV > 0)
-    .sort((a, b) => b.v10 - a.v10)
+    .sort((a, b) => b.maxV - a.maxV)
     .slice(0, 6);
 
   if (activeGroups.length === 0) return null;
 
+  const isPost1910 = Number(byr) > 1910;
   const xVals = activeGroups.map((_, i) => i);
-  const yBase = activeGroups.map((g) => g.vBase);
-  const y1910 = activeGroups.map((g) => g.v10);
+  const yLeft = activeGroups.map((g) => (isPost1910 ? g.v10 : g.vBase));
+  const yRight = activeGroups.map((g) => (isPost1910 ? g.vBase : g.v10));
+  const lblLeft = isPost1910 ? '1910' : byr;
+  const lblRight = isPost1910 ? byr : '1910';
+
   const shortLabels = activeGroups.map((g) => {
-    const nm = g[lang] || g.ro;
+    const nm = (g[lang] || g.ro).replace(/\s*\([^)]*\)/g, '');
     return nm.length > 8 ? `${nm.slice(0, 7)}.` : nm;
   });
 
-  const maxVal = Math.max(...yBase, ...y1910, 10);
+  const maxVal = Math.max(...yLeft, ...yRight, 10);
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#9ca3af', '#c2410c'] });
   const grpLblMap = { ro: 'Grup', de: 'Gruppe', en: 'Group', pl: 'Grupa', uk: 'Група', hu: 'Csoport', he: 'קבוצה' };
   const grpLbl = grpLblMap[lang] || 'Grup';
@@ -180,14 +199,14 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', bas
     series: [
       { label: grpLbl, value: (u, v) => (v != null && activeGroups[v] ? (activeGroups[v][lang] || activeGroups[v].ro) : '—') },
       {
-        label: byr,
+        label: lblLeft,
         fill: 'rgba(120, 113, 108, 0.55)',
         stroke: '#57534e',
         width: 1,
         value: (u, v) => (v == null ? '—' : formatNum(v, lang)),
       },
       {
-        label: '1910',
+        label: lblRight,
         fill: 'rgba(223, 86, 67, 0.85)',
         stroke: '#991b1b',
         width: 1,
@@ -197,28 +216,39 @@ export function renderLocalityComparisonChart(container, loc, { lang = 'ro', bas
     plugins: [plugin],
   };
 
-  return new uPlot(opts, [xVals, yBase, y1910], container);
+  return new uPlot(opts, [xVals, yLeft, yRight], container);
 }
 
 /**
- * Renders the Official Austrian Umgangssprache vs Ethnographic chart for 1910, 1900, 1890, or 1880.
+ * Renders the Spoken Language / Mother Tongue vs Ethnographic chart for 1930, 1910, 1900, 1890, or 1880.
  */
 export function renderMethodologyChart(container, loc, { lang = 'ro', year = '1900', width = 360, height = 175, expandSuburbs = true } = {}) {
   container.innerHTML = '';
-  const yr = ['1910', '1900', '1890', '1880'].includes(String(year)) ? String(year) : '1900';
+  const yr = ['1930', '1910', '1900', '1890', '1880'].includes(String(year)) ? String(year) : '1900';
   const ethMap = Object.fromEntries(getSlicesForYearAndTheme(loc, yr, 'ethnographic', expandSuburbs).map((s) => [s.key, s.val]));
   const umgMap = Object.fromEntries(getSlicesForYearAndTheme(loc, yr, 'umgangssprache', expandSuburbs).map((s) => [s.key, s.val]));
 
-  const cats = [
-    { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  pl: 'Rumuń.',  uk: 'Румун.',  hu: 'Román',   he: 'רומנית',  eth: ethMap.romani || 0,   umg: umgMap.romanian || 0 },
-    { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', pl: 'Rusiń.',  uk: 'Русин.',  hu: 'Rutén',   he: 'רותנית',  eth: ethMap.ruteni || 0,   umg: umgMap.ruthenian || 0 },
-    { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', pl: 'Huculi',  uk: 'Гуцули',  hu: 'Huculok', he: 'הוצולים', eth: ethMap.hutani || 0,   umg: 0 },
-    { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    pl: 'Żydzi',   uk: 'Євреї',   hu: 'Zsidók',  he: 'יהודים',  eth: ethMap.evrei || 0,    umg: 0 },
-    { ro: 'Germană',  de: 'Deutsch', en: 'German',  pl: 'Niem.',   uk: 'Нім.',    hu: 'Német',   he: 'גרמנית',  eth: ethMap.germani || 0,  umg: umgMap.german || 0 },
-    { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  pl: 'Polska',  uk: 'Польс.',  hu: 'Lengyel', he: 'פולנית',  eth: ethMap.poloni || 0,   umg: umgMap.polish || (yr === '1880' ? (umgMap.other || 0) : 0) },
-    { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   pl: 'Węgier.', uk: 'Угор.',   hu: 'Magyar',  he: 'הונגרית', eth: ethMap.maghiari || 0, umg: umgMap.magyar || 0 },
-    { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  pl: 'Lipow.',  uk: 'Липов.',  hu: 'Lipován', he: 'ליפובנים', eth: ethMap.lipoveni || 0, umg: 0 },
-  ].filter((c) => c.eth > 0 || c.umg > 0);
+  const cats = yr === '1930'
+    ? [
+        { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  pl: 'Rumuń.',  uk: 'Румун.',  hu: 'Román',   he: 'רומנית',  eth: ethMap.romani || 0,   umg: umgMap.romanian || 0 },
+        { ro: 'Ucr./Rut.', de: 'Ukr./R.', en: 'Ukr./R.', pl: 'Ukr./R.', uk: 'Україн.', hu: 'Ukr./R.', he: 'אוקר׳',   eth: (ethMap.ruteni || 0) + (ethMap.hutani || 0), umg: umgMap.ruthenian || 0 },
+        { ro: 'Idiș/Evr.', de: 'Jidd./J.', en: 'Yid./J.', pl: 'Jid./Ż.', uk: 'Їдиш/Є.', hu: 'Jid./Zs.', he: 'יידיש/י׳', eth: ethMap.evrei || 0, umg: umgMap.yiddish || 0 },
+        { ro: 'Germană',  de: 'Deutsch', en: 'German',  pl: 'Niem.',   uk: 'Нім.',    hu: 'Német',   he: 'גרמנית',  eth: ethMap.germani || 0,  umg: umgMap.german || 0 },
+        { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  pl: 'Polska',  uk: 'Польс.',  hu: 'Lengyel', he: 'פולנית',  eth: ethMap.poloni || 0,   umg: umgMap.polish || 0 },
+        { ro: 'Rusă/Lip.', de: 'Russ.',  en: 'Russian', pl: 'Ros.',    uk: 'Рос.',    hu: 'Orosz',   he: 'רוסית',   eth: ethMap.rusi || 0,     umg: umgMap.russian || 0 },
+        { ro: 'Ungară',   de: 'Ungar.',  en: 'Hung.',   pl: 'Węgier.', uk: 'Угор.',   hu: 'Magyar',  he: 'הונגרית', eth: ethMap.maghiari || 0, umg: umgMap.magyar || 0 },
+        { ro: 'Romi/Alț.', de: 'Roma/A.', en: 'Roma/O.', pl: 'Rom./In.', uk: 'Роми/І.', hu: 'Roma/E.', he: 'רומה/אח׳', eth: (ethMap.romi || 0) + (ethMap.altii || 0), umg: umgMap.other || 0 },
+      ].filter((c) => c.eth > 0 || c.umg > 0)
+    : [
+        { ro: 'Română',   de: 'Rumän.',  en: 'Roman.',  pl: 'Rumuń.',  uk: 'Румун.',  hu: 'Román',   he: 'רומנית',  eth: ethMap.romani || 0,   umg: umgMap.romanian || 0 },
+        { ro: 'Ruteană',  de: 'Ruthen.', en: 'Ruthen.', pl: 'Rusiń.',  uk: 'Русин.',  hu: 'Rutén',   he: 'רותנית',  eth: ethMap.ruteni || 0,   umg: umgMap.ruthenian || 0 },
+        { ro: 'Huțani',   de: 'Huzulen', en: 'Hutsuls', pl: 'Huculi',  uk: 'Гуцули',  hu: 'Huculok', he: 'הוצולים', eth: ethMap.hutani || 0,   umg: 0 },
+        { ro: 'Evrei',    de: 'Juden',   en: 'Jews',    pl: 'Żydzi',   uk: 'Євреї',   hu: 'Zsidók',  he: 'יהודים',  eth: ethMap.evrei || 0,    umg: 0 },
+        { ro: 'Germană',  de: 'Deutsch', en: 'German',  pl: 'Niem.',   uk: 'Нім.',    hu: 'Német',   he: 'גרמנית',  eth: ethMap.germani || 0,  umg: umgMap.german || 0 },
+        { ro: 'Polonă',   de: 'Poln.',   en: 'Polish',  pl: 'Polska',  uk: 'Польс.',  hu: 'Lengyel', he: 'פולנית',  eth: ethMap.poloni || 0,   umg: umgMap.polish || (yr === '1880' ? (umgMap.other || 0) : 0) },
+        { ro: 'Maghiară', de: 'Magyar.', en: 'Hung.',   pl: 'Węgier.', uk: 'Угор.',   hu: 'Magyar',  he: 'הונגרית', eth: ethMap.maghiari || 0, umg: umgMap.magyar || 0 },
+        { ro: 'Lipov.',   de: 'Lippow.', en: 'Lipov.',  pl: 'Lipow.',  uk: 'Липов.',  hu: 'Lipován', he: 'ליפובנים', eth: ethMap.lipoveni || 0, umg: 0 },
+      ].filter((c) => c.eth > 0 || c.umg > 0);
 
   if (cats.length === 0) return null;
 
@@ -233,24 +263,44 @@ export function renderMethodologyChart(container, loc, { lang = 'ro', year = '19
 
   const plugin = createGroupedBarsPlugin({ seriesColors: ['#2563eb', '#df5643'] });
   const catLbl = ({ ro: 'Categorie', de: 'Kategorie', en: 'Category', pl: 'Kategoria', uk: 'Категорія', hu: 'Kategória', he: 'קטגוריה' })[lang] || 'Categorie';
-  const s1Lbl = ({
-    ro: `Limba vorbită (${yr})`,
-    de: `Umgangssprache (${yr})`,
-    en: `Spoken Lang. (${yr})`,
-    pl: `Język potoczny (${yr})`,
-    uk: `Розмовна мова (${yr})`,
-    hu: `Társalgási nyelv (${yr})`,
-    he: `שפת הדיבור (${yr})`,
-  })[lang] || `Limba vorbită (${yr})`;
-  const s2Lbl = ({
-    ro: `Etnografic (${yr})`,
-    de: `Ethnographisch (${yr})`,
-    en: `Ethnographic (${yr})`,
-    pl: `Etnograficznie (${yr})`,
-    uk: `Етнографічно (${yr})`,
-    hu: `Néprajzi (${yr})`,
-    he: `אתנוגרפי (${yr})`,
-  })[lang] || `Etnografic (${yr})`;
+  const s1Lbl = yr === '1930'
+    ? (({
+        ro: 'Limba maternă (1930)',
+        de: 'Muttersprache (1930)',
+        en: 'Mother Tongue (1930)',
+        pl: 'Język ojczysty (1930)',
+        uk: 'Рідна мова (1930)',
+        hu: 'Anyanyelv (1930)',
+        he: 'שפת אם (1930)',
+      })[lang] || 'Limba maternă (1930)')
+    : (({
+        ro: `Limba vorbită (${yr})`,
+        de: `Umgangssprache (${yr})`,
+        en: `Spoken Lang. (${yr})`,
+        pl: `Język potoczny (${yr})`,
+        uk: `Розмовна мова (${yr})`,
+        hu: `Társalgási nyelv (${yr})`,
+        he: `שפת הדיבור (${yr})`,
+      })[lang] || `Limba vorbită (${yr})`);
+  const s2Lbl = yr === '1930'
+    ? (({
+        ro: 'Neam declarat (1930)',
+        de: 'Volkszugeh. (1930)',
+        en: 'Ethnicity (1930)',
+        pl: 'Narodowość (1930)',
+        uk: 'Національність (1930)',
+        hu: 'Nemzetiség (1930)',
+        he: 'לאום (1930)',
+      })[lang] || 'Neam declarat (1930)')
+    : (({
+        ro: `Etnografic (${yr})`,
+        de: `Ethnographisch (${yr})`,
+        en: `Ethnographic (${yr})`,
+        pl: `Etnograficznie (${yr})`,
+        uk: `Етнографічно (${yr})`,
+        hu: `Néprajzi (${yr})`,
+        he: `אתנוגרפי (${yr})`,
+      })[lang] || `Etnografic (${yr})`);
 
   const opts = {
     width,

@@ -27,7 +27,7 @@ function toNum(v) {
 }
 
 export async function loadAppDatasets() {
-  const [locBuf, distBuf, distPreBuf, frameMeta, historicalSeries] = await Promise.all([
+  const [locBuf, distBuf, distPreBuf, distInterwarBuf, frameMeta, historicalSeries] = await Promise.all([
     fetch('./data/localities.parquet').then((r) => {
       if (!r.ok) throw new Error(`Failed loading localities.parquet: ${r.status}`);
       return r.arrayBuffer();
@@ -40,6 +40,10 @@ export async function loadAppDatasets() {
       if (!r.ok) throw new Error(`Failed loading districts-pre1893.parquet: ${r.status}`);
       return r.arrayBuffer();
     }),
+    fetch('./data/districts-interwar.parquet').then((r) => {
+      if (!r.ok) throw new Error(`Failed loading districts-interwar.parquet: ${r.status}`);
+      return r.arrayBuffer();
+    }),
     fetch('./data/frame-metadata.json').then((r) => r.json()),
     fetch('./data/historical-series.json').then((r) => r.json()),
   ]);
@@ -47,6 +51,7 @@ export async function loadAppDatasets() {
   const rawLocs = await parquetReadObjects({ file: locBuf });
   const rawDists = await parquetReadObjects({ file: distBuf });
   const rawDistsPre = await parquetReadObjects({ file: distPreBuf });
+  const rawDistsInterwar = await parquetReadObjects({ file: distInterwarBuf });
 
   const localities = rawLocs.map((row) => {
     const wkbCoords = parseWkbPoint(row.geometry);
@@ -88,6 +93,8 @@ export async function loadAppDatasets() {
     const metro1880 = parseJsonField(row.cernauti_metro_breakdown_1880);
     const metroLang1880 = parseJsonField(row.cernauti_metro_lang1880);
     const metroRel1880 = parseJsonField(row.cernauti_metro_rel1880);
+    const metro1930 = parseJsonField(row.cernauti_metro_breakdown_1930);
+    const metroLang1930 = parseJsonField(row.cernauti_metro_lang1930);
 
     return {
       id: row.id,
@@ -238,11 +245,57 @@ export async function loadAppDatasets() {
       female_1869: toNum(row.female_1869),
       total_1869: toNum(row.total_1869),
 
+      county_interwar: row.county_interwar || '',
+      plasa_1930: row.plasa_1930 || '',
+      name_1930_ro: row.name_1930_ro || '',
+
+      status_1919: row.status_1919 || 'exact_1to1',
+      has_1919: toNum(row.has_1919),
+      houses_1919: toNum(row.houses_1919),
+      households_1919: toNum(row.households_1919),
+      male_1919: toNum(row.male_1919),
+      female_1919: toNum(row.female_1919),
+      total_1919: toNum(row.total_1919),
+
+      status_1930: row.status_1930 || 'exact_1to1',
+      has_1930: toNum(row.has_1930),
+      has_eth_1930: toNum(row.has_eth_1930),
+      total_1930: toNum(row.total_1930),
+      romani_1930: toNum(row.romani_1930),
+      ruteni_1930: toNum(row.ruteni_1930),
+      hutani_1930: toNum(row.hutani_1930),
+      evrei_1930: toNum(row.evrei_1930),
+      germani_1930: toNum(row.germani_1930),
+      poloni_1930: toNum(row.poloni_1930),
+      rusi_1930: toNum(row.rusi_1930),
+      maghiari_1930: toNum(row.maghiari_1930),
+      romi_1930: toNum(row.romi_1930),
+      altii_1930: toNum(row.altii_1930),
+      lang1930_romanian: toNum(row.lang1930_romanian),
+      lang1930_ruthenian: toNum(row.lang1930_ruthenian),
+      lang1930_yiddish: toNum(row.lang1930_yiddish),
+      lang1930_german: toNum(row.lang1930_german),
+      lang1930_polish: toNum(row.lang1930_polish),
+      lang1930_russian: toNum(row.lang1930_russian),
+      lang1930_magyar: toNum(row.lang1930_magyar),
+      lang1930_other: toNum(row.lang1930_other),
+
+      status_1941: row.status_1941 || 'exact_1to1',
+      has_1941: toNum(row.has_1941),
+      houses_1941: toNum(row.houses_1941),
+      total_1941: toNum(row.total_1941),
+      repatriation_1940_flag: toNum(row.repatriation_1940_flag),
+
+      cernauti_metro_1941: toNum(row.cernauti_metro_1941),
+      cernauti_metro_1930: toNum(row.cernauti_metro_1930),
+      cernauti_metro_1919: toNum(row.cernauti_metro_1919),
       cernauti_metro_1910: toNum(row.cernauti_metro_1910),
       cernauti_metro_1900: toNum(row.cernauti_metro_1900),
       cernauti_metro_1890: toNum(row.cernauti_metro_1890),
       cernauti_metro_1880: toNum(row.cernauti_metro_1880),
       cernauti_metro_1869: toNum(row.cernauti_metro_1869),
+      cernauti_metro_breakdown_1930: metro1930,
+      cernauti_metro_lang1930: metroLang1930,
       cernauti_metro_breakdown_1910: metro1910,
       cernauti_metro_lang1910: metroLang1910,
       cernauti_metro_breakdown_1900: metro1900,
@@ -401,34 +454,74 @@ export async function loadAppDatasets() {
     lipoveni_1890: toNum(d.lipoveni_1890),
   }));
 
-  return { localities, districts, districtsPre1893, frameMeta, historicalSeries };
+  const districtsInterwar = rawDistsInterwar.map((d) => ({
+    district_key: d.district_key,
+    name_ro: d.name_ro,
+    name_de: d.name_de,
+    name_en: DISTRICT_EN_NAMES[d.district_key] || d.name_ro,
+    name_pl: DISTRICT_PL_NAMES[d.district_key] || d.name_ro,
+    name_uk: DISTRICT_UK_NAMES[d.district_key] || d.name_ro,
+    name_hu: DISTRICT_HU_NAMES[d.district_key] || d.name_ro,
+    name_he: DISTRICT_HE_NAMES[d.district_key] || d.name_ro,
+    localities_count: toNum(d.localities_count),
+    total_1930: toNum(d.total_1930),
+    total_1941: toNum(d.total_1941),
+    houses_1941: toNum(d.houses_1941),
+    duchy_1930: toNum(d.duchy_1930),
+    duchy_1941: toNum(d.duchy_1941),
+    romani_1930: toNum(d.romani_1930),
+    ruteni_1930: toNum(d.ruteni_1930),
+    hutani_1930: toNum(d.hutani_1930),
+    evrei_1930: toNum(d.evrei_1930),
+    germani_1930: toNum(d.germani_1930),
+    poloni_1930: toNum(d.poloni_1930),
+    rusi_1930: toNum(d.rusi_1930),
+    maghiari_1930: toNum(d.maghiari_1930),
+    romi_1930: toNum(d.romi_1930),
+    altii_1930: toNum(d.altii_1930),
+  }));
+
+  return { localities, districts, districtsPre1893, districtsInterwar, frameMeta, historicalSeries };
 }
 
 /**
  * Builds the GeoJSON FeatureCollection for MapLibre rendering, optionally aggregating
  * Cernăuți's 5 suburbs into the single Nistor "Cernăuți cu 85.000 locuitori" symbol,
- * and updating Căpitănie vs. Judecătorie capital ranks dynamically for pre-1893 censuses.
+ * and updating Căpitănie / Județ vs. Judecătorie / Plasă capital ranks dynamically across
+ * pre-1893 (8 districts), 1900–1919 (11 districts), and 1930–1941 (5 interwar counties).
  */
 export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang = 'ro', censusYear = '1910' } = {}) {
-  const pre1893 = Number(censusYear) < 1893;
-  const DISTRICT_CAPITALS = pre1893
+  const numYr = Number(censusYear);
+  const pre1893 = numYr < 1893;
+  const interwar = numYr >= 1925;
+  const DISTRICT_CAPITALS = interwar
     ? new Set([
-        'cernauti_urban_00', 'cotman_00', 'vijnita_00', 'storojinet_00',
-        'siret_00', 'radauti_00', 'suceava_00', 'campulung_00',
+        'cernauti_urban_00', 'campulung_00', 'radauti_00', 'storojinet_00', 'suceava_00',
       ])
-    : new Set([
-        'cernauti_urban_00', 'cotman_00', 'vascauti_00', 'vijnita_00', 'storojinet_00',
-        'siret_00', 'radauti_00', 'suceava_00', 'gura_humorului_00', 'campulung_00', 'campulung_27',
-      ]);
-  const SUBDISTRICT_CAPITALS = pre1893
+    : pre1893
+      ? new Set([
+          'cernauti_urban_00', 'cotman_00', 'vijnita_00', 'storojinet_00',
+          'siret_00', 'radauti_00', 'suceava_00', 'campulung_00',
+        ])
+      : new Set([
+          'cernauti_urban_00', 'cotman_00', 'vascauti_00', 'vijnita_00', 'storojinet_00',
+          'siret_00', 'radauti_00', 'suceava_00', 'gura_humorului_00', 'campulung_00', 'campulung_27',
+        ]);
+  const SUBDISTRICT_CAPITALS = interwar
     ? new Set([
-        'zastavna_00', 'gura_humorului_00', 'campulung_27', 'cernauti_rural_33',
-        'vascauti_12', 'radauti_20', 'gura_humorului_27', 'vijnita_18',
+        'cotman_00', 'zastavna_00', 'vascauti_00', 'vijnita_00', 'siret_00',
+        'gura_humorului_00', 'campulung_27', 'gura_humorului_27', 'cernauti_rural_33',
+        'vijnita_23', 'radauti_20', 'storojinet_09',
       ])
-    : new Set([
-        'zastavna_00', 'cernauti_rural_33', 'cernauti_rural_02', 'vascauti_13',
-        'storojinet_09', 'radauti_20', 'gura_humorului_27', 'campulung_24',
-      ]);
+    : pre1893
+      ? new Set([
+          'zastavna_00', 'gura_humorului_00', 'campulung_27', 'cernauti_rural_33',
+          'vascauti_12', 'radauti_20', 'gura_humorului_27', 'vijnita_18',
+        ])
+      : new Set([
+          'zastavna_00', 'cernauti_rural_33', 'cernauti_rural_02', 'vascauti_13',
+          'storojinet_09', 'radauti_20', 'gura_humorului_27', 'campulung_24',
+        ]);
 
   const CLASSIC_DE_CAPITALS = {
     cernauti_urban_00: 'CZERNOWITZ',

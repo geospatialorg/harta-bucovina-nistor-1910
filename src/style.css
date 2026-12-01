@@ -814,7 +814,7 @@ progress.loading-spinner:indeterminate {
   }
 
   .dock-year-select::picker(select) {
-    min-inline-size: 256px;
+    min-inline-size: 98px;
   }
 
   .dock-select::picker(select) {

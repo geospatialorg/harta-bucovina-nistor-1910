@@ -105,7 +105,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, Maßstab 1:350.000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (scan DE) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina nach den Angaben der k. k. Statistischen Zentral-Kommission in Wien</em>, în <em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Biblioteca „Bucovina” nr. 1, Tipografia „Lupta” N. Stroilă, București — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Ediție digitală Biblioteca Cernăuți (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (Auf Grundlage der Volkszählung vom 31. December 1869)</em>, Eduard Pardini, Czernowitz — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">Ediție digitală Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31. December 1880)</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">Ediție digitală Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien der im österreichischen Reichsrathe vertretenen Königreiche und Länder (31. December 1890), XIII. Bukowina</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">Ediție digitală Ehpes Czernowitz (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, k. k. Hof- und Staatsdruckerei, Wien — set de date tabularizat prin <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministerul Industriei și Comerțului, Direcțiunea Statisticei Generale, Serviciul Regional de Statistică din Cernăuți</strong> (1922), <em>Dicționarul statistic al Bucovinei întocmit pe baza rezultatelor recensământului populației din 28 februarie 1919</em>, Cartea Românească, București — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">Ediție digitală PDF (1922) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (coord. Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Vol. II: Neam, limbă maternă, religie (Partea 1: Neam, limbă maternă)</em>, Imprimeria Națională, București — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">Ediție digitală PDF (Vol. II, 1938) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Dr. Sabin Manuilă; red. Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, Imprimeria Institutului Statistic, București — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală (PDF, 1943) ↗</a></li>
+    <li><strong>Nowosiwskyj, Iwan M. [Новосівський, Іван М.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Association of Bukovinian Ukrainians / Shevchenko Scientific Society, New York — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">Diasporiana Electronic Library (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (coord.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915. Documente, impresii, mărturii</em>, Editura Militară / ISPAIM, București, Doc. 87 (pp. 205–211, nota 226, p. 208, după <strong>Radu R. Rosetti</strong>, <em>Mărturisiri 1914–1919</em>, ed. Maria Georgescu, București, 1997) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală ISPAIM ↗</a></li>
     <li><strong>Nistor, Ion I.</strong> (1915), <em>Românii și rutenii în Bucovina. Studiu istoric și statistic</em>, Edițiunea Academiei Române, București, XX + 209 p.; <strong>idem</strong> (1918), <em>Der nationale Kampf in der Bukowina. Mit einer ethnographischen Karte der Bukowina</em>, Carol Göbl – I. St. Rasidescu, București, XVIII + 227 p.</li>
     <li><strong>Kaindl, Raimund Friedrich</strong> (1894), <em>Die Huzulen. Ihr Leben, ihre Sitten und ihre Volksüberlieferung</em>, Alfred Hölder, Wien; <strong>idem</strong> (1915), „Das Ansiedlungswesen in der Bukowina”, în <em>Petermanns Geographische Mitteilungen</em>, Jg. 61, Gotha.</li>
@@ -210,7 +217,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, Maßstab 1:350.000, Lito Göbl-Rasidescu, Bukarest — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (Scan DE) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina nach den Angaben der k. k. Statistischen Zentral-Kommission in Wien</em>, in: <em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Bukarest — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Digitalisat Biblioteca Cernăuți (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (31. December 1869)</em>, Eduard Pardini, Czernowitz — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">Digitalisat Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31. December 1880)</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">Digitalisat Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien (31. December 1890), XIII. Bukowina</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">Digitalisat Ehpes Czernowitz (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, k. k. Hof- und Staatsdruckerei, Wien — tabellarischer Datensatz über <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministerul Industriei și Comerțului, Direcțiunea Statisticei Generale</strong> (1922), <em>Dicționarul statistic al Bucovinei (Volkszählung vom 28. Februar 1919)</em>, Bukarest — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">Digitalisat PDF (1922) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Hrsg. Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Bd. II: Neam, limbă maternă (Volkszugehörigkeit &amp; Muttersprache)</em>, Bukarest — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">Digitalisat PDF (Bd. II, 1938) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Dr. Sabin Manuilă; Red. Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, Bukarest — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Digitale Bibliothek (PDF, 1943) ↗</a></li>
+    <li><strong>Nowosiwskyj, Iwan M. [Новосівський, Іван М.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Shevchenko Scientific Society, New York — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">Diasporiana Bibliothek (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (Hrsg.)</strong> (2015), <em>Românii în „Marele Război“. Anul 1915. Documente, impresii, mărturii</em>, Editura Militară / ISPAIM, Bukarest, Dok. 87 (S. 205–211, Anm. 226, S. 208, nach <strong>Radu R. Rosetti</strong>, <em>Mărturisiri 1914–1919</em>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Digitale Bibliothek ISPAIM ↗</a></li>
     <li><strong>Nistor, Ion I.</strong> (1915), <em>Românii și rutenii în Bucovina. Studiu istoric și statistic</em>, Rumänische Akademie, Bukarest; <strong>ders.</strong> (1918), <em>Der nationale Kampf in der Bukowina. Mit einer ethnographischen Karte der Bukowina</em>, Carol Göbl – I. St. Rasidescu, Bukarest.</li>
     <li><strong>Kaindl, Raimund Friedrich</strong> (1894), <em>Die Huzulen</em>, Alfred Hölder, Wien; <strong>ders.</strong> (1915), „Das Ansiedlungswesen in der Bukowina“, in: <em>Petermanns Geographische Mitteilungen</em>, Jg. 61, Gotha.</li>
@@ -317,7 +331,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, Scale 1:350,000, Lito Göbl-Rasidescu, Bucharest — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (DE scan) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina nach den Angaben der k. k. Statistischen Zentral-Kommission in Wien</em>, in <em>Mitteilungen des statistischen Landesamtes des Herzogtums Bukowina</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Bucharest — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Cernăuți digital edition (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (31 December 1869)</em>, Eduard Pardini, Czernowitz — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz digital edition (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31 December 1880)</em>, Alfred Hölder, Vienna — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz digital edition (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien (31 December 1890), XIII: Bukowina</em>, Alfred Hölder, Vienna — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz digital edition (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Vienna — tabular dataset via <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministry of Industry and Commerce, General Statistical Directorate (Cernăuți Regional Office)</strong> (1922), <em>Dicționarul statistic al Bucovinei (28 February 1919 Census)</em>, Bucharest — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">Digital edition (PDF, 1922) ↗</a></li>
+    <li><strong>Central Statistical Institute of Romania (ed. Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Vol. II: Neam, limbă maternă (Ethnicity &amp; Mother Tongue)</em>, Bucharest — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">Digital edition (PDF, Vol. II, 1938) ↗</a></li>
+    <li><strong>Central Statistical Institute of Romania (Dr. Sabin Manuilă; ed. Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, Bucharest — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală (PDF, 1943) ↗</a></li>
+    <li><strong>Nowosiwskyj, Iwan M. [Новосівський, Іван М.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Association of Bukovinian Ukrainians / Shevchenko Scientific Society, New York — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">Diasporiana Electronic Library (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (eds.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915. Documente, impresii, mărturii</em>, Editura Militară / ISPAIM, Bucharest, Doc. 87 (pp. 205–211, note 226, p. 208, after <strong>Radu R. Rosetti</strong>, <em>Mărturisiri 1914–1919</em>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">ISPAIM Digital Library ↗</a></li>
     <li><strong>Nistor, Ion I.</strong> (1915), <em>Românii și rutenii în Bucovina. Studiu istoric și statistic</em>, Romanian Academy, Bucharest; <strong>idem</strong> (1918), <em>Der nationale Kampf in der Bukowina. Mit einer ethnographischen Karte der Bukowina</em>, Carol Göbl – I. St. Rasidescu, Bucharest.</li>
     <li><strong>Kaindl, Raimund Friedrich</strong> (1894), <em>Die Huzulen</em>, Vienna; <strong>idem</strong> (1915), "Das Ansiedlungswesen in der Bukowina", in <em>Petermanns Geographische Mitteilungen</em>, vol. 61, Gotha.</li>
@@ -421,7 +442,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350 000, Lito Göbl-Rasidescu, Bukareszt — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (skan DE) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Bukareszt — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Cernăuți (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (31. December 1869)</em>, Eduard Pardini, Czerniowce — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31. December 1880)</em>, Alfred Hölder, Wiedeń — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien (31. December 1890), XIII. Bukowina</em>, Alfred Hölder, Wiedeń — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Wiedeń — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministerul Industriei și Comerțului, Direcțiunea Statisticei Generale</strong> (1922), <em>Dicționarul statistic al Bucovinei (spis z 28 lutego 1919 r.)</em>, Bukareszt — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">Edycja cyfrowa (PDF, 1922) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (red. Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Vol. II: Neam, limbă maternă (narodowość i język ojczysty)</em>, Bukareszt — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">Edycja cyfrowa (PDF, Vol. II, 1938) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Dr. Sabin Manuilă; red. Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, Bukareszt — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală (PDF, 1943) ↗</a></li>
+    <li><strong>Nowosiwskyj, Iwan M. [Новосівський, Іван М.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Shevchenko Scientific Society, Nowy Jork — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">Diasporiana (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (red.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, Bukareszt, Dok. 87 (według <strong>Radu R. Rosetti</strong>, <em>Mărturisiri 1914–1919</em>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Biblioteka Cyfrowa ISPAIM ↗</a></li>
     <li><strong>Biedrzycki, Emil</strong> (1973), <em>Historia Polaków na Bukowinie</em>, PWN, Warszawa–Kraków; <strong>Feleszko, Kazimierz</strong> (2002), <em>Bukowina moja miłość. Język polski na Bukowinie Karpackiej do 1945 roku</em>, Warszawa.</li>
     <li><strong>Kaindl, Raimund Friedrich</strong> (1894), <em>Die Huzulen</em>, Wiedeń; <strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Böhlau, Wiedeń.</li>
@@ -520,7 +548,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350 000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (скан DE) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, București — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Цифрова бібліотека Чернівців (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (31. December 1869)</em>, Eduard Pardini, Czernowitz — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31. December 1880)</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien (31. December 1890), XIII. Bukowina</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Wien — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministerul Industriei și Comerțului, Direcțiunea Statisticei Generale</strong> (1922), <em>Dicționarul statistic al Bucovinei (перепис від 28 лютого 1919 р.)</em>, București — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">Цифрове видання (PDF, 1922) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (ред. Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Vol. II: Neam, limbă maternă (національність і рідна мова)</em>, București — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">Цифрове видання (PDF, т. II, 1938) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Dr. Sabin Manuilă; ред. Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, București — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală (PDF, 1943) ↗</a></li>
+    <li><strong>Новосівський, Іван М. [Nowosiwskyj, Iwan M.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Наукове товариство ім. Шевченка, Нью-Йорк — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">Електронна бібліотека «Діаспоріана» (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (ред.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, București, Док. 87 (за щоденником <strong>Раду Р. Росетті</strong>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">Цифрова бібліотека ISPAIM ↗</a></li>
     <li><strong>Жуковський, Аркадій</strong> (1991–1994), <em>Історія Буковини</em>, ч. 1–2, Чернівці; <strong>Добржанський, Олександр</strong> (1999), <em>Національний рух українців Буковини другої половини XIX — початку XX ст.</em>, Чернівці.</li>
     <li><strong>Скорейко, Ганна</strong> (2002), <em>Населення Буковини за австрійськими урядовими переписами другої половини XIX — початку XX ст.</em>, Чернівці; <strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Wien.</li>
@@ -619,7 +654,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350 000, Lito Göbl-Rasidescu, Bukarest — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (DE szken) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, Bukarest — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Cernăuți digitális kiadás (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (31. December 1869)</em>, Eduard Pardini, Csernovic — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31. December 1880)</em>, Alfred Hölder, Bécs — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien (31. December 1890), XIII. Bukowina</em>, Alfred Hölder, Bécs — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">Ehpes Czernowitz (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Bécs — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministerul Industriei și Comerțului, Direcțiunea Statisticei Generale</strong> (1922), <em>Dicționarul statistic al Bucovinei (1919. február 28-i népszámlálás)</em>, Bukarest — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">Digitális kiadás (PDF, 1922) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (szerk. Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Vol. II: Neam, limbă maternă (nemzetiség és anyanyelv)</em>, Bukarest — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">Digitális kiadás (PDF, II. köt., 1938) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Dr. Sabin Manuilă; szerk. Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, Bukarest — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală (PDF, 1943) ↗</a></li>
+    <li><strong>Nowosiwskyj, Iwan M. [Новосівський, Іван М.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Shevchenko Scientific Society, New York — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">Diasporiana (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (szerk.)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, Bukarest, 87. dok. (<strong>Radu R. Rosetti</strong> emlékiratai nyomán) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">ISPAIM Digitális Könyvtár ↗</a></li>
     <li><strong>Sebestyén Ádám</strong> (1972), <em>A bukovinai andrásfalvi székelyek élete és története Madéfalvától napjainkig</em>, Szekszárd; <strong>Kósa László</strong> (2009), <em>A bukovinai székelyek</em>, Budapest.</li>
     <li><strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Böhlau, Bécs; <strong>Kaindl, Raimund Friedrich</strong> (1915), „Das Ansiedlungswesen in der Bukowina”, <em>Petermanns Mitteilungen</em>, Gotha.</li>
@@ -721,7 +763,14 @@ export const STUDY_HTML_BY_LANG = {
     <li><strong>Nistor, Ion I.</strong> (1918 [1919]), <em>Ethnographische Landkarte der Bukowina nach der Volkszählung von 1910</em>, 1:350,000, Lito Göbl-Rasidescu, București — <a href="https://bukovinasociety.org/wp-content/uploads/2019/12/BSA.Image_Map_Bukovina_Ethnographic-1910-scaled.jpg" target="_blank" rel="noopener noreferrer">Bukovina Society of the Americas (סריקה גרמנית) ↗</a></li>
     <li><strong>Statistisches Landesamt des Herzogtums Bukowina</strong> (1913), <em>Die Ergebnisse der Volks- und Viehzählung vom 31. Dez. 1910 im Herzogtume Bukowina</em>, <em>Mitteilungen</em>, Heft XVII, Czernowitz.</li>
     <li><strong>Torouțiu, Ilie E.</strong> (1916), <em>Poporația și clasele sociale din Bucovina</em>, București — <a href="https://bibliotecacernauti.com/images/carte_pdf/Carti_si_reviste_SB/Toroutiu-I.E.-Populatia-si-clasele-sociale-din-Bucovina.-Bucuresti-1916.pdf" target="_blank" rel="noopener noreferrer">הספרייה הדיגיטלית צ׳רנוביץ (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1872), <em>Orts-Repertorium des Herzogthumes Bukowina (31. December 1869)</em>, Eduard Pardini, Czernowitz — <a href="https://czernowitz.ehpes.com/census/censusbuk1869.pdf" target="_blank" rel="noopener noreferrer">ארכיון Ehpes צ׳רנוביץ (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1885), <em>Special-Orts-Repertorium der Bukowina (31. December 1880)</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1880.pdf" target="_blank" rel="noopener noreferrer">ארכיון Ehpes צ׳רנוביץ (PDF) ↗</a></li>
+    <li><strong>k. k. Statistische Central-Commission</strong> (1894), <em>Special-Orts-Repertorien (31. December 1890), XIII. Bukowina</em>, Alfred Hölder, Wien — <a href="https://czernowitz.ehpes.com/census/censusbuk1890.pdf" target="_blank" rel="noopener noreferrer">ארכיון Ehpes צ׳רנוביץ (PDF) ↗</a></li>
     <li><strong>k. k. Statistische Zentralkommission</strong> (1907), <em>Gemeindelexikon der im Reichsrate vertretenen Königreiche und Länder (31. Dez. 1900), XIII: Bukowina</em>, Wien — <a href="https://europeanpeoplesatlas.org/sources" target="_blank" rel="noopener noreferrer">European Peoples Atlas ↗</a></li>
+    <li><strong>Ministerul Industriei și Comerțului, Direcțiunea Statisticei Generale</strong> (1922), <em>Dicționarul statistic al Bucovinei (מפקד 28 בפברואר 1919)</em>, București — <a href="https://miscarea.net/w/wp-content/uploads/2023/02/Dictionarul-statistic-al-Bucovinei-1922.pdf" target="_blank" rel="noopener noreferrer">מהדורה דיגיטלית (PDF, 1922) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (עורך: Dr. Sabin Manuilă)</strong> (1938), <em>Recensământul general al populației României din 29 decemvrie 1930, Vol. II: Neam, limbă maternă (לאום ושפת אם — כולל הכרה ביידיש)</em>, București — <a href="https://rusynsociety.com/wp-content/uploads/2022/05/recensamantul_1930.pdf" target="_blank" rel="noopener noreferrer">מהדורה דיגיטלית (PDF, כרך ב׳, 1938) ↗</a></li>
+    <li><strong>Institutul Central de Statistică (Dr. Sabin Manuilă; עורך: Gh. Birăescu)</strong> (1943), <em>Indicatorul localităților din România: datele recensământului general din 6 aprilie 1941</em>, București — <a href="https://biblioteca-digitala.ro/reviste/carte/indicatorul-localitatilor-din-Romania-1941.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Digitală (PDF, 1943) ↗</a></li>
+    <li><strong>Nowosiwskyj, Iwan M. [Новосівський, Іван М.]</strong> (1970), <em>Bukovinian Ukrainians: A Historical Background and Their Self-Determination in 1918</em>, Shevchenko Scientific Society, New York — <a href="https://files.diasporiana.org.ua/books/28629/file.pdf" target="_blank" rel="noopener noreferrer">ספריית Diasporiana (PDF) ↗</a></li>
     <li><strong>Spânu, Alin; Șperlea, Florin (עורכים)</strong> (2015), <em>Românii în „Marele Război”. Anul 1915</em>, Editura Militară / ISPAIM, București, תעודה 87 (מזיכרונות <strong>ראדו ר׳ רוסטי</strong>) — <a href="https://biblioteca-digitala.ro/reviste/carte/ISPAIM/Romanii-Marele-Razboi-anul-1915_2015.pdf" target="_blank" rel="noopener noreferrer">הספרייה הדיגיטלית ISPAIM ↗</a></li>
     <li><strong>גולד, הוגו (Gold, Hugo, עורך)</strong> (1958–1962), <em>Geschichte der Juden in der Bukowina</em> (תולדות היהודים בבוקובינה), כרכים א׳–ב׳, הוצאת עולמנו, תל אביב; <strong>Corbea-Hoișie, Andrei</strong> (2004), <em>Czernowitzer Geschichten</em>, Böhlau, Wien.</li>
     <li><strong>Brix, Emil</strong> (1982), <em>Die Umgangssprachen in Altösterreich (1880–1910)</em>, Böhlau, Wien; <strong>Rechter, David</strong> (2013), <em>Becoming Habsburg: The Jews of Austrian Bukovina, 1774–1918</em>, Littman Library, Oxford.</li>
@@ -743,6 +792,24 @@ export const DATA_HTML_BY_LANG = {
       <span class="dl-badge dl-csv">CSV · Unificat</span>
       <strong>Tabel comparativ 1900 ↔ 1910 (341 localități)</strong>
       <span>Toate seriile etnice Nistor, Umgangssprache 1900, confesiuni, coordonate WGS84, RO/UA azi, Wikidata &amp; Wikipedia (~280 KB)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1941</span>
+      <strong>Recensământul din 6 apr. / aug.–oct. 1941 (Indicatorul localităților)</strong>
+      <span>Toate satele, comunele și orașele din cele 5 județe bucovinene (clădiri 1941, populație 1941 și 1930, erată aplicată)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1930</span>
+      <strong>Recensământul din 29 dec. 1930 (Vol. II: Neam &amp; Limbă maternă)</strong>
+      <span>Cele 5 județe interbelice (853.009 loc.): neam declarat (incl. ruși/lipoveni, romi, huțani) și limbă maternă (incl. idiș)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1919</span>
+      <strong>Recensământul din 28 feb. 1919 (Dicționarul statistic 1922)</strong>
+      <span>Cele 11 județe și Cernăuți-oraș (811.721 loc., 159.489 clădiri, 178.971 menaje) + nomenclatorul german–român</span>
     </a>
 
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
@@ -775,10 +842,10 @@ export const DATA_HTML_BY_LANG = {
       <span>Cele 602 înregistrări integrale (case și populație pe sexe: 511.965 loc. civili), Cernăuți 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
-      <strong>Serie longitudinală reconciliată (5 recensăminte · 341 localități)</strong>
-      <span>Tabelul unificat 1869–1880–1890–1900–1910 aliniat pe cele 341 de localități ale Hărții Ion Nistor (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1941</span>
+      <strong>Serie longitudinală reconciliată (8 recensăminte · 341 localități)</strong>
+      <span>Tabelul unificat 1869–1880–1890–1900–1910–1919–1930–1941 aliniat pe cele 341 de localități ale Hărții Ion Nistor</span>
     </a>
   </div>
 
@@ -869,6 +936,24 @@ export const DATA_HTML_BY_LANG = {
       <span>Alle ethnischen Reihen nach Nistor, Umgangssprache 1900, Konfessionen, WGS84-Koordinaten, heutiger Staat RO/UA, Wikidata &amp; Wikipedia (~280 KB)</span>
     </a>
 
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1941</span>
+      <strong>Volkszählung vom 6. Apr. / Aug.–Okt. 1941 (Indicatorul localităților)</strong>
+      <span>Alle Dörfer und Städte der 5 Bukowinaer Kreise (Gebäude 1941, Wohnbevölkerung 1941 &amp; 1930, inkl. Errata)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1930</span>
+      <strong>Volkszählung vom 29. Dez. 1930 (Bd. II: Volkszugehörigkeit &amp; Muttersprache)</strong>
+      <span>Die 5 Zwischenkriegskreise (853.009 Einw.): Selbstdeklaration der Ethnie (inkl. Russen/Lippowaner, Roma, Huzulen) &amp; Muttersprache (inkl. Jiddisch)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1919</span>
+      <strong>Volkszählung vom 28. Feb. 1919 (Dicționarul statistic 1922)</strong>
+      <span>Die 11 Bezirke und Stadt Czernowitz (811.721 Einw., 159.489 Gebäude, 178.971 Haushalte) + deutsch-rumänisches Ortsverzeichnis</span>
+    </a>
+
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
       <span class="dl-badge dl-csv">CSV · 1910</span>
       <strong>Volkszählung vom 31. Dez. 1910 (Torouțiu / Heft XVII)</strong>
@@ -899,10 +984,10 @@ export const DATA_HTML_BY_LANG = {
       <span>Alle 602 Einträge (Häuser & Geschlechtergliederung: 511.965 Zivilpersonen), Czernowitz 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
-      <strong>Harmonisierte Längsschnittreihe (5 Zählungen · 341 Orte)</strong>
-      <span>Abgeglichene Zeitreihe 1869–1880–1890–1900–1910 für alle 341 Orte der Karte von Ion Nistor (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1941</span>
+      <strong>Harmonisierte Längsschnittreihe (8 Zählungen · 341 Orte)</strong>
+      <span>Abgeglichene Zeitreihe 1869–1880–1890–1900–1910–1919–1930–1941 für alle 341 Orte der Karte von Ion Nistor</span>
     </a>
   </div>
 
@@ -993,6 +1078,24 @@ export const DATA_HTML_BY_LANG = {
       <span>All Nistor ethnic series, 1900 Umgangssprache, confessions, WGS84 coordinates, present-day RO/UA status, Wikidata &amp; Wikipedia (~280 KB)</span>
     </a>
 
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1941</span>
+      <strong>6 Apr. / Aug.–Oct. 1941 Census (Indicatorul localităților)</strong>
+      <span>All villages and towns across the 5 Bukovina counties (1941 buildings, 1941 &amp; 1930 population, official errata applied)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1930</span>
+      <strong>29 Dec. 1930 Census (Vol. II: Ethnicity &amp; Mother Tongue)</strong>
+      <span>All 5 interwar counties (853,009 inh.): self-declared ethnicity (incl. Russians/Lipovans, Roma, Hutsuls) &amp; mother tongue (incl. Yiddish)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1919</span>
+      <strong>28 Feb. 1919 Census (Dicționarul statistic 1922)</strong>
+      <span>All 11 districts and Cernăuți city (811,721 inh., 159,489 buildings, 178,971 households) + German–Romanian gazetteer</span>
+    </a>
+
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
       <span class="dl-badge dl-csv">CSV · 1910</span>
       <strong>31 Dec. 1910 Census (Torouțiu / Heft XVII)</strong>
@@ -1023,10 +1126,10 @@ export const DATA_HTML_BY_LANG = {
       <span>All 602 entries (housing stock & population by sex: 511,965 civil inh.), Czernowitz 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
-      <strong>Harmonized Longitudinal Series (5 Censuses · 341 Localities)</strong>
-      <span>Cross-walked 1869–1880–1890–1900–1910 series linked to all 341 localities of Ion Nistor’s map (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1941</span>
+      <strong>Harmonized Longitudinal Series (8 Censuses · 341 Localities)</strong>
+      <span>Cross-walked 1869–1880–1890–1900–1910–1919–1930–1941 series linked to all 341 localities of Ion Nistor’s map</span>
     </a>
   </div>
 
@@ -1117,6 +1220,24 @@ export const DATA_HTML_BY_LANG = {
       <span>Wszystkie serie etniczne Nistora, Umgangssprache 1900, wyznania, współrzędne WGS84, przynależność RO/UA dziś, Wikidata i Wikipedia (~350 KB)</span>
     </a>
 
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1941</span>
+      <strong>Spis z 6 kwiet. / sierp.–paźdz. 1941 r. (Indicatorul localităților)</strong>
+      <span>Wszystkie wsie i miasta w 5 okręgach bukowińskich (budynki 1941, ludność 1941 i 1930, z uwzględnieniem erraty)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1930</span>
+      <strong>Spis z 29 grud. 1930 r. (Vol. II: Narodowość i Język ojczysty)</strong>
+      <span>5 okręgów międzywojennych (853 009 mieszk.): deklarowana narodowość (w tym Rosjanie/Lipowanie, Romowie, Huculi) i język ojczysty (w tym jidysz)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1919</span>
+      <strong>Spis z 28 lut. 1919 r. (Dicționarul statistic 1922)</strong>
+      <span>11 powiatów i miasto Czerniowce (811 721 mieszk., 159 489 budynków, 178 971 gospodarstw) + wykaz nazw niemiecko-rumuński</span>
+    </a>
+
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
       <span class="dl-badge dl-csv">CSV · 1910</span>
       <strong>Spis z 31 grudnia 1910 r. (Torouțiu / Heft XVII)</strong>
@@ -1147,10 +1268,10 @@ export const DATA_HTML_BY_LANG = {
       <span>Wszystkie 602 rekordy (domy i ludność wg płci: 511 965 mieszk. cywilnych), Czerniowce 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
-      <strong>Zharmonizowany szereg czasowy (5 spisów · 341 miejscowości)</strong>
-      <span>Ujednolicona tabela 1869–1880–1890–1900–1910 dla wszystkich 341 miejscowości mapy Iona Nistora (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1941</span>
+      <strong>Zharmonizowany szereg czasowy (8 spisów · 341 miejscowości)</strong>
+      <span>Ujednolicona tabela 1869–1880–1890–1900–1910–1919–1930–1941 dla wszystkich 341 miejscowości mapy Iona Nistora</span>
     </a>
   </div>
 
@@ -1241,6 +1362,24 @@ export const DATA_HTML_BY_LANG = {
       <span>Усі етнічні ряди Ністора, Umgangssprache 1900, конфесії, координати WGS84, приналежність RO/UA нині, Wikidata та Вікіпедія (~350 KB)</span>
     </a>
 
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1941</span>
+      <strong>Перепис від 6 квіт. / серп.–жовт. 1941 р. (Indicatorul localităților)</strong>
+      <span>Усі села та міста 5 буковинських повітів (будинки 1941, населення 1941 та 1930, із застосуванням еррати)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1930</span>
+      <strong>Перепис від 29 груд. 1930 р. (Т. II: Національність і Рідна мова)</strong>
+      <span>5 міжвоєнних повітів (853 009 жит.): задекларована національність (вкл. росіян/липован, ромів, гуцулів) і рідна мова (вкл. їдиш)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1919</span>
+      <strong>Перепис від 28 лют. 1919 р. (Dicționarul statistic 1922)</strong>
+      <span>11 повітів і місто Чернівці (811 721 жит., 159 489 будинків, 178 971 домогосподарство) + німецько-румунський покажчик</span>
+    </a>
+
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
       <span class="dl-badge dl-csv">CSV · 1910</span>
       <strong>Перепис від 31 грудня 1910 р. (Torouțiu / Heft XVII)</strong>
@@ -1271,10 +1410,10 @@ export const DATA_HTML_BY_LANG = {
       <span>Усі 602 записи (будинки та населення за статтю: 511 965 цивільних жителів), Чернівці 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
-      <strong>Узгоджений часовий ряд (5 переписів · 341 поселення)</strong>
-      <span>Зведена таблиця 1869–1880–1890–1900–1910 для всіх 341 поселень карти Йона Ністора (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1941</span>
+      <strong>Узгоджений часовий ряд (8 переписів · 341 поселення)</strong>
+      <span>Зведена таблиця 1869–1880–1890–1900–1910–1919–1930–1941 для всіх 341 поселень карти Йона Ністора</span>
     </a>
   </div>
 
@@ -1365,6 +1504,24 @@ export const DATA_HTML_BY_LANG = {
       <span>Minden Nistor-féle néprajzi sor, 1900-as Umgangssprache, felekezetek, WGS84 koordináták, mai RO/UA státusz, Wikidata és Wikipédia (~380 KB)</span>
     </a>
 
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1941</span>
+      <strong>1941. ápr. 6. / aug.–okt. népszámlálás (Indicatorul localităților)</strong>
+      <span>Az 5 bukovinai megye valamennyi községe és városa (1941-es épületek, 1941-es és 1930-as népesség, hibajegyzékkel javítva)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1930</span>
+      <strong>1930. dec. 29-i népszámlálás (II. köt.: Nemzetiség és Anyanyelv)</strong>
+      <span>Az 5 két világháború közötti megye (853 009 fő): bevallott nemzetiség (oroszok/lipovánok, romák, huculok) és anyanyelv (jiddissel)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv">CSV · 1919</span>
+      <strong>1919. feb. 28-i népszámlálás (Dicționarul statistic 1922)</strong>
+      <span>Mind a 11 járás és Csernovic város (811 721 fő, 159 489 épület, 178 971 háztartás) + német–román helységnévtár</span>
+    </a>
+
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
       <span class="dl-badge dl-csv">CSV · 1910</span>
       <strong>1910. december 31-i népszámlálás (Torouțiu / Heft XVII)</strong>
@@ -1395,10 +1552,10 @@ export const DATA_HTML_BY_LANG = {
       <span>Mind a 602 rekord (házak és népesség nemek szerint: 511 965 polgári lakos), Csernovic 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv">CSV · 1869–1910</span>
-      <strong>Harmonizált idősor (5 népszámlálás · 341 település)</strong>
-      <span>Egységesített 1869–1880–1890–1900–1910 táblázat Ion Nistor térképének 341 településére (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv">CSV · 1869–1941</span>
+      <strong>Harmonizált idősor (8 népszámlálás · 341 település)</strong>
+      <span>Egységesített 1869–1880–1890–1900–1910–1919–1930–1941 táblázat Ion Nistor térképének 341 településére</span>
     </a>
   </div>
 
@@ -1489,6 +1646,24 @@ export const DATA_HTML_BY_LANG = {
       <span>כל הסדרות האתניות של ניסטור, שפת הדיבור 1900, דתות, קואורדינטות WGS84, שיוך מדיני רומניה/אוקראינה, ויקידאטה וויקיפדיה ב־7 שפות (~360 KB)</span>
     </a>
 
+    <a class="download-card" href="./data/bukovina-1941-recensamant.csv" download="bukovina-1941-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1941</span>
+      <strong>מפקד 6 באפר׳ / אוג׳–אוק׳ 1941 (Indicatorul localităților)</strong>
+      <span>כל הכפרים והערים ב־5 מחוזות בוקובינה (מבנים ב־1941, אוכלוסייה ב־1941 וב־1930, כולל תיקוני דפוס רשמיים)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1930-recensamant.csv" download="bukovina-1930-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1930</span>
+      <strong>מפקד 29 בדצמ׳ 1930 (כרך ב׳: לאום ושפת אם)</strong>
+      <span>5 המחוזות בין המלחמות (853,009 תושבים): הצהרת לאום עצמית (כולל יהודים, רוסים/ליפובנים, צוענים, הוצולים) ושפת אם (כולל יידיש)</span>
+    </a>
+
+    <a class="download-card" href="./data/bukovina-1919-recensamant.csv" download="bukovina-1919-recensamant.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1919</span>
+      <strong>מפקד 28 בפבר׳ 1919 (Dicționarul statistic 1922)</strong>
+      <span>11 הנפות והעיר צ׳רנוביץ (811,721 תושבים, 159,489 מבנים, 178,971 משקי בית) + מפתח שמות גרמני–רומני</span>
+    </a>
+
     <a class="download-card" href="./data/bukovina-1910-recensamant.csv" download="bukovina-1910-recensamant.csv">
       <span class="dl-badge dl-csv" dir="ltr">CSV · 1910</span>
       <strong>מפקד האוכלוסין מ־31 בדצמבר 1910 (Torouțiu / Heft XVII)</strong>
@@ -1519,10 +1694,10 @@ export const DATA_HTML_BY_LANG = {
       <span>כל 602 הרשומות (מספר בתים ואוכלוסייה לפי מין: 511,965 אזרחים), צ׳רנוביץ 1872 (~56 KB)</span>
     </a>
 
-    <a class="download-card" href="./data/bukovina-1869-1910-longitudinal.csv" download="bukovina-1869-1910-longitudinal.csv">
-      <span class="dl-badge dl-csv" dir="ltr">CSV · 1869–1910</span>
-      <strong>סדרת עיתים משולבת (5 מפקדים · 341 יישובים)</strong>
-      <span>טבלה מאוחדת 1869–1880–1890–1900–1910 המותאמת לכל 341 היישובים שבמפת יון ניסטור (~60 KB)</span>
+    <a class="download-card" href="./data/bukovina-1869-1941-longitudinal.csv" download="bukovina-1869-1941-longitudinal.csv">
+      <span class="dl-badge dl-csv" dir="ltr">CSV · 1869–1941</span>
+      <strong>סדרת עיתים משולבת (8 מפקדים · 341 יישובים)</strong>
+      <span>טבלה מאוחדת 1869–1880–1890–1900–1910–1919–1930–1941 המותאמת לכל 341 היישובים שבמפת יון ניסטור</span>
     </a>
   </div>
 

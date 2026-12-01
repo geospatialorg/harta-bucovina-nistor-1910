@@ -9,12 +9,15 @@
 import {
   ETHNIC_GROUPS,
   ETHNIC_1880_GROUPS,
+  ETHNIC_1930_GROUPS,
+  MOTHER_TONGUE_1930_GROUPS,
   UMGANGSSPRACHE_GROUPS,
   UMGANGSSPRACHE_1880_GROUPS,
   CONFESSION_GROUPS,
   CONFESSION_1880_GROUPS,
   POPULATION_TIER_GROUPS,
   MULTI_YEAR_UI,
+  getAdminRegimeForYear,
   I18N,
 } from './config.js';
 
@@ -268,32 +271,42 @@ export class ClassicCartographicFrame {
       `;
     }
 
-    // Append archival census badge beneath Nistor's title plate whenever viewing a pre-1910 census
+    // Append archival census badge beneath Nistor's title plate whenever viewing a non-1910 census
     const mu = MULTI_YEAR_UI[this.lang] || MULTI_YEAR_UI.ro;
     if (this.censusYear !== '1910') {
       const wrap = this.titleEl.querySelector('.nistor-title-wrap');
       if (wrap) {
         const badge = document.createElement('div');
         badge.className = 'nt-hist-badge';
-        badge.textContent = mu.classicHistBadge(this.censusYear, Number(this.censusYear) < 1893);
+        badge.textContent = mu.classicHistBadge(this.censusYear, getAdminRegimeForYear(this.censusYear));
         wrap.appendChild(badge);
       }
     }
 
     // 2. Color Key (adapts dynamically to active censusYear + theme!)
+    const isPopOnlyYr = this.censusYear === '1869' || this.censusYear === '1919' || this.censusYear === '1941';
     let activeGroups = ETHNIC_GROUPS.filter((g) => !g.hideInClassicLegend);
     let colorBoxTitle = t.classicColorTitle;
-    if (this.theme === 'population' || (this.censusYear === '1869' && this.theme !== 'comparison')) {
+    if (this.theme === 'population' || (isPopOnlyYr && this.theme !== 'comparison')) {
       activeGroups = POPULATION_TIER_GROUPS;
       colorBoxTitle = mu.classicColorPopTitle(this.censusYear);
     } else if (this.theme === 'umgangssprache') {
-      activeGroups = this.censusYear === '1880'
-        ? UMGANGSSPRACHE_1880_GROUPS
-        : (this.censusYear === '1890' ? UMGANGSSPRACHE_GROUPS.filter((g) => g.key !== 'bms') : UMGANGSSPRACHE_GROUPS);
+      if (this.censusYear === '1930') {
+        activeGroups = MOTHER_TONGUE_1930_GROUPS;
+      } else if (this.censusYear === '1880') {
+        activeGroups = UMGANGSSPRACHE_1880_GROUPS;
+      } else if (this.censusYear === '1890') {
+        activeGroups = UMGANGSSPRACHE_GROUPS.filter((g) => g.key !== 'bms');
+      } else {
+        activeGroups = UMGANGSSPRACHE_GROUPS;
+      }
       colorBoxTitle = mu.classicColorLangYr(this.censusYear);
     } else if (this.theme === 'confession') {
       activeGroups = this.censusYear === '1880' ? CONFESSION_1880_GROUPS : CONFESSION_GROUPS;
       colorBoxTitle = mu.classicColorConfYr(this.censusYear);
+    } else if (this.censusYear === '1930' && this.theme === 'ethnographic') {
+      activeGroups = ETHNIC_1930_GROUPS;
+      colorBoxTitle = `${t.classicColorTitle} (1930)`;
     } else if (this.censusYear === '1880' && this.theme === 'ethnographic') {
       activeGroups = ETHNIC_1880_GROUPS;
       colorBoxTitle = `${t.classicColorTitle} (1880)`;

@@ -7,6 +7,8 @@
 import {
   ETHNIC_GROUPS,
   ETHNIC_1880_GROUPS,
+  ETHNIC_1930_GROUPS,
+  MOTHER_TONGUE_1930_GROUPS,
   UMGANGSSPRACHE_GROUPS,
   UMGANGSSPRACHE_1880_GROUPS,
   CONFESSION_GROUPS,
@@ -33,6 +35,9 @@ function getRadiusAndRing(loc, effPop) {
 export function getEffectivePopForYear(loc, censusYear = '1910', expandSuburbs = false) {
   const yr = String(censusYear);
   const isMetro = !expandSuburbs && loc.id === 'cernauti_urban_00';
+  if (yr === '1941') return isMetro && loc.cernauti_metro_1941 ? loc.cernauti_metro_1941 : loc.total_1941;
+  if (yr === '1930') return isMetro && loc.cernauti_metro_1930 ? loc.cernauti_metro_1930 : loc.total_1930;
+  if (yr === '1919') return isMetro && loc.cernauti_metro_1919 ? loc.cernauti_metro_1919 : loc.total_1919;
   if (yr === '1910') return isMetro && loc.cernauti_metro_1910 ? loc.cernauti_metro_1910 : loc.total_1910;
   if (yr === '1900') return isMetro && loc.cernauti_metro_1900 ? loc.cernauti_metro_1900 : loc.total_1900;
   if (yr === '1890') return isMetro && loc.cernauti_metro_1890 ? loc.cernauti_metro_1890 : loc.total_1890;
@@ -51,9 +56,9 @@ export function getPopulationTierForVal(pop) {
 export function getSlicesForYearAndTheme(loc, censusYear = '1910', theme = 'ethnographic', expandSuburbs = false) {
   const yr = String(censusYear);
   const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
-  const isExpandedCzSuburb80_90 = expandSuburbs && loc.district_code === 'cernauti_urban' && (yr === '1890' || yr === '1880');
+  const isExpandedCzSuburbNoEth = expandSuburbs && loc.district_code === 'cernauti_urban' && (yr === '1890' || yr === '1880' || yr === '1930');
 
-  if (theme === 'population' || yr === '1869' || (isExpandedCzSuburb80_90 && loc.id !== 'cernauti_urban_00')) {
+  if (theme === 'population' || yr === '1869' || yr === '1919' || yr === '1941' || (isExpandedCzSuburbNoEth && loc.id !== 'cernauti_urban_00' && !loc[`has_eth_${yr}`])) {
     const pop = getEffectivePopForYear(loc, yr, expandSuburbs);
     if (pop <= 0) return [];
     const tier = getPopulationTierForVal(pop);
@@ -61,6 +66,16 @@ export function getSlicesForYearAndTheme(loc, censusYear = '1910', theme = 'ethn
   }
 
   if (theme === 'ethnographic') {
+    if (yr === '1930') {
+      const src = (loc.id === 'cernauti_urban_00' && (isMetroCz || !loc.has_eth_1930) && loc.cernauti_metro_breakdown_1930)
+        ? loc.cernauti_metro_breakdown_1930
+        : null;
+      return ETHNIC_1930_GROUPS.map((g) => ({
+        key: g.key,
+        val: src ? (src[g.key] || 0) : (loc[`${g.key}_1930`] || 0),
+        color: g.color,
+      })).filter((s) => s.val > 0);
+    }
     if (yr === '1880') {
       const src = (loc.id === 'cernauti_urban_00' && loc.cernauti_metro_breakdown_1880)
         ? loc.cernauti_metro_breakdown_1880
@@ -83,6 +98,16 @@ export function getSlicesForYearAndTheme(loc, censusYear = '1910', theme = 'ethn
   }
 
   if (theme === 'umgangssprache') {
+    if (yr === '1930') {
+      const src = (loc.id === 'cernauti_urban_00' && (isMetroCz || !loc.has_eth_1930) && loc.cernauti_metro_lang1930)
+        ? loc.cernauti_metro_lang1930
+        : null;
+      return MOTHER_TONGUE_1930_GROUPS.map((g) => ({
+        key: g.key,
+        val: src ? (src[`lang1930_${g.key}`] ?? src[g.key] ?? 0) : (loc[`lang1930_${g.key}`] || 0),
+        color: g.color,
+      })).filter((s) => s.val > 0);
+    }
     if (yr === '1880') {
       const src = (loc.id === 'cernauti_urban_00' && loc.cernauti_metro_lang1880)
         ? loc.cernauti_metro_lang1880
@@ -248,12 +273,14 @@ export function renderLocalitySprite(loc, {
   const yr = String(censusYear);
   const hasFilter = highlightGroups && highlightGroups.size > 0;
 
-  // Handle 1880 scan gap (pp. 17-24) or 1869 pre-split/post-1869 localities gracefully
-  const isMissing1880 = yr === '1880' && !loc.has_1880 && !(loc.id === 'cernauti_urban_00' && !expandSuburbs);
-  const isUnborn1869 = yr === '1869' && !loc.has_1869 && !(loc.id === 'cernauti_urban_00' && !expandSuburbs);
+  // Handle 1880 scan gap (pp. 17-24), 1869 pre-split/post-1869 localities, or Cernăuți suburbs merged into municipality in 1930/1941
+  const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
+  const isMissing1880 = yr === '1880' && !loc.has_1880 && !isMetroCz;
+  const isUnborn1869 = yr === '1869' && !loc.has_1869 && !isMetroCz;
+  const isMergedPost1918 = (yr === '1930' && !loc.has_1930 && !isMetroCz) || (yr === '1941' && !loc.has_1941 && !isMetroCz);
 
-  if (isMissing1880 || isUnborn1869) {
-    const rMiss = isMissing1880 ? 4.8 : 3.6;
+  if (isMissing1880 || isUnborn1869 || isMergedPost1918) {
+    const rMiss = isMissing1880 ? 4.8 : 3.8;
     const halfM = Math.ceil(rMiss + 3.5);
     const sizeM = halfM * 2;
     const pxM = sizeM * dpr;
@@ -270,7 +297,7 @@ export function renderLocalitySprite(loc, {
 
   const pop1910 = getEffectivePopForYear(loc, '1910', expandSuburbs);
   const popYr = getEffectivePopForYear(loc, yr, expandSuburbs);
-  const activePop = theme === 'comparison' ? pop1910 : (popYr || pop1910);
+  const activePop = theme === 'comparison' ? Math.max(pop1910, popYr || 0) : (popYr || pop1910);
   const { r, ring } = getRadiusAndRing(loc, activePop);
 
   const extraMargin = ring === 'cernauti' ? 7 : (ring === 'oras' ? 5.5 : (ring === 'targ' ? 4.5 : 4.0));
@@ -287,10 +314,11 @@ export function renderLocalitySprite(loc, {
   const cx = half;
   const cy = half;
 
+  const isPopOnlyYr = yr === '1869' || yr === '1919' || yr === '1941';
   let hasHighlighted = true;
   if (hasFilter) {
     const testSlices = theme === 'comparison'
-      ? getSlicesForYearAndTheme(loc, '1910', yr === '1869' ? 'population' : 'ethnographic', expandSuburbs)
+      ? getSlicesForYearAndTheme(loc, yr === '1930' ? '1930' : '1910', isPopOnlyYr ? 'population' : 'ethnographic', expandSuburbs)
       : getSlicesForYearAndTheme(loc, yr, theme, expandSuburbs);
     hasHighlighted = testSlices.some((s) => highlightGroups.has(s.key) && s.val > 0);
   }
@@ -308,8 +336,12 @@ export function renderLocalitySprite(loc, {
   if (theme === 'comparison') {
     const baseYr = yr === '1910' ? '1900' : yr;
     const basePop = getEffectivePopForYear(loc, baseYr, expandSuburbs);
-    const pct = basePop > 0 ? ((pop1910 - basePop) / basePop) * 100 : 0;
-    const spanDecades = Math.max(1, (1910 - Number(baseYr)) / 10);
+    // Direction of change: chronological (earlier -> later)!
+    const isPost1910 = Number(baseYr) > 1910;
+    const pct = isPost1910
+      ? (pop1910 > 0 ? ((basePop - pop1910) / pop1910) * 100 : 0)
+      : (basePop > 0 ? ((pop1910 - basePop) / basePop) * 100 : 0);
+    const spanDecades = Math.max(0.8, Math.abs(1910 - Number(baseYr)) / 10);
     let growthColor = '#a8a29e';
     if (pct >= 15 * spanDecades) growthColor = '#15803d';
     else if (pct >= 5 * spanDecades) growthColor = '#65a30d';
@@ -322,12 +354,13 @@ export function renderLocalitySprite(loc, {
     ctx.stroke();
 
     const slices1910 = getSlicesForYearAndTheme(loc, '1910', 'ethnographic', expandSuburbs);
-    const slicesBase = baseYr === '1869'
-      ? getSlicesForYearAndTheme(loc, '1869', 'population', expandSuburbs)
+    const baseIsPop = baseYr === '1869' || baseYr === '1919' || baseYr === '1941';
+    const slicesBase = baseIsPop
+      ? getSlicesForYearAndTheme(loc, baseYr, 'population', expandSuburbs)
       : getSlicesForYearAndTheme(loc, baseYr, 'ethnographic', expandSuburbs);
     const rMid = r * 0.57;
     drawPie(ctx, cx, cy, r, rMid, slices1910, highlightGroups);
-    drawPie(ctx, cx, cy, rMid - 0.6, 0, slicesBase, baseYr === '1869' ? null : highlightGroups);
+    drawPie(ctx, cx, cy, rMid - 0.6, 0, slicesBase, baseIsPop ? null : highlightGroups);
 
     ctx.beginPath();
     ctx.arc(cx, cy, rMid, 0, Math.PI * 2);
