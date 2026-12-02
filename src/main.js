@@ -110,6 +110,8 @@ const state = {
 };
 
 let tourAutoTimer = null;
+let tourMoveEndHandler = null;
+let tourStepSeq = 0;
 let preTourCamera = null;
 
 let map = null;
@@ -1877,6 +1879,10 @@ function clearTourAutoTimer() {
     clearTimeout(tourAutoTimer);
     tourAutoTimer = null;
   }
+  if (tourMoveEndHandler && map) {
+    map.off('moveend', tourMoveEndHandler);
+    tourMoveEndHandler = null;
+  }
 }
 
 function getLocalityTourDisplayName(loc) {
@@ -1954,19 +1960,45 @@ function syncVirtualTourUI() {
   }
 }
 
-function scheduleNextTourAutoStep() {
+function scheduleNextTourAutoStep(expectedSeq = tourStepSeq, delayMs = 3600) {
   clearTourAutoTimer();
-  if (!state.tourActive || !state.tourAutoPlay) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    state.tourAutoPlay = false;
-    syncVirtualTourUI();
-    return;
-  }
+  if (!state.tourActive || !state.tourAutoPlay || expectedSeq !== tourStepSeq) return;
   tourAutoTimer = setTimeout(() => {
     tourAutoTimer = null;
-    if (!state.tourActive || !state.tourAutoPlay) return;
+    if (!state.tourActive || !state.tourAutoPlay || expectedSeq !== tourStepSeq) return;
     navigateToTourIndex((state.tourIndex + 1) % state.tourList.length);
-  }, 4800);
+  }, delayMs);
+}
+
+function armTourAutoAfterFlight(expectedSeq, fallbackFlightMs) {
+  clearTourAutoTimer();
+  if (!state.tourActive || !state.tourAutoPlay || expectedSeq !== tourStepSeq) return;
+  if (!map || !map.isMoving()) {
+    scheduleNextTourAutoStep(expectedSeq);
+    return;
+  }
+  tourMoveEndHandler = () => {
+    if (tourMoveEndHandler && map) {
+      map.off('moveend', tourMoveEndHandler);
+      tourMoveEndHandler = null;
+    }
+    if (expectedSeq !== tourStepSeq || !state.tourActive || !state.tourAutoPlay) return;
+    scheduleNextTourAutoStep(expectedSeq);
+  };
+  map.on('moveend', tourMoveEndHandler);
+  // Watchdog fallback in case WebGL drops `moveend` (e.g. backgrounded tab or zero-delta frame)
+  tourAutoTimer = setTimeout(() => {
+    tourAutoTimer = null;
+    if (expectedSeq !== tourStepSeq || !state.tourActive || !state.tourAutoPlay) return;
+    scheduleNextTourAutoStep(expectedSeq);
+  }, fallbackFlightMs + 450);
+}
+
+function computeApproxDistKm(lng1, lat1, lng2, lat2) {
+  const rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * 111.32;
+  const dLng = (lng2 - lng1) * 111.32 * Math.cos(((lat1 + lat2) * 0.5) * rad);
+  return Math.hypot(dLat, dLng);
 }
 
 function getTourCameraOffset() {
@@ -1978,7 +2010,9 @@ function getTourCameraOffset() {
 
 function navigateToTourIndex(nextIndex, { initial = false } = {}) {
   if (!state.tourActive || state.tourList.length === 0) return;
+  const seq = ++tourStepSeq;
   clearTourAutoTimer();
+
   const total = state.tourList.length;
   const idx = ((nextIndex % total) + total) % total;
   state.tourIndex = idx;
@@ -2011,22 +2045,29 @@ function navigateToTourIndex(nextIndex, { initial = false } = {}) {
       bearing: 0,
       offset,
     });
+    if (state.tourAutoPlay) {
+      scheduleNextTourAutoStep(seq);
+    }
   } else {
+    const cur = map.getCenter();
+    const distKm = computeApproxDistKm(cur.lng, cur.lat, loc.lon, loc.lat);
+    // Explicit smooth duration (never use MapLibre `maxDuration`, which resets duration to 0 when exceeded!)
+    const flightMs = initial
+      ? 1650
+      : Math.round(Math.min(2500, Math.max(950, 900 + distKm * 18)));
+
     map.flyTo({
       center: [loc.lon, loc.lat],
       zoom: targetZoom,
       pitch: 56,
       bearing: 0,
       offset,
-      speed: initial ? 1.05 : 0.95,
-      curve: 1.35,
-      maxDuration: 2200,
+      duration: flightMs,
+      curve: 1.32,
       essential: true,
     });
     if (state.tourAutoPlay) {
-      map.once('moveend', () => {
-        if (state.tourActive && state.tourAutoPlay) scheduleNextTourAutoStep();
-      });
+      armTourAutoAfterFlight(seq, flightMs);
     }
   }
 }
@@ -2053,6 +2094,7 @@ function startVirtualTour() {
 
 function stopVirtualTour({ resetBounds = false } = {}) {
   if (!state.tourActive) return;
+  ++tourStepSeq;
   clearTourAutoTimer();
   state.tourActive = false;
   state.tourAutoPlay = false;
@@ -2204,7 +2246,11 @@ function initControlsUI() {
     state.tourAutoPlay = !state.tourAutoPlay;
     syncVirtualTourUI();
     if (state.tourAutoPlay) {
-      scheduleNextTourAutoStep();
+      if (map && map.isMoving()) {
+        armTourAutoAfterFlight(tourStepSeq, 2200);
+      } else {
+        scheduleNextTourAutoStep(tourStepSeq, 2200);
+      }
     } else {
       clearTourAutoTimer();
     }
