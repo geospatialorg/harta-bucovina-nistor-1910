@@ -900,6 +900,231 @@ progress.loading-spinner:indeterminate {
   background: #9f2d20;
 }
 
+.dock-btn-tour {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding-inline: 10px;
+  background: #f5efe2;
+  border-color: rgba(35, 28, 24, 0.22);
+  font-weight: 700;
+}
+
+.dock-btn-tour:hover {
+  background: #ece3d0;
+  border-color: rgba(35, 28, 24, 0.34);
+}
+
+.dock-tour-icon {
+  color: var(--accent-red);
+  flex: none;
+}
+
+.dock-btn-tour.is-active {
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: #faf7ef;
+}
+
+.dock-btn-tour.is-active:hover {
+  background: #352b24;
+}
+
+.dock-btn-tour.is-active .dock-tour-icon {
+  color: #f08878;
+}
+
+@media (width < 960px) and (width >= 768px) {
+  .top-control-dock {
+    flex-wrap: wrap;
+    border-radius: 16px;
+    padding: 5px 8px;
+  }
+}
+
+/* ==========================================================================
+   FLOATING 3D VIRTUAL TOUR BAR
+   ========================================================================== */
+
+.virtual-tour-bar {
+  position: absolute;
+  bottom: 48px;
+  left: calc(50% - 96px);
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 12px;
+  background: rgba(252, 249, 242, 0.97);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(35, 28, 24, 0.28);
+  border-radius: 999px;
+  box-shadow: var(--shadow-elevated);
+  max-width: min(680px, calc(100dvw - 520px));
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.2s ease-out, translate 0.2s ease-out, display 0.2s;
+    transition-behavior: allow-discrete;
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}
+
+.virtual-tour-bar[hidden] {
+  display: none;
+}
+
+.app-shell:not(.is-classic-mode) .virtual-tour-bar {
+  bottom: 20px;
+  left: calc(50% - 196px);
+}
+
+@media (width < 1260px) and (width >= 900px) {
+  .virtual-tour-bar,
+  .app-shell:not(.is-classic-mode) .virtual-tour-bar {
+    top: 96px;
+    bottom: auto;
+    left: calc(50% - 196px);
+    max-width: calc(100dvw - 450px);
+  }
+}
+
+@media (width < 900px) and (width >= 768px) {
+  .virtual-tour-bar,
+  .app-shell:not(.is-classic-mode) .virtual-tour-bar {
+    top: 98px;
+    bottom: auto;
+    left: 50%;
+    max-width: calc(100dvw - 64px);
+  }
+}
+
+.vt-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.vt-rank-badge {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--ink-dark);
+  color: #faf7ef;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vt-loc-meta {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: 1.18;
+}
+
+.vt-loc-name {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 185px;
+}
+
+.vt-loc-pop {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.vt-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.vt-btn {
+  appearance: none;
+  border: 1px solid rgba(35, 28, 24, 0.22);
+  border-radius: 999px;
+  min-block-size: 32px;
+  padding: 5px 11px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.vt-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.vt-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.vt-btn-ghost {
+  background: #f5efe2;
+  color: var(--ink-dark);
+}
+
+.vt-btn-ghost:hover:not(:disabled) {
+  background: #eae0cc;
+}
+
+.vt-btn-ghost.is-playing {
+  background: #f3dfd9;
+  border-color: rgba(184, 55, 40, 0.5);
+  color: var(--accent-red);
+}
+
+.vt-btn-primary {
+  background: var(--accent-red);
+  border-color: #8f261a;
+  color: #ffffff;
+  padding-inline: 13px;
+}
+
+.vt-btn-primary:hover {
+  background: #9f2d20;
+}
+
+.vt-btn-close {
+  background: transparent;
+  border-color: rgba(35, 28, 24, 0.18);
+  color: var(--ink-muted);
+  padding-inline: 9px;
+}
+
+.vt-btn-close:hover {
+  background: #efe7d5;
+  color: var(--ink-dark);
+}
+
+html[dir="rtl"] .vt-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
 /* ==========================================================================
    SIDE CONTROL DRAWER
    ========================================================================== */
@@ -2720,8 +2945,8 @@ html[dir="rtl"] .stat-card-val {
     bottom: 0;
     z-index: 30;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
     padding-top: 5px;
     padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
     padding-left: max(6px, env(safe-area-inset-left, 0px));
@@ -3048,6 +3273,37 @@ html[dir="rtl"] .stat-card-val {
 
   .download-cards-grid {
     grid-template-columns: 1fr;
+  }
+
+  .virtual-tour-bar,
+  .app-shell:not(.is-classic-mode) .virtual-tour-bar {
+    position: fixed;
+    top: calc(54px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    transform: none;
+    max-width: none;
+    border-radius: 14px;
+    padding: 6px 8px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .vt-hide-xs {
+    display: none;
+  }
+
+  .vt-loc-name {
+    max-inline-size: 112px;
+    font-size: 0.8rem;
+  }
+
+  .vt-btn {
+    min-block-size: 36px;
+    padding-inline: 8px;
+    font-size: 0.74rem;
   }
 }
 

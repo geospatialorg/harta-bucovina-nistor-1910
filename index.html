@@ -207,6 +207,12 @@
       </div>
 
       <div class="dock-actions">
+        <button type="button" id="btn-virtual-tour" class="dock-btn dock-btn-tour" aria-pressed="false" title="Pornește sau oprește turul virtual 3D al localităților (ordonate descrescător după populație)">
+          <svg class="dock-tour-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          <span id="lbl-virtual-tour">Tur virtual</span>
+        </button>
         <button type="button" id="btn-toggle-drawer" class="dock-btn" aria-expanded="false" title="Panou straturi, căutare și hartă scanată georeferențiată">
           <span>Straturi & Căutare</span>
         </button>
@@ -343,6 +349,32 @@
       <div class="hc-footer" id="hc-footer">Clic pe diagramă pentru fișa enciclopedică completă & analiza Umgangssprache</div>
     </div>
 
+    <!-- Floating 3D Virtual Tour Controller -->
+    <aside id="virtual-tour-bar" class="virtual-tour-bar" aria-label="Control tur virtual 3D" hidden>
+      <div class="vt-status">
+        <span id="vt-rank-badge" class="vt-rank-badge">#1 / 336</span>
+        <div class="vt-loc-meta">
+          <strong id="vt-loc-name" class="vt-loc-name"></strong>
+          <span id="vt-loc-pop" class="vt-loc-pop"></span>
+        </div>
+      </div>
+      <div class="vt-controls">
+        <button type="button" id="btn-tour-prev" class="vt-btn vt-btn-ghost" aria-label="Anterioară">
+          <span class="vt-arrow" aria-hidden="true">←</span>
+          <span id="lbl-tour-prev" class="vt-hide-xs">Anterioară</span>
+        </button>
+        <button type="button" id="btn-tour-play" class="vt-btn vt-btn-ghost">
+          <span id="ico-tour-play" aria-hidden="true">▶</span>
+          <span id="lbl-tour-play">Auto</span>
+        </button>
+        <button type="button" id="btn-tour-next" class="vt-btn vt-btn-primary">
+          <span id="lbl-tour-next">Localitatea următoare</span>
+          <span class="vt-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" id="btn-tour-exit" class="vt-btn vt-btn-close" aria-label="Închide turul virtual și revino la vederea plană (Esc)" title="Închide turul virtual și revino la vederea plană (Esc)">✕</button>
+      </div>
+    </aside>
+
     <!-- Pinned Locality Detail Inspector (Side Panel on Desktop / 2-Stage Peek-Expand Bottom Sheet on Mobile) -->
     <section id="locality-inspector" class="locality-inspector" aria-labelledby="insp-title" hidden>
       <div class="sheet-grabber" id="insp-sheet-grabber" aria-hidden="true"><span></span></div>
@@ -447,6 +479,10 @@
           <span id="mob-legend-badge" class="mob-nav-badge" hidden>0</span>
         </span>
         <span id="mob-lbl-legend">Legendă</span>
+      </button>
+      <button type="button" id="mob-btn-tour" class="mob-nav-btn" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <span id="mob-lbl-tour">Tur virtual</span>
       </button>
       <button type="button" id="mob-btn-layers" class="mob-nav-btn" aria-expanded="false" aria-controls="control-drawer">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>

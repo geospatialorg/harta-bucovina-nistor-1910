@@ -490,7 +490,7 @@ export class ClassicCartographicFrame {
     const topParisMin = (nw.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
     const topParisMax = (ne.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
     const kTopStart = Math.floor(topParisMin / stepDeg);
-    const kTopEnd = Math.ceil(topParisMax / stepDeg);
+    const kTopEnd = Math.min(kTopStart + 240, Math.ceil(topParisMax / stepDeg));
     for (let k = kTopStart; k <= kTopEnd; k++) {
       const p0 = k * stepDeg;
       const p1 = (k + 1) * stepDeg;
@@ -522,7 +522,7 @@ export class ClassicCartographicFrame {
     const botParisMin = (sw.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
     const botParisMax = (se.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
     const kBotStart = Math.floor(botParisMin / stepDeg);
-    const kBotEnd = Math.ceil(botParisMax / stepDeg);
+    const kBotEnd = Math.min(kBotStart + 240, Math.ceil(botParisMax / stepDeg));
     for (let k = kBotStart; k <= kBotEnd; k++) {
       const p0 = k * stepDeg;
       const p1 = (k + 1) * stepDeg;
@@ -552,7 +552,7 @@ export class ClassicCartographicFrame {
     const latMin = Math.min(sw.lat, se.lat);
     const latMax = Math.max(nw.lat, ne.lat);
     const kLatStart = Math.floor(latMin / stepDeg);
-    const kLatEnd = Math.ceil(latMax / stepDeg);
+    const kLatEnd = Math.min(kLatStart + 240, Math.ceil(latMax / stepDeg));
     for (let k = kLatStart; k <= kLatEnd; k++) {
       const l0 = k * stepDeg;
       const l1 = (k + 1) * stepDeg;

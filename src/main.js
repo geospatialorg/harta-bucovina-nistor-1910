@@ -101,9 +101,16 @@ const state = {
   showRivers: true,
   tableCensusYear: '1910',          // '1941' | '1930' | '1919' | '1910' | '1900' | '1890' | '1880' | '1869'
   tableCompareYear: 'none',         // 'none' | '1941' | '1930' | '1919' | '1910' | '1900' | '1890' | '1880' | '1869'
+  tourActive: false,
+  tourAutoPlay: false,
+  tourIndex: 0,
+  tourList: [],
   selectedLocalityId: null,
   hoveredLocalityId: null,
 };
+
+let tourAutoTimer = null;
+let preTourCamera = null;
 
 let map = null;
 let classicFrame = null;
@@ -525,10 +532,11 @@ async function initApp() {
     fitBoundsOptions: { padding: getResponsiveBoundsPadding() },
     maxZoom: 15.5,
     minZoom: 6,
+    maxPitch: 65,
     attributionControl: false,
   });
 
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'bottom-right');
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
   map.addControl(
     new maplibregl.AttributionControl({
       compact: true,
@@ -961,11 +969,23 @@ async function initApp() {
     },
   });
 
-  // Selected/Hovered locality highlight ring
+  // Selected/Hovered locality highlight ring + 3D ground-plane target halo
   map.addSource('selected-point', {
     type: 'geojson',
     data: { type: 'FeatureCollection', features: [] },
   });
+  map.addLayer({
+    id: 'selected-point-ground',
+    type: 'circle',
+    source: 'selected-point',
+    paint: {
+      'circle-radius': 28,
+      'circle-color': 'rgba(184, 55, 40, 0.14)',
+      'circle-stroke-color': 'rgba(184, 55, 40, 0.55)',
+      'circle-stroke-width': 1.8,
+      'circle-pitch-alignment': 'map',
+    },
+  }, 'localities-pies');
   map.addLayer({
     id: 'selected-point-ring',
     type: 'circle',
@@ -1205,6 +1225,23 @@ function updateUITexts({ resortTable = false } = {}) {
   const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
   const isRtl = state.lang === 'he';
   const regime = getAdminRegimeForYear(state.censusYear);
+
+  setTxt('lbl-virtual-tour', mu.tourBtn);
+  setTxt('mob-lbl-tour', mu.tourMobShort || mu.tourBtn);
+  const tourBtn = document.getElementById('btn-virtual-tour');
+  if (tourBtn && mu.tourBtnTitle) tourBtn.title = mu.tourBtnTitle;
+  const tourBar = document.getElementById('virtual-tour-bar');
+  if (tourBar && mu.tourAriaRegion) tourBar.setAttribute('aria-label', mu.tourAriaRegion);
+  setTxt('lbl-tour-prev', mu.tourPrevBtn);
+  const prevBtnEl = document.getElementById('btn-tour-prev');
+  if (prevBtnEl && mu.tourPrevBtn) prevBtnEl.setAttribute('aria-label', mu.tourPrevBtn);
+  setTxt('lbl-tour-next', mu.tourNextBtn);
+  const exitBtnEl = document.getElementById('btn-tour-exit');
+  if (exitBtnEl && mu.tourExitTitle) {
+    exitBtnEl.title = mu.tourExitTitle;
+    exitBtnEl.setAttribute('aria-label', mu.tourExitTitle);
+  }
+  syncVirtualTourUI();
 
   const deskYearLbl = document.getElementById('lbl-desktop-year');
   if (deskYearLbl) deskYearLbl.textContent = mu.ariaYearSelect;
@@ -1679,6 +1716,7 @@ function syncMobileBottomNavState() {
 
   const btnS = document.getElementById('mob-btn-search');
   const btnL = document.getElementById('mob-btn-legend');
+  const btnT = document.getElementById('mob-btn-tour');
   const btnD = document.getElementById('mob-btn-layers');
   if (btnS) {
     btnS.classList.toggle('is-active', Boolean(sOpen));
@@ -1687,6 +1725,10 @@ function syncMobileBottomNavState() {
   if (btnL) {
     btnL.classList.toggle('is-active', Boolean(lOpen));
     btnL.setAttribute('aria-expanded', String(Boolean(lOpen)));
+  }
+  if (btnT) {
+    btnT.classList.toggle('is-active', Boolean(state.tourActive));
+    btnT.setAttribute('aria-pressed', String(Boolean(state.tourActive)));
   }
   if (btnD) {
     btnD.classList.toggle('is-active', Boolean(dOpen));
@@ -1830,6 +1872,217 @@ function renderMobileLegendSheet() {
   });
 }
 
+function clearTourAutoTimer() {
+  if (tourAutoTimer !== null) {
+    clearTimeout(tourAutoTimer);
+    tourAutoTimer = null;
+  }
+}
+
+function getLocalityTourDisplayName(loc) {
+  if (!loc) return '';
+  const heNm = getHebrewName(loc);
+  if (state.lang === 'hu' && SZEKELY_VILLAGES_HU[loc.id]) return SZEKELY_VILLAGES_HU[loc.id].hu;
+  if (state.lang === 'he' && heNm) return heNm;
+  if (state.lang === 'de' && loc.name_1910_de) return loc.name_1910_de;
+  if (state.lang === 'uk' && loc.name_modern_uk) return loc.name_modern_uk;
+  return loc.name_1910_ro;
+}
+
+function buildTourLocalityList(yr = state.censusYear) {
+  const collator = new Intl.Collator(LOCALE_BY_LANG[state.lang] || 'ro-RO', { sensitivity: 'base' });
+  const visibleLocs = localities.filter((l) => state.expandSuburbs || l.status !== 'suburbie');
+  return visibleLocs.sort((a, b) => {
+    const popA = getEffectivePopForYear(a, yr, state.expandSuburbs) || 0;
+    const popB = getEffectivePopForYear(b, yr, state.expandSuburbs) || 0;
+    if (popB !== popA) return popB - popA;
+    if (b.total_1910 !== a.total_1910) return b.total_1910 - a.total_1910;
+    return collator.compare(a.name_1910_ro, b.name_1910_ro);
+  });
+}
+
+function syncVirtualTourUI() {
+  const tourBar = document.getElementById('virtual-tour-bar');
+  const deskBtn = document.getElementById('btn-virtual-tour');
+  const mobBtn = document.getElementById('mob-btn-tour');
+  const mu = MULTI_YEAR_UI[state.lang] || MULTI_YEAR_UI.ro;
+  const t = I18N[state.lang];
+
+  if (deskBtn) {
+    deskBtn.classList.toggle('is-active', state.tourActive);
+    deskBtn.setAttribute('aria-pressed', String(state.tourActive));
+  }
+  if (mobBtn) {
+    mobBtn.classList.toggle('is-active', state.tourActive);
+    mobBtn.setAttribute('aria-pressed', String(state.tourActive));
+  }
+  if (!tourBar) return;
+
+  tourBar.hidden = !state.tourActive;
+  if (!state.tourActive || state.tourList.length === 0) return;
+
+  const total = state.tourList.length;
+  const idx = Math.max(0, Math.min(total - 1, state.tourIndex));
+  const loc = state.tourList[idx];
+  const nextIdx = (idx + 1) % total;
+  const nextLoc = state.tourList[nextIdx];
+  const yr = state.censusYear;
+  const pop = getEffectivePopForYear(loc, yr, true) || 0;
+
+  const rankEl = document.getElementById('vt-rank-badge');
+  const nameEl = document.getElementById('vt-loc-name');
+  const popEl = document.getElementById('vt-loc-pop');
+  const prevBtn = document.getElementById('btn-tour-prev');
+  const playBtn = document.getElementById('btn-tour-play');
+  const playIco = document.getElementById('ico-tour-play');
+  const playLbl = document.getElementById('lbl-tour-play');
+  const nextBtn = document.getElementById('btn-tour-next');
+
+  if (rankEl) rankEl.textContent = `#${idx + 1} / ${total}`;
+  if (nameEl) nameEl.textContent = getLocalityTourDisplayName(loc);
+  if (popEl) {
+    popEl.textContent = pop > 0
+      ? `${yr}: ${formatNum(pop, state.lang)} ${t.locShort}`
+      : `${yr}: —`;
+  }
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (playBtn) playBtn.classList.toggle('is-playing', state.tourAutoPlay);
+  if (playIco) playIco.textContent = state.tourAutoPlay ? '⏸' : '▶';
+  if (playLbl) playLbl.textContent = state.tourAutoPlay ? mu.tourPause : mu.tourAutoPlay;
+  if (nextBtn && nextLoc) {
+    nextBtn.title = `#${nextIdx + 1}: ${getLocalityTourDisplayName(nextLoc)}`;
+  }
+}
+
+function scheduleNextTourAutoStep() {
+  clearTourAutoTimer();
+  if (!state.tourActive || !state.tourAutoPlay) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    state.tourAutoPlay = false;
+    syncVirtualTourUI();
+    return;
+  }
+  tourAutoTimer = setTimeout(() => {
+    tourAutoTimer = null;
+    if (!state.tourActive || !state.tourAutoPlay) return;
+    navigateToTourIndex((state.tourIndex + 1) % state.tourList.length);
+  }, 4800);
+}
+
+function getTourCameraOffset() {
+  if (window.innerWidth >= 900) {
+    return [-196, 14];
+  }
+  return [0, -Math.round(window.innerHeight * 0.12)];
+}
+
+function navigateToTourIndex(nextIndex, { initial = false } = {}) {
+  if (!state.tourActive || state.tourList.length === 0) return;
+  clearTourAutoTimer();
+  const total = state.tourList.length;
+  const idx = ((nextIndex % total) + total) % total;
+  state.tourIndex = idx;
+  const loc = state.tourList[idx];
+  if (!loc) return;
+
+  hideHoverCard();
+  const drawer = document.getElementById('control-drawer');
+  if (drawer && !drawer.hidden) {
+    drawer.hidden = true;
+    document.getElementById('btn-toggle-drawer')?.setAttribute('aria-expanded', 'false');
+  }
+
+  const wasExp = document.getElementById('locality-inspector')?.classList.contains('is-expanded');
+  openLocalityInspector(loc, { keepExpanded: Boolean(wasExp) });
+  syncVirtualTourUI();
+
+  const pop = getEffectivePopForYear(loc, state.censusYear, state.expandSuburbs) || 0;
+  let targetZoom = isMobileLayout() ? 12.0 : 12.5;
+  if (pop >= 40000) targetZoom = isMobileLayout() ? 11.3 : 11.85;
+  else if (pop >= 8000) targetZoom = isMobileLayout() ? 11.65 : 12.2;
+
+  const offset = getTourCameraOffset();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    map.jumpTo({
+      center: [loc.lon, loc.lat],
+      zoom: targetZoom,
+      pitch: 56,
+      bearing: 0,
+      offset,
+    });
+  } else {
+    map.flyTo({
+      center: [loc.lon, loc.lat],
+      zoom: targetZoom,
+      pitch: 56,
+      bearing: 0,
+      offset,
+      speed: initial ? 1.05 : 0.95,
+      curve: 1.35,
+      maxDuration: 2200,
+      essential: true,
+    });
+    if (state.tourAutoPlay) {
+      map.once('moveend', () => {
+        if (state.tourActive && state.tourAutoPlay) scheduleNextTourAutoStep();
+      });
+    }
+  }
+}
+
+function startVirtualTour() {
+  if (!map || localities.length === 0) return;
+  const dialog = document.getElementById('explorer-dialog');
+  if (dialog && dialog.open) dialog.close();
+  if (isSheetLayout()) closeMobileSheets();
+
+  preTourCamera = {
+    center: map.getCenter(),
+    zoom: map.getZoom(),
+    pitch: map.getPitch(),
+    bearing: map.getBearing(),
+  };
+  state.tourActive = true;
+  state.tourAutoPlay = false;
+  state.tourList = buildTourLocalityList(state.censusYear);
+  state.tourIndex = 0;
+  syncMobileBottomNavState();
+  navigateToTourIndex(0, { initial: true });
+}
+
+function stopVirtualTour({ resetBounds = false } = {}) {
+  if (!state.tourActive) return;
+  clearTourAutoTimer();
+  state.tourActive = false;
+  state.tourAutoPlay = false;
+  syncVirtualTourUI();
+  syncMobileBottomNavState();
+
+  if (!map) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (resetBounds) {
+    map.fitBounds(BUKOVINA_BOUNDS, {
+      padding: getResponsiveBoundsPadding(),
+      pitch: 0,
+      bearing: 0,
+      duration: reduceMotion ? 0 : 750,
+    });
+  } else {
+    map.easeTo({
+      pitch: preTourCamera ? preTourCamera.pitch : 0,
+      bearing: preTourCamera ? preTourCamera.bearing : 0,
+      duration: reduceMotion ? 0 : 650,
+      essential: true,
+    });
+  }
+}
+
+function toggleVirtualTour() {
+  if (state.tourActive) stopVirtualTour();
+  else startVirtualTour();
+}
+
 function applyCensusYearSelection(nextYear) {
   const yrObj = CENSUS_YEARS.find((y) => y.id === String(nextYear));
   if (!yrObj) return;
@@ -1851,6 +2104,14 @@ function applyCensusYearSelection(nextYear) {
   syncLayerVisibilities();
   updateUITexts({ resortTable: true });
   refreshSpritesAndSource();
+
+  if (state.tourActive) {
+    state.tourList = buildTourLocalityList(state.censusYear);
+    state.tourIndex = 0;
+    navigateToTourIndex(0);
+    return;
+  }
+
   if (state.selectedLocalityId && !document.getElementById('locality-inspector').hidden) {
     const wasExp = document.getElementById('locality-inspector').classList.contains('is-expanded');
     openLocalityInspector(localitiesById.get(state.selectedLocalityId), { keepExpanded: wasExp });
@@ -1913,12 +2174,60 @@ function initControlsUI() {
   });
 
   const fitMapToBukovina = () => {
-    map.fitBounds(BUKOVINA_BOUNDS, { padding: getResponsiveBoundsPadding(), duration: 750 });
+    if (state.tourActive) {
+      stopVirtualTour({ resetBounds: true });
+      return;
+    }
+    map.fitBounds(BUKOVINA_BOUNDS, { padding: getResponsiveBoundsPadding(), pitch: 0, bearing: 0, duration: 750 });
   };
   document.getElementById('btn-fit-bounds').addEventListener('click', fitMapToBukovina);
   document.getElementById('mob-btn-fit-bounds')?.addEventListener('click', () => {
     closeMobileSheets();
     fitMapToBukovina();
+  });
+
+  // 3D Virtual Tour controls (Desktop Dock + Mobile Bottom Bar + Floating HUD + Keyboard)
+  document.getElementById('btn-virtual-tour')?.addEventListener('click', toggleVirtualTour);
+  document.getElementById('mob-btn-tour')?.addEventListener('click', toggleVirtualTour);
+  document.getElementById('btn-tour-prev')?.addEventListener('click', () => {
+    if (state.tourActive && state.tourIndex > 0) {
+      navigateToTourIndex(state.tourIndex - 1);
+    }
+  });
+  document.getElementById('btn-tour-next')?.addEventListener('click', () => {
+    if (state.tourActive && state.tourList.length > 0) {
+      navigateToTourIndex((state.tourIndex + 1) % state.tourList.length);
+    }
+  });
+  document.getElementById('btn-tour-play')?.addEventListener('click', () => {
+    if (!state.tourActive) return;
+    state.tourAutoPlay = !state.tourAutoPlay;
+    syncVirtualTourUI();
+    if (state.tourAutoPlay) {
+      scheduleNextTourAutoStep();
+    } else {
+      clearTourAutoTimer();
+    }
+  });
+  document.getElementById('btn-tour-exit')?.addEventListener('click', () => stopVirtualTour());
+
+  window.addEventListener('keydown', (e) => {
+    if (!state.tourActive) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    const dialog = document.getElementById('explorer-dialog');
+    if (dialog && dialog.open) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      stopVirtualTour();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      navigateToTourIndex((state.tourIndex + 1) % state.tourList.length);
+    } else if (e.key === 'ArrowLeft' && state.tourIndex > 0) {
+      e.preventDefault();
+      navigateToTourIndex(state.tourIndex - 1);
+    }
   });
 
   // Side / Bottom Layers drawer open/close
@@ -2058,6 +2367,13 @@ function initControlsUI() {
   document.getElementById('sw-suburbs').addEventListener('change', (e) => {
     state.expandSuburbs = e.target.checked;
     refreshSpritesAndSource();
+    if (state.tourActive) {
+      const curId = state.tourList[state.tourIndex]?.id;
+      state.tourList = buildTourLocalityList(state.censusYear);
+      const foundIdx = curId ? state.tourList.findIndex((l) => l.id === curId) : -1;
+      state.tourIndex = foundIdx >= 0 ? foundIdx : 0;
+      syncVirtualTourUI();
+    }
   });
 
   document.getElementById('sw-pies').addEventListener('change', (e) => {
@@ -2800,6 +3116,13 @@ function initMapInteractions() {
       const loc = localitiesById.get(feats[0].properties.id);
       if (loc) {
         hideHoverCard();
+        if (state.tourActive) {
+          const hitIdx = state.tourList.findIndex((l) => l.id === loc.id);
+          if (hitIdx >= 0) {
+            navigateToTourIndex(hitIdx);
+            return;
+          }
+        }
         openLocalityInspector(loc);
         if (isSheetLayout() && e.point.y > window.innerHeight * 0.56) {
           map.easeTo({
