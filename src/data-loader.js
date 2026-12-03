@@ -109,6 +109,9 @@ export async function loadAppDatasets() {
       nr: toNum(row.nr),
       name_1910_ro: row.name_1910_ro,
       name_1910_de: row.name_1910_de,
+      name_en: row.name_en || '',
+      name_pl: row.name_pl || '',
+      name_hu: row.name_hu || '',
       name_modern_ro: row.name_modern_ro,
       name_modern_uk: row.name_modern_uk || '',
       name_modern_he: row.name_modern_he || '',
@@ -565,6 +568,27 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
     storojinet_09: 'CIUDEIU',
   };
 
+  const CLASSIC_EN_CAPITALS = {
+    cernauti_urban_00: 'CHERNIVTSI',
+    cotman_00: 'KITSMAN',
+    vascauti_00: 'VASHKIVTSI',
+    vijnita_00: 'VYZHNYTSIA',
+    storojinet_00: 'STOROZHYNETS',
+    siret_00: 'SIRET',
+    radauti_00: 'RĂDĂUȚI',
+    suceava_00: 'SUCEAVA',
+    gura_humorului_00: 'GURA HUMORULUI',
+    campulung_00: 'CÂMPULUNG',
+    campulung_27: 'VATRA DORNEI',
+    cernauti_rural_33: 'SADHORA',
+    zastavna_00: 'ZASTAVNA',
+    cernauti_rural_02: 'BOIANY',
+    radauti_20: 'SELETYN',
+    gura_humorului_27: 'SOLCA',
+    campulung_24: 'STULPICANI',
+    storojinet_09: 'CHUDEI',
+  };
+
   const CLASSIC_PL_CAPITALS = {
     cernauti_urban_00: 'CZERNIOWCE',
     cotman_00: 'KOCMAŃ',
@@ -679,12 +703,14 @@ export function buildLocalitiesGeoJSON(localities, { expandSuburbs = false, lang
     let label = CLASSIC_RO_CAPITALS[loc.id] || cleanRo;
     if (lang === 'de') {
       label = CLASSIC_DE_CAPITALS[loc.id] || loc.name_1910_de || cleanRo;
+    } else if (lang === 'en') {
+      label = CLASSIC_EN_CAPITALS[loc.id] || loc.name_en || cleanRo;
     } else if (lang === 'pl') {
-      label = CLASSIC_PL_CAPITALS[loc.id] || cleanRo;
+      label = CLASSIC_PL_CAPITALS[loc.id] || loc.name_pl || cleanRo;
     } else if (lang === 'uk') {
       label = CLASSIC_UK_CAPITALS[loc.id] || loc.name_modern_uk || cleanRo;
     } else if (lang === 'hu') {
-      label = CLASSIC_HU_LABELS[loc.id] || cleanRo;
+      label = CLASSIC_HU_LABELS[loc.id] || loc.name_hu || cleanRo;
     } else if (lang === 'he') {
       label = CLASSIC_HE_LABELS[loc.id] || loc.name_modern_he || cleanRo;
     }

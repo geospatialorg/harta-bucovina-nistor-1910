@@ -38,6 +38,7 @@ from build_longitudinal_1869_1941 import (
     prepare_1930_and_1941,
 )
 from extract_boundaries import chaikin_smooth_coords
+from multilingual_toponyms import FROZEN_TOPONYMS_JSON, compute_locality_multilingual_names, localize_river_row
 from update_all_datasets_1869_1910 import DIST_1890_TO_CODE, PRE1893_DIST_NAMES, dominant_group_from_dict
 
 SCRATCH = "/Users/vasilecraciunescu/.gemini/antigravity/brain/c8d666d7-12a7-4192-b21c-c5937c036ec7/scratch"
@@ -430,6 +431,17 @@ def main():
         gdf = gdf.drop(columns=overlap)
     geom_col = gdf["geometry"]
     gdf_no_geom = pd.concat([gdf.drop(columns=["geometry"]), extra_df], axis=1)
+
+    # Populate verified 7-language locality toponyms & established exonyms (341/341 per language)
+    topo_by_id = compute_locality_multilingual_names(gdf_no_geom, prefer_frozen=False)
+    with open(FROZEN_TOPONYMS_JSON, "w", encoding="utf-8") as f:
+        json.dump(topo_by_id, f, ensure_ascii=False, indent=2)
+    gdf_no_geom["name_en"] = gdf_no_geom["id"].map(lambda lid: topo_by_id[lid]["name_en"])
+    gdf_no_geom["name_pl"] = gdf_no_geom["id"].map(lambda lid: topo_by_id[lid]["name_pl"])
+    gdf_no_geom["name_hu"] = gdf_no_geom["id"].map(lambda lid: topo_by_id[lid]["name_hu"])
+    gdf_no_geom["name_modern_uk"] = gdf_no_geom["id"].map(lambda lid: topo_by_id[lid]["name_uk"])
+    gdf_no_geom["name_modern_he"] = gdf_no_geom["id"].map(lambda lid: topo_by_id[lid]["name_he"])
+
     gdf_out = gpd.GeoDataFrame(gdf_no_geom, geometry=geom_col, crs="EPSG:4326")
 
     gdf_out.to_parquet("data/bukovina-localities-enriched.parquet", compression="snappy")
@@ -624,6 +636,17 @@ def main():
     gdf_dists_1910 = gpd.read_file("data/vector/bukovina-districts-1910.geojson")
     gdf_graticule = build_graticule_gdf()
     gdf_rivers = build_rivers_gdf(neatline_poly)
+    river_loc_tuples = [
+        localize_river_row(r_ro, r_de)
+        for r_ro, r_de in zip(gdf_rivers["name_ro"], gdf_rivers["name_de"])
+    ]
+    gdf_rivers["name_ro"] = [t[0] for t in river_loc_tuples]
+    gdf_rivers["name_de"] = [t[1] for t in river_loc_tuples]
+    gdf_rivers["name_en"] = [t[2] for t in river_loc_tuples]
+    gdf_rivers["name_pl"] = [t[3] for t in river_loc_tuples]
+    gdf_rivers["name_uk"] = [t[4] for t in river_loc_tuples]
+    gdf_rivers["name_hu"] = [t[5] for t in river_loc_tuples]
+    gdf_rivers["name_he"] = [t[6] for t in river_loc_tuples]
     gdf_rail, ext_stubs = build_railways_and_ext_borders(neatline_poly, gdf_buk_4326.geometry.iloc[0])
     gdf_borders_pm = gpd.GeoDataFrame(
         list(gdf_borders_merged.to_dict("records")) + ext_stubs, crs="EPSG:4326"
@@ -690,6 +713,10 @@ def main():
 
     gpkg_exports = {
         "public/data/bukovina-localities-1900-1910.gpkg": [("localities", gdf_out)],
+        "public/data/bukovina-rivers-railways-osm.gpkg": [
+            ("rivers", gdf_rivers),
+            ("railways", gdf_rail),
+        ],
         "public/data/bukovina-districts-1910.gpkg": [
             ("bukovina_districts_1910", gdf_dists_1910),
             ("bukovina_districts_pre1893", gdf_pre_dists_4326),

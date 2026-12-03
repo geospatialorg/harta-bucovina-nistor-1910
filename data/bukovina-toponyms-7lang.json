@@ -1,0 +1,3071 @@
+{
+  "cernauti_urban_00": {
+    "name_ro": "Cernăuți",
+    "name_de": "Czernowitz",
+    "name_en": "Chernivtsi",
+    "name_pl": "Czerniowce",
+    "name_uk": "Чернівці",
+    "name_hu": "Csernovic",
+    "name_he": "צ׳רנוביץ"
+  },
+  "cernauti_urban_01": {
+    "name_ro": "Horecea",
+    "name_de": "Horecza",
+    "name_en": "Horecha",
+    "name_pl": "Horecza",
+    "name_uk": "Гореча",
+    "name_hu": "Horecsa",
+    "name_he": "הורצ׳ה"
+  },
+  "cernauti_urban_02": {
+    "name_ro": "Caliceanca",
+    "name_de": "Kaliczanka",
+    "name_en": "Kalichanka",
+    "name_pl": "Kaliczanka",
+    "name_uk": "Калічанка",
+    "name_hu": "Kalicsanka",
+    "name_he": "קליצ׳נקה"
+  },
+  "cernauti_urban_03": {
+    "name_ro": "Clocucica",
+    "name_de": "Klokuczka",
+    "name_en": "Klokuchka",
+    "name_pl": "Kłokuczka",
+    "name_uk": "Клокучка",
+    "name_hu": "Klokucska",
+    "name_he": "קלוקוצ׳קה"
+  },
+  "cernauti_urban_04": {
+    "name_ro": "Mănăsterisca",
+    "name_de": "Manasteriska",
+    "name_en": "Manastyryska",
+    "name_pl": "Manasterzyska",
+    "name_uk": "Монастириська",
+    "name_hu": "Manaszteriszka",
+    "name_he": "מנסטריסקה"
+  },
+  "cernauti_urban_05": {
+    "name_ro": "Roșa",
+    "name_de": "Rosch",
+    "name_en": "Rosha",
+    "name_pl": "Rosza",
+    "name_uk": "Роша",
+    "name_hu": "Rosa",
+    "name_he": "רושה"
+  },
+  "cernauti_rural_01": {
+    "name_ro": "Bila",
+    "name_de": "Bila",
+    "name_en": "Bila",
+    "name_pl": "Biła",
+    "name_uk": "Біла",
+    "name_hu": "Bila",
+    "name_he": "בילה"
+  },
+  "cernauti_rural_02": {
+    "name_ro": "Boian",
+    "name_de": "Bojany",
+    "name_en": "Boiany",
+    "name_pl": "Bojany",
+    "name_uk": "Бояни",
+    "name_hu": "Boján",
+    "name_he": "בויאן"
+  },
+  "cernauti_rural_03": {
+    "name_ro": "Buda",
+    "name_de": "Buda",
+    "name_en": "Buda",
+    "name_pl": "Buda",
+    "name_uk": "Буда",
+    "name_hu": "Buda",
+    "name_he": "בודה"
+  },
+  "cernauti_rural_04": {
+    "name_ro": "Camena",
+    "name_de": "Kamena",
+    "name_en": "Kamiana",
+    "name_pl": "Kamjana",
+    "name_uk": "Кам’яна",
+    "name_hu": "Kamena",
+    "name_he": "קאמנה"
+  },
+  "cernauti_rural_05": {
+    "name_ro": "Ceahor",
+    "name_de": "Czahor",
+    "name_en": "Chahor",
+    "name_pl": "Czahor",
+    "name_uk": "Чагор",
+    "name_hu": "Czahor",
+    "name_he": "צ׳ההור"
+  },
+  "cernauti_rural_06": {
+    "name_ro": "Cernauca",
+    "name_de": "Czernowka",
+    "name_en": "Chornivka",
+    "name_pl": "Czernawka",
+    "name_uk": "Чорнівка",
+    "name_hu": "Czernowka",
+    "name_he": "צ׳רנאווקה"
+  },
+  "cernauti_rural_07": {
+    "name_ro": "Chicera",
+    "name_de": "Kiczera",
+    "name_en": "Chicera",
+    "name_pl": "Kiczera",
+    "name_uk": "Червона Діброва",
+    "name_hu": "Kiczera",
+    "name_he": "קיצ׳רה"
+  },
+  "cernauti_rural_08": {
+    "name_ro": "Corovia",
+    "name_de": "Korowia",
+    "name_en": "Koroviia",
+    "name_pl": "Korowija",
+    "name_uk": "Коровія",
+    "name_hu": "Korowia",
+    "name_he": "קורוויה"
+  },
+  "cernauti_rural_09": {
+    "name_ro": "Cotul Bainschi",
+    "name_de": "Kotul Bainski",
+    "name_en": "Kut-Bainskyi",
+    "name_pl": "Kut Bainski",
+    "name_uk": "Кут-Баїнський",
+    "name_hu": "Kotul Bainski",
+    "name_he": "קוטול באינשי"
+  },
+  "cernauti_rural_10": {
+    "name_ro": "Cotul Ostriței",
+    "name_de": "Kotul Ostritza",
+    "name_en": "Ostrytsia",
+    "name_pl": "Kotul Ostrycia",
+    "name_uk": "Остриця",
+    "name_hu": "Kotul Ostritza",
+    "name_he": "קוטול אוסטריצי"
+  },
+  "cernauti_rural_11": {
+    "name_ro": "Cuciur-Mare",
+    "name_de": "Kuczurmar",
+    "name_en": "Velykyi Kuchuriv",
+    "name_pl": "Wełykyj Kuczuriw",
+    "name_uk": "Великий Кучурів",
+    "name_hu": "Kuczurmar",
+    "name_he": "קוצ׳ור-מארה"
+  },
+  "cernauti_rural_12": {
+    "name_ro": "Dobronăuți",
+    "name_de": "Dobronoutz",
+    "name_en": "Dobrynivtsi",
+    "name_pl": "Dobryniwci",
+    "name_uk": "Добринівці",
+    "name_hu": "Dobronoutz",
+    "name_he": "דוברונאוץ"
+  },
+  "cernauti_rural_13": {
+    "name_ro": "Gogolina",
+    "name_de": "Gogolina",
+    "name_en": "Gogolina",
+    "name_pl": "Gogolina",
+    "name_uk": "Зелений Гай",
+    "name_hu": "Gogolina",
+    "name_he": "גוגולינה"
+  },
+  "cernauti_rural_14": {
+    "name_ro": "Jucica Nouă",
+    "name_de": "Neuzuczka",
+    "name_en": "Nova Zhuchka",
+    "name_pl": "Nowa Żuczka",
+    "name_uk": "Нова Жучка",
+    "name_hu": "Újzsucska",
+    "name_he": "ז׳וצ׳קה החדשה"
+  },
+  "cernauti_rural_15": {
+    "name_ro": "Jucica Veche",
+    "name_de": "Altzuczka",
+    "name_en": "Stara Zhuchka",
+    "name_pl": "Stara Żuczka",
+    "name_uk": "Стара Жучка",
+    "name_hu": "Ózsucska",
+    "name_he": "ז׳וצ׳קה הישנה"
+  },
+  "cernauti_rural_16": {
+    "name_ro": "Lehucenii Teutului",
+    "name_de": "Prypruttja",
+    "name_en": "Prypruttia",
+    "name_pl": "Lehuczeny Tewtułuj",
+    "name_uk": "Припруття",
+    "name_hu": "Prypruttja",
+    "name_he": "להוצ׳ניי טאוטולוי"
+  },
+  "cernauti_rural_17": {
+    "name_ro": "Lencăuți Privat",
+    "name_de": "Privat Lenkoutz",
+    "name_en": "Lenkivtsi (Private)",
+    "name_pl": "Lenkowce Prywatne",
+    "name_uk": "Приватні Ленківці",
+    "name_hu": "Privat Lenkoutz",
+    "name_he": "לנקאוץ פרטי"
+  },
+  "cernauti_rural_18": {
+    "name_ro": "Lencăuți Cameral",
+    "name_de": "Cameral Lenkoutz",
+    "name_en": "Lenkivtsi (Cameral)",
+    "name_pl": "Lenkowce Kameralne",
+    "name_uk": "Камеральні Ленківці",
+    "name_hu": "Cameral Lenkoutz",
+    "name_he": "לנקאוץ קמרלי"
+  },
+  "cernauti_rural_19": {
+    "name_ro": "Ludihorecea",
+    "name_de": "Ludihorecza",
+    "name_en": "Liudyhorecha",
+    "name_pl": "Ludihorecza",
+    "name_uk": "Людигореча",
+    "name_hu": "Ludihorecza",
+    "name_he": "לודיהורצ׳ה"
+  },
+  "cernauti_rural_20": {
+    "name_ro": "Lucavița",
+    "name_de": "Lukawitza",
+    "name_en": "Lukovytsia",
+    "name_pl": "Łukowycia",
+    "name_uk": "Луковиця",
+    "name_hu": "Lukawitza",
+    "name_he": "לוקאוויצה"
+  },
+  "cernauti_rural_21": {
+    "name_ro": "Mahala",
+    "name_de": "Mahala",
+    "name_en": "Mahala",
+    "name_pl": "Mahała",
+    "name_uk": "Магала",
+    "name_hu": "Mahala",
+    "name_he": "מאהאלה"
+  },
+  "cernauti_rural_22": {
+    "name_ro": "Mamaiești Noi",
+    "name_de": "Neumamajestie",
+    "name_en": "Novi Mamaivtsi",
+    "name_pl": "Nowe Mamajowce",
+    "name_uk": "Нові Мамаївці",
+    "name_hu": "Újmamajest",
+    "name_he": "ממאיישטי החדשה"
+  },
+  "cernauti_rural_23": {
+    "name_ro": "Mamaiești Vechi",
+    "name_de": "Altmamajestie",
+    "name_en": "Stari Mamaivtsi",
+    "name_pl": "Stare Mamajowce",
+    "name_uk": "Мамаївці",
+    "name_hu": "Ómamajest",
+    "name_he": "ממאיישטי הישנה"
+  },
+  "cernauti_rural_24": {
+    "name_ro": "Mamornița",
+    "name_de": "Mamornitza",
+    "name_en": "Mamornytsia",
+    "name_pl": "Mamornycia",
+    "name_uk": "Маморниця",
+    "name_hu": "Mamornitza",
+    "name_he": "מאמורניצה"
+  },
+  "cernauti_rural_25": {
+    "name_ro": "Mihalcea",
+    "name_de": "Michalcze",
+    "name_en": "Mykhalcha",
+    "name_pl": "Mychalcza",
+    "name_uk": "Михальча",
+    "name_hu": "Michalcze",
+    "name_he": "מיהאלצ׳ה"
+  },
+  "cernauti_rural_26": {
+    "name_ro": "Molodia",
+    "name_de": "Molodia",
+    "name_en": "Molodiia",
+    "name_pl": "Molodiya",
+    "name_uk": "Молодія",
+    "name_hu": "Molodia",
+    "name_he": "מולודיה"
+  },
+  "cernauti_rural_27": {
+    "name_ro": "Nouă Sulițe",
+    "name_de": "Nowosselyzja",
+    "name_en": "Novoselytsia",
+    "name_pl": "Nowosielica",
+    "name_uk": "Новоселиця",
+    "name_hu": "Novoszelica",
+    "name_he": "נובוסליצה"
+  },
+  "cernauti_rural_28": {
+    "name_ro": "Ostrița",
+    "name_de": "Ostritza",
+    "name_en": "Ostrytsia",
+    "name_pl": "Ostrzyca",
+    "name_uk": "Остриця",
+    "name_hu": "Ostritza",
+    "name_he": "אוסטריצה"
+  },
+  "cernauti_rural_29": {
+    "name_ro": "Rarancea",
+    "name_de": "Rarancze",
+    "name_en": "Rarancea",
+    "name_pl": "Rarańcza",
+    "name_uk": "Рідківці",
+    "name_hu": "Rarancsa",
+    "name_he": "ררנצ׳ה"
+  },
+  "cernauti_rural_30": {
+    "name_ro": "Slobozia Rarancei",
+    "name_de": "Sloboda",
+    "name_en": "Sloboda",
+    "name_pl": "Rarancze Słobodzia",
+    "name_uk": "Слобода",
+    "name_hu": "Sloboda",
+    "name_he": "סלובוזיה ראראנצ׳י"
+  },
+  "cernauti_rural_31": {
+    "name_ro": "Revna",
+    "name_de": "Rewna",
+    "name_en": "Revne",
+    "name_pl": "Rewne",
+    "name_uk": "Ревне",
+    "name_hu": "Rewna",
+    "name_he": "רוונה"
+  },
+  "cernauti_rural_32": {
+    "name_ro": "Rohozna",
+    "name_de": "Rohozna",
+    "name_en": "Rohizna",
+    "name_pl": "Rohozna",
+    "name_uk": "Рогізна",
+    "name_hu": "Rohozna",
+    "name_he": "רוהוזנה"
+  },
+  "cernauti_rural_33": {
+    "name_ro": "Sadagura",
+    "name_de": "Sadagóra",
+    "name_en": "Sadhora",
+    "name_pl": "Sadagóra",
+    "name_uk": "Садгора",
+    "name_hu": "Szadagóra",
+    "name_he": "סדיגורה"
+  },
+  "cernauti_rural_34": {
+    "name_ro": "Șerăuți de jos",
+    "name_de": "Unterscheroutz",
+    "name_en": "Dolishni Sherivtsi",
+    "name_pl": "Szerowce Dolne",
+    "name_uk": "Долішні Шерівці",
+    "name_hu": "Unterscheroutz",
+    "name_he": "שראוץ תחתית"
+  },
+  "cernauti_rural_35": {
+    "name_ro": "Șerăuți de sus",
+    "name_de": "Oberscheroutz",
+    "name_en": "Horishni Sherivtsi",
+    "name_pl": "Szerowce Górne",
+    "name_uk": "Горішні Шерівці",
+    "name_hu": "Oberscheroutz",
+    "name_he": "שראוץ עילית"
+  },
+  "cernauti_rural_36": {
+    "name_ro": "Șubraneț",
+    "name_de": "Schubranetz",
+    "name_en": "Shubranets",
+    "name_pl": "Szubraniec",
+    "name_uk": "Шубранець",
+    "name_hu": "Schubranetz",
+    "name_he": "שובראנץ"
+  },
+  "cernauti_rural_37": {
+    "name_ro": "Strilețchi Cut",
+    "name_de": "Strilecki Kut",
+    "name_en": "Striletskyi Kut",
+    "name_pl": "Strylecki Kut",
+    "name_uk": "Стрілецький Кут",
+    "name_hu": "Strilecki Kut",
+    "name_he": "סטרילצקי קוט"
+  },
+  "cernauti_rural_38": {
+    "name_ro": "Toporăuți",
+    "name_de": "Toporoutz",
+    "name_en": "Toporivtsi",
+    "name_pl": "Toporowce",
+    "name_uk": "Топорівці",
+    "name_hu": "Toporóc",
+    "name_he": "טופוראוץ"
+  },
+  "cernauti_rural_39": {
+    "name_ro": "Țureni",
+    "name_de": "Zurin",
+    "name_en": "Tsuren",
+    "name_pl": "Curyn",
+    "name_uk": "Цурень",
+    "name_hu": "Zurin",
+    "name_he": "צורני"
+  },
+  "cernauti_rural_40": {
+    "name_ro": "Văslăuți",
+    "name_de": "Wasloutz",
+    "name_en": "Vaslovivtsi",
+    "name_pl": "Wasłowiwci",
+    "name_uk": "Васловівці",
+    "name_hu": "Wasloutz",
+    "name_he": "ואסלאוץ"
+  },
+  "cernauti_rural_41": {
+    "name_ro": "Voloca",
+    "name_de": "Woloka",
+    "name_en": "Voloka",
+    "name_pl": "Wołoka",
+    "name_uk": "Волока",
+    "name_hu": "Woloka",
+    "name_he": "וולוקה"
+  },
+  "cernauti_rural_42": {
+    "name_ro": "Zadobruvca",
+    "name_de": "Zadobrówka",
+    "name_en": "Zadubrivka",
+    "name_pl": "Zadubriwka",
+    "name_uk": "Задубрівка",
+    "name_hu": "Zadobrówka",
+    "name_he": "זאדוברווקה"
+  },
+  "campulung_00": {
+    "name_ro": "Câmpulung",
+    "name_de": "Kimpolung",
+    "name_en": "Câmpulung Moldovenesc",
+    "name_pl": "Kimpulung Mołdawski",
+    "name_uk": "Кимпулунг-Молдовенеск",
+    "name_hu": "Moldvahosszúmező",
+    "name_he": "קימפולונג"
+  },
+  "campulung_01": {
+    "name_ro": "Argel",
+    "name_de": "Ardzel",
+    "name_en": "Argel",
+    "name_pl": "Argel",
+    "name_uk": "Арджел",
+    "name_hu": "Argel",
+    "name_he": "ארג׳ל"
+  },
+  "campulung_02": {
+    "name_ro": "Breaza",
+    "name_de": "Breaza",
+    "name_en": "Breaza",
+    "name_pl": "Breaza",
+    "name_uk": "Бряза",
+    "name_hu": "Breaza",
+    "name_he": "בריהזה"
+  },
+  "campulung_03": {
+    "name_ro": "Bucșoaia",
+    "name_de": "Bukschoja",
+    "name_en": "Bucșoaia",
+    "name_pl": "Bucșoaia",
+    "name_uk": "Букшоая",
+    "name_hu": "Bucșoaia",
+    "name_he": "בוקשואהיה"
+  },
+  "campulung_04": {
+    "name_ro": "Cârlibaba",
+    "name_de": "Mariensee",
+    "name_en": "Cârlibaba",
+    "name_pl": "Kirlibaba",
+    "name_uk": "Кирлібаба",
+    "name_hu": "Kirlibaba",
+    "name_he": "קירליבבה"
+  },
+  "campulung_05": {
+    "name_ro": "Ciocănești",
+    "name_de": "Czokanestie",
+    "name_en": "Ciocănești",
+    "name_pl": "Ciocănești",
+    "name_uk": "Чокенешть",
+    "name_hu": "Ciocănești",
+    "name_he": "צ׳וקאנשטי"
+  },
+  "campulung_06": {
+    "name_ro": "Ciumârna",
+    "name_de": "Czumurna",
+    "name_en": "Ciumârna",
+    "name_pl": "Ciumârna",
+    "name_uk": "Чумирна",
+    "name_hu": "Ciumârna",
+    "name_he": "צ׳ומארנה"
+  },
+  "campulung_07": {
+    "name_ro": "Deia",
+    "name_de": "Dea",
+    "name_en": "Deia",
+    "name_pl": "Deia",
+    "name_uk": "Дея",
+    "name_hu": "Deia",
+    "name_he": "דיה"
+  },
+  "campulung_08": {
+    "name_ro": "Dorna Candrenilor",
+    "name_de": "Dorna Kandreny",
+    "name_en": "Dorna Candrenilor",
+    "name_pl": "Dorna Kandreny",
+    "name_uk": "Дорна-Кандренілор",
+    "name_hu": "Dornakandreny",
+    "name_he": "דורנה קאנדרנילור"
+  },
+  "campulung_09": {
+    "name_ro": "Dorotea Plotonița",
+    "name_de": "Dorothea-Plotonitza",
+    "name_en": "Doroteia",
+    "name_pl": "Doroteia",
+    "name_uk": "Доротея",
+    "name_hu": "Doroteia",
+    "name_he": "דורוטיה פלוטוניצה"
+  },
+  "campulung_10": {
+    "name_ro": "Frasin",
+    "name_de": "Frassin",
+    "name_en": "Frasin",
+    "name_pl": "Frasin",
+    "name_uk": "Фрасин",
+    "name_hu": "Frasin",
+    "name_he": "פראסין"
+  },
+  "campulung_11": {
+    "name_ro": "Frumosul",
+    "name_de": "Frumossa",
+    "name_en": "Frumosu",
+    "name_pl": "Frumosu",
+    "name_uk": "Фрумосу",
+    "name_hu": "Frumosu",
+    "name_he": "פרומוסול"
+  },
+  "campulung_12": {
+    "name_ro": "Fundul Moldovei",
+    "name_de": "Fundul Moldowi",
+    "name_en": "Fundu Moldovei",
+    "name_pl": "Fundu Moldovei",
+    "name_uk": "Фунду-Молдовей",
+    "name_hu": "Fundu Moldovei",
+    "name_he": "פונדול מולדווי"
+  },
+  "campulung_13": {
+    "name_ro": "Gemine",
+    "name_de": "Dzemine",
+    "name_en": "Gemenea",
+    "name_pl": "Gemenea",
+    "name_uk": "Джеменя",
+    "name_hu": "Gemenea",
+    "name_he": "ג׳מינה"
+  },
+  "campulung_14": {
+    "name_ro": "Iacobeni",
+    "name_de": "Jakobeny",
+    "name_en": "Iacobeni",
+    "name_pl": "Jakubeny",
+    "name_uk": "Якобень",
+    "name_hu": "Jakobény",
+    "name_he": "יאקובני"
+  },
+  "campulung_15": {
+    "name_ro": "Negrileasa",
+    "name_de": "Negrilassa",
+    "name_en": "Negrileasa",
+    "name_pl": "Negrileasa",
+    "name_uk": "Негріляса",
+    "name_hu": "Negrileasa",
+    "name_he": "נגריליהסה"
+  },
+  "campulung_16": {
+    "name_ro": "Ostra",
+    "name_de": "Ostra",
+    "name_en": "Ostra",
+    "name_pl": "Ostra",
+    "name_uk": "Остра",
+    "name_hu": "Ostra",
+    "name_he": "אוסטרה"
+  },
+  "campulung_17": {
+    "name_ro": "Poiana Stampei",
+    "name_de": "Pojana Stampi",
+    "name_en": "Poiana Stampei",
+    "name_pl": "Poiana Stampei",
+    "name_uk": "Пояна-Стампей",
+    "name_hu": "Poiana Stampei",
+    "name_he": "פויהנה סטאמפי"
+  },
+  "campulung_18": {
+    "name_ro": "Pojorâta",
+    "name_de": "Pozoritta",
+    "name_en": "Pojorâta",
+    "name_pl": "Pozoritta",
+    "name_uk": "Пожорита",
+    "name_hu": "Pozsorita",
+    "name_he": "פוז׳וראטה"
+  },
+  "campulung_19": {
+    "name_ro": "Prisaca",
+    "name_de": "Eisenau",
+    "name_en": "Prisaca Dornei",
+    "name_pl": "Prisaca Dornei",
+    "name_uk": "Прісака-Дорней",
+    "name_hu": "Prisaca Dornei",
+    "name_he": "פריסאקה"
+  },
+  "campulung_20": {
+    "name_ro": "Rușii Moldoviței",
+    "name_de": "Russ Moldawitza",
+    "name_en": "Rușii Moldoviței",
+    "name_pl": "Ruska Mołdawica",
+    "name_uk": "Молдовіца",
+    "name_hu": "Moldovița",
+    "name_he": "רושיי מולדוויצי"
+  },
+  "campulung_21": {
+    "name_ro": "Rușii pe Boul",
+    "name_de": "Russ pe Boul",
+    "name_en": "Rușii pe Boul",
+    "name_pl": "Russ pe Boul",
+    "name_uk": "Палтіну",
+    "name_hu": "Paltinu",
+    "name_he": "רושיי פה באול"
+  },
+  "campulung_22": {
+    "name_ro": "Sadova",
+    "name_de": "Sadowa",
+    "name_en": "Sadova",
+    "name_pl": "Sadova",
+    "name_uk": "Садова",
+    "name_hu": "Sadova",
+    "name_he": "סאדווה"
+  },
+  "campulung_23": {
+    "name_ro": "Slătioara",
+    "name_de": "Slatiora",
+    "name_en": "Slătioara",
+    "name_pl": "Slătioara",
+    "name_uk": "Слетіоара",
+    "name_hu": "Slătioara",
+    "name_he": "סלאטיוארה"
+  },
+  "campulung_24": {
+    "name_ro": "Stulpicani",
+    "name_de": "Stulpikany",
+    "name_en": "Stulpicani",
+    "name_pl": "Stulpikany",
+    "name_uk": "Стулпікань",
+    "name_hu": "Sztulpikány",
+    "name_he": "סטולפיקני"
+  },
+  "campulung_25": {
+    "name_ro": "Valea Putnei",
+    "name_de": "Waleputna",
+    "name_en": "Valea Putnei",
+    "name_pl": "Valea Putnei",
+    "name_uk": "Валя-Путней",
+    "name_hu": "Valea Putnei",
+    "name_he": "ואליה פוטני"
+  },
+  "campulung_26": {
+    "name_ro": "Vama",
+    "name_de": "Wama",
+    "name_en": "Vama",
+    "name_pl": "Wama",
+    "name_uk": "Вама",
+    "name_hu": "Váma",
+    "name_he": "ואמה"
+  },
+  "campulung_27": {
+    "name_ro": "Vatra Dornei",
+    "name_de": "Dorna Watra",
+    "name_en": "Vatra Dornei",
+    "name_pl": "Watra Dorna",
+    "name_uk": "Ватра-Дорней",
+    "name_hu": "Dornavátra",
+    "name_he": "ואטרה דורניי"
+  },
+  "campulung_28": {
+    "name_ro": "Vatra Moldoviței",
+    "name_de": "Watra Moldawitza",
+    "name_en": "Vatra Moldoviței",
+    "name_pl": "Watra Mołdawica",
+    "name_uk": "Ватра-Молдовіцей",
+    "name_hu": "Moldvavátra",
+    "name_he": "מולדוביצה"
+  },
+  "cotman_00": {
+    "name_ro": "Coțman",
+    "name_de": "Kotzman",
+    "name_en": "Kitsman",
+    "name_pl": "Kocmań",
+    "name_uk": "Кіцмань",
+    "name_hu": "Kocmán",
+    "name_he": "קוצמן"
+  },
+  "cotman_01": {
+    "name_ro": "Berhomet pe Prut",
+    "name_de": "Berhometh am Pruth",
+    "name_en": "Berehomet",
+    "name_pl": "Berhomet nad Prutom",
+    "name_uk": "Берегомет",
+    "name_hu": "Berhometh am Pruth",
+    "name_he": "ברהומט פה פרוט"
+  },
+  "cotman_02": {
+    "name_ro": "Clivești",
+    "name_de": "Chliwestie",
+    "name_en": "Khlivyshche",
+    "name_pl": "Chliwiszcze",
+    "name_uk": "Хлівище",
+    "name_hu": "Chliwestie",
+    "name_he": "קליוושטי"
+  },
+  "cotman_03": {
+    "name_ro": "Clivodin",
+    "name_de": "Kliwodyn",
+    "name_en": "Klivodyn",
+    "name_pl": "Kliwodyn",
+    "name_uk": "Кліводин",
+    "name_hu": "Kliwodyn",
+    "name_he": "קליוודין"
+  },
+  "cotman_04": {
+    "name_ro": "Davidești",
+    "name_de": "Dawidestie",
+    "name_en": "Davydivtsi",
+    "name_pl": "Dawydiwci",
+    "name_uk": "Давидівці",
+    "name_hu": "Dawidestie",
+    "name_he": "דאווידשטי"
+  },
+  "cotman_05": {
+    "name_ro": "Dubăuți",
+    "name_de": "Duboutz",
+    "name_en": "Dubivtsi",
+    "name_pl": "Dubiwci",
+    "name_uk": "Дубівці",
+    "name_hu": "Duboutz",
+    "name_he": "דובאוץ"
+  },
+  "cotman_06": {
+    "name_ro": "Havrilești",
+    "name_de": "Hawrylestie",
+    "name_en": "Havrylivtsi",
+    "name_pl": "Hawryłowce",
+    "name_uk": "Гаврилівці",
+    "name_hu": "Hawrylestie",
+    "name_he": "האוורילשטי"
+  },
+  "cotman_07": {
+    "name_ro": "Iujineț",
+    "name_de": "Juschynez",
+    "name_en": "Yuzhynets",
+    "name_pl": "Jużynci",
+    "name_uk": "Южинець",
+    "name_hu": "Juschynez",
+    "name_he": "יוז׳ינץ"
+  },
+  "cotman_08": {
+    "name_ro": "Ivancăuți",
+    "name_de": "Iwankoutz",
+    "name_en": "Ivankivtsi",
+    "name_pl": "Iwankiwci",
+    "name_uk": "Іванківці",
+    "name_hu": "Iwankoutz",
+    "name_he": "איוואנקאוץ"
+  },
+  "cotman_09": {
+    "name_ro": "Lașcuvca",
+    "name_de": "Laschkiwka",
+    "name_en": "Lashkivka",
+    "name_pl": "Łaszkiwka",
+    "name_uk": "Лашківка",
+    "name_hu": "Laschkiwka",
+    "name_he": "לאשקווקה"
+  },
+  "cotman_10": {
+    "name_ro": "Lujeni",
+    "name_de": "Luschany",
+    "name_en": "Luzhany",
+    "name_pl": "Łużany",
+    "name_uk": "Лужани",
+    "name_hu": "Luzsány",
+    "name_he": "לוז׳אני"
+  },
+  "cotman_11": {
+    "name_ro": "Malatinești",
+    "name_de": "Malatynetz",
+    "name_en": "Maliatyntsi",
+    "name_pl": "Malatynci",
+    "name_uk": "Малятинці",
+    "name_hu": "Malatynetz",
+    "name_he": "מאלאטינשטי"
+  },
+  "cotman_12": {
+    "name_ro": "Nepolocăuți",
+    "name_de": "Nepolokiwzi",
+    "name_en": "Nepolokivtsi",
+    "name_pl": "Nepołokowce",
+    "name_uk": "Неполоківці",
+    "name_hu": "Nepolokóc",
+    "name_he": "נפולוקאוץ"
+  },
+  "cotman_13": {
+    "name_ro": "Orășeni",
+    "name_de": "Oroscheny",
+    "name_en": "Orshivtsi",
+    "name_pl": "Orosziwci",
+    "name_uk": "Оршівці",
+    "name_hu": "Oroscheny",
+    "name_he": "אוראשני"
+  },
+  "cotman_14": {
+    "name_ro": "Oșechlib",
+    "name_de": "Oschychliby",
+    "name_en": "Oshykhliby",
+    "name_pl": "Oszychliby",
+    "name_uk": "Ошихліби",
+    "name_hu": "Oschychliby",
+    "name_he": "אושקהליב"
+  },
+  "cotman_15": {
+    "name_ro": "Piedecăuți",
+    "name_de": "Piedykoutz",
+    "name_en": "Piadykivtsi",
+    "name_pl": "Piadykowce",
+    "name_uk": "П'ядиківці",
+    "name_hu": "Piedykoutz",
+    "name_he": "פיהדקאוץ"
+  },
+  "cotman_16": {
+    "name_ro": "Revăcăuți",
+    "name_de": "Rewakoutz",
+    "name_en": "Revakivtsi",
+    "name_pl": "Rewakowce",
+    "name_uk": "Реваківці",
+    "name_hu": "Rewakoutz",
+    "name_he": "רוואקאוץ"
+  },
+  "cotman_17": {
+    "name_ro": "Șișicăuți",
+    "name_de": "Schyschkiwzi",
+    "name_en": "Shyshkivtsi",
+    "name_pl": "Szyszkiwci",
+    "name_uk": "Шишківці",
+    "name_hu": "Schyschkiwzi",
+    "name_he": "שישיקאוץ"
+  },
+  "cotman_18": {
+    "name_ro": "Stăuceni",
+    "name_de": "Stawczan",
+    "name_en": "Stavchany",
+    "name_pl": "Stawczany",
+    "name_uk": "Ставчани",
+    "name_hu": "Stawczan",
+    "name_he": "סטאוצ׳ני"
+  },
+  "cotman_19": {
+    "name_ro": "Șipeniți",
+    "name_de": "Schypynzi",
+    "name_en": "Shypyntsi",
+    "name_pl": "Szypińce",
+    "name_uk": "Шипинці",
+    "name_hu": "Schypynzi",
+    "name_he": "שיפניצי"
+  },
+  "cotman_20": {
+    "name_ro": "Suchoverchov",
+    "name_de": "Suchowerchiw",
+    "name_en": "Sukhoverkhiv",
+    "name_pl": "Suchowerchiw",
+    "name_uk": "Суховерхів",
+    "name_hu": "Suchowerchiw",
+    "name_he": "סוקהוורקהוו"
+  },
+  "cotman_21": {
+    "name_ro": "Valava",
+    "name_de": "Waljawa",
+    "name_en": "Valiava",
+    "name_pl": "Walawa",
+    "name_uk": "Валява",
+    "name_hu": "Waljawa",
+    "name_he": "ואלאווה"
+  },
+  "cotman_22": {
+    "name_ro": "Viteleuca",
+    "name_de": "Wytyliwka",
+    "name_en": "Vytylivka",
+    "name_pl": "Wytyliwka",
+    "name_uk": "Витилівка",
+    "name_hu": "Wytyliwka",
+    "name_he": "ויטלאוקה"
+  },
+  "cotman_23": {
+    "name_ro": "Zeleneu",
+    "name_de": "Zeleneu",
+    "name_en": "Zeleniv",
+    "name_pl": "Zełeniw",
+    "name_uk": "Зеленів",
+    "name_hu": "Zeleneu",
+    "name_he": "זלנאו"
+  },
+  "gura_humorului_00": {
+    "name_ro": "Gura Humorului",
+    "name_de": "Gurahumora",
+    "name_en": "Gura Humorului",
+    "name_pl": "Gura Humora",
+    "name_uk": "Гура-Гуморулуй",
+    "name_hu": "Gurahumora",
+    "name_he": "גורה הומורה"
+  },
+  "gura_humorului_01": {
+    "name_ro": "Arbore",
+    "name_de": "Arbora",
+    "name_en": "Arbore",
+    "name_pl": "Arbore",
+    "name_uk": "Арборе",
+    "name_hu": "Arbore",
+    "name_he": "ארבורה"
+  },
+  "gura_humorului_02": {
+    "name_ro": "Băieșești",
+    "name_de": "Bajaschestie",
+    "name_en": "Băișești",
+    "name_pl": "Bajeszeszti",
+    "name_uk": "Беїшешть",
+    "name_hu": "Băișești",
+    "name_he": "באיהששטי"
+  },
+  "gura_humorului_03": {
+    "name_ro": "Berchișești",
+    "name_de": "Berkischestie",
+    "name_en": "Berchișești",
+    "name_pl": "Berchișești",
+    "name_uk": "Беркішешть",
+    "name_hu": "Berchișești",
+    "name_he": "ברקיששטי"
+  },
+  "gura_humorului_04": {
+    "name_ro": "Bori",
+    "name_de": "Bori",
+    "name_en": "Bori",
+    "name_pl": "Bori",
+    "name_uk": "Борі",
+    "name_hu": "Bori",
+    "name_he": "בורי"
+  },
+  "gura_humorului_05": {
+    "name_ro": "Botușana",
+    "name_de": "Botuschana",
+    "name_en": "Botoșana",
+    "name_pl": "Botoșana",
+    "name_uk": "Ботошана",
+    "name_hu": "Botoșana",
+    "name_he": "בוטושאנה"
+  },
+  "gura_humorului_06": {
+    "name_ro": "Brăiești",
+    "name_de": "Brajestie",
+    "name_en": "Brăiești",
+    "name_pl": "Brăiești",
+    "name_uk": "Бреєшть",
+    "name_hu": "Brăiești",
+    "name_he": "בראישטי"
+  },
+  "gura_humorului_07": {
+    "name_ro": "Brașca",
+    "name_de": "Braschka",
+    "name_en": "Brașca",
+    "name_pl": "Brașca",
+    "name_uk": "Брашка",
+    "name_hu": "Brașca",
+    "name_he": "בראשקה"
+  },
+  "gura_humorului_08": {
+    "name_ro": "Cacica",
+    "name_de": "Kaczika",
+    "name_en": "Cacica",
+    "name_pl": "Kaczyka",
+    "name_uk": "Качика",
+    "name_hu": "Kacsika",
+    "name_he": "קצ׳יקה"
+  },
+  "gura_humorului_09": {
+    "name_ro": "Capu Câmpului",
+    "name_de": "Kapukimpului",
+    "name_en": "Capu Câmpului",
+    "name_pl": "Capu Câmpului",
+    "name_uk": "Капу-Кимпулуй",
+    "name_hu": "Capu Câmpului",
+    "name_he": "קאפו קאמפולוי"
+  },
+  "gura_humorului_10": {
+    "name_ro": "Capu Codrului",
+    "name_de": "Kapukodrului",
+    "name_en": "Capu Codrului",
+    "name_pl": "Capu Codrului",
+    "name_uk": "Капу-Кодрулуй",
+    "name_hu": "Capu Codrului",
+    "name_he": "קאפו קודרולוי"
+  },
+  "gura_humorului_11": {
+    "name_ro": "Cașvana",
+    "name_de": "Keschwana",
+    "name_en": "Cajvana",
+    "name_pl": "Cajvana",
+    "name_uk": "Кажвана",
+    "name_hu": "Cajvana",
+    "name_he": "קשוונה"
+  },
+  "gura_humorului_12": {
+    "name_ro": "Clit",
+    "name_de": "Glitt",
+    "name_en": "Clit",
+    "name_pl": "Clit",
+    "name_uk": "Кліт",
+    "name_hu": "Clit",
+    "name_he": "קליט"
+  },
+  "gura_humorului_13": {
+    "name_ro": "Corlata",
+    "name_de": "Korlata",
+    "name_en": "Corlata",
+    "name_pl": "Corlata",
+    "name_uk": "Корлата",
+    "name_hu": "Corlata",
+    "name_he": "קורלאטה"
+  },
+  "gura_humorului_14": {
+    "name_ro": "Dealul Ederei",
+    "name_de": "Lichtenberg",
+    "name_en": "Dealu Ederii",
+    "name_pl": "Lichtenberg",
+    "name_uk": "Дялу-Едерій",
+    "name_hu": "Lichtenberg",
+    "name_he": "ליכטנברג"
+  },
+  "gura_humorului_15": {
+    "name_ro": "Dragoiești",
+    "name_de": "Dragojestie",
+    "name_en": "Drăgoiești",
+    "name_pl": "Drăgoiești",
+    "name_uk": "Дрегоєшть",
+    "name_hu": "Drăgoiești",
+    "name_he": "דראגוישטי"
+  },
+  "gura_humorului_16": {
+    "name_ro": "Iaslovăț",
+    "name_de": "Jaslowetz",
+    "name_en": "Iaslovăț",
+    "name_pl": "Iaslovăț",
+    "name_uk": "Ясловец",
+    "name_hu": "Iaslovăț",
+    "name_he": "יאסלובץ"
+  },
+  "gura_humorului_17": {
+    "name_ro": "Ilișești",
+    "name_de": "Illischestie",
+    "name_en": "Ilișești",
+    "name_pl": "Ilișești",
+    "name_uk": "Ілішешть",
+    "name_hu": "Ilișești",
+    "name_he": "איליששטי"
+  },
+  "gura_humorului_18": {
+    "name_ro": "Ioseffalva",
+    "name_de": "Josefalva",
+    "name_en": "Vornicenii Mari",
+    "name_pl": "Józefówka",
+    "name_uk": "Ворніченій-Марь",
+    "name_hu": "Józseffalva",
+    "name_he": "יוזפפלווה"
+  },
+  "gura_humorului_19": {
+    "name_ro": "Lucacești",
+    "name_de": "Lukaczestie",
+    "name_en": "Lucăcești",
+    "name_pl": "Lucăcești",
+    "name_uk": "Лукечешть",
+    "name_hu": "Lucăcești",
+    "name_he": "לוקאצ׳שטי"
+  },
+  "gura_humorului_20": {
+    "name_ro": "Mănăstirea Humorului",
+    "name_de": "Klosterhumora",
+    "name_en": "Mănăstirea Humorului",
+    "name_pl": "Mănăstirea Humorului",
+    "name_uk": "Менестіря-Хуморулуй",
+    "name_hu": "Mănăstirea Humorului",
+    "name_he": "מאנאסטיריה הומורולוי"
+  },
+  "gura_humorului_21": {
+    "name_ro": "Măzănești",
+    "name_de": "Mazanajestie",
+    "name_en": "Măzănăești",
+    "name_pl": "Măzănăești",
+    "name_uk": "Мезенеєшть",
+    "name_hu": "Măzănăești",
+    "name_he": "מאזאנשטי"
+  },
+  "gura_humorului_22": {
+    "name_ro": "Pârtești de jos",
+    "name_de": "Unterpertestie",
+    "name_en": "Pârteștii de Jos",
+    "name_pl": "Parteszti Dolne",
+    "name_uk": "Пиртештій-де-Жос",
+    "name_hu": "Pârteștii de Jos",
+    "name_he": "פארטשטי תחתית"
+  },
+  "gura_humorului_23": {
+    "name_ro": "Pârtești de sus",
+    "name_de": "Oberpertestie",
+    "name_en": "Pârteștii de Sus",
+    "name_pl": "Parteszti Górne",
+    "name_uk": "Пиртештій-де-Сус",
+    "name_hu": "Pârteștii de Sus",
+    "name_he": "פארטשטי עילית"
+  },
+  "gura_humorului_24": {
+    "name_ro": "Pleșa",
+    "name_de": "Plesch",
+    "name_en": "Pleșa",
+    "name_pl": "Plesza",
+    "name_uk": "Плеша",
+    "name_hu": "Pleșa",
+    "name_he": "פלשה"
+  },
+  "gura_humorului_25": {
+    "name_ro": "Poiana Micului",
+    "name_de": "Pojana Mikuli",
+    "name_en": "Poiana Micului",
+    "name_pl": "Pojana Mikuli",
+    "name_uk": "Пояна-Мікулуй",
+    "name_hu": "Kismező",
+    "name_he": "פויהנה מיקולוי"
+  },
+  "gura_humorului_26": {
+    "name_ro": "Poieni",
+    "name_de": "Pojeni",
+    "name_en": "Poieni-Solca",
+    "name_pl": "Poieni-Solca",
+    "name_uk": "Поєнь-Солка",
+    "name_hu": "Poieni-Solca",
+    "name_he": "פויני"
+  },
+  "gura_humorului_27": {
+    "name_ro": "Solca",
+    "name_de": "Solka",
+    "name_en": "Solca",
+    "name_pl": "Solka",
+    "name_uk": "Солка",
+    "name_hu": "Szolka",
+    "name_he": "סולקה"
+  },
+  "gura_humorului_28": {
+    "name_ro": "Solonețul Nou",
+    "name_de": "Neusolonetz",
+    "name_en": "Solonețu Nou",
+    "name_pl": "Nowy Sołoniec",
+    "name_uk": "Солонецу-Ноу",
+    "name_hu": "Újszolonec",
+    "name_he": "סולונץ החדשה"
+  },
+  "gura_humorului_29": {
+    "name_ro": "Stupca",
+    "name_de": "Stupka",
+    "name_en": "Stupca",
+    "name_pl": "Stupka",
+    "name_uk": "Чипріан-Порумбеску",
+    "name_hu": "Sztupka",
+    "name_he": "סטופקה"
+  },
+  "gura_humorului_30": {
+    "name_ro": "Valea-Sacă",
+    "name_de": "Walesaka",
+    "name_en": "Valea Seacă",
+    "name_pl": "Walea Saka",
+    "name_uk": "Валя-Сяке",
+    "name_hu": "Valea Moldovei",
+    "name_he": "ואליה-סאקא"
+  },
+  "gura_humorului_31": {
+    "name_ro": "Voroneț",
+    "name_de": "Woronetz",
+    "name_en": "Voroneț",
+    "name_pl": "Woronec",
+    "name_uk": "Воронец",
+    "name_hu": "Voronec",
+    "name_he": "וורונץ"
+  },
+  "radauti_00": {
+    "name_ro": "Rădăuți",
+    "name_de": "Radautz",
+    "name_en": "Rădăuți",
+    "name_pl": "Radowce",
+    "name_uk": "Редеуць",
+    "name_hu": "Radóc",
+    "name_he": "רדאוץ"
+  },
+  "radauti_01": {
+    "name_ro": "Andreasfalva",
+    "name_de": "Andrasfalva",
+    "name_en": "Măneuți",
+    "name_pl": "Andrasfalva",
+    "name_uk": "Манеуць",
+    "name_hu": "Andrásfalva",
+    "name_he": "אנדרשפלווה"
+  },
+  "radauti_02": {
+    "name_ro": "Badeuț român",
+    "name_de": "Rumänisch Badeutz",
+    "name_en": "Bădeuți (Rom.)",
+    "name_pl": "Badeutz Rumuński",
+    "name_uk": "Бадеуць (рум.)",
+    "name_hu": "Oláhbadeóc",
+    "name_he": "בדאוץ הרומנית"
+  },
+  "radauti_03": {
+    "name_ro": "Badeuț nemțesc",
+    "name_de": "Deutsch Badeutz",
+    "name_en": "Bădeuți (Ger.)",
+    "name_pl": "Badeutz Niemiecki",
+    "name_uk": "Німецькі Бадеуць",
+    "name_hu": "Németbadeóc",
+    "name_he": "בדאוץ הגרמנית"
+  },
+  "radauti_04": {
+    "name_ro": "Bilca",
+    "name_de": "Bilka",
+    "name_en": "Bilca",
+    "name_pl": "Bilca",
+    "name_uk": "Білка",
+    "name_hu": "Bilca",
+    "name_he": "בילקה"
+  },
+  "radauti_05": {
+    "name_ro": "Burla",
+    "name_de": "Burla",
+    "name_en": "Burla",
+    "name_pl": "Burla",
+    "name_uk": "Бурла",
+    "name_hu": "Burla",
+    "name_he": "בורלה"
+  },
+  "radauti_06": {
+    "name_ro": "Carlsberg",
+    "name_de": "Karlsberg",
+    "name_en": "Carlsberg",
+    "name_pl": "Karlsberg",
+    "name_uk": "Гура-Путней",
+    "name_hu": "Karlsberg",
+    "name_he": "קרלסברג"
+  },
+  "radauti_07": {
+    "name_ro": "Costișa",
+    "name_de": "Kostischa",
+    "name_en": "Costișa",
+    "name_pl": "Costișa",
+    "name_uk": "Костіша",
+    "name_hu": "Costișa",
+    "name_he": "קוסטישה"
+  },
+  "radauti_08": {
+    "name_ro": "Frătăuții Noi",
+    "name_de": "Neu-Fratautz",
+    "name_en": "Frătăuții Noi",
+    "name_pl": "Nowe Fratauce",
+    "name_uk": "Фретеуцій-Ной",
+    "name_hu": "Újfretóc",
+    "name_he": "פרטאוץ החדשה"
+  },
+  "radauti_09": {
+    "name_ro": "Frătăuții Vechi românești",
+    "name_de": "Rumänisch Altfratautz",
+    "name_en": "Frătăuții Vechi (Rom.)",
+    "name_pl": "Stare Fratauce Rumuńskie",
+    "name_uk": "Старі Фратівці (рум.)",
+    "name_hu": "Oláhófretóc",
+    "name_he": "פרטאוץ הישנה (רומ׳)"
+  },
+  "radauti_10": {
+    "name_ro": "Frătăuții Vechi nemțești",
+    "name_de": "Deutsch Altfratautz",
+    "name_en": "Frătăuții Vechi (Ger.)",
+    "name_pl": "Stare Fratauce Niemieckie",
+    "name_uk": "Німецькі Старі Фратівці",
+    "name_hu": "Németófretóc",
+    "name_he": "פרטאוץ הישנה (גרמ׳)"
+  },
+  "radauti_11": {
+    "name_ro": "Fürstenthal",
+    "name_de": "Fürstenthal",
+    "name_en": "Fürstenthal",
+    "name_pl": "Fürstenthal",
+    "name_uk": "Воєводяса",
+    "name_hu": "Fürstenthal",
+    "name_he": "פירסטנטל"
+  },
+  "radauti_12": {
+    "name_ro": "Galanești",
+    "name_de": "Galanestie",
+    "name_en": "Gălănești",
+    "name_pl": "Gălănești",
+    "name_uk": "Геленешть",
+    "name_hu": "Gălănești",
+    "name_he": "גאלאנשטי"
+  },
+  "radauti_13": {
+    "name_ro": "Horodnic de jos",
+    "name_de": "Unterhorodnik",
+    "name_en": "Horodnic de Jos",
+    "name_pl": "Horodnic de Jos",
+    "name_uk": "Хороднік-де-Жос",
+    "name_hu": "Alsóhorodnik",
+    "name_he": "הורודניק תחתית"
+  },
+  "radauti_14": {
+    "name_ro": "Horodnic de sus",
+    "name_de": "Oberhorodnik",
+    "name_en": "Horodnic de Sus",
+    "name_pl": "Horodnic de Sus",
+    "name_uk": "Хороднік-де-Сус",
+    "name_hu": "Felsőhorodnik",
+    "name_he": "הורודניק עילית"
+  },
+  "radauti_15": {
+    "name_ro": "Marginea",
+    "name_de": "Mardzina",
+    "name_en": "Marginea",
+    "name_pl": "Marginea",
+    "name_uk": "Марджиня",
+    "name_hu": "Marginea",
+    "name_he": "מארג׳יניה"
+  },
+  "radauti_16": {
+    "name_ro": "Milișăuți",
+    "name_de": "Milleschoutz",
+    "name_en": "Milișăuți",
+    "name_pl": "Miliszowce",
+    "name_uk": "Мілішівці",
+    "name_hu": "Milisóc",
+    "name_he": "מילישאוץ"
+  },
+  "radauti_17": {
+    "name_ro": "Putna",
+    "name_de": "Putna",
+    "name_en": "Putna",
+    "name_pl": "Putna",
+    "name_uk": "Путна",
+    "name_hu": "Putna",
+    "name_he": "פוטנה"
+  },
+  "radauti_18": {
+    "name_ro": "Satul Mare român",
+    "name_de": "Rumänisch Satulmare",
+    "name_en": "Satu Mare (Rom.)",
+    "name_pl": "Satulmare Rumuńskie",
+    "name_uk": "Сату-Маре (рум.)",
+    "name_hu": "Oláhszatulmare",
+    "name_he": "סאטו מארה (רומ׳)"
+  },
+  "radauti_19": {
+    "name_ro": "Satul Mare nemțesc",
+    "name_de": "Deutsch Satulmare",
+    "name_en": "Satu Mare (Ger.)",
+    "name_pl": "Satulmare Niemieckie",
+    "name_uk": "Німецьке Сату-Маре",
+    "name_hu": "Németszatulmare",
+    "name_he": "סאטו מארה (גרמ׳)"
+  },
+  "radauti_20": {
+    "name_ro": "Seletin",
+    "name_de": "Seletin",
+    "name_en": "Seletyn",
+    "name_pl": "Seletyn",
+    "name_uk": "Селятин",
+    "name_hu": "Szeletin",
+    "name_he": "סלטין"
+  },
+  "radauti_21": {
+    "name_ro": "Straja",
+    "name_de": "Straza",
+    "name_en": "Straja",
+    "name_pl": "Straja",
+    "name_uk": "Стража",
+    "name_hu": "Straja",
+    "name_he": "סטראז׳ה"
+  },
+  "radauti_22": {
+    "name_ro": "Sucevița",
+    "name_de": "Suczawitza",
+    "name_en": "Sucevița",
+    "name_pl": "Suczawica",
+    "name_uk": "Сучевіца",
+    "name_hu": "Szucsávica",
+    "name_he": "סוצ׳ביצה"
+  },
+  "radauti_23": {
+    "name_ro": "Șipotul Cameral",
+    "name_de": "Schipoth",
+    "name_en": "Izvoarele Sucevei",
+    "name_pl": "Szypot Kameralny",
+    "name_uk": "Ізвоареле-Сучевей",
+    "name_hu": "Izvoarele Sucevei",
+    "name_he": "שיפוטול קמרלי"
+  },
+  "radauti_24": {
+    "name_ro": "Vicov de jos",
+    "name_de": "Unterwikow",
+    "name_en": "Vicovu de Jos",
+    "name_pl": "Wików Dolny",
+    "name_uk": "Вікову-де-Жос",
+    "name_hu": "Alsóvikó",
+    "name_he": "ויקוב תחתית"
+  },
+  "radauti_25": {
+    "name_ro": "Vicov de sus",
+    "name_de": "Oberwikow",
+    "name_en": "Vicovu de Sus",
+    "name_pl": "Wików Górny",
+    "name_uk": "Верхній Віков",
+    "name_hu": "Felsővikó",
+    "name_he": "ויקוב עילית"
+  },
+  "radauti_26": {
+    "name_ro": "Voitinel",
+    "name_de": "Woitinell",
+    "name_en": "Voitinel",
+    "name_pl": "Voitinel",
+    "name_uk": "Войтінел",
+    "name_hu": "Voitinel",
+    "name_he": "וויטינל"
+  },
+  "radauti_27": {
+    "name_ro": "Volovăț",
+    "name_de": "Wollowetz",
+    "name_en": "Volovăț",
+    "name_pl": "Volovăț",
+    "name_uk": "Воловец",
+    "name_hu": "Volovăț",
+    "name_he": "וולוואץ"
+  },
+  "siret_00": {
+    "name_ro": "Siret",
+    "name_de": "Sereth",
+    "name_en": "Siret",
+    "name_pl": "Seret",
+    "name_uk": "Сірет",
+    "name_hu": "Szeretvásár",
+    "name_he": "סירט"
+  },
+  "siret_01": {
+    "name_ro": "Bahrinești",
+    "name_de": "Bahrinestie",
+    "name_en": "Bahrinești",
+    "name_pl": "Bahrineszty",
+    "name_uk": "Багринівка",
+    "name_hu": "Bahrinest",
+    "name_he": "באהרינשטי"
+  },
+  "siret_02": {
+    "name_ro": "Baineți",
+    "name_de": "Baincze",
+    "name_en": "Baineț",
+    "name_pl": "Baineț",
+    "name_uk": "Байнец",
+    "name_hu": "Baineț",
+    "name_he": "באינצי"
+  },
+  "siret_03": {
+    "name_ro": "Bălcăuți",
+    "name_de": "Balkoutz",
+    "name_en": "Bălcăuți",
+    "name_pl": "Bălcăuți",
+    "name_uk": "Белкеуць",
+    "name_hu": "Laudonfalva",
+    "name_he": "לאודונפלווה"
+  },
+  "siret_04": {
+    "name_ro": "Băncești",
+    "name_de": "Banczestie",
+    "name_en": "Băncești",
+    "name_pl": "Băncești",
+    "name_uk": "Бенчешть",
+    "name_hu": "Băncești",
+    "name_he": "באנצ׳שטי"
+  },
+  "siret_05": {
+    "name_ro": "Botușănița",
+    "name_de": "Botuschanitza",
+    "name_en": "Botoșanița Mare",
+    "name_pl": "Botoșanița Mare",
+    "name_uk": "Ботошаніца-Маре",
+    "name_hu": "Botoșanița Mare",
+    "name_he": "בוטושאניצה"
+  },
+  "siret_06": {
+    "name_ro": "Calafindești",
+    "name_de": "Kalafindestie",
+    "name_en": "Calafindești",
+    "name_pl": "Calafindești",
+    "name_uk": "Калафіндешть",
+    "name_hu": "Calafindești",
+    "name_he": "קאלאפינדשטי"
+  },
+  "siret_07": {
+    "name_ro": "Camenca",
+    "name_de": "Kamenka",
+    "name_en": "Kamianka",
+    "name_pl": "Kamionka",
+    "name_uk": "Кам’янка",
+    "name_hu": "Kamenka",
+    "name_he": "קאמנקה"
+  },
+  "siret_08": {
+    "name_ro": "Cândești",
+    "name_de": "Kindestie",
+    "name_en": "Cândești",
+    "name_pl": "Cândești",
+    "name_uk": "Киндешть",
+    "name_hu": "Cândești",
+    "name_he": "קאנדשטי"
+  },
+  "siret_09": {
+    "name_ro": "Cerepcăuți",
+    "name_de": "Czerepkoutz",
+    "name_en": "Cherepkivtsi",
+    "name_pl": "Czerepkowce",
+    "name_uk": "Черепківці",
+    "name_hu": "Czerepkoutz",
+    "name_he": "צ׳רפקאוץ"
+  },
+  "siret_10": {
+    "name_ro": "Climăuți",
+    "name_de": "Klimoutz",
+    "name_en": "Climăuți",
+    "name_pl": "Climăuți",
+    "name_uk": "Клімеуць",
+    "name_hu": "Climăuți",
+    "name_he": "קלימאוץ"
+  },
+  "siret_11": {
+    "name_ro": "Dimca",
+    "name_de": "Dymka",
+    "name_en": "Dymka",
+    "name_pl": "Dymka",
+    "name_uk": "Димка",
+    "name_hu": "Dymka",
+    "name_he": "דימקה"
+  },
+  "siret_12": {
+    "name_ro": "Fântâna Albă",
+    "name_de": "Fontina Alba",
+    "name_en": "Bila Krynytsia",
+    "name_pl": "Biała Krynica",
+    "name_uk": "Біла Криниця",
+    "name_hu": "Fehérkút",
+    "name_he": "פנטנה אלבה"
+  },
+  "siret_13": {
+    "name_ro": "Gherbăuți",
+    "name_de": "Gerboutz",
+    "name_en": "Horbivtsi",
+    "name_pl": "Gerbiwci",
+    "name_uk": "Горбівці",
+    "name_hu": "Gerboutz",
+    "name_he": "גהרבאוץ"
+  },
+  "siret_14": {
+    "name_ro": "Grănicești",
+    "name_de": "Graniczestie",
+    "name_en": "Grămești",
+    "name_pl": "Grămești",
+    "name_uk": "Гремешть",
+    "name_hu": "Grămești",
+    "name_he": "גראניצ׳שטי"
+  },
+  "siret_15": {
+    "name_ro": "Gropana",
+    "name_de": "Gropana",
+    "name_en": "Gropeni",
+    "name_pl": "Gropeni",
+    "name_uk": "Гропень",
+    "name_hu": "Gropeni",
+    "name_he": "גרופאנה"
+  },
+  "siret_16": {
+    "name_ro": "Hadicfalva",
+    "name_de": "Hadikfalva",
+    "name_en": "Dornești",
+    "name_pl": "Hadikfalva",
+    "name_uk": "Дорнешть",
+    "name_hu": "Hadikfalva",
+    "name_he": "הדיקפלווה"
+  },
+  "siret_17": {
+    "name_ro": "Hliboca",
+    "name_de": "Hliboka",
+    "name_en": "Hlyboka",
+    "name_pl": "Hliboka",
+    "name_uk": "Глибока",
+    "name_hu": "Hliboka",
+    "name_he": "הליבוקה"
+  },
+  "siret_18": {
+    "name_ro": "Mihuceni",
+    "name_de": "Mihuczeny",
+    "name_en": "Mykhailivka",
+    "name_pl": "Mihuczeny",
+    "name_uk": "Михайлівка",
+    "name_hu": "Mihuczeny",
+    "name_he": "מיהוצ׳ני"
+  },
+  "siret_19": {
+    "name_ro": "Mușenița",
+    "name_de": "Muschenitza",
+    "name_en": "Mușenița",
+    "name_pl": "Mușenița",
+    "name_uk": "Мушеніца",
+    "name_hu": "Mușenița",
+    "name_he": "מושניצה"
+  },
+  "siret_20": {
+    "name_ro": "Negostina",
+    "name_de": "Negostina",
+    "name_en": "Negostina",
+    "name_pl": "Negostina",
+    "name_uk": "Негостина",
+    "name_hu": "Negostina",
+    "name_he": "נגוסטינה"
+  },
+  "siret_21": {
+    "name_ro": "Sf. Onufrei",
+    "name_de": "Onufry",
+    "name_en": "Sfântu Onufrie",
+    "name_pl": "Św. Onufry",
+    "name_uk": "Менестіоара",
+    "name_hu": "Szentonufri",
+    "name_he": "סף אונופרי"
+  },
+  "siret_22": {
+    "name_ro": "Oprișeni",
+    "name_de": "Oprischeny",
+    "name_en": "Oprysheny",
+    "name_pl": "Opryszeny auch Pancyr",
+    "name_uk": "Опришени",
+    "name_hu": "Oprischeny",
+    "name_he": "אופרישני"
+  },
+  "siret_23": {
+    "name_ro": "Poieni",
+    "name_de": "Pojeni",
+    "name_en": "Bukivka",
+    "name_pl": "Pojeny",
+    "name_uk": "Буківка",
+    "name_hu": "Pojeni",
+    "name_he": "פויני"
+  },
+  "siret_24": {
+    "name_ro": "Prevorochi",
+    "name_de": "Preworoki",
+    "name_en": "Pryvoroky",
+    "name_pl": "Preworoky",
+    "name_uk": "Привороки",
+    "name_hu": "Preworoki",
+    "name_he": "פרוורוקי"
+  },
+  "siret_25": {
+    "name_ro": "Rogojești",
+    "name_de": "Rogożestie",
+    "name_en": "Rogojești",
+    "name_pl": "Rogojești",
+    "name_uk": "Рогожешть",
+    "name_hu": "Rogojești",
+    "name_he": "רוגוז׳שטי"
+  },
+  "siret_26": {
+    "name_ro": "Sinăuți de jos",
+    "name_de": "Untersynoutz",
+    "name_en": "Sinăuții de Jos",
+    "name_pl": "Synowce Dolne",
+    "name_uk": "Нижні Синівці",
+    "name_hu": "Alsószinóc",
+    "name_he": "סינאוץ תחתית"
+  },
+  "siret_27": {
+    "name_ro": "Sinăuți de sus",
+    "name_de": "Obersynoutz",
+    "name_en": "Verchni Synivtsi",
+    "name_pl": "Synowce Górne",
+    "name_uk": "Верхні Синівці",
+    "name_hu": "Felsőszinóc",
+    "name_he": "סינאוץ עילית"
+  },
+  "siret_28": {
+    "name_ro": "Slobozia Berlincei",
+    "name_de": "Slobodzia Berlince",
+    "name_en": "Slobidka",
+    "name_pl": "Słobódka Berlińska",
+    "name_uk": "Слобідка",
+    "name_hu": "Slobodzia Berlince",
+    "name_he": "סלובוזיה ברלינצ׳י"
+  },
+  "siret_29": {
+    "name_ro": "Stănești de jos",
+    "name_de": "Unterstanestie am Sereth",
+    "name_en": "Nyzhni Stanivtsi",
+    "name_pl": "Stanowce Dolne",
+    "name_uk": "Долішні Станівці",
+    "name_hu": "Alsósztanest",
+    "name_he": "סטנשטי תחתית"
+  },
+  "siret_30": {
+    "name_ro": "Stănești de sus",
+    "name_de": "Oberstanestie am Sereth",
+    "name_en": "Verkhni Stanivtsi",
+    "name_pl": "Stanowce Górne",
+    "name_uk": "Горішні Станівці",
+    "name_hu": "Felsősztanest",
+    "name_he": "סטנשטי עילית"
+  },
+  "siret_31": {
+    "name_ro": "Stârcea",
+    "name_de": "Styrcze",
+    "name_en": "Sterche",
+    "name_pl": "Styrcze",
+    "name_uk": "Стерче",
+    "name_hu": "Styrcze",
+    "name_he": "סטארצ׳ה"
+  },
+  "siret_32": {
+    "name_ro": "Șerbăuți",
+    "name_de": "Scherboutz",
+    "name_en": "Șerbăuți",
+    "name_pl": "Șerbăuți",
+    "name_uk": "Шербеуць",
+    "name_hu": "Șerbăuți",
+    "name_he": "שרבאוץ"
+  },
+  "siret_33": {
+    "name_ro": "Tărășeni",
+    "name_de": "Tereschény",
+    "name_en": "Tarashany",
+    "name_pl": "Taraszany",
+    "name_uk": "Тарашани",
+    "name_hu": "Tereschény",
+    "name_he": "טאראשני"
+  },
+  "siret_34": {
+    "name_ro": "Tereblecea română",
+    "name_de": "Rumänisch Tereblestie",
+    "name_en": "Terebleche (Rom.)",
+    "name_pl": "Tereblecze Rumuńskie",
+    "name_uk": "Тереблече (рум.)",
+    "name_hu": "Oláhtereblecse",
+    "name_he": "טרבלצ׳ה הרומנית"
+  },
+  "siret_35": {
+    "name_ro": "Tereblecea nemțească",
+    "name_de": "Deutsch Tereblestie",
+    "name_en": "Terebleche (Ger.)",
+    "name_pl": "Tereblecze Niemieckie",
+    "name_uk": "Німецьке Тереблече",
+    "name_hu": "Némettereblecse",
+    "name_he": "טרבלצ׳ה הגרמנית"
+  },
+  "siret_36": {
+    "name_ro": "Țibeni",
+    "name_de": "Istensegits",
+    "name_en": "Țibeni",
+    "name_pl": "Istensegits",
+    "name_uk": "Цибень",
+    "name_hu": "Istensegíts",
+    "name_he": "אישטנשגיטש"
+  },
+  "siret_37": {
+    "name_ro": "Vășcăuți pe Siret",
+    "name_de": "Waschkoutz am Sereth",
+    "name_en": "Vășcăuți",
+    "name_pl": "Vășcăuți",
+    "name_uk": "Вашківці",
+    "name_hu": "Vășcăuți",
+    "name_he": "ואשקאוץ פה סירט"
+  },
+  "siret_38": {
+    "name_ro": "Volcineț",
+    "name_de": "Staryj Wowtschynez",
+    "name_en": "Staryi Vovchynets",
+    "name_pl": "Staryj Wowczyneć",
+    "name_uk": "Старий Вовчинець",
+    "name_hu": "Staryj Wowtschynez",
+    "name_he": "וולצ׳ינץ"
+  },
+  "storojinet_00": {
+    "name_ro": "Storojineț",
+    "name_de": "Storozynetz",
+    "name_en": "Storozhynets",
+    "name_pl": "Storożyniec",
+    "name_uk": "Сторожинець",
+    "name_hu": "Sztorozsinec",
+    "name_he": "סטורוז׳ינץ"
+  },
+  "storojinet_01": {
+    "name_ro": "Augustendorf",
+    "name_de": "Augustendorf",
+    "name_en": "Augustendorf",
+    "name_pl": "Augustendorf",
+    "name_uk": "Ауґустендорф",
+    "name_hu": "Augusztendorf",
+    "name_he": "אוגוסטנדורף"
+  },
+  "storojinet_02": {
+    "name_ro": "Bănila Moldovenească",
+    "name_de": "Moldauisch Banilla",
+    "name_en": "Banyliv-Pidhirnyi",
+    "name_pl": "Baniłów Mołdawski",
+    "name_uk": "Банилів-Підгірний",
+    "name_hu": "Moldvabanyila",
+    "name_he": "באנילה המולדבית"
+  },
+  "storojinet_03": {
+    "name_ro": "Bobești",
+    "name_de": "Bobestie",
+    "name_en": "Bobivtsi",
+    "name_pl": "Bobiwci",
+    "name_uk": "Бобівці",
+    "name_hu": "Bobestie",
+    "name_he": "בובשטי"
+  },
+  "storojinet_04": {
+    "name_ro": "Broscăuții Noi",
+    "name_de": "Neubroschkoutz",
+    "name_en": "Novi Broskivtsi",
+    "name_pl": "Nowi Broskiwci",
+    "name_uk": "Нові Бросківці",
+    "name_hu": "Neubroschkoutz",
+    "name_he": "ברוסקאוץ החדשה"
+  },
+  "storojinet_05": {
+    "name_ro": "Broscăuții Vechi",
+    "name_de": "Altbroschkoutz",
+    "name_en": "Stari Broskivtsi",
+    "name_pl": "Stari Broskiwci",
+    "name_uk": "Старі Бросківці",
+    "name_hu": "Altbroschkoutz",
+    "name_he": "ברוסקאוץ הישנה"
+  },
+  "storojinet_06": {
+    "name_ro": "Budeniț",
+    "name_de": "Budinetz",
+    "name_en": "Budenets",
+    "name_pl": "Budeneć",
+    "name_uk": "Буденець",
+    "name_hu": "Budineț",
+    "name_he": "בודניץ"
+  },
+  "storojinet_07": {
+    "name_ro": "Carapciu pe Siret",
+    "name_de": "Karapcziu am Sereth",
+    "name_en": "Karapchiv",
+    "name_pl": "Karapcziw",
+    "name_uk": "Карапчів",
+    "name_hu": "Karapcziu am Sereth",
+    "name_he": "קאראפצ׳ו פה סירט"
+  },
+  "storojinet_08": {
+    "name_ro": "Cireș",
+    "name_de": "Cziresz",
+    "name_en": "Cheresh",
+    "name_pl": "Czeresz",
+    "name_uk": "Череш",
+    "name_hu": "Cziresz",
+    "name_he": "צ׳ירש"
+  },
+  "storojinet_09": {
+    "name_ro": "Ciudei",
+    "name_de": "Czudyn",
+    "name_en": "Chudei",
+    "name_pl": "Czudej",
+    "name_uk": "Чудей",
+    "name_hu": "Csudej",
+    "name_he": "צ׳ודיי"
+  },
+  "storojinet_10": {
+    "name_ro": "Comărești",
+    "name_de": "Komariwzi",
+    "name_en": "Komarivtsi",
+    "name_pl": "Komariwci",
+    "name_uk": "Комарівці",
+    "name_hu": "Komariwzi",
+    "name_he": "קומארשטי"
+  },
+  "storojinet_11": {
+    "name_ro": "Corcești",
+    "name_de": "Korczestie",
+    "name_en": "Korchivtsi",
+    "name_pl": "Korcziwci",
+    "name_uk": "Корчівці",
+    "name_hu": "Korczestie",
+    "name_he": "קורצ׳שטי"
+  },
+  "storojinet_12": {
+    "name_ro": "Crasna Ilschi",
+    "name_de": "Krasna Ilski",
+    "name_en": "Krasnoilsk",
+    "name_pl": "Krasna Ilska",
+    "name_uk": "Красноїльськ",
+    "name_hu": "Krasznailszk",
+    "name_he": "קרסנה אילסקי"
+  },
+  "storojinet_13": {
+    "name_ro": "Crasna Putnei",
+    "name_de": "Krasna Putna",
+    "name_en": "Krasna Putna",
+    "name_pl": "Krasna Putna",
+    "name_uk": "Красна Путна",
+    "name_hu": "Krasznaputna",
+    "name_he": "קרסנה פוטנה"
+  },
+  "storojinet_14": {
+    "name_ro": "Cupca",
+    "name_de": "Kupka",
+    "name_en": "Kupka",
+    "name_pl": "Kupka",
+    "name_uk": "Купка",
+    "name_hu": "Kupka",
+    "name_he": "קופקה"
+  },
+  "storojinet_15": {
+    "name_ro": "Davideni",
+    "name_de": "Dawydiwka",
+    "name_en": "Davydivka",
+    "name_pl": "Dawideny",
+    "name_uk": "Давидівка",
+    "name_hu": "Dawydiwka",
+    "name_he": "דווידני"
+  },
+  "storojinet_16": {
+    "name_ro": "Huta Nouă",
+    "name_de": "Neuhütte",
+    "name_en": "Nova Krasnoshora",
+    "name_pl": "Nowa Huta",
+    "name_uk": "Нова Красношора",
+    "name_hu": "Újhuta",
+    "name_he": "הוטה החדשה"
+  },
+  "storojinet_17": {
+    "name_ro": "Huta Veche",
+    "name_de": "Althütte",
+    "name_en": "Stara Krasnoshora",
+    "name_pl": "Stara Huta",
+    "name_uk": "Стара Красношора",
+    "name_hu": "Óhuta",
+    "name_he": "הוטה הישנה"
+  },
+  "storojinet_18": {
+    "name_ro": "Igești",
+    "name_de": "Idzestie",
+    "name_en": "Yizhivtsi",
+    "name_pl": "Idżestie",
+    "name_uk": "Їжівці",
+    "name_hu": "Idzestie",
+    "name_he": "איג׳שטי"
+  },
+  "storojinet_19": {
+    "name_ro": "Iordănești",
+    "name_de": "Jordanestie",
+    "name_en": "Yordaneshty",
+    "name_pl": "Jordaneszty",
+    "name_uk": "Йорданешти",
+    "name_hu": "Jordanestie",
+    "name_he": "יורדאנשטי"
+  },
+  "storojinet_20": {
+    "name_ro": "Jadova",
+    "name_de": "Żadowa",
+    "name_en": "Stara Zhadova",
+    "name_pl": "Żadowa",
+    "name_uk": "Стара Жадова",
+    "name_hu": "Żadowa",
+    "name_he": "ז׳אדובה"
+  },
+  "storojinet_21": {
+    "name_ro": "Panca",
+    "name_de": "Panka",
+    "name_en": "Panka",
+    "name_pl": "Panka",
+    "name_uk": "Панка",
+    "name_hu": "Panka",
+    "name_he": "פאנקה"
+  },
+  "storojinet_22": {
+    "name_ro": "Pătrăuți pe Siret",
+    "name_de": "Petroutz am Sereth",
+    "name_en": "Nyzhni Petrivtsi",
+    "name_pl": "Piotrowce nad Seretem",
+    "name_uk": "Нижні Петрівці / Верхні Петрівці",
+    "name_hu": "Petroutz am Sereth",
+    "name_he": "פאטראוץ פה סירט"
+  },
+  "storojinet_23": {
+    "name_ro": "Prisăcăreni",
+    "name_de": "Presekareny",
+    "name_en": "Prosykuriany",
+    "name_pl": "Presekareny",
+    "name_uk": "Просикуряни",
+    "name_hu": "Presekareny",
+    "name_he": "פריסאקארני"
+  },
+  "storojinet_24": {
+    "name_ro": "Ropcea",
+    "name_de": "Ropcze",
+    "name_en": "Ropcha",
+    "name_pl": "Ropcze",
+    "name_uk": "Ропча",
+    "name_hu": "Ropcze",
+    "name_he": "רופצ׳ה"
+  },
+  "storojinet_25": {
+    "name_ro": "Slobozia Comăreștilor",
+    "name_de": "Komarestie Slobodzia",
+    "name_en": "Sloboda-Kustovetska",
+    "name_pl": "Komariwci Słobodzia",
+    "name_uk": "Слобода-Комарівці",
+    "name_hu": "Komarestie Slobodzia",
+    "name_he": "סלובוזיה קומארשטילור"
+  },
+  "storojinet_26": {
+    "name_ro": "Suceveni",
+    "name_de": "Suczaweny",
+    "name_en": "Sucheveny",
+    "name_pl": "Suczeweny",
+    "name_uk": "Сучевени",
+    "name_hu": "Suczaweny",
+    "name_he": "סוצ׳ווני"
+  },
+  "suceava_00": {
+    "name_ro": "Suceava",
+    "name_de": "Suczawa",
+    "name_en": "Suceava",
+    "name_pl": "Suczawa",
+    "name_uk": "Сучава",
+    "name_hu": "Szucsáva",
+    "name_he": "סוצ׳אווה"
+  },
+  "suceava_01": {
+    "name_ro": "Bălăceana",
+    "name_de": "Balaczana",
+    "name_en": "Bălăceana",
+    "name_pl": "Bălăceana",
+    "name_uk": "Белечана",
+    "name_hu": "Bălăceana",
+    "name_he": "בלצ׳אנה"
+  },
+  "suceava_02": {
+    "name_ro": "Bosanci",
+    "name_de": "Bossancze",
+    "name_en": "Bosanci",
+    "name_pl": "Bosancze",
+    "name_uk": "Босанч",
+    "name_hu": "Boszancse",
+    "name_he": "בוסאנצ׳י"
+  },
+  "suceava_03": {
+    "name_ro": "Bunești",
+    "name_de": "Bunestie",
+    "name_en": "Bunești",
+    "name_pl": "Bunești",
+    "name_uk": "Бунешть",
+    "name_hu": "Bunești",
+    "name_he": "בונשטי"
+  },
+  "suceava_04": {
+    "name_ro": "Buninți",
+    "name_de": "Bunince",
+    "name_en": "Buninți",
+    "name_pl": "Bunince",
+    "name_uk": "Бунінць",
+    "name_hu": "Mihoveni",
+    "name_he": "בונינצי"
+  },
+  "suceava_05": {
+    "name_ro": "Călineștii lui Cuparencu",
+    "name_de": "Kalinestie Kuparenko",
+    "name_en": "Călinești",
+    "name_pl": "Călinești",
+    "name_uk": "Келінешть-Купаренку",
+    "name_hu": "Călinești-Cuparencu",
+    "name_he": "קאלינשטי לוי קופארנקו"
+  },
+  "suceava_06": {
+    "name_ro": "Călineștii lui Ienachi",
+    "name_de": "Kalinestie Jenaki",
+    "name_en": "Călinești",
+    "name_pl": "Călinești",
+    "name_uk": "Келінешть",
+    "name_hu": "Călinești-Enache",
+    "name_he": "קאלינשטי לוי יאנאקי"
+  },
+  "suceava_07": {
+    "name_ro": "Chilișeni",
+    "name_de": "Chilischeni",
+    "name_en": "Chilișeni",
+    "name_pl": "Chilișeni",
+    "name_uk": "Кілішень",
+    "name_hu": "Chilișeni",
+    "name_he": "קילישני"
+  },
+  "suceava_08": {
+    "name_ro": "Comănești",
+    "name_de": "Komanestie",
+    "name_en": "Comănești",
+    "name_pl": "Comănești",
+    "name_uk": "Коменешть",
+    "name_hu": "Comănești",
+    "name_he": "קומאנשטי"
+  },
+  "suceava_09": {
+    "name_ro": "Costâna",
+    "name_de": "Kostina",
+    "name_en": "Costâna",
+    "name_pl": "Costâna",
+    "name_uk": "Костина",
+    "name_hu": "Costâna",
+    "name_he": "קוסטאנה"
+  },
+  "suceava_10": {
+    "name_ro": "Dănila",
+    "name_de": "Danila",
+    "name_en": "Dănila",
+    "name_pl": "Dănila",
+    "name_uk": "Данила",
+    "name_hu": "Dănila",
+    "name_he": "דאנילה"
+  },
+  "suceava_11": {
+    "name_ro": "Găureni",
+    "name_de": "Gaureni",
+    "name_en": "Găureni",
+    "name_pl": "Gaureni",
+    "name_uk": "Геурень",
+    "name_hu": "Areni",
+    "name_he": "גאורני"
+  },
+  "suceava_12": {
+    "name_ro": "Hatna",
+    "name_de": "Hatna",
+    "name_en": "Hatna",
+    "name_pl": "Hatna",
+    "name_uk": "Дерменешть",
+    "name_hu": "Hatna",
+    "name_he": "האטנה"
+  },
+  "suceava_13": {
+    "name_ro": "Iacobești",
+    "name_de": "Jakobestie",
+    "name_en": "Iacobești",
+    "name_pl": "Fogadjisten",
+    "name_uk": "Якобешть",
+    "name_hu": "Fogadjisten",
+    "name_he": "פוגדאישטן"
+  },
+  "suceava_14": {
+    "name_ro": "Sf. Ilie",
+    "name_de": "St. Onufry",
+    "name_en": "Sfântu Ilie",
+    "name_pl": "Św. Eliasz",
+    "name_uk": "Сфинту-Іліє",
+    "name_hu": "Szentillye",
+    "name_he": "ספנטו איליה"
+  },
+  "suceava_15": {
+    "name_ro": "Ipotești",
+    "name_de": "Ipotestie",
+    "name_en": "Ipotești",
+    "name_pl": "Ipotești",
+    "name_uk": "Іпотешть",
+    "name_hu": "Ipotești",
+    "name_he": "איפוטשטי"
+  },
+  "suceava_16": {
+    "name_ro": "Ițcani",
+    "name_de": "Itzkany Bahnhof",
+    "name_en": "Ițcani",
+    "name_pl": "Itzkany",
+    "name_uk": "Іцкань",
+    "name_hu": "Icskány",
+    "name_he": "איצקני"
+  },
+  "suceava_17": {
+    "name_ro": "Ițcani Noi",
+    "name_de": "Neuitzkany",
+    "name_en": "Ițcanii Noi",
+    "name_pl": "Nowe Itzkany",
+    "name_uk": "Нові Іцкань",
+    "name_hu": "Újicskány",
+    "name_he": "איצקני החדשה"
+  },
+  "suceava_18": {
+    "name_ro": "Lipoveni",
+    "name_de": "Lipoweni",
+    "name_en": "Lipoveni",
+    "name_pl": "Lipoveni",
+    "name_uk": "Ліповень",
+    "name_hu": "Lipoveni",
+    "name_he": "ליפווני"
+  },
+  "suceava_19": {
+    "name_ro": "Lisaura",
+    "name_de": "Lisaura",
+    "name_en": "Lisaura",
+    "name_pl": "Lisaura",
+    "name_uk": "Лісаура",
+    "name_hu": "Lisaura",
+    "name_he": "ליסאורה"
+  },
+  "suceava_20": {
+    "name_ro": "Liteni",
+    "name_de": "Liteni",
+    "name_en": "Liteni",
+    "name_pl": "Liteni",
+    "name_uk": "Літень",
+    "name_hu": "Liteni",
+    "name_he": "ליטני"
+  },
+  "suceava_21": {
+    "name_ro": "Liuzii Humorului",
+    "name_de": "Ludihumora",
+    "name_en": "Humoreni",
+    "name_pl": "Humoreni",
+    "name_uk": "Гуморень",
+    "name_hu": "Humoreni",
+    "name_he": "ליוזיי הומורולוי"
+  },
+  "suceava_22": {
+    "name_ro": "Măriței",
+    "name_de": "Meretzei",
+    "name_en": "Măriței",
+    "name_pl": "Măriței",
+    "name_uk": "Маріцея",
+    "name_hu": "Măriței",
+    "name_he": "מאריצי"
+  },
+  "suceava_23": {
+    "name_ro": "Mihoveni",
+    "name_de": "Mihoweni",
+    "name_en": "Mihoveni",
+    "name_pl": "Mihoveni",
+    "name_uk": "Міховень",
+    "name_hu": "Mihoveni",
+    "name_he": "מיהווני"
+  },
+  "suceava_24": {
+    "name_ro": "Mitocul Dragomirnei",
+    "name_de": "Mitoka Dragomirna",
+    "name_en": "Mitocu Dragomirnei",
+    "name_pl": "Mitok Dragomirski",
+    "name_uk": "Мітоку-Драгомірней",
+    "name_hu": "Mitók",
+    "name_he": "מיטוקול דראגומירני"
+  },
+  "suceava_25": {
+    "name_ro": "Părhăuți",
+    "name_de": "Parhoutz",
+    "name_en": "Părhăuți",
+    "name_pl": "Părhăuți",
+    "name_uk": "Перхеуць",
+    "name_hu": "Părhăuți",
+    "name_he": "פארהאוץ"
+  },
+  "suceava_26": {
+    "name_ro": "Pătrăuți pe Suceava",
+    "name_de": "Petroutz",
+    "name_en": "Pătrăuți",
+    "name_pl": "Pătrăuți",
+    "name_uk": "Петреуць",
+    "name_hu": "Pătrăuți",
+    "name_he": "פאטראוץ פה סוצ׳הווה"
+  },
+  "suceava_27": {
+    "name_ro": "Reuseni",
+    "name_de": "Reuseni",
+    "name_en": "Reuseni",
+    "name_pl": "Reuseni",
+    "name_uk": "Реусень",
+    "name_hu": "Reuseni",
+    "name_he": "ראוסני"
+  },
+  "suceava_28": {
+    "name_ro": "Românești",
+    "name_de": "Romanestie",
+    "name_en": "Românești",
+    "name_pl": "Românești",
+    "name_uk": "Роминешть",
+    "name_hu": "Românești",
+    "name_he": "הרומנית"
+  },
+  "suceava_29": {
+    "name_ro": "Rușii Mănăstioarei",
+    "name_de": "Russ Manastiora",
+    "name_en": "Rușii-Mănăstioara",
+    "name_pl": "Rușii-Mănăstioara",
+    "name_uk": "Рушій-Менестіоара",
+    "name_hu": "Rușii-Mănăstioara",
+    "name_he": "רושיי מאנאסטיוארי"
+  },
+  "suceava_30": {
+    "name_ro": "Ruși-Plăvălari",
+    "name_de": "Russ Plawalar",
+    "name_en": "Plăvălari",
+    "name_pl": "Plăvălari",
+    "name_uk": "Плевеларі",
+    "name_hu": "Plăvălari",
+    "name_he": "רושי-פלאוואלארי"
+  },
+  "suceava_31": {
+    "name_ro": "Ruși-Poieni",
+    "name_de": "Russ Pojeni",
+    "name_en": "Poieni-Suceava",
+    "name_pl": "Poieni-Suceava",
+    "name_uk": "Поєнь-Сучава",
+    "name_hu": "Poieni-Suceava",
+    "name_he": "רושי-פויני"
+  },
+  "suceava_32": {
+    "name_ro": "Securiceni",
+    "name_de": "Sekuriczeni",
+    "name_en": "Securiceni",
+    "name_pl": "Securiceni",
+    "name_uk": "Секурічень",
+    "name_hu": "Securiceni",
+    "name_he": "סקוריצ׳ני"
+  },
+  "suceava_33": {
+    "name_ro": "Șcheia",
+    "name_de": "Skeja",
+    "name_en": "Șcheia",
+    "name_pl": "Șcheia",
+    "name_uk": "Шкея",
+    "name_hu": "Șcheia",
+    "name_he": "שקהיה"
+  },
+  "suceava_34": {
+    "name_ro": "Slobozia Milișăuțului",
+    "name_de": "Slobodzia",
+    "name_en": "Slobozia Sucevei",
+    "name_pl": "Slobozia Sucevei",
+    "name_uk": "Слобозія-Сучевей",
+    "name_hu": "Slobozia Sucevei",
+    "name_he": "סלובוזיה מילישאוצולוי"
+  },
+  "suceava_35": {
+    "name_ro": "Soloneț",
+    "name_de": "Solonetz",
+    "name_en": "Soloneț",
+    "name_pl": "Soloneț",
+    "name_uk": "Солонец",
+    "name_hu": "Soloneț",
+    "name_he": "סולונץ"
+  },
+  "suceava_36": {
+    "name_ro": "Stroești",
+    "name_de": "Strojestie",
+    "name_en": "Stroiești",
+    "name_pl": "Stroiești",
+    "name_uk": "Строєшть",
+    "name_hu": "Stroiești",
+    "name_he": "סטרושטי"
+  },
+  "suceava_37": {
+    "name_ro": "Tișăuți",
+    "name_de": "Teschoutz",
+    "name_en": "Tișăuți",
+    "name_pl": "Tișăuți",
+    "name_uk": "Тішеуць",
+    "name_hu": "Tișăuți",
+    "name_he": "טישאוץ"
+  },
+  "suceava_38": {
+    "name_ro": "Teodorești",
+    "name_de": "Theodorestie",
+    "name_en": "Todirești",
+    "name_pl": "Todirești",
+    "name_uk": "Тодірешть",
+    "name_hu": "Todirești",
+    "name_he": "טודורשטי"
+  },
+  "suceava_39": {
+    "name_ro": "Udești",
+    "name_de": "Uidestie",
+    "name_en": "Udești",
+    "name_pl": "Udești",
+    "name_uk": "Удешть",
+    "name_hu": "Udești",
+    "name_he": "אודשטי"
+  },
+  "suceava_40": {
+    "name_ro": "Zaharești",
+    "name_de": "Zaharestie",
+    "name_en": "Zaharești",
+    "name_pl": "Zaharești",
+    "name_uk": "Захарешть",
+    "name_hu": "Zaharești",
+    "name_he": "זהרשטי"
+  },
+  "vascauti_00": {
+    "name_ro": "Vășcăuți pe Ceremuș",
+    "name_de": "Waschkoutz am Czeremosch",
+    "name_en": "Vashkivtsi",
+    "name_pl": "Waszkowce",
+    "name_uk": "Вашківці",
+    "name_hu": "Vaskóc",
+    "name_he": "ושקאוץ"
+  },
+  "vascauti_01": {
+    "name_ro": "Bărbești",
+    "name_de": "Berbestie",
+    "name_en": "Brusnytsia",
+    "name_pl": "Barbiwci",
+    "name_uk": "Брусниця",
+    "name_hu": "Berbestie",
+    "name_he": "בארבשטי"
+  },
+  "vascauti_02": {
+    "name_ro": "Bănila Rusească",
+    "name_de": "Russisch Banilla",
+    "name_en": "Banyliv",
+    "name_pl": "Baniłów Ruski",
+    "name_uk": "Банилів",
+    "name_hu": "Russisch Banilla",
+    "name_he": "באנילה הרוסית"
+  },
+  "vascauti_03": {
+    "name_ro": "Cabești",
+    "name_de": "Kabestie",
+    "name_en": "Yaseny",
+    "name_pl": "Kabyn",
+    "name_uk": "Ясени",
+    "name_hu": "Kabestie",
+    "name_he": "קאבשטי"
+  },
+  "vascauti_04": {
+    "name_ro": "Călinești pe Ceremuș",
+    "name_de": "Kalinestie am Czeremosch",
+    "name_en": "Kalnivtsi",
+    "name_pl": "Kalniwci",
+    "name_uk": "Кальнівці",
+    "name_hu": "Kalinestie am Czeremosch",
+    "name_he": "קאלינשטי פה צ׳רמוש"
+  },
+  "vascauti_05": {
+    "name_ro": "Carapciu pe Ceremuș",
+    "name_de": "Karapcziu am Czeremosch",
+    "name_en": "Karapchiv",
+    "name_pl": "Karapcziw",
+    "name_uk": "Карапчів",
+    "name_hu": "Karapcziu am Czeremosch",
+    "name_he": "קאראפצ׳ו פה צ׳רמוש"
+  },
+  "vascauti_06": {
+    "name_ro": "Ciartoria",
+    "name_de": "Tschortoryja",
+    "name_en": "Chortoryia",
+    "name_pl": "Czortoryja",
+    "name_uk": "Чортория",
+    "name_hu": "Tschortoryja",
+    "name_he": "צ׳הרטוריה"
+  },
+  "vascauti_07": {
+    "name_ro": "Costești",
+    "name_de": "Kostestie",
+    "name_en": "Kostyntsi",
+    "name_pl": "Kostynci",
+    "name_uk": "Костинці",
+    "name_hu": "Kostestie",
+    "name_he": "קוסטשטי"
+  },
+  "vascauti_08": {
+    "name_ro": "Drăcineț",
+    "name_de": "Draczynetz",
+    "name_en": "Drachyntsi",
+    "name_pl": "Draczynci",
+    "name_uk": "Драчинці",
+    "name_hu": "Draczynetz",
+    "name_he": "דראצ׳ינץ"
+  },
+  "vascauti_09": {
+    "name_ro": "Hlinița",
+    "name_de": "Hlinitza",
+    "name_en": "Hlynytsia",
+    "name_pl": "Hłynycia",
+    "name_uk": "Глиниця",
+    "name_hu": "Hlinitza",
+    "name_he": "הליניצה"
+  },
+  "vascauti_10": {
+    "name_ro": "Ostra pe Prut",
+    "name_de": "Ostra",
+    "name_en": "Ostra",
+    "name_pl": "Ostra",
+    "name_uk": "Остра",
+    "name_hu": "Ostra",
+    "name_he": "אוסטרה פה פרוט"
+  },
+  "vascauti_11": {
+    "name_ro": "Slobozia Bănilei",
+    "name_de": "Banilla Slobodzia",
+    "name_en": "Sloboda-Banyliv",
+    "name_pl": "Banyłiw Słobodzija",
+    "name_uk": "Слобода-Банилів",
+    "name_hu": "Banilla Slobodzia",
+    "name_he": "סלובוזיה באנילי"
+  },
+  "vascauti_12": {
+    "name_ro": "Stănești de jos",
+    "name_de": "Unterstanestie am Czeremosch",
+    "name_en": "Nyzhni Stanivtsi",
+    "name_pl": "Nyżni Staniwci",
+    "name_uk": "Нижні Станівці",
+    "name_hu": "Unterstanestie am Czeremosch",
+    "name_he": "סטאנשטי תחתית"
+  },
+  "vascauti_13": {
+    "name_ro": "Stănești de sus",
+    "name_de": "Oberstanestie am Czeremosch",
+    "name_en": "Verkhni Stanivtsi",
+    "name_pl": "Werchni Staniwci",
+    "name_uk": "Верхні Станівці",
+    "name_hu": "Oberstanestie am Czeremosch",
+    "name_he": "סטניבצי"
+  },
+  "vascauti_14": {
+    "name_ro": "Vilaucea",
+    "name_de": "Willawcze",
+    "name_en": "Korytne",
+    "name_pl": "Wyławcze",
+    "name_uk": "Коритне",
+    "name_hu": "Willawcze",
+    "name_he": "וילאוצ׳ה"
+  },
+  "vascauti_15": {
+    "name_ro": "Voloca pe Ceremuș",
+    "name_de": "Woloka am Czeremosch",
+    "name_en": "Voloka",
+    "name_pl": "Wołoka nad Czeremoszem",
+    "name_uk": "Волока",
+    "name_hu": "Woloka am Czeremosch",
+    "name_he": "וולוקה פה צ׳רמוש"
+  },
+  "vascauti_16": {
+    "name_ro": "Zamoștie",
+    "name_de": "Zamostie",
+    "name_en": "Zamostia",
+    "name_pl": "Zamostia",
+    "name_uk": "Замостя",
+    "name_hu": "Zamostie",
+    "name_he": "זאמושטיה"
+  },
+  "vijnita_00": {
+    "name_ro": "Vijnița",
+    "name_de": "Wiznitz",
+    "name_en": "Vyzhnytsia",
+    "name_pl": "Wyżnica",
+    "name_uk": "Вижниця",
+    "name_hu": "Vizsnica",
+    "name_he": "ויז׳ניץ"
+  },
+  "vijnita_01": {
+    "name_ro": "Bahna",
+    "name_de": "Bahna",
+    "name_en": "Bahna",
+    "name_pl": "Bahna",
+    "name_uk": "Багна",
+    "name_hu": "Bahna",
+    "name_he": "באהנה"
+  },
+  "vijnita_02": {
+    "name_ro": "Berhomet pe Siret",
+    "name_de": "Berhometh am Sereth",
+    "name_en": "Berehomet",
+    "name_pl": "Berhomet nad Seretem",
+    "name_uk": "Берегомет",
+    "name_hu": "Berhomet",
+    "name_he": "ברגומט"
+  },
+  "vijnita_03": {
+    "name_ro": "Ciornohuze",
+    "name_de": "Czornohuzy",
+    "name_en": "Chornohuzy",
+    "name_pl": "Czornohuzy",
+    "name_uk": "Чорногузи",
+    "name_hu": "Czornohuzy",
+    "name_he": "צ׳ורנוהוזה"
+  },
+  "vijnita_04": {
+    "name_ro": "Chiselița",
+    "name_de": "Kisselitze",
+    "name_en": "Kyselytsi",
+    "name_pl": "Kiselice",
+    "name_uk": "Киселиці",
+    "name_hu": "Kisselitze",
+    "name_he": "קיסליצה"
+  },
+  "vijnita_05": {
+    "name_ro": "Coniatin",
+    "name_de": "Koniatyn",
+    "name_en": "Koniatyn",
+    "name_pl": "Koniatyn",
+    "name_uk": "Конятин",
+    "name_hu": "Koniatyn",
+    "name_he": "קוניהטין"
+  },
+  "vijnita_06": {
+    "name_ro": "Dichteniț",
+    "name_de": "Dichtenitz",
+    "name_en": "Dykhtynets",
+    "name_pl": "Dichteniec",
+    "name_uk": "Дихтинець",
+    "name_hu": "Dichtenitz",
+    "name_he": "דיקהטניץ"
+  },
+  "vijnita_07": {
+    "name_ro": "Dolhopole",
+    "name_de": "Dolhopole",
+    "name_en": "Dovhopillia",
+    "name_pl": "Dołhopole",
+    "name_uk": "Довгопілля",
+    "name_hu": "Dolhopole",
+    "name_he": "דולהופולה"
+  },
+  "vijnita_08": {
+    "name_ro": "Iablonița",
+    "name_de": "Jablonitza",
+    "name_en": "Iablunitsia",
+    "name_pl": "Jabłonica",
+    "name_uk": "Яблуниця",
+    "name_hu": "Jablonitza",
+    "name_he": "יאבלוניצה"
+  },
+  "vijnita_09": {
+    "name_ro": "Ispas",
+    "name_de": "Ispas",
+    "name_en": "Ispas",
+    "name_pl": "Ispas",
+    "name_uk": "Іспас",
+    "name_hu": "Ispas",
+    "name_he": "איספאס"
+  },
+  "vijnita_10": {
+    "name_ro": "Lucaveț pe Siret",
+    "name_de": "Lukawetz am Sereth",
+    "name_en": "Lukavtsi",
+    "name_pl": "Łukawci",
+    "name_uk": "Лукавці",
+    "name_hu": "Lukawetz am Sereth",
+    "name_he": "לוקאווץ פה סירט"
+  },
+  "vijnita_11": {
+    "name_ro": "Marenice",
+    "name_de": "Marenicze",
+    "name_en": "Marynychi",
+    "name_pl": "Marynyczi",
+    "name_uk": "Мариничі",
+    "name_hu": "Marenicze",
+    "name_he": "מארניצ׳"
+  },
+  "vijnita_12": {
+    "name_ro": "Mega",
+    "name_de": "Welyke",
+    "name_en": "Velyke",
+    "name_pl": "Mega",
+    "name_uk": "Велике",
+    "name_hu": "Welyke",
+    "name_he": "מגה"
+  },
+  "vijnita_13": {
+    "name_ro": "Mihova",
+    "name_de": "Myhowe",
+    "name_en": "Myhove",
+    "name_pl": "Myhowe",
+    "name_uk": "Мигове",
+    "name_hu": "Myhowe",
+    "name_he": "מיהווה"
+  },
+  "vijnita_14": {
+    "name_ro": "Milie",
+    "name_de": "Milijewe",
+    "name_en": "Miliieve",
+    "name_pl": "Milijewe",
+    "name_uk": "Мілієве",
+    "name_hu": "Milijewe",
+    "name_he": "מיליה"
+  },
+  "vijnita_15": {
+    "name_ro": "Patraș",
+    "name_de": "Petrasze",
+    "name_en": "Petrashi",
+    "name_pl": "Petraszy",
+    "name_uk": "Петраші",
+    "name_hu": "Petrasze",
+    "name_he": "פאטראש"
+  },
+  "vijnita_16": {
+    "name_ro": "Plosca",
+    "name_de": "Ploska",
+    "name_en": "Ploska",
+    "name_pl": "Płoska",
+    "name_uk": "Плоска",
+    "name_hu": "Ploska",
+    "name_he": "פלוסקה"
+  },
+  "vijnita_17": {
+    "name_ro": "Podzaharici",
+    "name_de": "Podzaharycz",
+    "name_en": "Pidzakharychi",
+    "name_pl": "Pidzacharycz",
+    "name_uk": "Підзахаричі",
+    "name_hu": "Podzaharycz",
+    "name_he": "פודזאהאריצ׳י"
+  },
+  "vijnita_18": {
+    "name_ro": "Putila",
+    "name_de": "Uście Putilla",
+    "name_en": "Ust-Putyla",
+    "name_pl": "Uście Putyły",
+    "name_uk": "Усть-Путила",
+    "name_hu": "Uscse Putilla",
+    "name_he": "אוסט-פוטילה"
+  },
+  "vijnita_19": {
+    "name_ro": "Sergie",
+    "name_de": "Serhiji",
+    "name_en": "Serhii",
+    "name_pl": "Serhiji",
+    "name_uk": "Сергії",
+    "name_hu": "Serhiji",
+    "name_he": "סרג׳יה"
+  },
+  "vijnita_20": {
+    "name_ro": "Rivna",
+    "name_de": "Riwna",
+    "name_en": "Rivnia",
+    "name_pl": "Riwna",
+    "name_uk": "Рівня",
+    "name_hu": "Riwna",
+    "name_he": "ריוונה"
+  },
+  "vijnita_21": {
+    "name_ro": "Rostochi",
+    "name_de": "Rostoki",
+    "name_en": "Roztoki",
+    "name_pl": "Roztoki",
+    "name_uk": "Розтоки",
+    "name_hu": "Rostoki",
+    "name_he": "רוסטוקי"
+  },
+  "vijnita_22": {
+    "name_ro": "Stebne",
+    "name_de": "Stebne-Szpetki",
+    "name_en": "Stebni",
+    "name_pl": "Stebne",
+    "name_uk": "Стебні",
+    "name_hu": "Stebne-Szpetki",
+    "name_he": "סטבנה"
+  },
+  "vijnita_23": {
+    "name_ro": "Storoneții Putilei",
+    "name_de": "Storonetz Putilla",
+    "name_en": "Putyla",
+    "name_pl": "Putyła",
+    "name_uk": "Путила",
+    "name_hu": "Putilla",
+    "name_he": "פוטילה"
+  },
+  "vijnita_24": {
+    "name_ro": "Șipotul privat",
+    "name_de": "Schipoth am Sereth",
+    "name_en": "Shepit",
+    "name_pl": "Szepit",
+    "name_uk": "Шепіт",
+    "name_hu": "Schipoth am Sereth",
+    "name_he": "שפיט"
+  },
+  "vijnita_25": {
+    "name_ro": "Torachi",
+    "name_de": "Toraki",
+    "name_en": "Toraky",
+    "name_pl": "Toraky",
+    "name_uk": "Тораки",
+    "name_hu": "Toraki",
+    "name_he": "טוראקי"
+  },
+  "vijnita_26": {
+    "name_ro": "Vijenca",
+    "name_de": "Wizenka",
+    "name_en": "Vyzhenka",
+    "name_pl": "Wyżenka",
+    "name_uk": "Виженка",
+    "name_hu": "Wizenka",
+    "name_he": "ויז׳נקה"
+  },
+  "zastavna_00": {
+    "name_ro": "Zastavna",
+    "name_de": "Zastawna",
+    "name_en": "Zastavna",
+    "name_pl": "Zastawna",
+    "name_uk": "Заставна",
+    "name_hu": "Zasztavna",
+    "name_he": "זסטבנה"
+  },
+  "zastavna_01": {
+    "name_ro": "Babin",
+    "name_de": "Babin",
+    "name_en": "Babyn",
+    "name_pl": "Babyn",
+    "name_uk": "Бабин",
+    "name_hu": "Babin",
+    "name_he": "באבין"
+  },
+  "zastavna_02": {
+    "name_ro": "Boianciuc",
+    "name_de": "Bojanczuk",
+    "name_en": "Boianchuk",
+    "name_pl": "Bojanczuk",
+    "name_uk": "Боянчук",
+    "name_hu": "Bojanczuk",
+    "name_he": "בויהנצ׳וק"
+  },
+  "zastavna_03": {
+    "name_ro": "Borăuți",
+    "name_de": "Boroutz",
+    "name_en": "Borivtsi",
+    "name_pl": "Boriwci",
+    "name_uk": "Борівці",
+    "name_hu": "Boroutz",
+    "name_he": "בוראוץ"
+  },
+  "zastavna_04": {
+    "name_ro": "Brodoc",
+    "name_de": "Brodok",
+    "name_en": "Bridok",
+    "name_pl": "Bridok",
+    "name_uk": "Брідок",
+    "name_hu": "Brodok",
+    "name_he": "ברודוק"
+  },
+  "zastavna_05": {
+    "name_ro": "Cadobești",
+    "name_de": "Kadobestie",
+    "name_en": "Kadubivtsi",
+    "name_pl": "Kadubiwci",
+    "name_uk": "Кадубівці",
+    "name_hu": "Kadobestie",
+    "name_he": "קאדובשטי"
+  },
+  "zastavna_06": {
+    "name_ro": "Chiseleu",
+    "name_de": "Kisseleu",
+    "name_en": "Kyseliv",
+    "name_pl": "Kyseliw",
+    "name_uk": "Киселів",
+    "name_hu": "Kisseleu",
+    "name_he": "קיסלאו"
+  },
+  "zastavna_07": {
+    "name_ro": "Crisceatec",
+    "name_de": "Chreschtschatyk",
+    "name_en": "Khreshchatyk",
+    "name_pl": "Kryszczatyk",
+    "name_uk": "Хрещатик",
+    "name_hu": "Chreschtschatyk",
+    "name_he": "קריסצ׳הטק"
+  },
+  "zastavna_08": {
+    "name_ro": "Cincău",
+    "name_de": "Tschunkiw",
+    "name_en": "Chunkiv",
+    "name_pl": "Czuńkiw",
+    "name_uk": "Чуньків",
+    "name_hu": "Tschunkiw",
+    "name_he": "צ׳ינקאו"
+  },
+  "zastavna_09": {
+    "name_ro": "Cuciur Mic",
+    "name_de": "Malyj Kutschuriw",
+    "name_en": "Malyi Kuchuriv",
+    "name_pl": "Kuczuriw Małyj",
+    "name_uk": "Малий Кучурів",
+    "name_hu": "Malyj Kutschuriw",
+    "name_he": "קוצ׳ור מיק"
+  },
+  "zastavna_10": {
+    "name_ro": "Culeuți",
+    "name_de": "Kuleutz",
+    "name_en": "Kulivtsi",
+    "name_pl": "Kuliwci",
+    "name_uk": "Кулівці",
+    "name_hu": "Kuleutz",
+    "name_he": "קולאוצי"
+  },
+  "zastavna_11": {
+    "name_ro": "Doroșăuți",
+    "name_de": "Doroschoutz",
+    "name_en": "Doroshivtsi",
+    "name_pl": "Dorosziwci",
+    "name_uk": "Дорошівці",
+    "name_hu": "Doroschoutz",
+    "name_he": "דורושאוץ"
+  },
+  "zastavna_12": {
+    "name_ro": "Horoșăuți",
+    "name_de": "Horoschoutz",
+    "name_en": "Horoshivtsi",
+    "name_pl": "Horosziwci",
+    "name_uk": "Горошівці",
+    "name_hu": "Horoschoutz",
+    "name_he": "הורושאוץ"
+  },
+  "zastavna_13": {
+    "name_ro": "Iurcăuți",
+    "name_de": "Jurkoutz",
+    "name_en": "Yurkivtsi",
+    "name_pl": "Jurkiwci",
+    "name_uk": "Юрківці",
+    "name_hu": "Jurkoutz",
+    "name_he": "יורקאוץ"
+  },
+  "zastavna_14": {
+    "name_ro": "Luca",
+    "name_de": "Luka",
+    "name_en": "Luka",
+    "name_pl": "Łuka",
+    "name_uk": "Лука",
+    "name_hu": "Luka",
+    "name_he": "לוקה"
+  },
+  "zastavna_15": {
+    "name_ro": "Mitcău",
+    "name_de": "Mitkeu",
+    "name_en": "Mytkiv",
+    "name_pl": "Mytkiw",
+    "name_uk": "Митків",
+    "name_hu": "Mitkeu",
+    "name_he": "מיטקאו"
+  },
+  "zastavna_16": {
+    "name_ro": "Mosoriuca",
+    "name_de": "Mossorówka",
+    "name_en": "Mosorivka",
+    "name_pl": "Mosoriwka",
+    "name_uk": "Мосорівка",
+    "name_hu": "Mossorówka",
+    "name_he": "מוסוריוקה"
+  },
+  "zastavna_17": {
+    "name_ro": "Ocna",
+    "name_de": "Okna",
+    "name_en": "Vikno",
+    "name_pl": "Okna",
+    "name_uk": "Вікно",
+    "name_hu": "Okna",
+    "name_he": "אוקנה"
+  },
+  "zastavna_18": {
+    "name_ro": "Onut",
+    "name_de": "Onuth",
+    "name_en": "Onut",
+    "name_pl": "Onut",
+    "name_uk": "Онут",
+    "name_hu": "Onuth",
+    "name_he": "אונוט"
+  },
+  "zastavna_19": {
+    "name_ro": "Părăul Negru",
+    "name_de": "Czarny Potok",
+    "name_en": "Chornyi Potik",
+    "name_pl": "Czornyj Potik",
+    "name_uk": "Чорний Потік",
+    "name_hu": "Czarny Potok",
+    "name_he": "פאראול נגרו"
+  },
+  "zastavna_20": {
+    "name_ro": "Pohorlăuți",
+    "name_de": "Pohorloutz",
+    "name_en": "Pohorylivka",
+    "name_pl": "Pohoriliwka",
+    "name_uk": "Погорілівка",
+    "name_hu": "Pohorloutz",
+    "name_he": "פוהורלאוץ"
+  },
+  "zastavna_21": {
+    "name_ro": "Prelipce",
+    "name_de": "Prelipcze",
+    "name_en": "Prylypche",
+    "name_pl": "Pryłypcze",
+    "name_uk": "Прилипче",
+    "name_hu": "Prelipcze",
+    "name_he": "פרליפצ׳"
+  },
+  "zastavna_22": {
+    "name_ro": "Repujineț",
+    "name_de": "Repuschynzi",
+    "name_en": "Repuzhyntsi",
+    "name_pl": "Repużynci",
+    "name_uk": "Репужинці",
+    "name_hu": "Repuschynzi",
+    "name_he": "רפוז׳ינץ"
+  },
+  "zastavna_23": {
+    "name_ro": "Samușeni",
+    "name_de": "Samuszyn",
+    "name_en": "Samushyn",
+    "name_pl": "Samuszyn",
+    "name_uk": "Самушин",
+    "name_hu": "Samuszyn",
+    "name_he": "סאמושני"
+  },
+  "zastavna_24": {
+    "name_ro": "Toutri",
+    "name_de": "Toutry",
+    "name_en": "Tovtry",
+    "name_pl": "Towtry",
+    "name_uk": "Товтри",
+    "name_hu": "Toutry",
+    "name_he": "טאוטרי"
+  },
+  "zastavna_25": {
+    "name_ro": "Vasileu",
+    "name_de": "Wassileu",
+    "name_en": "Vasyliv",
+    "name_pl": "Wasyliw",
+    "name_uk": "Василів",
+    "name_hu": "Wassileu",
+    "name_he": "ואסילאו"
+  },
+  "zastavna_26": {
+    "name_ro": "Verbăuți",
+    "name_de": "Werboutz",
+    "name_en": "Verbivtsi",
+    "name_pl": "Werbiwci",
+    "name_uk": "Вербівці",
+    "name_hu": "Werboutz",
+    "name_he": "ורבאוץ"
+  },
+  "zastavna_27": {
+    "name_ro": "Verenceanca",
+    "name_de": "Werenczanka",
+    "name_en": "Verenchanka",
+    "name_pl": "Werenczanka",
+    "name_uk": "Веренчанка",
+    "name_hu": "Verencsanka",
+    "name_he": "וירנצ׳אנקה"
+  },
+  "zastavna_28": {
+    "name_ro": "Zvineace",
+    "name_de": "Zwiniacze",
+    "name_en": "Zveniachyn",
+    "name_pl": "Zwyniacze",
+    "name_uk": "Звенячин",
+    "name_hu": "Zwiniacze",
+    "name_he": "זוויניהצ׳"
+  }
+}

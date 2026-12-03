@@ -332,6 +332,46 @@ const getNeighborField = (lang = state.lang) => (
   ({ ro: 'label_ro', de: 'label_de', en: 'label_en', pl: 'label_pl', uk: 'label_uk', hu: 'label_hu', he: 'label_he' })[lang] || 'label_ro'
 );
 
+const getRiverNameField = (lang = state.lang) => (
+  ({ ro: 'name_ro', de: 'name_de', en: 'name_en', pl: 'name_pl', uk: 'name_uk', hu: 'name_hu', he: 'name_he' })[lang] || 'name_ro'
+);
+
+const getLocalizedLocalityName = (loc, lang = state.lang) => {
+  if (!loc) return '';
+  if (lang === 'de') return loc.name_1910_de || loc.name_1910_ro;
+  if (lang === 'en') return loc.name_en || loc.name_1910_ro;
+  if (lang === 'pl') return loc.name_pl || loc.name_1910_ro;
+  if (lang === 'uk') return loc.name_modern_uk || loc.name_1910_ro;
+  if (lang === 'hu') return loc.name_hu || SZEKELY_VILLAGES_HU[loc.id]?.hu || loc.name_1910_ro;
+  if (lang === 'he') return loc.name_modern_he || getHebrewName(loc) || loc.name_1910_ro;
+  return loc.name_1910_ro;
+};
+
+function syncPositronLanguageLabels(lang = state.lang) {
+  if (!map) return;
+  const fallbackField = (lang === 'uk' || lang === 'he') ? 'name' : 'name:latin';
+  for (const id of positronLayerIds) {
+    if (!map.getLayer(id)) continue;
+    const lid = id.toLowerCase();
+    if (!(lid.includes('place') || lid.includes('country') || lid.includes('state') || lid.includes('water_name') || lid.includes('waterway'))) {
+      continue;
+    }
+    try {
+      const curField = map.getLayoutProperty(id, 'text-field');
+      if (curField !== undefined) {
+        map.setLayoutProperty(id, 'text-field', [
+          'coalesce',
+          ['get', `name:${lang}`],
+          ['get', fallbackField],
+          ['get', 'name'],
+        ]);
+      }
+    } catch {
+      // ignore non-symbol layers
+    }
+  }
+}
+
 function getLocalityHistoricalNote(loc, yr = state.censusYear, lang = state.lang, expandSuburbs = state.expandSuburbs) {
   const mu = MULTI_YEAR_UI[lang] || MULTI_YEAR_UI.ro;
   const isMetroCz = !expandSuburbs && loc.id === 'cernauti_urban_00';
@@ -774,7 +814,7 @@ async function initApp() {
     layout: {
       'symbol-placement': 'line',
       'symbol-spacing': 260,
-      'text-field': ['get', state.lang === 'de' ? 'name_de' : 'name_ro'],
+      'text-field': ['get', getRiverNameField(state.lang)],
       'text-font': baseFont,
       'text-size': ['match', ['get', 'tier'], 1, 10.5, 2, 9.2, 8.2],
       'text-max-angle': 35,
@@ -1015,6 +1055,7 @@ async function initApp() {
   initMapInteractions();
 
   applyMapMode();
+  syncPositronLanguageLabels(state.lang);
   classicFrame.updateNeatlineAndScale();
 
   await Promise.race([
@@ -1147,8 +1188,9 @@ function setLanguage(lang) {
       map.setLayoutProperty('classic-neighbor-labels', 'text-field', ['get', getNeighborField(lang)]);
     }
     if (map.getLayer('classic-rivers-label')) {
-      map.setLayoutProperty('classic-rivers-label', 'text-field', ['get', lang === 'de' ? 'name_de' : 'name_ro']);
+      map.setLayoutProperty('classic-rivers-label', 'text-field', ['get', getRiverNameField(lang)]);
     }
+    syncPositronLanguageLabels(lang);
   }
 
   if (classicFrame) classicFrame.setLanguage(lang);
@@ -1886,13 +1928,7 @@ function clearTourAutoTimer() {
 }
 
 function getLocalityTourDisplayName(loc) {
-  if (!loc) return '';
-  const heNm = getHebrewName(loc);
-  if (state.lang === 'hu' && SZEKELY_VILLAGES_HU[loc.id]) return SZEKELY_VILLAGES_HU[loc.id].hu;
-  if (state.lang === 'he' && heNm) return heNm;
-  if (state.lang === 'de' && loc.name_1910_de) return loc.name_1910_de;
-  if (state.lang === 'uk' && loc.name_modern_uk) return loc.name_modern_uk;
-  return loc.name_1910_ro;
+  return getLocalizedLocalityName(loc, state.lang);
 }
 
 function buildTourLocalityList(yr = state.censusYear) {
@@ -2461,7 +2497,7 @@ function initControlsUI() {
         return;
       }
       const hits = localities.filter((l) => {
-        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_1930_ro || ''} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${l.name_1900_trilingual} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''}`);
+        const hay = normStr(`${l.name_1910_ro} ${l.name_1910_de} ${l.name_en || ''} ${l.name_pl || ''} ${l.name_hu || ''} ${l.name_1930_ro || ''} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_modern_he || ''} ${getHebrewName(l)} ${l.name_1900_trilingual} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''}`);
         return hay.includes(q);
       }).slice(0, 12);
 
@@ -2471,10 +2507,7 @@ function initControlsUI() {
       }
       listEl.hidden = false;
       listEl.innerHTML = hits.map((l) => {
-        const heNm = getHebrewName(l);
-        let dispPrimary = l.name_1910_ro;
-        if (state.lang === 'hu' && SZEKELY_VILLAGES_HU[l.id]) dispPrimary = SZEKELY_VILLAGES_HU[l.id].hu;
-        else if (state.lang === 'he' && heNm) dispPrimary = heNm;
+        const dispPrimary = getLocalizedLocalityName(l, state.lang);
         const modClean = cleanModernRoName(l);
         return `
         <li>
@@ -2549,17 +2582,18 @@ function showHoverCard(loc, pointEvt) {
     || (yr === '1941' && !loc.has_1941 && !isMetroCz);
   const isPopOnlyYr = yr === '1869' || yr === '1919' || yr === '1941';
 
-  const heNm = getHebrewName(loc);
+  const hcPrimary = getLocalizedLocalityName(loc, state.lang);
+  const clean1910 = loc.name_1910_ro.replace(/\s*\([^)]*\)/g, '').trim();
   const hcTitleEl = document.getElementById('hc-title');
   if (isMetroCz) {
     hcTitleEl.textContent = t.cernautiWithSuburbs;
-  } else if (state.lang === 'he' && heNm) {
+  } else if (state.lang !== 'ro' && hcPrimary !== clean1910 && hcPrimary !== loc.name_1910_ro) {
     const bdi = document.createElement('bdi');
     bdi.dir = 'ltr';
     bdi.textContent = `(${loc.name_1910_ro})`;
-    hcTitleEl.replaceChildren(document.createTextNode(`${heNm} `), bdi);
+    hcTitleEl.replaceChildren(document.createTextNode(`${hcPrimary} `), bdi);
   } else {
-    hcTitleEl.textContent = loc.name_1910_ro;
+    hcTitleEl.textContent = hcPrimary;
   }
 
   const subParts = [];
@@ -2764,12 +2798,10 @@ function openLocalityInspector(loc, { keepExpanded = false } = {}) {
     : (regime === 'interwar' && loc.plasa_1930 ? ` · Plasa ${loc.plasa_1930}` : '');
   document.getElementById('insp-district-badge').textContent = `${t.districtPrefix}: ${distTxt}${subUnitSuffix}`;
 
-  const heNameInsp = getHebrewName(loc);
-  let inspPrimary = loc.name_1910_ro;
-  if (state.lang === 'hu' && SZEKELY_VILLAGES_HU[loc.id]) inspPrimary = SZEKELY_VILLAGES_HU[loc.id].hu;
-  else if (state.lang === 'he' && heNameInsp) inspPrimary = heNameInsp;
+  const inspPrimary = getLocalizedLocalityName(loc, state.lang);
   const inspModern = cleanModernRoName(loc);
-  const inspSubName = (state.lang === 'he' && heNameInsp) ? loc.name_1910_ro : inspModern;
+  const clean1910Insp = loc.name_1910_ro.replace(/\s*\([^)]*\)/g, '').trim();
+  const inspSubName = state.lang === 'ro' ? inspModern : (inspPrimary !== clean1910Insp && inspPrimary !== loc.name_1910_ro ? loc.name_1910_ro : inspModern);
   const inspTitleEl = document.getElementById('insp-title');
   if (inspSubName && inspSubName !== inspPrimary) {
     const bdi = document.createElement('bdi');
@@ -3845,6 +3877,23 @@ function syncSortableTableLanguage({ resort = false } = {}) {
     if (!row.hidden) visCount++;
     const loc = localitiesById.get(row.dataset.id);
     if (!loc) continue;
+    const primaryTblName = getLocalizedLocalityName(loc, state.lang);
+    const modClean = cleanModernRoName(loc);
+    const clean1910Tbl = loc.name_1910_ro.replace(/\s*\([^)]*\)/g, '').trim();
+    const subTblName = state.lang === 'ro'
+      ? (modClean && modClean !== loc.name_1910_ro ? modClean : '')
+      : (primaryTblName !== clean1910Tbl && primaryTblName !== loc.name_1910_ro ? loc.name_1910_ro : '');
+    row.cells[0].dataset.value = primaryTblName;
+    if (subTblName) {
+      const sm = document.createElement('small');
+      sm.style.color = '#6b5e51';
+      sm.dir = 'ltr';
+      sm.textContent = `(${subTblName})`;
+      row.cells[0].replaceChildren(document.createTextNode(`${primaryTblName} `), sm);
+    } else {
+      row.cells[0].textContent = primaryTblName;
+    }
+
     const distName = getLocDistrict(loc, state.lang, yr);
     row.cells[1].dataset.value = distName;
     row.cells[1].textContent = distName;
@@ -4002,7 +4051,7 @@ function populateSortableTable() {
     tr.dataset.country = l.country_today;
     const preLbls = PRE1893_DISTRICT_LABELS[l.district_pre1893] ? Object.values(PRE1893_DISTRICT_LABELS[l.district_pre1893]).join(' ') : '';
     const interwarLbls = INTERWAR_COUNTY_LABELS[l.county_interwar] ? Object.values(INTERWAR_COUNTY_LABELS[l.county_interwar]).join(' ') : '';
-    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_1930_ro || ''} ${l.name_modern_ro} ${l.name_modern_uk} ${getHebrewName(l)} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu} ${l.district_he} ${preLbls} ${interwarLbls} ${l.court_pre1893 || ''} ${l.plasa_1930 || ''}`.toLowerCase();
+    tr.dataset.search = `${l.name_1910_ro} ${l.name_1910_de} ${l.name_en || ''} ${l.name_pl || ''} ${l.name_hu || ''} ${l.name_1930_ro || ''} ${l.name_modern_ro} ${l.name_modern_uk} ${l.name_modern_he || ''} ${getHebrewName(l)} ${SZEKELY_VILLAGES_HU[l.id]?.hu || ''} ${l.district_ro} ${l.district_de} ${l.district_en} ${l.district_pl} ${l.district_uk} ${l.district_hu} ${l.district_he} ${preLbls} ${interwarLbls} ${l.court_pre1893 || ''} ${l.plasa_1930 || ''}`.toLowerCase();
 
     const distName = getLocDistrict(l, state.lang, state.tableCensusYear);
     const modClean = cleanModernRoName(l);
