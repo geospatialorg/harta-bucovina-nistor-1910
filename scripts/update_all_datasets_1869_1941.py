@@ -671,6 +671,10 @@ def main():
         "neighbor_labels": gdf_neighbors,
         "localities": gdf_out,
     }
+    relief_gpkg = "data/vector/bukovina-relief.gpkg"
+    if os.path.exists(relief_gpkg):
+        for rlayer in ("hypsometry", "contours", "peaks"):
+            layers[rlayer] = gpd.read_file(relief_gpkg, layer=rlayer)
     for lname, g_layer in layers.items():
         g_layer.to_file(gpkg_path, layer=lname, driver="GPKG")
         print(f"  PMTiles source layer '{lname}': {len(g_layer)} features")

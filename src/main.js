@@ -99,6 +99,8 @@ const state = {
   showCartouches: true,
   showAdminBorders: true,
   showRivers: true,
+  showRelief2D: false,              // user toggle for vintage relief in 2D view
+  relief3DOverride: null,           // null = auto-enabled in 3D; boolean if toggled while in 3D
   tableCensusYear: '1910',          // '1941' | '1930' | '1919' | '1910' | '1900' | '1890' | '1880' | '1869'
   tableCompareYear: 'none',         // 'none' | '1941' | '1930' | '1919' | '1910' | '1900' | '1890' | '1880' | '1869'
   tourActive: false,
@@ -113,6 +115,20 @@ let tourAutoTimer = null;
 let tourMoveEndHandler = null;
 let tourStepSeq = 0;
 let preTourCamera = null;
+let terrainMeshActive = false;
+let lastHillshadeExag = -1;
+
+const getPeakLabelField = (lang = state.lang) => (
+  ({
+    ro: 'label_ro',
+    de: 'label_de',
+    en: 'label_en',
+    pl: 'label_pl',
+    uk: 'label_uk',
+    hu: 'label_hu',
+    he: 'label_he',
+  })[lang] || 'label_ro'
+);
 
 let map = null;
 let classicFrame = null;
@@ -566,6 +582,7 @@ async function initApp() {
   const baseFont = getPrimaryFontStack(positronStyle);
 
   const pmtilesUrl = new URL('./data/bukovina-1910.pmtiles', window.location.href).href;
+  const terrainPmtilesUrl = new URL('./data/bukovina-terrain.pmtiles', window.location.href).href;
 
   map = new maplibregl.Map({
     container: 'map',
@@ -582,7 +599,7 @@ async function initApp() {
   map.addControl(
     new maplibregl.AttributionControl({
       compact: true,
-      customAttribution: 'Ion I. Nistor (1910) · I. E. Torouțiu (1916) · European Peoples Atlas · OpenFreeMap · OpenStreetMap · geo-spatial.org',
+      customAttribution: 'Ion I. Nistor (1910) · I. E. Torouțiu (1916) · European Peoples Atlas · Copernicus DEM · OpenFreeMap · OpenStreetMap · geo-spatial.org',
     }),
     'bottom-left'
   );
@@ -602,10 +619,20 @@ async function initApp() {
   collapseCompactAttribution();
   window.addEventListener('resize', collapseCompactAttribution);
 
-  // 1. Add PMTiles Historical & OSM Vector Source + Georeferenced Static Raster Tile Sources + Localities Source
+  // 1. Add PMTiles Historical & OSM Vector Source + Static Copernicus DEM PMTiles + Georeferenced Raster Sources
   map.addSource('bukovina-pmtiles', {
     type: 'vector',
     url: `pmtiles://${pmtilesUrl}`,
+  });
+
+  map.addSource('bukovina-dem', {
+    type: 'raster-dem',
+    tiles: [`pmtiles://${terrainPmtilesUrl}/{z}/{x}/{y}`],
+    encoding: 'terrarium',
+    tileSize: 512,
+    minzoom: 5,
+    maxzoom: 10,
+    bounds: [24.38, 46.94, 26.78, 48.92],
   });
 
   const roTilesBase = new URL('./tiles/nistor-ro/', window.location.href).href;
@@ -661,6 +688,92 @@ async function initApp() {
     paint: {
       'fill-color': '#faf6eb',
       'fill-opacity': 0.9,
+    },
+  });
+
+  // 2b. Vintage 1910 Topographic Relief Stack (Hypsometry + Sepia Combined Hillshade + Copperplate Contours)
+  map.addLayer({
+    id: 'relief-hypsometry',
+    type: 'fill',
+    source: 'bukovina-pmtiles',
+    'source-layer': 'hypsometry',
+    layout: { visibility: 'none' },
+    paint: {
+      'fill-color': [
+        'match', ['get', 'band'],
+        1, '#eadbc0',
+        2, '#dfc8a3',
+        3, '#d3b386',
+        4, '#c59d6b',
+        5, '#b88954',
+        '#eadbc0',
+      ],
+      'fill-opacity': 0.055,
+    },
+  });
+
+  map.addLayer({
+    id: 'relief-hillshade',
+    type: 'hillshade',
+    source: 'bukovina-dem',
+    layout: { visibility: 'none' },
+    paint: {
+      'hillshade-method': 'combined',
+      'hillshade-illumination-direction': 315,
+      'hillshade-illumination-altitude': 38,
+      'hillshade-illumination-anchor': 'map',
+      'hillshade-shadow-color': '#5c432c',
+      'hillshade-highlight-color': '#fffdf8',
+      'hillshade-accent-color': '#8c6b48',
+      'hillshade-exaggeration': 0.36,
+    },
+  });
+
+  map.addLayer({
+    id: 'relief-contours',
+    type: 'line',
+    source: 'bukovina-pmtiles',
+    'source-layer': 'contours',
+    minzoom: 7.4,
+    layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': ['match', ['get', 'tier'], 1, '#6e5237', 2, '#7d6043', '#8b6e50'],
+      'line-width': [
+        'interpolate', ['linear'], ['zoom'],
+        7.4, ['match', ['get', 'tier'], 1, 0.65, 2, 0.35, 0.0],
+        9.5, ['match', ['get', 'tier'], 1, 0.95, 2, 0.52, 0.32],
+        12.0, ['match', ['get', 'tier'], 1, 1.25, 2, 0.72, 0.48],
+      ],
+      'line-opacity': [
+        'interpolate', ['linear'], ['zoom'],
+        7.4, ['match', ['get', 'tier'], 1, 0.28, 2, 0.0, 0.0],
+        8.5, ['match', ['get', 'tier'], 1, 0.36, 2, 0.18, 0.0],
+        10.0, ['match', ['get', 'tier'], 1, 0.44, 2, 0.25, 0.15],
+        12.0, ['match', ['get', 'tier'], 1, 0.50, 2, 0.30, 0.20],
+      ],
+    },
+  });
+
+  map.addLayer({
+    id: 'relief-contour-labels',
+    type: 'symbol',
+    source: 'bukovina-pmtiles',
+    'source-layer': 'contours',
+    filter: ['==', ['get', 'tier'], 1],
+    minzoom: 8.8,
+    layout: {
+      visibility: 'none',
+      'symbol-placement': 'line',
+      'symbol-spacing': 420,
+      'text-field': ['get', 'label'],
+      'text-font': baseFont,
+      'text-size': 8.4,
+      'text-max-angle': 30,
+    },
+    paint: {
+      'text-color': '#6b5035',
+      'text-halo-color': 'rgba(248, 243, 231, 0.88)',
+      'text-halo-width': 1.2,
     },
   });
 
@@ -959,6 +1072,40 @@ async function initApp() {
     },
   });
 
+  // 2c. Historical Carpathian & Bukovina Peaks and Passes (7 languages, optional placement below locality pies)
+  map.addLayer({
+    id: 'relief-peaks',
+    type: 'symbol',
+    source: 'bukovina-pmtiles',
+    'source-layer': 'peaks',
+    minzoom: 7.4,
+    layout: {
+      visibility: 'none',
+      'text-field': ['get', getPeakLabelField(state.lang)],
+      'text-font': baseFont,
+      'text-size': [
+        'interpolate', ['linear'], ['zoom'],
+        7.5, ['match', ['get', 'rank'], 1, 8.8, 0.0],
+        8.8, ['match', ['get', 'rank'], 1, 9.6, 8.5],
+        11.5, ['match', ['get', 'rank'], 1, 11.2, 9.8],
+      ],
+      'text-line-height': 1.15,
+      'text-padding': 4,
+      'text-optional': true,
+      'symbol-sort-key': ['match', ['get', 'rank'], 1, 10, 20],
+    },
+    paint: {
+      'text-color': '#4d3622',
+      'text-halo-color': 'rgba(250, 246, 236, 0.90)',
+      'text-halo-width': 1.35,
+      'text-opacity': [
+        'step', ['zoom'],
+        ['match', ['get', 'rank'], 1, 0.88, 0.0],
+        8.7, 0.92,
+      ],
+    },
+  });
+
   // 3. Locality Labels & Nistor Proportional Pie-Chart Diagrams!
   map.addLayer({
     id: 'localities-pies',
@@ -1054,6 +1201,9 @@ async function initApp() {
   initControlsUI();
   initMapInteractions();
 
+  map.on('pitch', () => syncReliefAndTerrain({ allowTerrainDisable: false }));
+  map.on('moveend', () => syncReliefAndTerrain({ allowTerrainDisable: true }));
+
   applyMapMode();
   syncPositronLanguageLabels(state.lang);
   classicFrame.updateNeatlineAndScale();
@@ -1068,6 +1218,79 @@ async function initApp() {
 function setVis(layerId, visible) {
   if (map && map.getLayer(layerId)) {
     map.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none');
+  }
+}
+
+function syncSkyStyle() {
+  if (!map || typeof map.setSky !== 'function') return;
+  if (state.mapMode === 'classic') {
+    map.setSky({
+      'sky-color': '#ebe1ca',
+      'horizon-color': '#f5efe0',
+      'fog-color': '#f5f0e2',
+      'sky-horizon-blend': 0.55,
+      'horizon-fog-blend': 0.65,
+      'fog-ground-blend': 0.62,
+      'atmosphere-blend': 0.0,
+    });
+  } else {
+    map.setSky({
+      'sky-color': '#dfe8f0',
+      'horizon-color': '#f2f1ed',
+      'fog-color': '#f2efe9',
+      'sky-horizon-blend': 0.50,
+      'horizon-fog-blend': 0.60,
+      'fog-ground-blend': 0.58,
+      'atmosphere-blend': 0.0,
+    });
+  }
+}
+
+function syncReliefAndTerrain({ allowTerrainDisable = false } = {}) {
+  if (!map) return;
+  const pitch = map.getPitch();
+  const is3D = state.tourActive || pitch > 2.5;
+  if (!is3D && pitch <= 1.0) {
+    state.relief3DOverride = null;
+  }
+
+  const showRelief = is3D ? (state.relief3DOverride ?? true) : state.showRelief2D;
+  const isClassic = state.mapMode === 'classic';
+
+  const swRelief = document.getElementById('sw-relief');
+  if (swRelief && swRelief.checked !== showRelief) {
+    swRelief.checked = showRelief;
+  }
+
+  setVis('relief-hypsometry', showRelief && isClassic);
+  setVis('relief-hillshade', showRelief);
+  setVis('relief-contours', showRelief);
+  setVis('relief-contour-labels', showRelief && state.showLabels);
+  setVis('relief-peaks', showRelief && state.showLabels);
+
+  if (map.getLayer('classic-bukovina-halo')) {
+    map.setPaintProperty('classic-bukovina-halo', 'fill-opacity', showRelief ? 0.46 : 0.68);
+  }
+
+  if (showRelief && map.getLayer('relief-hillshade')) {
+    const baseExag = isClassic ? 0.34 : 0.26;
+    const pitchBoost = Math.min(1, pitch / 56) * (isClassic ? 0.18 : 0.14);
+    const targetExag = Number((baseExag + pitchBoost).toFixed(2));
+    if (Math.abs(targetExag - lastHillshadeExag) >= 0.025) {
+      map.setPaintProperty('relief-hillshade', 'hillshade-exaggeration', targetExag);
+      lastHillshadeExag = targetExag;
+    }
+  }
+
+  const wantTerrain = is3D && showRelief;
+  if (wantTerrain && !terrainMeshActive && map.getSource('bukovina-dem')) {
+    map.setTerrain({ source: 'bukovina-dem', exaggeration: 1.55 });
+    terrainMeshActive = true;
+    if (classicFrame && classicFrame.visible) classicFrame.updateNeatlineAndScale();
+  } else if (!wantTerrain && terrainMeshActive && (allowTerrainDisable || !map.isMoving())) {
+    map.setTerrain(null);
+    terrainMeshActive = false;
+    if (classicFrame && classicFrame.visible) classicFrame.updateNeatlineAndScale();
   }
 }
 
@@ -1121,6 +1344,7 @@ function syncLayerVisibilities() {
   setVis('localities-pies', state.showPies);
   setVis('localities-labels', state.showLabels);
   setVis('classic-neighbor-labels', isClassic && state.showLabels);
+  syncReliefAndTerrain();
 }
 
 function applyMapMode() {
@@ -1141,6 +1365,8 @@ function applyMapMode() {
     mobModeLbl.textContent = isClassic ? t.mobModeClassicShort : t.mobModeModernShort;
   }
 
+  lastHillshadeExag = -1;
+  syncSkyStyle();
   syncLayerVisibilities();
   classicFrame.setVisible(isClassic);
   renderModernLegend();
@@ -1189,6 +1415,9 @@ function setLanguage(lang) {
     }
     if (map.getLayer('classic-rivers-label')) {
       map.setLayoutProperty('classic-rivers-label', 'text-field', ['get', getRiverNameField(lang)]);
+    }
+    if (map.getLayer('relief-peaks')) {
+      map.setLayoutProperty('relief-peaks', 'text-field', ['get', getPeakLabelField(lang)]);
     }
     syncPositronLanguageLabels(lang);
   }
@@ -1442,6 +1671,7 @@ function updateUITexts({ resortTable = false } = {}) {
   setTxt('lbl-cartouches', t.cartouchesToggle);
   setTxt('lbl-admin-borders', regime === 'pre1893' ? mu.adminBordersPre1893 : (regime === 'interwar' ? mu.adminBordersInterwar : mu.adminBorders1910));
   setTxt('lbl-rivers', t.riversToggle);
+  setTxt('lbl-relief', t.reliefToggle);
 
   // Hovercard & Inspector Disclaimers
   setTxt('hc-footer', t.clickForMore);
@@ -2124,6 +2354,7 @@ function startVirtualTour() {
   state.tourAutoPlay = false;
   state.tourList = buildTourLocalityList(state.censusYear);
   state.tourIndex = 0;
+  syncReliefAndTerrain();
   syncMobileBottomNavState();
   navigateToTourIndex(0, { initial: true });
 }
@@ -2484,6 +2715,16 @@ function initControlsUI() {
   document.getElementById('sw-rivers').addEventListener('change', (e) => {
     state.showRivers = e.target.checked;
     syncLayerVisibilities();
+  });
+
+  document.getElementById('sw-relief')?.addEventListener('change', (e) => {
+    const is3D = state.tourActive || (map && map.getPitch() > 2.5);
+    if (is3D) {
+      state.relief3DOverride = e.target.checked;
+    } else {
+      state.showRelief2D = e.target.checked;
+    }
+    syncReliefAndTerrain({ allowTerrainDisable: true });
   });
 
   // Shared Search Autocomplete Binder (Desktop Drawer + Mobile Search Sheet)

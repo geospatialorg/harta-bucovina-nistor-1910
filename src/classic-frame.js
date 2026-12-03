@@ -6,6 +6,7 @@
  * onto the live MapLibre viewport at 60 FPS!
  */
 
+import maplibregl from 'maplibre-gl';
 import {
   ETHNIC_GROUPS,
   ETHNIC_1880_GROUPS,
@@ -465,11 +466,26 @@ export class ClassicCartographicFrame {
     const iy0 = oy0 + topBand;
     const iy1 = oy1 - botBand;
 
+    // Project/unproject strictly on the analytical sea-level ellipsoid (z = 0, without terrain raycast)
+    // so the 2D neatline Ferro/Paris subdivisions never wobble over mountains or stall on gl.readPixels!
+    const projFlat = (lng, lat) => {
+      if (this.map.transform && typeof this.map.transform.locationToScreenPoint === 'function') {
+        return this.map.transform.locationToScreenPoint(new maplibregl.LngLat(lng, lat));
+      }
+      return this.map.project([lng, lat]);
+    };
+    const unprojFlat = (x, y) => {
+      if (this.map.transform && typeof this.map.transform.screenPointToLocation === 'function') {
+        return this.map.transform.screenPointToLocation(new maplibregl.Point(x, y));
+      }
+      return this.map.unproject([x, y]);
+    };
+
     // Unproject inner neatline corners to compute exact live Ferro/Paris longitudes & latitudes along all 4 edges!
-    const nw = this.map.unproject([ix0, iy0]);
-    const ne = this.map.unproject([ix1, iy0]);
-    const sw = this.map.unproject([ix0, iy1]);
-    const se = this.map.unproject([ix1, iy1]);
+    const nw = unprojFlat(ix0, iy0);
+    const ne = unprojFlat(ix1, iy0);
+    const sw = unprojFlat(ix0, iy1);
+    const se = unprojFlat(ix1, iy1);
 
     const parts = [];
 
@@ -487,21 +503,23 @@ export class ClassicCartographicFrame {
     const stepDeg = 5 / 60; // 5'
 
     // TOP LADDER: East of Ferro (= Paris + 20°)
-    const topParisMin = (nw.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
-    const topParisMax = (ne.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
+    const topParisMin = Math.min(nw.lng, ne.lng) - PARIS_OFFSET_DEG - MGI_LON_SHIFT;
+    const topParisMax = Math.max(nw.lng, ne.lng) - PARIS_OFFSET_DEG - MGI_LON_SHIFT;
     const kTopStart = Math.floor(topParisMin / stepDeg);
     const kTopEnd = Math.min(kTopStart + 240, Math.ceil(topParisMax / stepDeg));
     for (let k = kTopStart; k <= kTopEnd; k++) {
       const p0 = k * stepDeg;
       const p1 = (k + 1) * stepDeg;
-      const xA = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p0), nw.lat]).x));
-      const xB = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p1), nw.lat]).x));
+      const xRawA = projFlat(parisLonToWgs(p0), nw.lat).x;
+      const xRawB = projFlat(parisLonToWgs(p1), nw.lat).x;
+      const xA = Math.max(ix0, Math.min(ix1, Math.min(xRawA, xRawB)));
+      const xB = Math.max(ix0, Math.min(ix1, Math.max(xRawA, xRawB)));
       if (xB - xA > 0.5 && Math.abs(k) % 2 === 1) {
         parts.push(`<rect x="${xA.toFixed(1)}" y="${iy0 - ladderW}" width="${(xB - xA).toFixed(1)}" height="${ladderW}" fill="#231c18"/>`);
       }
       // Every 30' (k % 6 === 0): draw meridian tick & Ferro label!
       if (k % 6 === 0) {
-        const xTick = this.map.project([parisLonToWgs(p0), nw.lat]).x;
+        const xTick = projFlat(parisLonToWgs(p0), nw.lat).x;
         if (xTick >= ix0 + 8 && xTick <= ix1 - 8) {
           parts.push(`<line x1="${xTick.toFixed(1)}" y1="${oy0 + 3}" x2="${xTick.toFixed(1)}" y2="${iy0}" stroke="#231c18" stroke-width="0.9"/>`);
           const ferroDeg = p0 + 20.0;
@@ -509,7 +527,7 @@ export class ClassicCartographicFrame {
           const lbl = isWhole ? `${Math.round(ferroDeg)}°` : `30′`;
           const lblY = isPhone ? iy0 - 5.5 : iy0 - 8;
           parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
-          const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), nw.lat]).x;
+          const nextHalfX = projFlat(parisLonToWgs(p0 + 0.5), nw.lat).x;
           const minSpan = (isPhone ? 24 : 30) + (t.ferroLabel || '').length * (isPhone ? 5.1 : 6.0);
           if (isWhole && Math.round(ferroDeg) === 43 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
             parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.ferroLabel}</text>`);
@@ -519,27 +537,29 @@ export class ClassicCartographicFrame {
     }
 
     // BOTTOM LADDER: East of Paris
-    const botParisMin = (sw.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
-    const botParisMax = (se.lng - PARIS_OFFSET_DEG - MGI_LON_SHIFT);
+    const botParisMin = Math.min(sw.lng, se.lng) - PARIS_OFFSET_DEG - MGI_LON_SHIFT;
+    const botParisMax = Math.max(sw.lng, se.lng) - PARIS_OFFSET_DEG - MGI_LON_SHIFT;
     const kBotStart = Math.floor(botParisMin / stepDeg);
     const kBotEnd = Math.min(kBotStart + 240, Math.ceil(botParisMax / stepDeg));
     for (let k = kBotStart; k <= kBotEnd; k++) {
       const p0 = k * stepDeg;
       const p1 = (k + 1) * stepDeg;
-      const xA = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p0), sw.lat]).x));
-      const xB = Math.max(ix0, Math.min(ix1, this.map.project([parisLonToWgs(p1), sw.lat]).x));
+      const xRawA = projFlat(parisLonToWgs(p0), sw.lat).x;
+      const xRawB = projFlat(parisLonToWgs(p1), sw.lat).x;
+      const xA = Math.max(ix0, Math.min(ix1, Math.min(xRawA, xRawB)));
+      const xB = Math.max(ix0, Math.min(ix1, Math.max(xRawA, xRawB)));
       if (xB - xA > 0.5 && Math.abs(k) % 2 === 1) {
         parts.push(`<rect x="${xA.toFixed(1)}" y="${iy1}" width="${(xB - xA).toFixed(1)}" height="${ladderW}" fill="#231c18"/>`);
       }
       if (k % 6 === 0) {
-        const xTick = this.map.project([parisLonToWgs(p0), sw.lat]).x;
+        const xTick = projFlat(parisLonToWgs(p0), sw.lat).x;
         if (xTick >= ix0 + 8 && xTick <= ix1 - 8) {
           parts.push(`<line x1="${xTick.toFixed(1)}" y1="${iy1}" x2="${xTick.toFixed(1)}" y2="${oy1 - 3}" stroke="#231c18" stroke-width="0.9"/>`);
           const isWhole = Math.abs(p0 - Math.round(p0)) < 1e-4;
           const lbl = isWhole ? `${Math.round(p0)}°` : `30′`;
           const lblY = isPhone ? iy1 + 13 : iy1 + 17;
           parts.push(`<text x="${(xTick + 3).toFixed(1)}" y="${lblY}" font-family="'Source Serif 4', Georgia, serif" font-size="${degFontSize}" font-weight="${isWhole ? '700' : '500'}" fill="#231c18">${lbl}</text>`);
-          const nextHalfX = this.map.project([parisLonToWgs(p0 + 0.5), sw.lat]).x;
+          const nextHalfX = projFlat(parisLonToWgs(p0 + 0.5), sw.lat).x;
           const minSpan = (isPhone ? 24 : 30) + (t.parisLabel || '').length * (isPhone ? 5.1 : 6.0);
           if (isWhole && Math.round(p0) === 23 && (nextHalfX - xTick) >= minSpan && xTick + minSpan < ix1) {
             parts.push(`<text x="${(xTick + (isPhone ? 22 : 28)).toFixed(1)}" y="${lblY}" font-family="'Public Sans', sans-serif" font-size="${subFontSize}" fill="#231c18">${t.parisLabel}</text>`);
@@ -549,23 +569,25 @@ export class ClassicCartographicFrame {
     }
 
     // LEFT & RIGHT LADDERS: Latitude North
-    const latMin = Math.min(sw.lat, se.lat);
-    const latMax = Math.max(nw.lat, ne.lat);
+    const latMin = Math.min(sw.lat, se.lat, nw.lat, ne.lat);
+    const latMax = Math.max(nw.lat, ne.lat, sw.lat, se.lat);
     const kLatStart = Math.floor(latMin / stepDeg);
     const kLatEnd = Math.min(kLatStart + 240, Math.ceil(latMax / stepDeg));
     for (let k = kLatStart; k <= kLatEnd; k++) {
       const l0 = k * stepDeg;
       const l1 = (k + 1) * stepDeg;
       // Note screen Y increases southward!
-      const yA_L = Math.max(iy0, Math.min(iy1, this.map.project([nw.lng, l1]).y));
-      const yB_L = Math.max(iy0, Math.min(iy1, this.map.project([nw.lng, l0]).y));
+      const yRawA = projFlat(nw.lng, l1).y;
+      const yRawB = projFlat(nw.lng, l0).y;
+      const yA_L = Math.max(iy0, Math.min(iy1, Math.min(yRawA, yRawB)));
+      const yB_L = Math.max(iy0, Math.min(iy1, Math.max(yRawA, yRawB)));
       if (yB_L - yA_L > 0.5 && Math.abs(k) % 2 === 1) {
         parts.push(`<rect x="${ix0 - ladderW}" y="${yA_L.toFixed(1)}" width="${ladderW}" height="${(yB_L - yA_L).toFixed(1)}" fill="#231c18"/>`);
         parts.push(`<rect x="${ix1}" y="${yA_L.toFixed(1)}" width="${ladderW}" height="${(yB_L - yA_L).toFixed(1)}" fill="#231c18"/>`);
       }
       if (k % 6 === 0) {
-        const yTickL = this.map.project([nw.lng, l0]).y;
-        const yTickR = this.map.project([ne.lng, l0]).y;
+        const yTickL = projFlat(nw.lng, l0).y;
+        const yTickR = projFlat(ne.lng, l0).y;
         const isWhole = Math.abs(l0 - Math.round(l0)) < 1e-4;
         const lbl = isWhole ? `${Math.round(l0)}°` : `30′`;
         if (yTickL >= iy0 + 12 && yTickL <= iy1 - 12) {
@@ -592,9 +614,9 @@ export class ClassicCartographicFrame {
       const center = this.map.getCenter();
       // Compute exact screen pixels per 10 km at current zoom & latitude
       const dLon10km = 10.0 / (111.32 * Math.cos((center.lat * Math.PI) / 180));
-      const p0 = this.map.project([center.lng, center.lat]);
-      const p10 = this.map.project([center.lng + dLon10km, center.lat]);
-      const pxPer10km = Math.abs(p10.x - p0.x);
+      const p0 = projFlat(center.lng, center.lat);
+      const p10 = projFlat(center.lng + dLon10km, center.lat);
+      const pxPer10km = Math.hypot(p10.x - p0.x, p10.y - p0.y);
 
       // Choose clean km unit so total 4-unit bar fits nicely (120..230 px) inside legend
       let unitKm = 10;
